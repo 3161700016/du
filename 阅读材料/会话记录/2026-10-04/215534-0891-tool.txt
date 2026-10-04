@@ -1,0 +1,10 @@
+[du-archive] 2026-10-04T215534+08:00 | role=tool | blocks=text
+────────────
+
+[4] 认领后投影：系统事实 + 笔记块 + 本轮输入，且撤出的那条不在
+     [diag4] s.deriveMessages 是 mockProto 上那个吗 = false | 是 Session.prototype 上那个吗 = true | events = session/end-seed,us
+er/message | warnings = []
+  ✗ 投影 ≥3 条 len=1
+
+
+[exit code: 1]

@@ -1,0 +1,88 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\core\agent\src\index.ts</path>
+<type>file</type>
+<content>
+176: 
+177: /**
+178:  * The agent-creation factory the loop implementation provides to the registry
+179:  * via {@link AgentRegistry.setFactory}. Kept on the `dsh-agent` interface so
+180:  * consumers (e.g. the ACP bridge) program against `ctx.agents` without
+181:  * depending on the concrete `dsh-agent-loop` package.
+182:  */
+183: export interface AgentFactory {
+184:   /**
+185:    * Create a new agent on a caller-supplied session id. Async because creation
+186:    * awaits unpublished setup, invokes its optional synchronous commit, inserts
+187:    * both session and agent, emits their creation notifications in order, emits
+188:    * `agent/session-start`, and only then starts the loop. The sequence is
+189:    * rollback-covered, but notifications delivered before a later listener
+190:    * failure remain observable; every agent or session creation announcement
+191:    * that began is paired by `agent/disposed` or `session/disposed` during
+192:    * rollback. The owner disposes the resolved handle to stop/drain,
+193:    * unregister, remove the session, and unwind the scope.
+194:    * The registry passes a context carrying the `create()` caller's fiber and
+195:    * scope as `ownerCtx`. The implementation attaches the unpublished
+196:    * transaction and resulting lifecycle to that owner; it must not infer
+197:    * ownership from the factory object's registration context.
+198:    * @param ownerCtx - caller-bound context that owns the transaction and live handle.
+199:    * @param options - agent/session identity, configuration, and optional setup.
+200:    * @returns the owned handle after setup, both announcements, and loop start complete.
+201:    */
+202:   createAgent(ownerCtx: Context, options: CreateAgentOptions): Promise<AgentHandle>
+203:   /**
+204:    * Prepare a persisted session and resume an agent on it. Async because it awaits
+205:    * both `ctx.sessionPersistence.prepare` and the optional unpublished setup
+206:    * transaction; must be called after that service exists (consumers inject
+207:    * `sessionPersistence`). Publication follows the same setup-commit and
+208:    * ordered boundary as {@link createAgent}.
+209:    * @param ownerCtx - caller-bound context that owns load, setup, and the live handle.
+210:    * @param options - persisted identity, configuration, and optional setup.
+211:    * @returns the owned handle after setup, both announcements, and loop start complete.
+212:    */
+213:   resume(ownerCtx: Context, options: ResumeAgentOptions): Promise<AgentHandle>
+214: }
+215: 
+216: /** Thrown when create/resume is called before an agent factory is registered. */
+217: const NO_FACTORY_MESSAGE = 'no agent factory registered (load an agent-loop plugin)'
+218: const NO_INITIATOR_MESSAGE = 'no initiating agent is active'
+219: const DISPOSED_INITIATOR_MESSAGE = 'agent initiator scope is disposed'
+220: 
+221: /** All mutable lifecycle state for one exact registry entry. */
+222: interface AgentEntry {
+223:   readonly id: SessionId
+224:   readonly agent: Agent
+225:   /** Runtime creator-agent ownership; independent of durable session lineage. */
+226:   readonly owner: Agent | undefined
+227:   readonly carrier: Scoped<Agent>
+228:   announced: boolean
+229:   announcing: boolean
+230:   detachRequested: boolean
+231: }
+232: 
+233: /** One tracked boundary plus its inherited nesting chain. */
+234: interface InitiatorRun {
+235:   active: boolean
+236:   readonly parent: InitiatorRun | undefined
+237: }
+238: 
+239: /** Plain holder prevents Cordis from tracing the factory field before the caller context is known. */
+240: interface FactorySlot {
+241:   readonly target: AgentFactory
+242: }
+243: 
+244: /**
+245:  * Agent service (`ctx.agents`): tracks live agents and carries the initiating
+246:  * Agent through one process-local asynchronous driver chain. Agent *creation*
+247:  * is provided by whichever plugin implements the {@link AgentFactory}
+248:  * (`@deepseek-ai/dsh-agent-loop`), registered via {@link setFactory}.
+249:  *
+250:  * Initiator methods provide same-process causal attribution only. Ambient
+251:  * presence is neither liveness proof nor authorization; subjects and owners
+252:  * remain explicit, as does identity at worker, process, persistence, and wire
+253:  * boundaries. Returned Promise boundaries drain during teardown, except a
+254:  * nested lineage that starts an owning-fiber unload is excluded from its own drain.
+255:  */
+
+(Showing lines 176-255 of 706. Use offset=256 to continue.)
+</content>

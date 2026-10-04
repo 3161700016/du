@@ -1,0 +1,37 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+=== 高亮阅读引导 still untracked? ===
+?? 项目/笔默/高亮阅读引导/
+=== InfoLens dir ===
+
+Mode   Name                          
+----   ----                          
+d----- .github                       
+d----- backend                       
+d----- cf                            
+d----- client                        
+d----- data                          
+d----- extension                     
+d----- math_demo                     
+d----- scripts                       
+-a---- .cursorindexingignore         
+-a---- .dockerignore                 
+-a---- .gitattributes                
+-a---- .gitignore                    
+-a---- Dockerfile                    
+-a---- docker_entrypoint.sh          
+-a---- LICENSE                       
+-a---- model_paths.py                
+-a---- NOTICE                        
+-a---- README.md                     
+-a---- requirements.txt              
+-a---- run.py                        
+-a---- server.py                     
+-a---- server.yaml                   
+-a---- server_openai_definitions.yaml
+-a---- workaround_env_fix.py         
+
+
+=== check-ignore ===
+.gitignore:36:项目/笔默/高亮阅读引导/models/	"\351\241\271\347\233\256/\347\254\224\351\273\230/\351\253\230\344\272\256\351\230\205\350\257\273\345\274\225\345\257\274/models/onnx-community/gemma-3-270m-ONNX/onnx/model_q4.onnx"
+

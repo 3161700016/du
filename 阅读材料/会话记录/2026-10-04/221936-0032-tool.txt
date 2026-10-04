@@ -1,0 +1,19 @@
+[du-archive] 2026-10-04T221936+08:00 | role=tool | blocks=text
+────────────
+Found 14 matches
+
+D:\DeepSeekHarness\packages\preset\agent-presets\src\discovery.ts
+Line 9:  * missing or unloadable is reported as a broken roster row rather than
+Line 10:  * skipped. A skipped directory would still occupy its id on disk — the copy
+Line 38:  * directory by name, and a test that imported it could not catch this value
+Line 47:  * resolve plugin names or apply configs. What it catches is the hand-edit
+Line 81:  * the one carrying `!!js`), so health can never call a composition broken
+Line 90:   } catch {
+Line 98:   } catch (error) {
+Line 116:   } catch {
+Line 131:  * Every directory whose name is a usable preset id is a roster row — broken
+Line 133:  * {@link PRESET_ID} is skipped instead: no copy could ever claim that name,
+Line 134:  * so it blocks nothing, and reporting `.DS_Store`-grade residue as broken
+Line 144:   } catch (error) {
+Line 153:     const broken = await isFile(path)
+Line 161:       ...broken === undefined ? {} : { broken },

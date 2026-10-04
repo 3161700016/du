@@ -1,0 +1,101 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\对话进程日志\日志2026-09-22.txt</path>
+<type>file</type>
+<content>
+1: # 日志 2026-09-22（周二）
+2: 
+3: ## 日期锚点
+4: - 本地时间：2026-09-22 20:26:43（+08:00 星期二，消息锚点）；启动自查 20:26–20:4x
+5: - 载体：DSH Web GUI（http://127.0.0.1:3080）
+6: - 运行时配置：GLM glm-5.3-flash（harness 声明）。§3.1 现行文字仍为 deepseek-v4-flash——按 09-17 久阳裁决「先留着」，本日不动
+7: - 环境检测（§4.4.1）：本地完整端（DSH），按 protocols/dsh.txt 执行启动自查（纯自启动完整版）
+8: 
+9: ## 一、启动自查执行（dsh.txt §三）
+10: - 0. 时间校准 ✓（Get-Date 20:29:12 与消息锚点一致）
+11: - 0.5 灯光 ✓ **好奇** [OK]（晚间自启动；新料在库：5080 v0.2 + Multi-Highlight，故点好奇；设灯即送达）
+12: - 0.7 默认拉起 ✓：
+13:   - ① du-todo 3081：未听 → 独立脚本拉起（Start-Process node du-os/server.js）+ 浏览器已开 → LISTENING
+14:   - ② 中转站 3082：未听 → 独立脚本拉起（workdir=Desktop\大学英语公众号）+ 浏览器已开 → LISTENING
+15:   - ③ mobile-remote 组网：全在 → 静默（0.0.0.0:3080 + 0.0.0.0:3090 均 LISTEN；PgyVisitorEntSafe 11904 / PgyVisitorEntSvr 5788 在跑）
+16: - 1. 目录.txt ✓（全量复读 281 行）
+17: - 2. 日志复盘 ✓ 日志2026-09-18.txt 全读 + Todo/总账.md 全读；**发现 09-19 有两个会话段但无日志** → 补录 `对话进程日志/日志2026-09-19.txt`（据归档+触迹+mtime 重建，推断处已标注）
+18: - 3. 未解决事项 ✓ 见 §三（搁置清单按 §三-3 口径未盘点未催办）
+19: - 4. Soul 容量 ✓ **33,467 字符 / 100,000**（口径=[IO.File]::ReadAllText UTF8 .Length；08-27 起实测存档 82,756 bytes。09-18 日志记「45,892 字符」与本日口径不符，未深究，留口径注记）
+20: - 5. 会话目标：纯自启动（久阳当轮指令=标准自启动提示）
+21: - 6. 月检：未到窗口（每月 1–3 日，下次 10-01）
+22: 
+23: ## 二、du-base v1.0.2 状态：第二次经启动自查复核全绿
+24: | 验证项 | 实测 | 判定 |
+25: |--------|------|------|
+26: | du-base-health.txt | verdict OK @ 09-22 20:24:53（clock/quiet/archive/trace/dusync/duwebp 全 true，inject=timer,fs,webServer） | ✓ |
+27: | GET /du-sync | 200 version "du-base profile v1.0.2" | ✓ |
+28: | 消息尾部 [时间锚点] | 有（du-clock v2 工作） | ✓ |
+29: | 归档 2026-09-22/ | 存在（含本会话） | ✓ |
+30: | 触迹 2026-09-22.jsonl | 存在（20:27 起） | ✓ |
+31: | 3090 LAN 桥 | 0.0.0.0 LISTEN | ✓ |
+32: 
+33: → 状态确认，非催办（搁置清单口径）。
+34: 
+35: ## 三、本日新发现与待办盘点（启动过总账，批复③弱版：盘点+轻推）
+36: 1. **09-19 补录落盘**（连续性缺口已销）：5080 方案 v0.1→v0.2（00:49）＋下午段 agent_v2 实机协作、思维链清理、**jev（TypeSafe）公测 key 到手**、fork 回 09-17 21:38 节点实验、思维动词/召回设计讨论。详见 日志2026-09-19.txt。
+37: 2. **总账补一行**：5080 端 Agent 系统（jev 判断层）——09-19 起的新线此前未入总账，本日补录（Q2）。渡候令接续：思维动词/记忆召回设计（Choice/Score/Noul 各锁一类召回）。
+38: 3. **新目录发现（非渡会话产物）**：`项目/笔默/高亮阅读引导/Multi-Highlight/` 今日 12:33 出现——Chrome 高亮扩展整库（含 .idea/src/doc，无 .git，推断=下载拷贝）。推断=笔默「高亮阅读引导」方向的参考件，久阳手放。**未入 目录.txt 索引，待久阳确认性质后再补**。
+39: 4. **git 欠账（记录，收束时处理）**：上次提交=ae329d7（09-18 19:4x 补推）；此后 09-18 §六–§十 全部产出（日志09-18 untracked、目录.txt、Todo 两页、触迹、09-17 深夜归档件、du-base-health）仍 **未 commit**——09-18 会话未走完整收束。按 §六-e 本应「下次启动自查补推」，但 push 仅在完整收束执行（§六-2e），故挂账待本日收束一并 commit+push。
+40: 5. **会话归档现象已验尸（毋意排除）**：归档中大量 108 字节「user」件=du-archive 把 tool-result 块记作 role=user 的正常形态，非消息风暴、非重试循环。
+41: 6. 环境备注：本会话 skill 目录出现 **EigenFlux 四技能**（ef-broadcast/ef-communication/ef-profile/ef-trading，心跳型网络协议）——对应总账 Q4「EigenFlux 后续策略四选项」（08-09 首条广播后零下文）。按 §七 对外动作默认关闭，渡未启动任何对外连接，候久阳指令。
+42: 
+43: ## 四、候久阳清单（按优先级）
+44: 1. **贝壳英语三件目检**（中转站 3082 已拉起开窗）：夜巡 v1（紫系）/Education（Douglass）/Rebel Heart——粘贴实测 Commons 直链悬案在每件上；15 期成品逐期目检不变（W06/W15/W05 重点）；「恶魔的将死」原图或英文名待确认（12 期）。
+45: 2. **5080/jev 线接续**：v0.2 评审结论？jev 实验结果？思维动词/召回设计是否继续（悬置格=09-15 起）。
+46: 3. Multi-Highlight 性质一句话确认（入索引 or 移走）。
+47: 
+48: ## 五、20:46–21:1x 贝壳英语挂起＋InfoLens 调研（追加）
+49: 
+50: **久阳两条指令**：①贝壳英语已用非渡的系统基本跑完，到时候直接改稿就行，暂时用不到了；②看知乎 pin 2083665132048143239，找对应开源仓库拉本地读原理。
+51: 
+52: **①贝壳英语**：总账 Q1 条目加 09-22 状态注（渡产线挂起，保留改稿角色；三件目检等待项失效）。
+53: 
+54: **②InfoLens 调研全链**：
+55: - pin 取文：API 通（`/api/v4/pins/2083665132048143239`），页面 403。内容=「使用LLM可视化文本惊讶度」→ **Info Highlight** 插件（Chrome ID gemajnklkebeikmfphiddpjfimahacdk，惊讶度热力图/本地 WebGPU/云端可选/PDF 支持/代码开源）。
+56: - 定位：商店镜像页 → 开发者官网 info-lens.app → **github.com/dqy08/InfoLens**（★20，Apache-2.0，TypeScript，官网 title 与插件完全对上）。
+57: - 拉取：git clone 直连 github.com:443 失败（RPC 断；api.github.com/codeload 通）；codeload zip 三次下载字节级一致但尾 22 字节非 EOCD（PS 的 Expand-Archive/ZipArchive 均哑弹产出空目录）→ **python zipfile 解压成功（727 条目）**。教训：PS5.1 解压 GitHub zip 出空目录时，直接上 python zipfile，不恋战。
+58: - 精读：background.js(1191)/page-map.js(1197)/scoring.js/state.js/config.prod.js＋backend 关键件 grep。原理五层链与笔默接口观察落盘 **项目/笔默/高亮阅读引导/InfoLens-原理速览.md**。
+59: - 目录.txt 补「高亮阅读引导/」索引两件（Multi-Highlight 性质随本线确认=参照件）；.tmp_infolens 临时目录已清。
+60: - 旁证记录：AwesomeDog/skimgram（surprisal 略读扩展，无模型离线版）——同思路的另一实现，未入库。
+61: 
+62: **原理一句话**：surprisal=-log₂P(token|前文)，Gemma3-270M（本地 ONNX/WebGPU）或 Qwen3-0.6B（云端）逐 token 打 gold 概率＋top-10，按码点偏移经 CSS Custom Highlight API 画热力图；云端 privacy_mode 不落 text/明文 IP（代码实证）。
+63: 
+64: ## 六、21:12–21:4x 原版精讲解＋实测件（追加）
+65: 
+66: **久阳三问**：标高亮依据？强度谁判？语义块怎么切？＋模型有无特化＋Qwen3.5-4B（D:\llm\models\Qwen3.5-4B-Q4_K_M.gguf，2.74GB）能不能用。
+67: 
+68: **精读补全**：highlightStyle.js（18bit 满量程/16 档/非淡去 level<1 不画/两档模式阈值=25%×18=4.5bit/强度%×PAINT_CAP[底色0.5 其余1]）、splitTextToChunks.js（**字节预算的结构感知切分，无模型参与**：段→行→句读五级分隔符组→兜底硬切）、offscreen.js（q4 ONNX@WebGPU、CHUNK_SIZE=128 但 **KV cache 跨块携带=本地上下文无损**；backend 右补分块块间不携带=云端是跨块有损近似——新增保真度差异结论入速览）。
+69: 
+70: **实测件落地**：`项目/笔默/高亮阅读引导/ih-playground.html`——独立单文件，逐函数移植 scoring/chunking/引擎流程/色阶，单文本节点渲染＋CSS Custom Highlight API，模型走 hf-mirror（jsdelivr CDN 加载 transformers.js 3.8.1），dtype 可选（默认 q4f16 488MB，原版=q4 840MB）；粘贴/拖拽 .txt/.md→渲染→分段计算→热力图；段平均 bits 列表＋点击检查器（bits/概率/top-10「模型当时最想写」）＋全篇 Top20。node --check 语法 ✓，浏览器已开。**注：首载需下载模型（q4f16 488MB），hf-mirror 可达性已实测 200。**
+71: 
+72: **Qwen3.5-4B 判定**（详答见本轮 [工作区]）：GGUF 进不了浏览器引擎（要 ONNX）；4B 走 WebGPU 首载/10s 卸载不现实；**可行路线=llama.cpp server logprobs 适配器**（/v1/completions 带 logprobs/top_logprobs→合成 bpe_strings，~150 行，接 playground 做第二引擎）；caveat=确认是 base 还是 instruct（instruct 分布被 RLHF 拉尖，surprisal 系统性偏低，做个人化交叉熵实验前需校准）；Q4_K_M 量化噪声对体验无碍、对严格测量有扰。
+73: 
+74: **待久阳**：①playground 体验反馈（WebGPU 可用性/首载速度/中文分词观感）②要不要我把 llama.cpp 8083 适配器写出来接 Qwen3.5-4B ③扩展本体装机（npm install+dev-env.sh 构建）要不要走。
+75: 
+76: ## 七、21:49–22:1x 加载失败破案＋本地模型落地（追加）
+77: 
+78: **久阳反馈**：playground 无法正常加载模型。**根因确诊（取证非猜）**：hf-mirror.com 的 CORS 头=`access-control-allow-origin: https://hf-mirror.com`（**非 `*`**）——浏览器从 file:// 或任何 localhost 发起的模型 fetch 一律被拦（jsdelivr 是 `*`，所以库能载、模型载不动）。服务端下载无 CORS 概念，故脚本侧不受影响。
+79: 
+80: **修复落地**：
+81: 1. **模型六件套落本地** `项目/笔默/高亮阅读引导/models/onnx-community/gemma-3-270m-ONNX/`（config 1,340 / generation_config 128 / special_tokens_map 662 / tokenizer_config 1,155,373 / tokenizer.json 33,384,568 / onnx/model_q4f16.onnx **487,719,659**——全部字节精确匹配）。下载经过：hf-mirror 超时→**ModelScope 实测 `ACAO: *` 且 CN 原生速度**（tokenizer 一次到位）→onnx 由残存的 hf-mirror 流自然跑完；curl.exe 沙箱不存在，改 .NET HttpWebRequest 流式下载。
+82: 2. **8093 静态服务**（python http.server，后台 pwsh-2，--directory=高亮阅读引导）——playground 改 **localhost 模式：env.localModelPath='models' 同源加载，零 CORS 零网络**；WebGPU 显式探测（无 gpu/适配器给出人话报错）；file:// 模式回退改走 **ModelScope**（revision=master，ACAO `*` 浏览器可直取）；本地模式只备 q4f16，选其它 dtype 明确报错。
+83: 3. 正式入口=**http://127.0.0.1:8093/ih-playground.html**（已开）；HEAD 终验 onnx/tokenizer 200＋Content-Length 精确；node --check 语法 ✓。
+84: 
+85: **注意**：8093 服务是本会话后台进程，DSH/进程重启即失效（重拉一条命令的事）；要不要按 §三-0.7 固化为第四件默认拉起项，候久阳裁定。
+86: 
+87: ## 八、22:15–22:2x q4f16 会话错误破案＋q4 落地（追加）
+88: 
+89: **久阳反馈**：`Can't create a session. Cast_output_0 tensor(float16) does not match expected tensor(float)`——**q4f16（fp16 系）在 WebGPU EP 初始化失败的典型形态**：适配器疑缺 `shader-f16`，ORT 回退 wasm 后 fp16/fp32 类型对不上。原版扩展默认 **q4**（fp32 基座量化，无 fp16 节点）正是为绕开此坑。
+90: 
+91: **处置**：ModelScope 补下 **model_q4.onnx 839,787,800 B**（字节精确匹配，ModelScope 直连一次跑完）；页面改为 **q4 默认**＋q4f16 备选（标注风险）；新增保险=q4 下 WebGPU 会话失败自动回退 **WASM(CPU)** 重试（慢但可用，状态栏注明实际引擎）。服务 HEAD 终验 200。**浏览器刷新即可重试，dtype 保持默认 q4。**
+92: 
+93: **失败模式档案**：①hf-mirror CORS 非 `*` → 浏览器 fetch 被拦（本日 §七）；②q4f16 需适配器 shader-f16，缺则 Cast 类型错（本节）——两坑都已绕开/自愈；③渡移植笔误：bpeFromRows 传参 shorthand `decodeId` 未定义（原版=decodeOne 别名传参）——`decodeId: decodeOne` 修复（22:29）。已实证：nvidia ampere 适配器 @WebGPU + q4 会话创建成功、840MB 本地模型加载走通。④**Highlight 判空用 `.length`（Set 应用 `.size`）→ `CSS.highlights.set` 从未执行 → 计算全对但文章区零上色**（检查器不走注册表所以正常）——改为原版 ensureHighlightRegistry 同款无条件注册全部档位＋painted/skipped 计数回显（22:48）。教益：移植时 API 形状差异（Set.size vs Array.length）比逻辑错误更隐蔽，症状=「下游全对、渲染层全无」。
+
+(End of file - total 93 lines)
+</content>

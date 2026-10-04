@@ -1,0 +1,7 @@
+[du-archive] 2026-10-04T230309+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+**关键判定出来了**：那场会话的 `system` 里**有** `chain_write`/`notebook` 字样，但**没有**机制说明的正文；而工具表里确实有 `chain_write/chain_drop/chain_list`。
+
+这说明：**du-notebook 当时装上了（工具在），但机制说明的 section 没进 system**。而工具表里**还有 `skill`** —— 所以我挂的预设当时并没生效完整（我的预设已经注释掉 skill 了，而它的工具表里有 skill）。
+
+再查一件事就能定性：那 200 多个 step 里有没有压缩在"吃掉"工具结果。

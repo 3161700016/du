@@ -1,0 +1,36 @@
+[du-archive] 2026-10-04T201300+08:00 | role=tool | blocks=text
+────────────
+=== deepseek adapter 如何把 system/messages 编码进请求 ===
+
+Name           
+----           
+adapter.ts     
+file-id.ts     
+file-store.ts  
+files-api.ts   
+index.ts       
+invariant.ts   
+serialize.ts   
+sse.ts         
+translate.ts   
+types.ts       
+upload-index.ts
+
+serialize.ts:126: /** Describe the exact request preview and its model-callable coordinate system. */
+serialize.ts:246: if (message.role === 'system') {
+serialize.ts:247: wire.push({ role: 'system', content: flattenText(message.content) })
+serialize.ts:299: if (message.role === 'system') {
+serialize.ts:301: wire.push({ role: 'system', content: flattenText(message.content) })
+serialize.ts:373: * @param options - the harness request (model, history, system, tools, sampling).
+serialize.ts:382: if (options.system !== undefined) {
+serialize.ts:383: messages.push({ role: 'system', content: options.system })
+serialize.ts:420: if (options.system !== undefined) {
+serialize.ts:421: messages.push({ role: 'system', content: options.system })
+translate.ts:37: // content_filter, insufficient_system_resource, future additions.
+types.ts:32: /** System-role message: a single string of instructions. */
+types.ts:33: export interface WireSystemMessage {
+types.ts:34: role: 'system'
+types.ts:77: | WireSystemMessage
+
+
+

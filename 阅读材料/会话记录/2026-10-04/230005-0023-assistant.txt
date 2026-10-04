@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T230005+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+文件里现在有**两份 `project`**（我插入的位置不对，把新函数放到了老函数之前）。读一遍中段，把老的那份删掉。

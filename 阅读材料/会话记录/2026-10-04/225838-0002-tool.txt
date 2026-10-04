@@ -1,0 +1,39 @@
+[du-archive] 2026-10-04T225838+08:00 | role=tool | blocks=text
+────────────
+
+ Length LastWriteTime     
+ ------ -------------     
+3317871 2026/10/4 22:55:02
+=== 行数 ===
+4421
+=== 事件类型分布 ===
+
+
+
+Count Name                     
+----- ----                     
+ 2021 assistant/chunk          
+  433 PARSE_ERR                
+  426 tool/call                
+  425 tool-call-chunks         
+  233 text-chunks              
+  224 step/start               
+  224 step/end                 
+  207 tool/result              
+  205 assistant/message        
+    5 agent/inbox/spliced      
+    3 turn/end                 
+    3 user/message             
+    3 turn/start               
+    2 session/title            
+    1 session/end-seed         
+    1 approval/policy          
+    1 sandbox/mode             
+    1 permission/preset        
+    1 session/title-llm-request
+    1 request/context          
+
+
+=== session 头 ===
+{"type":"session","version":0,"id":"session-051237fb-2f6a-4df9-b82c-155ee3c639dd","createdAt":1791124954538,"cwd":"C:\\Users\\31617\\Desktop\\娓?,"delegationDepth":0,"agentPreset":"standard"}
+

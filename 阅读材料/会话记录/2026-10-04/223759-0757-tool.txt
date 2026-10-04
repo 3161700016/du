@@ -1,0 +1,38 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\p0\开工记录-20261004夜.md</path>
+<type>file</type>
+<content>
+18: **未做**（按定稿边界）：分身（只留接口位）· 召回算法（当前 = 全部 active 按 id 升序）· Jev · fork tree · 内联打标 · "听"。
+19: 
+20: ---
+21: 
+22: ## 一、插件装在哪、怎么回滚
+23: 
+24: | 项 | 值 |
+25: |---|---|
+26: | 源码 | `项目/5080-agent系统/du-notebook插件/`（index.mjs + package.json，git 管理） |
+27: | 装法 | profile `package.json` 加 `"du-notebook": "file:../../../Desktop/渡/项目/5080-agent系统/du-notebook插件"` + `cordis.patch.yml` 加一行 |
+28: | 侧车数据 | `项目/5080-agent系统/notebook/<sessionId>.jsonl`（JSONL 追加为源；坏行跳过不丢全库） |
+29: | 三个工具 | `chain_write`（记一条，可带 labels / up_from / down_from / hide）· `chain_drop`（撤一条）· `chain_list`（看现状） |
+30: | 机制说明 | `systemPrompt.section({name:'du-notebook:mechanism', order:5})` —— **只注册 section，不用 systemPrompt.context** |
+31: | **回滚** | patch 里那一行加 `disabled: true`（或删块 + 删依赖 + pnpm install + 重启）|
+32: | **A/B 对照** | `config.mode` 改 `direct` ⇒ 逐字退回默认 DSH 行为（已由单测验证）|
+33: 
+34: ---
+35: 
+36: ## 二、插件真身（四件）
+37: 
+38: | # | 件 | 实现要点 |
+39: |---|---|---|
+40: | ① | **侧车笔记本** | JSONL 追加（`add`/`update`/`remove` 三类记录）→ 内存折叠成 `Map<id, chain>`；`nextSeq` 续号；**坏行跳过**（不丢全库） |
+41: | ② | **投影** | 覆写 `Session.prototype.deriveMessages`，顺序 = **系统事实 → 笔记块（id 升序）→ 本轮输入**（久阳批准的缓存友好顺序） |
+42: | ③ | **工具** | 三个，均带 `output.render`（`tools.register` 的硬要求） |
+43: | ④ | **机制说明** | 含实验一得出的关键句："记判断与结论，不是记任务" |
+44: 
+45: **链的字段**（`labels` 自由、维度从零长；`auto` 由系统自动打）：
+46: 
+47: ```jsonc
+
+(Showing lines 18-47 of 127. Use offset=48 to continue.)
+</content>

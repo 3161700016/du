@@ -1,0 +1,22 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+
+     [diag] s3.id = "session-selftest-1" | events = session/end-seed,user/message | 原型已换 = true | s3 的原型 === Session.pr
+ototype = true | s3.deriveMessages 是原型上的那个 = true | warnings = []
+  ✗ ③ 投影返回 系统事实 + 笔记块 + 本轮输入 len=1
+
+
+[stderr]
+[eval]:7
+    'console.log(\'###PROBE### 进入 2c；插件源码 diag 数=\'+ (fs.readFileSync(new URL(" ../du-notebook插件/index.mjs\,
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Expected ',', got '<eof>'
+
+SyntaxError: Invalid or unexpected token
+    at makeContextifyScript (node:internal/vm:194:14)
+    at compileScript (node:internal/process/execution:388:10)
+    at evalTypeScript (node:internal/process/execution:260:22)
+    at node:internal/main/eval_string:71:3
+
+Node.js v24.18.0
+

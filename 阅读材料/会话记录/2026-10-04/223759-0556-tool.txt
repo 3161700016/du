@@ -1,0 +1,31 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+test 行数 155 debug 行数 66
+30:     effect: (fn, label) => { effects.push({ fn, label }); return () => {} },
+31:     on: () => () => {},
+32:     inject: () => () => {},
+33:   }
+34: }
+35: 
+36: // 一个内存里的假会话（只用到 id / events / requestHeader）
+37: const fakeSession = {
+38:   id: SessionId('session-selftest-1'),
+39:   events: [
+40:     { type: 'turn/start', data: { turn: 1 } },
+41:     { type: 'step/start' },
+42:     { type: 'user/message', data: { role: 'user', content: [{ type: 'text', text: '第一轮：你说句话' }] } },
+43:   ],
+44:   requestHeader: () => ({ config: { provider: 'deepseek-official', model: 'deepseek-v4-flash' } }),
+45: }
+46: const fakeAgent = { id: 'a1', session: fakeSession }
+47: const ctx = makeCtx({
+48:   sessions: { list: () => [fakeSession], get: () => fakeSession },
+49:   agents: { requireInitiator: () => fakeAgent, list: () => [fakeAgent] },
+50: })
+51: 
+52: console.log('\n[1] apply 不抛 + 注册面完整')
+53: let threw = null
+54: try { plugin.apply(ctx, { mode: 'book' }) } catch (e) { threw = e }
+55: ok(!threw, 'apply 未抛异常', threw?.message)
+56: ok(plugin.name === 'du-notebook', 'name 导出正确')
+

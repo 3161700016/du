@@ -1,0 +1,6 @@
+[du-archive] 2026-10-04T220110+08:00 | role=tool | blocks=text
+────────────
+=== im 预设的 id/name 列表（看它怎么写插件名）===
+L3: - id: persona
+L4: name: '@deepseek-ai/dsh-persona'
+

@@ -1,0 +1,28 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== index.ts 里 discoverPresets 的调用点（是否每次列预设都重新扫）===
+--- L32 ---
+  import { settingsNamespace, type SettingsScope, type default as SettingsService } from '@deepseek-ai/dsh-settings'
+  import { dshHomePath } from '@deepseek-ai/dsh-home-paths'
+  import { discoverPresets, USER_PRESET_DIR } from './discovery.ts'
+  import { copyComposition, deleteComposition, readComposition } from './authoring.ts'
+  import { mountPreset, serviceForAgent, standingMountFor } from './mount.ts'
+  import { PresetExistsError } from './authoring.ts'
+  import { PresetMountError, UnknownPresetError, type AgentPreset, type Config, type PresetRoot } from './preset.ts'
+--- L53 ---
+  })
+  
+  export { COMPOSITION_FILE, discoverPresets, scanRoot } from './discovery.ts'
+  export {
+    METADATA_FILE, readPresetMetadata, renderPresetMetadata, type PresetMetadata,
+  } from './metadata.ts'
+  export {
+--- L96 ---
+  
+    /**
+     * The roots discovery and authoring actually scan: every configured root in
+     * order, then the harness-home user root unless `includeUserRoot` is false.
+     *
+     * Derived once, because a root set that changed between `list()` and the
+     * `copy()` acting on its answer would author into a directory the caller
+

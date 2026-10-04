@@ -1,0 +1,15 @@
+[du-archive] 2026-10-04T230240+08:00 | role=tool | blocks=text
+────────────
+=== 死循环那场会话的预设（session 头）===
+{"type":"session","version":0,"id":"session-051237fb-2f6a-4df9-b82c-155ee3c639dd","createdAt":1791124954538,"cwd":"C:\\Users\\31617\\Desktop\\娓?,"delegationDepth":0,"agentPreset":"standard"}
+
+=== 它的 system prompt 里有没有笔记本机制说明 ===
+system 长度 = 4191
+  含 笔记本              : True
+  含 notebook         : True
+  含 chain_write      : True
+  含 机制说明             : False
+  含 du-notebook      : False
+  含 You are an AI agent : True
+tools = 13 → None, None, None, None, None, None, None, None, None, None, None, None, None
+

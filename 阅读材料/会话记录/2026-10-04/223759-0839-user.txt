@@ -1,0 +1,6 @@
+[du-archive] 2026-10-04T223759+08:00 | role=user | blocks=text,text
+────────────
+不用管那个版本。现在网页版的笔记本模式好像用不了，选择它会默认切换到标准模式，并且鼠标悬浮时有报错信息：agent-presets: preset "notebook" failed to mount: loader entries failed to apply- failed to apply loader entry persona (@deepseek-ai/dsh-persona): invalid config:- $.text missing required value (at text)failed to apply loader entry tool-fs-search (@deepseek-ai/dsh-tool-fs-search): invalid config:- $.sampleOverCapGlobResults missing required value (at sampleOverCapGlobResults)
+falled to import loader entry du-notebook (/plugins/du-notebook): Cannot find module ClUsers 31617dshlagent -presets inotebookpluginsdu
+notebookindexjson imported from CUsers31617dshlagent- presetstnotebook (CAUsers 31617dshlagent-presets inotebookagent.cordis ym)
+[时间锚点] 当前本地时间：2026-10-04 22:37:59 (+08:00 星期日)

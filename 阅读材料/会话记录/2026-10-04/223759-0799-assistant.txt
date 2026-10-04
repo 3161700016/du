@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T223759+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+记录给了确定的信息：那份会话的 system prompt 写着 **`Web GUI at http://127.0.0.1:3080`** —— 所以"网页版"是 **3080 那个独立 node 宿主**，而"桌面端"是本会话宿主（19387，桌面 App）。查桌面宿主的日志，看它扫预设时报了什么。

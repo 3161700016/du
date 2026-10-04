@@ -1,0 +1,47 @@
+[du-archive] 2026-10-04T230309+08:00 | role=tool | blocks=text
+────────────
+=== 各种事件计数 ===
+  assistant/chunk              2049
+  tool-call-chunks             491
+  tool/result                  434
+  tool/call                    433
+  text-chunks                  314
+  step/start                   224
+  assistant/message            224
+  step/end                     224
+  agent/inbox/spliced          6
+  user/message                 4
+  turn/start                   3
+  turn/end                     3
+  session/title                2
+  request/header               2
+  session                      1
+  permission/preset            1
+  sandbox/mode                 1
+  approval/policy              1
+  agent-preset/selected        1
+  request/context              1
+  session/title-llm-request    1
+  session/end-seed             1
+
+=== 有没有压缩 / 摘要 / inbox 注入 ===
+  agent/inbox/spliced        seq=4 {"target": "next-turn", "start": 0, "inserted": [{"content": [{"type": "text", "text": "现在是渡·笔记本模式，你知道这个模式怎么用吗？"}], "source": {"kind": "user", "rpcId": "15d19532-41d0-4b4e-bcfe-591b5025057a", "clientTimeZone": "Asia/Shan
+  agent/inbox/spliced        seq=6 {"target": "next-turn", "start": 0, "removedCount": 1, "inserted": []}
+  agent/inbox/spliced        seq=8023 {"target": "next-turn", "start": 0, "inserted": [{"content": [{"type": "text", "text": "继续"}], "source": {"kind": "user", "rpcId": "d515bc6d-e48a-415c-8401-9a23c2bf20fe", "clientTimeZone": "Asia/Shanghai"}, "role": "user
+  agent/inbox/spliced        seq=8025 {"target": "next-turn", "start": 0, "removedCount": 1, "inserted": []}
+  agent/inbox/spliced        seq=9278 {"target": "next-turn", "start": 0, "inserted": [{"content": [{"type": "text", "text": "继续"}], "source": {"kind": "user", "rpcId": "f645742b-8f69-44d1-ad9b-b5789edc6cf4", "clientTimeZone": "Asia/Shanghai"}, "role": "user
+  agent/inbox/spliced        seq=9280 {"target": "next-turn", "start": 0, "removedCount": 1, "inserted": []}
+
+=== step 数与工具调用数的时间分布（每 20 步一段）===
+  step=224 call=433
+  首次调用 time=1791125006276 末次 time=1791125592165 差=585s
+
+=== skill 调用的参数分布 ===
+  x131  {"name": "ef-broadcast"}
+  x116  {"name": "ef-communication"}
+  x3    {"name": "ef-profile"}
+  x1    {"name": "ef-trading"}
+
+=== 有没有 system/message 或 tool 返回 error 的次数 ===
+   {'TOOL_OUTCOME_UNKNOWN': 1, 'TOOL_NOT_STARTED': 1}
+

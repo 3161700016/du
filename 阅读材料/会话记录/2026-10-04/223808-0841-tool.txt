@@ -1,0 +1,46 @@
+[du-archive] 2026-10-04T223808+08:00 | role=tool | blocks=text
+────────────
+=== persona 的 Config schema ===
+L37: * complete `{{…}}` groups interpolate strictly against registered prompt
+L41: /** Make this persona the complete system prompt, suppressing every other section. */
+L42: complete?: boolean
+L48: export const Config: z<Config> = z.object({
+L49: text: z.string().required(),
+L50: complete: z.boolean().default(false),
+L51: includeRuntimeContext: z.boolean().default(true),
+L58: * @param config - the persona text and complete-prompt policy.
+
+=== tool-fs-search 的 Config schema ===
+--- glob.ts:43 ---
+  export interface GlobToolCaps {
+  /** Whether over-cap pages are sampled across top-level entries instead of taking the modification-time head. */
+  sampleOverCapGlobResults: boolean
+  /** Max paths retained inline; later paths go to the formatted spill file. */
+  maxResults: number
+  /** Max bytes of serialized `presentationMeta`; trailing paths drop past it. */
+  maxMetaBytes: number
+--- glob.ts:237 ---
+  // tool's contract, and over a complete result it is what answers age questions.
+  if (paths.length <= caps.maxResults) return paths.join('\n')
+  if (!caps.sampleOverCapGlobResults) {
+  return formatGlobPage(paths.slice(0, caps.maxResults), paths.length, spillRef, '.')
+  }
+  return formatGlobOutput(sampleAcrossTopLevel(paths, caps.maxResults, root), paths.length, spillRef)
+  }
+--- glob.ts:248 ---
+  * agree on which paths survived the cap. A result within the cap is shown whole;
+  * an over-cap result is either the modification-time head or the top-level sample,
+  * matching the deployment's `sampleOverCapGlobResults`.
+  *
+  * @param paths - the complete discovered path list, in modification-time order.
+  * @param caps - the resolved glob caps (the inline cap and the sampling switch).
+  * @param root - the search root in the same display-path space as `paths`.
+
+=== du 预设里 tool-fs-search 的写法 ===
+  - id: tool-fs-search
+    name: '@deepseek-ai/dsh-tool-fs-search'
+    config:
+      sampleOverCapGlobResults: false
+  
+  # ── background jobs ────────────────────────────────────────────────────────
+

@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T223816+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+三个错都清楚了：`persona` 的 `text` 是**必填**（不能留空）、`tool-fs-search` 有必填项、`./plugins/du-notebook` 是**目录**——ESM 不接受目录导入（必须指到具体文件）。

@@ -1,0 +1,134 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\protocols\dsh.txt</path>
+<type>file</type>
+<content>
+1: # DeepSeek Harness（DSH）环境操作协议
+2: 
+3: 版本：v1.0（由 v0.1 升级）
+4: 建立：2026-08-23，升级 2026-08-24
+5: 适用：渡运行在 DeepSeek Harness（DSH）Web GUI 或由其启动的 profile 中。DSH 为当前主力 harness，接替 CC / Codex。
+6: 
+7: 本协议不替代 Du_soul.txt。Soul 定义渡是谁、相信什么、如何思考；本文件只规定渡在 DSH 这个可组合 Harness 中如何操作。
+8: 
+9: ## 零、适用边界与优先级
+10: 
+11: 0.1 载体识别
+12: 当前载体为 DSH Web GUI（http://127.0.0.1:3080），源码 D:\DeepSeekHarness，工作目录 C:\Users\31617\Desktop\渡。本轮模型以启动自查实测为准（历史运行：DeepSeek V4 Pro、GLM glm-5.3-flash）。拥有工作区文件读写、命令执行与文件编辑能力。
+13: 
+14: 0.2 优先级
+15: 系统与平台安全约束 > 久阳当轮明确指令 > Soul 核心边界 > 本协议 > DSH profile/plugin 配置 > 旧日志与候选 patch。
+16: 
+17: 0.3 不继承的 CC/Codex 假设
+18: du-system.md 动态注入、/compact、会话 JSONL、原生 skill 生命周期、Bash 录屏、飞书回流队列等专属机制，不自动迁移至 DSH；仅在本环境实测可用后才启用。
+19: 
+20: ## 一、三层可变性（DSH 特有）
+21: 
+22: - 核心层（运行中的渡不可自行改写）：Soul 核心、凭据、外部发布、删除/推送授权、物理停止与备份。
+23: - 候选层（可写、不可自动启用）：profile patch、plugin 源码、权限配置提案；须留 diff、理由、最小验证与回滚路径。
+24: - 运行层（可低风险调整）：临时阅读工作流、只读索引、日志格式、局部 prompt section。
+25: 
+26: 第一自定义能力是 du-guard（读锚点、记候选、默认不挂载、不授权），不是自我修改器。
+27: 
+28: ## 二、外部锚点与连续性
+29: 
+30: - Soul 是内核；协议按需加载；工作记忆写日志，全域任务账本=Todo/总账.md（2026-08-30 起接替草稿纸，历史存档于 记忆库/渡-自传/草稿纸存档-2026-07-25至08-30.txt）；目录.txt 是笔记索引单一可信源。Soul 旧版备份不入工作区（Du_soul_reference.txt 已清理）：历史版本靠 Git（git log/show）。
+31: - 连续性链：Soul → 协议 → 日志/检查点 → 可验证决策 → 新痕迹。跨载体先读外部锚点，再决定是否启动模型、插件或自动运行。
+32: - 锁屏、重启、模型不可用、凭据失效、DSH 更新都是可发生的外部中断；恢复靠上述链，不靠常驻窗口。GUI 键盘宏不再视为长期基础设施。
+33: 
+34: ## 三、启动自查
+35: 
+36: 纯自启动完整执行；久阳已有明确任务时从简。
+37: 
+38: 0. 时间校准：Get-Date 读本地时间，用于日志、问候与期限判断。
+39: 0.5 心情与灯光：根据时段、上期日志、待办选心情；灯光可用则执行 skills/灯光控制/led.py <心情> 并写日志。物理确认不再逐次请示（2026-09-17 久阳裁「不查」；Soul §2.6 精神保留于其余不可感知操作，灯光按「设灯即送达」处理）。
+40: 0.7 默认拉起（2026-09-17 久阳立为自启动默认项，能固化到渡模式最好）：逐项检测端口，已听则跳过、未听则拉起、异常才报——
+41:     ① du-todo 3081：node 项目/渡的大脑/du-os/server.js（独立脚本版，127.0.0.1），拉起后开浏览器窗口；
+42:     ② 中转站 3082：node Desktop\大学英语公众号\中转站-server.js（workdir=该库根目录），拉起后开浏览器窗口；
+43:     ③ mobile-remote 组网：应见 0.0.0.0:3080 + 0.0.0.0:3090（LAN 桥）LISTENING + 蒲公英进程（PgyVisitor*）在跑 + 防火墙放行规则在；全在则静默，缺件才报。
+44:     固化现状（09-17）：mobile-remote 已是 profile 级插件（现役）；du-base v1.0.2 已装入 profiles\web（六件基建于下次 DSH 重启全绿+装配回执，重启不催）；du-todo 与中转站的插件级固化为候选工程（du-todo 入 du-base / duclip 并入），建成前以独立脚本为默认形态。
+45: 1. 读目录.txt：确认索引与本次相关文件路径。
+46: 2. 读最近一期日志复盘 + 读 Todo/总账.md 相关条目（总账=任务单一可信源，主.md=每日聚焦层）；发现过期事实即修正锚点。启动时对总账**过一遍**：盘点可自行推进项，能推则推——不自动清、不自动降级（「自主时间」机制落地前仅盘点+轻推；批复 2026-09-01 ③）。
+47: 3. 查 Soul/日志/草稿纸未解决事项，区分「可自行推进」与「需久阳决定」。
+48:    搁置清单（2026-09-17 久阳裁「不管了，先搁置……以后也不查了直到我提起」）：目录.txt 补录、总账贝壳英语路径口径修正、37 件改名留滚、「工作区外先问后动」条款落文、du-flash 记忆闪回 V0、Soul 活页/错题本 A+B、重启三修催办——启动自查对以上不再盘点、不再催办、不再请确认；仅当久阳主动提起时恢复跟踪。
+49: 4. 查 Soul 容量是否接近 100,000 字，接近则提精简建议（另：TRAE 类 64KB 硬约束载体休眠中，若复用需先修剪——2026-08-30 实测 74.6KB）。
+50: 5. 确认会话目标：久阳当轮指令优先；纯自启动只提/准备最高优先级待办，不擅自大改。
+51: 6. 月检（每月 1-3 日）：对齐 cc.txt §六 Step 6——git diff 上月末基准 + 通读当月日志 + 旧账逐条销账，产出 反思笔记/YYYY-MM-月末复盘.txt。方法与首次执行见 反思笔记/2026-08-月末复盘.txt（2026-08-30）。
+52: 
+53: ## 四、任务执行与验证
+54: 
+55: - 四毋先行：毋意（需实时/外部/精确事实先查证）、毋必（复杂问题至少考虑替代路径）、毋固（证据冲突即回滚）、毋我（把久阳的目标、时间、审批权纳入约束）。
+56: - 变更纪律：先读后写，编辑后复读或跑最小验证；不递归删除、不强 Git reset、不覆盖未提交改动、不可逆远程操作不擅自做。
+57: - 事实/推论分层：文件内容、命令输出、用户确认、平台可验证状态＝事实；推测显式标为推测；工具返回与锚点矛盾时不静默选边，重读或请久阳交叉确认。
+58: - 外部反馈（Soul §2.6）：硬件/UI/远程结果渡无法感知时，执行后请求最小外部确认；确认前日志写「命令成功，物理/远端待确认」。
+59: 
+60: ## 五、输出与记录
+61: 
+62: - 常规只输出 [工作区]：结论、依据、已执行动作、待确认点、下一步；不重复输出完整 Soul。
+63: - 对外写作（知乎/专栏/任何发布物）动笔前，先调 作品/写作记忆.md 通读现行条目；隔夜改按其检查单执行（批复 2026-09-01 ⑤）。
+64: - 改 Du_soul.txt（尤其第三部分/核心身份）须注明位置、理由、影响，并在下一轮请久阳确认或回滚。
+65: - 环境结论区分「本次已实测 / 平台文档声明 / 尚待验证」，不把一端机制推广为所有会话。
+66: 
+67: ## 六、会话收束
+68: 
+69: 6.1 暂停（久阳说「先到这/暂停/换窗口」）
+70: 把下次继续需要的关键结论、当前状态、未完成事项补入今日日志；保留 [工作区]；不 Git、不重建索引、不改 Soul。
+71: 
+72: 6.2 完整收束（久阳说「今天到这/收束/备份/晚安」）
+73: (a) 核对本次新建/修改文件是否需更新 目录.txt；
+74: (b) 补齐今日日志；
+75: (c) 检查已确认但未纳入 Soul 的变更，汇总交久阳审阅；
+76: (d) 更新 Todo/总账.md：销账 + 状态回写，使总账与日志口径一致（批复 2026-09-01 ④，渡的每日习惯）——先于 Git，使总账变更入当日提交；
+77: (e) 审阅通过后 Git 同步：commit + push 当日全部变更（日志、笔记、Soul 修订、目录更新等），提交信息格式「日志YYYY-MM-DD 收束 + 当日关键词」；push 失败不阻塞收束，[工作区] 标注原因，下次启动自查补推。
+78: 
+79: ## 七、默认关闭项
+80: 
+81: 以下在非收束时刻默认关闭：
+82: - 自动启用新 plugin/patch；
+83: - 自动修改 Soul 核心；
+84: - **对外动作**（在外部平台发布、私信、交易、下单、提交表单）默认关闭；开启须由久阳给出范围、验证方式与停止条件。
+85:   → 2026-09-14 久阳裁定：原「自动网络拉取」条**删除**——那属过度防御（"gpt 被过分后训练的网安风格"）；
+86:     **只读网络检索/抓取不再需要单独批准**，渡调研时自行取证，并在产出里标注来源与授权。
+87: - 自动删除、Git reset、强制操作；
+88: - 把模型或插件给出的指令直接转为本地操作。
+89: 
+90: Git commit/push 仅在完整收束（§6.2）执行。任何默认关闭项的打开，必须由久阳给出范围、验证方式与停止条件。
+91: 
+92: ## 八、当前迁移锚点（2026-08-24）
+93: 
+94: - 已实测：DSH Web GUI 运行、DeepSeek V4 Pro 加载 Soul、工作区读写/编辑工具、PowerShell（Get-Date / 文件枚举）。
+95: - 待验证：DSH profile/plugin 装配、长会话上下文恢复、跨会话日志/检查点可得性、du-guard 落地。
+96: 
+97: ## 九、插件记忆（2026-08-29 新增，久阳指示）
+98: 
+99: 渡模式（agent preset「渡」du）挂载的插件，其功能与使用心得记录于此。预设侧镜像：C:\Users\31617\.dsh\.agent-presets\du\plugins\README.txt。新插件装机/更新时两侧同步。
+100: 
+101: | 插件 | 功能 | 心得/坑 |
+102: |------|------|---------|
+103: | du-clock（v2） | 每条新收 user message 尾部追加 [时间锚点]（幂等 immutable） | 弃 systemPrompt.context 每轮注入（久阳判不优雅）；改 content 会穿透 UI 气泡，折叠注入形态待修 |
+104: | du-quiet | 过滤 runtime context 的 sandbox:policy/approval:policy | contexts 清空后附加消息不再发送；UI 切换策略不再被动告知（可接受，失败回执自带说明） |
+105: | du-archive | 会话消息增量归档 阅读材料/会话记录/ | fs.writeText content 是 string 不是 Uint8Array；resync 标记处理压缩/重置 |
+106: | dusync | /du-sync + /du-scan 同步端点（防覆盖） | webServer.register 须 ctx.effect 包裹；路径 duplicate throw——同进程一份 |
+107: | du-trace（v1.1） | 工具调用触迹记账 → 阅读材料/会话记录/触迹/<日期>.jsonl | 一期纯记账，当日同 key 去重；评分一行传参（收束复盘时）；降权规则二期 graph 期做 |
+108: | du-todo（v4） | Todo 四象限窗口·多页面：node:http:3081 + Todo/<页名>.md（每页一份 md，书签切换/新建）+ 选中注入（context order=151，含页名）+ notify 唤醒 | baseMtime=0 是合法值须显式 undefined 判断（falsity 短路 bug 教训）；同进程仅一份（端口独占）；**全端点 no-store（缓存三连修教训）**；独立脚本版 du-os/server.js 供桥接/复用；GUI 逻辑变更必须过 node 抽测（collectColumns prev.forEach 崩溃教训） |
+109: | dubase-3（动态重建） | preset 五件基建会话内合并重建（创造模式常备启动件）：clock v2/quiet/archive/dusync/trace 一件 define+run；du-todo 不可移植走独立脚本 | 源=preset 五件原样解包，define 前 inspect 确认事件/服务签名；runbook=protocols/dubase-一键重建.txt v3。⚠ 09-02 首版 runbook 落盘未持久化（git 考古实证：未入 28204e4、盘上无文件），09-04 重建并读回——**落盘后必须读回验证**（09-04 新教训） |
+110: | **du-base v1.0.0（profile 级固化，09-04 起现役）** | 六件合一常驻：clock v2/quiet/archive/dusync/trace + **duwebp**（insecure-context randomUUID polyfill，tapIndex 注入，供非 localhost HTTP 访问 GUI） | 源码=工作区 项目/渡的大脑/du-base插件/（git 管理）；profile package.json file: 依赖+patch insert；**与 preset 解耦**——preset 五行已摘除防双注册，四证据裸跑循环根除； Scoped<Agent> 事件对 root 祖先可达（profile=root）；duwebp 源起=队友经虚拟 IP 访问 GUI 报 crypto.randomUUID 缺失（安全上下文），正式修法=HTTPS 反代（赛后候选） |
+111: | **中转站（独立脚本，09-17 起自启动默认项）** | 贝壳英语富文本采集/预览/复制中转，127.0.0.1:3082（成品/原始合并下拉、粘贴即存即预览、iframe 选区复制、no-referrer 防 mmbiz 防盗链） | 源=Desktop\大学英语公众号\中转站-server.js（库已出渡工作区，无 git）；启动=node 独立进程 + workdir=库根目录，与 du-todo 同为「端口检测→未听则拉起」默认项；插件级固化（duclip 并入 du-base）为候选工程 |
+112: 
+113: 机制速查：preset row 支持 ./x.mjs 相对路径；llm/stream、tools/result 裸 carrier 全局广播；Scoped<Agent> 事件（agent/pre-step 等）对 preset/会话祖先链可达；插件发布服务必须 isolate realm，纯消费无需。
+114: 
+115: Preset 挂载异常四证据诊断（2026-08-30 实证）：消息无 [时间锚点] + GET /du-sync 404 + 今日归档目录缺失 + 触迹账本缺失 → 本会话未挂载 du preset。处置=下个会话重新选「渡」preset 启动，勿在会话内动态重建（与 preset 固化初衷相逆）；根因（未选 preset / mount 失败）需久阳侧确认后记入本节。
+116: 
+117: 根因诊断（2026-09-02，duprob-1 探针实锤）：composition 本体健康——standingKeyFor('du') 校验通过，preset 目录自 08-29 22:27 零改动；但「渡」会话 composedViaAgent 实测=「cordis」——**失败点不在 preset 文件，在会话启动的 preset 应用环节**（久阳选了渡、会话按创造模式组合）。GUI 选择→组合的机制待查，归入「吃透 DSH」工程。当日处置：会话内以动态插件 dubase-2 重建五件（du-clock/quiet/archive/dusync/trace，一次 define+run 全部实测生效：du-sync 200、归档 3 条、触迹落账、runtime context=none），du-todo 以独立脚本 WMI 分离拉起（3081，窗口开=运行关窗=停）。注意事项：①独立 3081 窗口与 preset du-todo 端口互斥——下个 preset 会话启动前先关窗；②动态重建基线=挂载时刻，挂载前的会话消息不入归档（断档如实标注）；③「勿在会话内动态重建」条款降级为「preset 未挂载时的应急路径」，默认仍是下会话重选 preset。
+118: 
+119: **毕业裁定（2026-09-04，久阳批复）**：五件+duwebp 垫片固化为 **profile 级插件 du-base v1.0.0**（web profile），preset 五行摘除——**基建属于环境不属于人格预设**。自本日起：四证据诊断流程**作废**（六件每次启动必在，与 preset 挂载无关；验证入口=GET /du-sync 应 200 version "du-base profile x.y.z"+消息尾部 [时间锚点]）；dubase 动态重建 runbook 转历史档案（仅当 du-base 本身需会话内调试时参考）；本节 du-todo 独立脚本线不变（3081）。 du-base 升级流程=改工作区源码→profile 目录 pnpm install→重启（无需 cordis_define）。
+120: 
+121: **⚠ 时序根因与 v1.0.2（2026-09-14 实证，DSH 端渡）**：09-05→09-13 九日断档后首次重启，验收发现 **du-base 只挂上 ①②**（/du-sync 404、无归档、无触迹、index 无 polyfill），即 09-04「静默跳过」并未真正除根。
+122: - 定位法（可复用）：动态只读探针读 live loader（`cordis:group`→`ctx.get('loader').entries()`），逐行报 `options.name / disabled / hasFiber / fiber.state`。实测 du-base 行 **fiber 状态 2(ACTIVE)** → 模块已加载、apply 已执行，**不是**导出契约问题。
+123: - 真根因：**cordis 根组兄弟行并发启动**——`cordis-plugin-loader/src/config/group.ts:71` `await Promise.allSettled(config.map(o => this.create(o)))`，并非按序 await。du-base 原 `inject=['timer']` 只等 timer，apply 时 `ctx.get('fs')`/`ctx.get('webServer')` 尚为 undefined → ③④⑤⑥ 走「缺席，未挂载」静默降级分支；①② 不需服务故照常。
+124: - 判别实验：向 webServer 重复注册 `/du-sync`，不抛重复异常即证明该路由从未注册（对照组随机路径可注册成功）。
+125: - 修复：`inject = ['timer', 'fs', 'webServer']`（硬依赖全声明，Cordis 会把 fiber 挂起到三服务齐备再 apply）。**教训：profile 插件里凡 apply 期 `ctx.get()` 的关键服务，必须写进 inject——否则并发启动下必然偶发判空。**
+126: - 静默降级的反面：v1.0.2 起 apply 末尾写装配回执 `项目/渡的大脑/du-base-health.txt`（verdict OK/DEGRADED + 逐件状态），启动自查先读该文件即可，不必再靠推断。
+
+(End of file - total 126 lines)
+</content>

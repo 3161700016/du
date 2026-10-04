@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T223808+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+三个错误都是**真错**，全在预设文件里，我一个个改。先读两个 schema 确定合法取值。

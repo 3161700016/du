@@ -1,0 +1,48 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\core\tools\src\index.ts</path>
+<type>file</type>
+<content>
+1030: 
+1031:   /**
+1032:    * Register globally or in the calling agent scope. Scoped tools shadow
+1033:    * globals; duplicates within one layer and the reserved `run_code` name fail.
+1034:    * @param definition - tool schema, execution, and optional finalization/presentation callbacks.
+1035:    * @returns the exact disposer that unregisters the tool.
+1036:    */
+1037:   register(definition: ToolDefinition): () => void {
+1038:     const name = definition.name
+1039:     const output = (definition as Partial<ToolDefinition>).output
+1040:     if (output === undefined || typeof output !== 'object'
+1041:       || typeof output.render !== 'function'
+1042:       || (output.presentationMeta !== undefined && typeof output.presentationMeta !== 'function')) {
+1043:       throw new TypeError(`tool "${name}" must declare output { schema, render, presentationMeta? }`)
+1044:     }
+1045:     assertSupportedJsonSchema(output.schema)
+1046:     const timeoutMs = definition.timeoutMs
+1047:     if (timeoutMs !== undefined
+1048:       && (!Number.isFinite(timeoutMs) || timeoutMs <= 0)) {
+1049:       throw new TypeError(`tool "${name}" timeoutMs must be a positive finite number`)
+1050:     }
+1051:     // Reserved unconditionally: any agent may select a code mode for itself,
+1052:     // so a name free to take under the deployment default would become a
+1053:     // collision the moment a preset mounted.
+1054:     if (name === RUN_CODE_NAME) {
+1055:       throw new Error(`tool name "${RUN_CODE_NAME}" is reserved for the Code Mode presentation transport and cannot be registered or shadowed`)
+1056:     }
+1057:     return this.layers.effect(
+1058:       this.ctx,
+1059:       layer => layer.tools.insert(name, definition),
+1060:       { label: 'tools.register()' },
+1061:     )
+1062:   }
+1063: 
+1064:   /**
+1065:    * Restrict global tools for the calling agent scope. Empty filters, unknown
+1066:    * names, scope-local names, and reserved transport names fail. Restrictions
+1067:    * intersect; scoped registrations remain visible.
+1068:    * @param filter - global-tool mask: `allow` (keep only) and/or `deny` (remove).
+1069:    * @returns the exact disposer that lifts this restriction.
+
+(Showing lines 1030-1069 of 1946. Use offset=1070 to continue.)
+</content>

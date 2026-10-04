@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T233022+08:00 | role=assistant | blocks=text,tool-call
+────────────
+I'll read that file first, then register its contents into the notebook.

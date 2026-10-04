@@ -1,0 +1,40 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+
+[1] apply 不抛 + 注册面完整
+  ✓ apply 未抛异常
+  ✓ name 导出正确
+  ✓ inject = [tools, systemPrompt]（并发启动下必须写全）
+  ✓ 注册了 3 个工具
+  ✓ 每个工具都有 output.render 函数（register 的硬要求）
+  ✓ 每个工具的参数是合法 JSON Schema
+  ✓ 机制说明以 section 注册（order=5，未用 systemPrompt.context）
+  ✓ 机制说明含实验一得出的关键句（"判断与结论"）
+  ✓ 投影覆写包在 ctx.effect 里（可回滚）
+
+[2] 原型覆写：真的接管了 deriveMessages
+  ✓ 原型上有 deriveMessages
+  ✓ 已被替换（非原生实现）
+exit=1
+[stderr]
+node : file:///D:/DeepSeekHarness/packages/core/session/lib/index.js:1117
+At line:1 char:228
++ ... top\渡\项目\5080-agent系统\p0"; node "test-notebook-load.mjs" 2>&1 | Selec ...
++                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (file:///D:/Deep...b/index.js:1117:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+	if (record.version !== 0) throw new Error(`session header version must be 0, got ${String(record.version)}`);
+	                                ^
+Error: session header version must be 0, got undefined
+    at validateSessionHeader (file:///D:/DeepSeekHarness/packages/core/session/lib/index.js:1117:34)
+    at snapshotSessionHeader (file:///D:/DeepSeekHarness/packages/core/session/lib/index.js:1147:9)
+    at new Session (file:///D:/DeepSeekHarness/packages/core/session/lib/index.js:1390:35)
+    at Session.create (file:///D:/DeepSeekHarness/packages/core/session/lib/index.js:1360:10)
+    at file:///C:/Users/31617/Desktop/%E6%B8%A1/%E9%A1%B9%E7%9B%AE/5080-agent%E7%B3%BB%E7%BB%9F/p0/test-notebook-load.m
+js:73:19
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+Node.js v24.18.0
+

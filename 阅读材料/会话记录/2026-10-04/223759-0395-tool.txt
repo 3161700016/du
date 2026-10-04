@@ -1,0 +1,36 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+  function requestWithMessages(
+    options: GenerateOptions,
+    messages: WireMessage[],
+    defaults: RequestDefaults,
+  ): WireRequest {
+    const tools: WireTool[] | undefined = options.tools?.map(tool => ({
+      type: 'function',
+      function: {
+        name: tool.name,
+        description: tool.description,
+        parameters: tool.parameters,
+      },
+    }))
+    const resolvedThinking = resolveThinking(options, defaults)
+    return {
+      model: options.model,
+      messages,
+      stream: true,
+      stream_options: { include_usage: true },
+      ...resolvedThinking.thinking !== undefined ? { thinking: { type: resolvedThinking.thinking } } : {},
+      ...resolvedThinking.reasoningEffort !== undefined
+        ? { reasoning_effort: resolvedThinking.reasoningEffort }
+        : {},
+      ...tools !== undefined && tools.length > 0 ? { tools } : {},
+      ...options.temperature !== undefined ? { temperature: options.temperature } : {},
+      ...options.maxTokens === undefined ? {} : { max_tokens: options.maxTokens },
+      ...options.stop !== undefined ? { stop: options.stop } : {},
+    }
+  }
+  
+  /**
+   * Build the full wire request. Always streaming (`stream: true`, usage
+   * reporting on); optional fields are omitted rather than sent as null, so
+

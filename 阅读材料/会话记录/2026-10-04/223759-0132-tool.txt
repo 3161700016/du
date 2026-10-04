@@ -1,0 +1,908 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== staged count ===
+7949
+=== staged >200KB ===
+[stderr]
+    : InvalidArgument: (C:\Users\31617\...n32-busy-7.png":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...con32-busy.png":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...icon32-dot.png":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...\icon32-on.png":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ons\icon32.png":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ons\icon48.png":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ender-icons.py":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ndow-bounds.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ocal\init.html":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...\local\init.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...offscreen.html":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...l\offscreen.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...cal\scoring.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...local\state.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...\manifest.json":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ons-catalog.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...s-highlight.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...-page-flags.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...t\options.html":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ght\options.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...hlight\pack.sh":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...kage-lock.json":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...t\package.json":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ht\page-map.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...f\highlight.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...df\viewer.html":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...e-run.test.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...Cache.test.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...check.test.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...sites.test.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...stale.test.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...Style.test.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ounds.test.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...cales.test.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...light.test.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...okens.test.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...oring.test.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...cache.test.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...merge.test.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...xtMapConfig.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ht\tokenTip.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...t\wordMerge.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...d_extension.py":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...e_extension.py":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ght\PUBLISH.md":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ight\README.md":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ght\TESTING.md":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...\messages.json":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...\messages.json":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...\background.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...\config.dev.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...config.prod.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ht\content.css":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ght\content.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ght\dev-env.sh":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...s\article.html":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + Ca
+
+[...]
+
+bject { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...RootPatches.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...age\overlay.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...rogressAxis.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ollGeometry.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...extToChunks.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...e\textIndex.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...d\pdf\entry.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...le-access.html":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...file-access.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...df\stash-db.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ared\pdf\sw.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...\text-layer.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...pdf\viewer.css":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...\pdf\viewer.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...\action-dot.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...w\client-id.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...d\sw\inject.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ycle-events.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...tricted-url.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ui\overlay.css":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ity.LICENSE.md":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...Readability.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...\pdfjs\LICENSE":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...r\pdfjs\pdf.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...\pdf.worker.js":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...n-dot.test.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...nt-id.test.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...vents.test.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...df-sw.test.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...Index.test.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...it\config.toml":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...quirements.txt":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...model_paths.py":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...quirements.txt":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...nfoLens\run.py":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...nalyze_json.py":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...check-site.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\..._modelscope.py":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ic_keywords.py":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ords_remote.py":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ance_remote.py":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\..._page_text.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...e_keepalive.py":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...cal_scoring.py":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ring_memory.py":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...pt_logprobs.py":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...kage-lock.json":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...s\package.json":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...c_case_load.py":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\..._chunk_txt.mjs":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...Lens\server.py":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...ns\server.yaml":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...finitions.yaml":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...und_env_fix.py":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...layground.html":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+Test-Path : Illegal characters in path.
+At line:1 char:361
++ ... d --name-only | ForEach-Object { if(Test-Path -LiteralPath $_){ $f=Ge ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (C:\Users\31617\...345\237\272.md":String) [Test-Path], ArgumentExcepti 
+   on
+    + FullyQualifiedErrorId : ItemExistsArgumentError,Microsoft.PowerShell.Commands.TestPathCommand
+ 
+
+[output truncated; full output: C:\Users\31617\AppData\Local\Temp\dsh-subprocess-W91NlY\dsh-subprocess-17416-1-a43196670026-stderr.log]
+
+(Omitted 14492 bytes. Full formatted result stored at: C:\Users\31617\AppData\Local\Temp\dsh-spill-V3VsQ4\session-0839c3dd0488\c76a17ace043-pwsh.txt. Use read with offset/limit, or grep this path to search within it.)

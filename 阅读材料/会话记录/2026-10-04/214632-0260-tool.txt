@@ -1,0 +1,133 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+=== desktop patch ===
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+- id: ui-settings-general
+  name: "@deepseek-ai/dsh-client-ui-settings-general"
+  config:
+    welcomeNoticeVersion: 2026-08-13.1
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: deepseek-official
+    model: deepseek-flash
+    reasoningEffort: high
+- id: locale
+  name: "@deepseek-ai/dsh-client-locale"
+  config:
+    preference: zh
+- id: ui-conversation
+  name: "@deepseek-ai/dsh-client-ui-conversation"
+  config:
+    busyEnter: steer
+- id: permission
+  name: "@deepseek-ai/dsh-permission-presets"
+  config:
+    presets:
+      read-only:
+        sandbox: read-only
+        approval: ask
+      workspace-write:
+        sandbox: workspace-write
+        approval: ask
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
+    defaultPreset: danger-full-access
+- id: ui-theme
+  name: "@deepseek-ai/dsh-client-ui-theme"
+  config:
+    preference: system
+- id: llm-deepseek
+  name: "@deepseek-ai/dsh-llm-deepseek-api-key"
+  config:
+    models:
+      - id: deepseek-flash
+        name: DeepSeek-Flash
+        contextWindow: 1000000
+        inputModalities:
+          - text
+- id: ui-chat
+  name: "@deepseek-ai/dsh-client-ui-chat"
+  config:
+    transcriptView: standard
+    performanceUsage: detailed
+- id: ui-settings
+  name: "@deepseek-ai/dsh-client-ui-settings"
+  config:
+    enabled: true
+- id: ui-settings-account
+  name: "@deepseek-ai/dsh-client-ui-settings-account"
+  config:
+    version: 1
+    step: done
+    usage: detailed
+    developerTools: true
+    purpose: null
+    process: standard
+    completion: api-key
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      packy:
+        displayName: packy-mimo
+        apiKeyEnv: PACKY_API_KEY
+        api: openai-completions
+        baseURL: https://www.packyapi.ai/v1
+        models:
+          - id: mimo-v2.5
+          - id: mimo-v2.6-pro
+            contextWindow: 1000000
+          - id: mimo-v2.6-pro-ultraspeed
+          - id: mimo-v2.6-flash
+          - id: mimo-v2.5-pro
+- id: agent-preset-registry
+  name: "@deepseek-ai/dsh-agent-preset-registry"
+  config:
+    default: standard
+    selectedDefault: ptc
+
+=== web patch ===
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+# 2026-08-27 娣卞锛氫箙闃冲疄娴嬩細璇濆湴鍥惧悗瑕佹眰鍋滅敤锛堜緷璧栦繚鐣欙紝閲嶅惎鐢ㄣ€屽垹闄ゆ湰琛屽潡銆嶆垨甯傚満寮€鍏冲嵆鍙級銆?- id: synapse
+  disabled: true
+
+# 2026-09-04 娓℃寜涔呴槼鎵瑰瀹夎 dsh-mobile-remote v3.1.1锛堟墜鏈鸿繙绋嬶級锛?# /m 璺敱 + LAN 妗?0.0.0.0:3090锛堥伩璁?3080 鍥炵幆鍗犵敤锛? 寮哄彛浠ら棬绂併€?# 鍥炴粴=鍒犻櫎鏈潡+package.json 渚濊禆琛?pnpm install+閲嶅惎锛坉ocs/06 搂7锛夈€?- insert:
+    - id: mobile-remote
+      name: dsh-mobile-remote
+      config:
+        path: /m
+        authToken: cuPpaZx8Lx-uNM7lZINJyDsB7RDBc6zv
+        lanBridge:
+          enabled: true
+          port: 3090
+          host: 0.0.0.0
+
+# 2026-09-04 涔呴槼鎵瑰锛氭暟瀛﹀缓妯″叡浜幆澧冣€斺€攚ebserver 鏀圭粦 0.0.0.0锛堥槦鍙嬬粡钂插叕鑻辫櫄鎷熺綉娴忚鍣ㄨ闂?GUI锛夈€?# 鈿?patch 瀵瑰凡鏈夎鏁翠綋鏇挎崲 config锛坉ocs/06 搂4 璀︾ず锛夆€斺€斿繀濉瓧娈靛啓鍏?host+port銆?# 闃茬伀澧欓厤濂楋細3080 榛樿 block + 浠呮斁琛?LocalIP=172.16.2.67锛圤rayBoxVpnEnt锛岃挷鍏嫳铏氭嫙缃戝崱锛夈€?# 鍥炴粴=鍒犻櫎鏈潡+閲嶅惎锛圙UI 鍥炲埌浠呭洖鐜級锛涘彟鍒犻槻鐏涓よ鍒欙紙DSH GUI 3080 block-all / allow-vpgy锛夈€?- id: webserver
+  config:
+    host: '0.0.0.0'
+    port: 3080
+
+# 2026-09-04 涔呴槼鎵瑰锛氭浮鐨勫父椹诲熀寤哄叚浠跺浐鍖栵紙du-base v1.0.0锛夆€斺€斾簲浠跺锛坈lock/quiet/archive/dusync/trace锛?# + web 鍏煎鍨墖锛坉uwebp randomUUID polyfill锛夛紝鐢卞姩鎬侀噸寤猴紙dubase-2/3/4锛夋瘯涓氫负 profile 绾ф彃浠讹紝
+# 姣忔鍚姩鑷姩鍔犺浇锛屼笌銆屾浮銆峱reset 鏄惁鎸傝浇鏃犲叧锛堟牴闄ゅ洓璇佹嵁瑁歌窇闂锛夈€傛簮鐮?宸ヤ綔鍖?椤圭洰/娓＄殑澶ц剳/du-base鎻掍欢/锛坓it 绠＄悊锛夈€?# 鍥炴粴=鍒犻櫎鏈潡+package.json du-base 渚濊禆琛?pnpm install+閲嶅惎銆?- insert:
+    - id: du-base
+      name: du-base
+
+=== current session model hints ===
+1
+[stderr]
+Select-String : The file C:\Users\31617\.dsh\sessions\--C-Users-31617-Desktop-~6E21--\session-032a4a28-f37a-45fa-ba8d-0
+a1e84d8e933 cannot be read: Access to the path 'C:\Users\31617\.dsh\sessions\--C-Users-31617-Desktop-~6E21--\session-03
+2a4a28-f37a-45fa-ba8d-0a1e84d8e933' is denied.
+At line:1 char:492
++ ... $p).Length; Select-String -Path $p -Pattern '"model"|"provider"|glm|d ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Select-String], ArgumentException
+    + FullyQualifiedErrorId : ProcessingFile,Microsoft.PowerShell.Commands.SelectStringCommand
+ 
+[exit code: 1]

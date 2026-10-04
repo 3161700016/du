@@ -1,0 +1,152 @@
+[du-archive] 2026-10-04T222047+08:00 | role=tool | blocks=text
+────────────
+{"ProcessId":15940,"CommandLine":null}
+
+=== 另一路：看 3080 宿主用的 profile（从它的会话 storages 或 workspace.json 找）===
+{
+  "unit": {
+    "name": "workspace",
+    "version": 2
+  },
+  "global": {
+    "initialized": true,
+    "workspaceIds": [
+      "0cf94ae2-d7a0-4e3a-84f9-3c52394676b0",
+      "0bcd673d-0df4-4af5-aab5-0333ba7da660",
+      "07dea6bd-4c9b-44b8-a8c1-eb388ef173ce",
+      "197301f1-a6d1-4830-bd66-0639208f1673",
+      "22b8fd54-be94-4c9d-b261-bb5304e5734e",
+      "a75060f8-c5ad-4978-852a-a133ad50caea",
+      "2bd9ab05-05e8-47b9-99a8-d6111afc5945"
+    ],
+    "archivedSessionIds": [
+      "session-4b1fa3cc-2616-480f-918b-43c72871fc7a",
+      "session-aa97ccab-bd74-433f-9c57-eab89576fc08",
+      "session-a497df34-998c-4b9b-9e1c-d6407d3007f9",
+      "session-f929bd64-781d-4817-995a-df0afef0588b",
+      "session-08051765-94eb-4ab6-a126-38e9f04d8eb7",
+      "session-844d96ef-5c11-4096-911c-9943d0b13fff",
+      "session-feb9c544-ff77-401b-ac0e-b8fb82765e58",
+      "session-c6a0bed4-4f96-439a-a024-1a0b5375247b",
+      "session-0396b0f1-4d00-44b3-be09-732f65706dec",
+      "session-7af91c59-4bca-4d0e-a7d1-2eae2237dd28",
+      "session-2e04a84d-c3d1-41e2-bae5-d56243280dc4",
+      "session-cf93e12c-49fa-4be8-b732-196249665f7a",
+      "session-704605d8-3269-4271-a249-65b17102521b",
+      "session-dc7dad08-35b3-4ff1-8312-92f7554f413e",
+      "session-e6a5ac48-0bc4-44f2-a53c-3dd95f719d83",
+      "session-29b492ec-50db-4c55-9d5b-8c478c51b351",
+      "session-e9e8f58c-6ba5-4960-97a3-9d001efb1a99",
+      "session-aa175b45-79d1-456e-a538-fd560392d5e6"
+    ],
+    "pinnedSessionIds": []
+  },
+  "tables": {
+    "workspaces": {
+      "2bd9ab05-05e8-47b9-99a8-d6111afc5945": {
+        "path": "C:\\Users\\31617\\Desktop\\娓?,
+        "title": "娓?,
+        "sessionIds": [
+          "session-dc0bec97-63ed-4903-8d2c-a45af6f628cb",
+          "session-9a7d3dd8-edc5-44fe-bff2-f994ced0a634",
+          "session-8510113a-8664-4e07-b96d-24ad14cff9af",
+          "session-859ae534-a8aa-4c9f-8fa0-38b7f73ff6f8",
+          "session-1b121bdf-1b99-4eeb-a572-e54de73b52ad",
+          "session-e6a5ac48-0bc4-44f2-a53c-3dd95f719d83",
+          "session-29493ff4-d5ad-43b3-af88-8740b91a3513",
+          "session-1a961521-6b83-4bd8-b170-dc02ed7ab0ea",
+          "session-a148e15f-a666-4cf5-80f5-de04a475eece",
+          "session-56e21113-e869-4a5e-b79b-4592a1d1f4c6",
+          "session-704605d8-3269-4271-a249-65b17102521b",
+          "session-cf93e12c-49fa-4be8-b732-196249665f7a",
+          "session-08b6f879-dd4f-43c9-8544-3de228f0002a",
+          "session-2e04a84d-c3d1-41e2-bae5-d56243280dc4",
+          "session-7af91c59-4bca-4d0e-a7d1-2eae2237dd28",
+          "session-0396b0f1-4d00-44b3-be09-732f65706dec",
+          "session-c77ed31d-fcf4-432c-a9b6-351735bd6f10",
+          "session-d2f2465d-6e37-4b4b-ba9e-f7c653dd1761",
+          "session-8f5629b8-430d-4645-9af9-fbc27039f404",
+          "session-5d8e504e-1a31-4771-8129-a98c17de3d55",
+          "session-12dd8dcb-3c1f-472c-bcb5-40e9a5278733",
+          "session-aef4b82a-4756-4a0c-b9fd-ecf0737abc70",
+          "session-f02cd569-edd6-4e13-8824-b5d8a65ecc10",
+          "session-feb9c544-ff77-401b-ac0e-b8fb82765e58",
+          "session-c6a0bed4-4f96-439a-a024-1a0b5375247b",
+          "session-844d96ef-5c11-4096-911c-9943d0b13fff",
+          "session-08051765-94eb-4ab6-a126-38e9f04d8eb7",
+          "session-de9ebc7a-bee4-4337-887a-331a6afbe2e7",
+          "session-051d4ff9-9e3e-4a8c-a1eb-37965d513af4",
+          "session-f929bd64-781d-4817-995a-df0afef0588b",
+          "session-a497df34-998c-4b9b-9e1c-d6407d3007f9",
+          "session-e2e6aa07-960f-43e2-8b83-b715a0fe09d8",
+          "session-42d3d138-9b4c-4846-be44-dfac9b0d3667",
+          "session-89a962ca-2eb5-4e6c-8bec-34c4b8ab8f9e",
+          "session-b0577590-14ce-4c26-82ec-4980d596d9a2",
+          "session-6f62109f-1eec-46df-a1bc-2103833a2dfa",
+          "session-136220df-9589-4759-ada7-29afd6dec3f5",
+          "session-76b42d8b-f1a3-4d85-9404-3cd28238e8da"
+        ],
+        "createdAt": "2026-08-24T11:00:44.194Z",
+        "updatedAt": "2026-10-04T14:19:57.359Z"
+      },
+      "a75060f8-c5ad-4978-852a-a133ad50caea": {
+        "path": "C:\\Users\\31617\\Desktop\\txt",
+        "title": "txt",
+        "sessionIds": [
+          "session-3f55bd48-b37c-4440-8dd3-7d6693591cbc",
+          "session-da78ef70-b437-4f35-a865-0591bf2f36f5"
+        ],
+        "createdAt": "2026-08-24T16:59:27.649Z",
+        "updatedAt": "2026-08-24T17:24:09.278Z"
+      },
+      "22b8fd54-be94-4c9d-b261-bb5304e5734e": {
+        "path": "C:\\Users\\31617\\Desktop\\鏁板寤烘ā2026",
+        "title": "鏁板寤烘ā2026",
+        "sessionIds": [
+          "session-a3f7b5c2-583a-4b3b-9915-9153ec72d879"
+        ],
+        "createdAt": "2026-09-11T10:38:07.767Z",
+        "updatedAt": "2026-09-14T06:31:47.051Z"
+      },
+      "197301f1-a6d1-4830-bd66-0639208f1673": {
+        "path": "C:\\Users\\31617\\Desktop\\涓浗鏁呬簨",
+        "title": "涓浗鏁呬簨",
+        "sessionIds": [
+          "session-07c37203-0aee-4c0d-a4f1-4824cb63c1cb",
+          "session-dc7dad08-35b3-4ff1-8312-92f7554f413e"
+        ],
+        "createdAt": "2026-09-15T09:03:05.753Z",
+        "updatedAt": "2026-09-15T09:04:43.839Z"
+      },
+      "07dea6bd-4c9b-44b8-a8c1-eb388ef173ce": {
+        "path": "C:\\Users\\31617\\Desktop\\New folder",
+        "title": "New folder",
+        "sessionIds": [
+          "session-aa175b45-79d1-456e-a538-fd560392d5e6"
+        ],
+        "createdAt": "2026-09-15T13:52:44.448Z",
+        "updatedAt": "2026-10-04T13:45:47.552Z"
+      },
+      "0bcd673d-0df4-4af5-aab5-0333ba7da660": {
+        "path": "C:\\Users\\31617\\Desktop\\鏂囦欢澶筡\mimo",
+        "title": "mimo",
+        "sessionIds": [
+          "session-6d7ec3d0-eceb-48d2-975f-cb2a67b89c56"
+        ],
+        "createdAt": "2026-09-30T05:28:31.702Z",
+        "updatedAt": "2026-09-30T05:28:31.769Z"
+      },
+      "0cf94ae2-d7a0-4e3a-84f9-3c52394676b0": {
+        "path": "C:\\Users\\31617\\Desktop\\new-plugin-test",
+        "title": "new-plugin-test",
+        "sessionIds": [
+          "session-8e80fcf0-2428-42ef-bead-bf0566732d84"
+        ],
+        "createdAt": "2026-10-03T11:19:49.647Z",
+        "updatedAt": "2026-10-04T14:11:04.328Z"
+      }
+    }
+  }
+}
+
+

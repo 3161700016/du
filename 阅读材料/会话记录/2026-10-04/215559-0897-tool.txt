@@ -1,0 +1,9 @@
+[du-archive] 2026-10-04T215559+08:00 | role=tool | blocks=text
+────────────
+Found 4 matches
+
+D:\DeepSeekHarness\packages\core\agent\src\runtime-types.ts
+Line 64: export interface Agent {
+Line 66:   readonly id: SessionId
+Line 68:   readonly options: AgentOptions
+Line 70:   readonly session: Session

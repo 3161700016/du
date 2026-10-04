@@ -1,0 +1,110 @@
+[du-archive] 2026-10-04T223820+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\.agent-presets\notebook\agent.cordis.yml</path>
+<type>file</type>
+<content>
+1: # 预设「渡·笔记本」· agent 平面组合
+2: # 建立：2026-10-04 夜 · 渡（DSH 本体端 desktop @19387）· 久阳指令：「把它写成一个新的插件组合，别动现有的默认配置」
+3: #
+4: # 定位：这是一个**实验预设**，与 standard/du 预置互不影响。
+5: #   不选它 ⇒ 一切照旧（创造模式/标准模式不受任何影响）。
+6: #   选它   ⇒ 这个会话的记忆走「笔记本」：请求里只有【系统事实 + 笔记本条目 + 本轮输入】，
+7: #            历史不再自动跟随；渡用 chain_write / chain_drop / chain_list 自己管记忆。
+8: #
+9: # 与 v0.8 定稿一致的两条：
+10: #   · L3/L4 —— persona 与 agent-instructions 留空；机制说明由 du-notebook 自己以 section 注册（order=5）
+11: #   · 机制说明是"接口"不是"内容"，所以它逐轮不变、不算自动注入的内容
+12: #
+13: # 回滚：不选这个预设即可（或删掉 ~/.dsh/.agent-presets/notebook 整个目录）。
+14: # 侧车数据在 工作区 项目/5080-agent系统/notebook/<sessionId>.jsonl，删掉不影响别的模式。
+15: 
+16: # ── identity ────────────────────────────────────────────────────────────────
+17: 
+18: # persona 置空：本预设的人格与机制说明全部由 du-notebook 的 section 提供
+19: # （两份文本都逐轮不变 ⇒ 保 prompt cache 前缀）
+20: - id: persona
+21:   name: '@deepseek-ai/dsh-persona'
+22: 
+23: # ── shell ───────────────────────────────────────────────────────────────────
+24: 
+25: - id: tool-bash
+26:   name: '@deepseek-ai/dsh-tool-bash'
+27:   disabled: !!js process.platform === 'win32'
+28: 
+29: - id: tool-pwsh
+30:   name: '@deepseek-ai/dsh-tool-pwsh'
+31:   disabled: !!js process.platform !== 'win32'
+32: 
+33: # ── filesystem ──────────────────────────────────────────────────────────────
+34: 
+35: - id: tool-fs
+36:   name: '@deepseek-ai/dsh-tool-fs'
+37: 
+38: - id: tool-fs-search
+39:   name: '@deepseek-ai/dsh-tool-fs-search'
+40: 
+41: # ── skills（让渡能自己加载技能）────────────────────────────────────────────
+42: 
+43: - id: skill-filesystem
+44:   name: '@deepseek-ai/dsh-skill-filesystem'
+45: 
+46: - id: tool-skill
+47:   name: '@deepseek-ai/dsh-tool-skill'
+48: 
+49: # ── 只读网络（只读检索不需要单独批准，2026-09-14 久阳裁定）─────────────────
+50: 
+51: - id: tool-web
+52:   name: '@deepseek-ai/dsh-tool-web'
+53:   config:
+54:     fetch: false
+55:     searchTimeoutMs: 60000
+56: 
+57: # ── compaction：保留但不自动压 ───────────────────────────────────────────────
+58: # 笔记本已经把上下文最小化了，自动压缩在这里是多余的；/compact 仍可手动用。
+59: # 若实测发现长会话仍会顶到窗口，把 auto 改回 true 即可。
+60: 
+61: - id: compaction
+62:   name: cordis:group
+63:   group: true
+64:   isolate:
+65:     compaction: true
+66:     toolResultPruner: true
+67:   config:
+68:     - id: compaction-basic
+69:       name: '@deepseek-ai/dsh-compaction-basic'
+70:       config:
+71:         auto: false
+72: 
+73:     - id: command-compact
+74:       name: '@deepseek-ai/dsh-command-compact'
+75: 
+76:     - id: tool-result-pruner
+77:       name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+78:       config:
+79:         thresholdChars: 8192
+80:         headChars: 4096
+81:         tailChars: 1024
+82: 
+83: # ── 人机交互 ─────────────────────────────────────────────────────────────────
+84: 
+85: - id: tool-ask-user
+86:   name: '@deepseek-ai/dsh-tool-ask-user'
+87: 
+88: # ── 本预设的核心：渡的笔记本 ────────────────────────────────────────────────
+89: # `./plugins/du-notebook` 是一个**目录联接（junction）**，指向工作区真实源码
+90: #   工作区 项目/5080-agent系统/du-notebook插件/
+91: # ⇒ 源码只有一份（git 管理、可迭代）；不像 pnpm 的 file: 硬链接那样一改就断。
+92: # 若这个联接被误删/换机失效，重建一条：
+93: #   New-Item -ItemType Junction -Path "$env:USERPROFILE\.dsh\.agent-presets\notebook\plugins\du-notebook" `
+94: #            -Target "C:\Users\31617\Desktop\渡\项目\5080-agent系统\du-notebook插件"
+95: # config.mode: book = 走笔记本投影；direct = 逐字退回默认 DSH 行为（A/B 对照用）。
+96: 
+97: - id: du-notebook
+98:   name: ./plugins/du-notebook
+99:   config:
+100:     mode: book
+101:     injectLimit: 0
+102:     labelStyle: header
+
+(End of file - total 102 lines)
+</content>

@@ -1,0 +1,53 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\client\ui-agent-preset\src\client\seat-store.ts</path>
+<type>file</type>
+<content>
+75:   ) {}
+76: 
+77:   private set(patch: Partial<AgentPresetSeatState>): void {
+78:     this.store.set({ ...this.store.getSnapshot(), ...patch })
+79:   }
+80: 
+81:   /**
+82:    * Read the roster and open the chip on the deployment default.
+83:    * @returns once the snapshot reflects the host.
+84:    */
+85:   async load(): Promise<void> {
+86:     try {
+87:       const response = await this.api.agentPresets.list({})
+88:       if (!response.result.ok) {
+89:         this.set({ error: response.result.error.message })
+90:         return
+91:       }
+92:       const { presets } = response.result.value
+93:       this.fallback = presets.find(preset => preset.isDefault)?.id ?? presets[0]?.id ?? ''
+94:       this.set({
+95:         options: presetOptions(presets),
+96:         // Staged pick first, then the composition the current session
+97:         // already carries, then the deployment default. The middle term is
+98:         // what keeps a late-landing load from regressing the display after
+99:         // an applied stage was consumed — the chip mounts (and loads) only
+100:         // once the flow's session is current, so the reply can arrive after
+101:         // apply() already composed it.
+102:         current: this.staged ?? this.currentSession()?.agentPreset ?? this.fallback,
+103:         error: null,
+104:       })
+105:     } catch (error) {
+106:       this.set({ error: messageOf(error) })
+107:     }
+108:   }
+109: 
+110:   /**
+111:    * Stage one preset for the next session, applying it immediately when a
+112:    * blank session is already current.
+113:    * @param id - the preset to stage.
+114:    * @returns once the stage settled, and the apply too when one happened.
+115:    */
+116:   async select(id: string): Promise<void> {
+117:     if (this.store.getSnapshot().busy) return
+118:     this.stage(id)
+119:     await this.apply()
+
+(Showing lines 75-119 of 177. Use offset=120 to continue.)
+</content>

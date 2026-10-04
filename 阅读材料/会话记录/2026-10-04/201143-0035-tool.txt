@@ -1,0 +1,100 @@
+[du-archive] 2026-10-04T201143+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\core\agent-loop\src\agent.ts</path>
+<type>file</type>
+<content>
+424:    * resolved its exact-model defaults.
+425:    */
+426:   private async buildRequest(
+427:     turn: number,
+428:     step: number,
+429:     tools: GenerateOptions['tools'] & object,
+430:     system: string,
+431:     boundaryMessages: Message[],
+432:     signal: AbortSignal,
+433:   ): Promise<{ request: GenerateOptions; preparedCall?: PreparedLlmCall }> {
+434:     const { session } = this
+435: 
+436:     // A loop instance starts from its declared route, restoring only an explicit
+437:     // effort owned by that exact model. Later steps re-resolve marked defaults.
+438:     const persistedHeader = session.requestHeader()
+439:     const persistedConfig = persistedHeader?.config
+440:     const route = { provider: this.options.provider ?? '', model: this.options.model ?? '' }
+441:     const reasoningEffort = persistedConfig?.provider === route.provider
+442:       && persistedConfig.model === route.model
+443:       && persistedHeader?.adapterDefaults?.reasoningEffort !== true
+444:       ? persistedConfig.reasoningEffort
+445:       : undefined
+446:     const maxTokens = this.options.maxTokens
+447:     const seedConfig = deepFreeze(structuredClone(
+448:       this.requestHeaderLogged
+449:         // oxlint-disable-next-line typescript/no-non-null-assertion -- the instance logged the header it now folds
+450:         ? requestProposal(persistedHeader!)
+451:         : {
+452:           ...route,
+453:           ...reasoningEffort === undefined ? {} : { reasoningEffort },
+454:           ...maxTokens === undefined ? {} : { maxTokens },
+455:         },
+456:     ))
+457:     const proposedConfig = await this.dispatch.waterfall(
+458:       'agent/request', { turn, step, signal },
+459:       () => Promise.resolve(seedConfig),
+460:     )
+461:     signal.throwIfAborted()
+462:     if (!proposedConfig.provider || !proposedConfig.model) {
+463:       throw new Error(`agent "${this.id}" has no provider/model: set AgentOptions.provider and AgentOptions.model or supply both via the agent/request waterfall`)
+464:     }
+465:     let config: LlmCallConfig
+466:     let preparedCall: PreparedLlmCall | undefined
+467:     try {
+468:       preparedCall = await this.loopCtx.llm.prepareCall(proposedConfig, signal)
+469:       config = preparedCall.config
+470:     } catch (error: unknown) {
+471:       // Middleware may serve an unregistered route; terminal dispatch still requires an adapter.
+472:       if (!(error instanceof LlmError) || error.code !== 'NO_ADAPTER') throw error
+473:       config = proposedConfig
+474:     }
+475:     signal.throwIfAborted()
+476: 
+477:     const header = canonicalHeader({
+478:       config,
+479:       ...preparedCall === undefined ? {} : { adapterDefaults: preparedCall.adapterDefaults },
+480:       ...system ? { system } : {},
+481:       ...tools.length > 0 ? { tools } : {},
+482:     })
+483:     const baseline = this.session.requestHeader()
+484:     if (!this.requestHeaderLogged) {
+485:       this.session.append('request/header', { header, reason: baseline === undefined ? 'initial' : 'resume' })
+486:       this.requestHeaderLogged = true
+487:     } else if (baseline === undefined || !headerEquals(baseline, header)) {
+488:       this.session.append('request/header', { header, reason: 'change' })
+489:     }
+490: 
+491:     const contextWindow = preparedCall?.context?.contextWindow
+492:     const requestContext: RequestContext = {
+493:       provider: config.provider,
+494:       model: config.model,
+495:       ...contextWindow === undefined ? {} : { contextWindow },
+496:     }
+497:     const previousContext = session.requestContext()
+498:     if (previousContext?.provider !== requestContext.provider
+499:       || previousContext.model !== requestContext.model
+500:       || previousContext.contextWindow !== requestContext.contextWindow) {
+501:       session.append('request/context', requestContext)
+502:     }
+503:     signal.throwIfAborted()
+504: 
+505:     const request = markAgentLoopRequest(deepFreeze({
+506:       ...header.config,
+507:       messages: boundaryMessages,
+508:       ...header.system !== undefined ? { system: header.system } : {},
+509:       ...header.tools !== undefined ? { tools: header.tools } : {},
+510:       sessionId: this.session.id,
+511:       signal,
+512:     }))
+513:     return { request, ...preparedCall === undefined ? {} : { preparedCall } }
+514:   }
+515: }
+
+(End of file - total 515 lines)
+</content>

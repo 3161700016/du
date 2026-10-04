@@ -1,0 +1,10 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+lines=118  bytes=14876
+=== §七 抽验 ===
+L99:    - ⚠ 教训：先试了百分号编码路径（`%E6%B8%A1...`）→ `ERR_PNPM_LINKED_PKG_DIR_NOT_FOUND`（pnpm 不解码、按字面当目录名）。**file: 
+L105: - **已 commit：`d85d136`**（日志2026-10-04 收束 + 十七日欠账清理 + du-base 装 desktop + 09-30 侦察考古 + 模型权重入 .gitigno
+L108: - 按 dsh.txt §六-e：「push 失败不阻塞收束，[工作区] 标注原因，**下次启动自查补推**」→ **记账：待补推 `d85d136`**
+=== 工作区 git 状态 ===
+ M 对话进程日志/日志2026-10-04.txt
+

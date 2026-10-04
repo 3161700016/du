@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T220355+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+`list()` **每次调用都重新扫盘** ⇒ 新预设**不用重启**，刷新页面就能看见。更新文档。

@@ -1,0 +1,28 @@
+[du-archive] 2026-10-04T223840+08:00 | role=tool | blocks=text
+────────────
+=== tool-fs-search 的 Config schema（必填项）===
+index.ts:97: export const Config: z<Config> = z.object({
+index.ts:98: sampleOverCapGlobResults: z.boolean().required(),
+index.ts:99: globMaxResults: z.number().default(GLOB_MAX_RESULTS),
+index.ts:100: grepMaxMatches: z.number().default(GREP_MAX_MATCHES),
+index.ts:101: grepMaxLineBytes: z.number().default(GREP_MAX_LINE_BYTES),
+index.ts:102: searchMetaMaxBytes: z.number().default(SEARCH_META_MAX_BYTES),
+index.ts:103: rawOutputMaxBytes: z.number().default(RAW_OUTPUT_MAX_BYTES),
+index.ts:104: graceMs: z.number().default(SEARCH_GRACE_MS),
+index.ts:105: stderrMaxBytes: z.number().default(SEARCH_STDERR_MAX_BYTES),
+index.ts:106: timeoutMs: z.number().default(SEARCH_TIMEOUT_MS),
+
+=== 基础 bundle 里给 tool-fs-search 的 config ===
+    - id: tool-fs-search
+  name: '@deepseek-ai/dsh-tool-fs-search'
+  config:
+  sampleOverCapGlobResults: false
+  
+  - id: agent-instructions
+      name: '@deepseek-ai/dsh-tool-fs-search'
+  config:
+  sampleOverCapGlobResults: false
+  
+  - id: agent-instructions
+  name: '@deepseek-ai/dsh-agent-instructions'
+

@@ -1,0 +1,78 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\p0\test-notebook-load.mjs</path>
+<type>file</type>
+<content>
+60: ok(registered.every(d => typeof d.output?.render === 'function'), '每个工具都有 output.render 函数（register 的硬要求）')
+61: ok(registered.every(d => d.parameters?.type === 'object' && d.parameters.properties), '每个工具的参数是合法 JSON Schema')
+62: ok(sections.length === 1 && sections[0].name === 'du-notebook:mechanism' && sections[0].order === 5,
+63:   '机制说明以 section 注册（order=5，未用 systemPrompt.context）')
+64: ok(typeof sections[0].text === 'string' && sections[0].text.includes('判断与结论'),
+65:   '机制说明含实验一得出的关键句（"判断与结论"）')
+66: ok(effects.length === 1 && effects[0].label === 'du-notebook.projection()', '投影覆写包在 ctx.effect 里（可回滚）')
+67: 
+68: console.log('\n[2] 原型覆写：真的接管了 deriveMessages')
+69: const patched = Session.prototype.deriveMessages
+70: ok(typeof patched === 'function', '原型上有 deriveMessages')
+71: ok(!/native code/.test(String(patched)), '已被替换（非原生实现）')
+72: 
+73: const s = Session.create(SessionId('session-selftest-real'), [], {
+74:   version: 0, id: SessionId('session-selftest-real'), createdAt: Date.now(), cwd: 'C:\\Users\\31617\\Desktop\\渡',
+75: })
+76: const nativeMsgs = s.deriveMessages()
+77: ok(Array.isArray(nativeMsgs) && nativeMsgs.length === 0,
+78:   '① 无事件的会话：投影不介入（返回原生结果 = 空数组），不会造出假消息', `len=${nativeMsgs?.length}`)
+79: 
+80: // ② 有事件但无侧车文件 ⇒ 仍走原生（"未登记 = 与默认逐字相同"）
+81: const s2 = Session.create(SessionId('session-selftest-untracked'), [
+82:   { type: 'user/message', seq: 0, time: Date.now(), data: { role: 'user', content: [{ type: 'text', text: '原生历史一句' }] }, surfaceOp: 'append' },
+83: ], { version: 0, id: SessionId('session-selftest-untracked'), createdAt: Date.now() })
+84: const native2 = s2.deriveMessages()
+85: ok(native2.length === 1 && String(native2[0].content[0].text) === '原生历史一句',
+86:   '② 无侧车文件的会话走原生（历史照旧）', JSON.stringify(native2).slice(0, 120))
+87: 
+88: // ③ 有侧车文件（认领过）⇒ 走投影
+89: const claimed = SessionId('session-selftest-1')     // 前面 chain_write 已为它写过侧车
+90: const s3 = Session.create(claimed, [
+91:   { type: 'user/message', seq: 0, time: Date.now(), data: { role: 'user', content: [{ type: 'text', text: '本轮输入一句' }] }, surfaceOp: 'append' },
+92: ], { version: 0, id: claimed, createdAt: Date.now() })
+93: let msgs = null, err = null
+94: try { msgs = s3.deriveMessages() } catch (e) { err = e }
+95: ok(!err, '③ 已认领会话：deriveMessages 不抛', err?.message)
+96: ok(Array.isArray(msgs) && msgs.length >= 2, '③ 投影返回了消息数组', `len=${msgs?.length}`)
+97: if (Array.isArray(msgs) && msgs.length) {
+98:   ok(msgs[0].role === 'user' && Array.isArray(msgs[0].content), '③ 第 1 条是 user + content blocks（surface 合约）')
+99:   ok(String(msgs[0].content[0].text).includes('系统事实'), '③ 第 1 条 = 系统事实')
+100:   ok(msgs.some(m => String(m?.content?.[0]?.text ?? '').includes('笔记本')), '③ 含笔记本块')
+101:   console.log('     投影首条 =', String(msgs[0].content[0].text).split('\n')[0])
+102:   console.log('     投影末条 =', String(msgs[msgs.length - 1].content?.[0]?.text ?? '').slice(0, 60))
+103: }
+104: 
+105: console.log('\n[3] 工具 execute 真跑一遍（写入 → 撤出 → 列表）')
+106: const w = registered.find(d => d.name === 'chain_write')
+107: const l = registered.find(d => d.name === 'chain_list')
+108: const dr = registered.find(d => d.name === 'chain_drop')
+109: let wr, lr, drr
+110: try {
+111:   wr = await w.execute({ entries: [
+112:     { text: '自测第一条：任务描述', labels: { type: '任务' } },
+113:     { text: '自测第二条：结论（比第一条高）', labels: { type: '结论' }, up_from: [] },
+114:   ] })
+115:   lr = await l.execute({})
+116:   const first = lr.items[0]?.id
+117:   drr = await dr.execute({ ids: [first], reason: '自测撤出' })
+118: } catch (e) { ok(false, '工具 execute 抛异常', e.message) }
+119: ok(wr?.written === 2 && wr.ids.length === 2, 'chain_write 写入 2 条', JSON.stringify(wr))
+120: ok(lr?.count === 2, 'chain_list 看到 2 条', JSON.stringify(lr?.count))
+121: ok(drr?.dropped?.length === 1 && drr.remaining === 1, 'chain_drop 撤出 1 条、剩 1 条', JSON.stringify(drr))
+122: 
+123: const nbFile = path.join('C:\\Users\\31617\\Desktop\\渡\\项目\\5080-agent系统\\notebook', 'session-selftest-1.jsonl')
+124: ok(fs.existsSync(nbFile), '侧车 JSONL 真的落盘了', nbFile)
+125: if (fs.existsSync(nbFile)) {
+126:   const lines = fs.readFileSync(nbFile, 'utf8').trim().split('\n')
+127:   ok(lines.length === 3, 'JSONL 三行（2 add + 1 remove）', `实际 ${lines.length}`)
+128:   console.log('     首行 =', lines[0].slice(0, 120))
+129: }
+
+(Showing lines 60-129 of 147. Use offset=130 to continue.)
+</content>

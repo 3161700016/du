@@ -1,0 +1,17 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+
+Mode   MB   Name                   
+----   --   ----                   
+d-----      InfoLens               
+d-----      models                 
+-a---- 0.04 ih-playground.html     
+-a---- 0    InfoLens-原理速览.md       
+-a---- 0.01 人类阅读的注意力与眼动——高亮工具的地基.md
+
+
+=== 顶层文件数 ===
+3
+=== 全库 .json 总量（排除 models）===
+json files=71 total=72.6 MB
+

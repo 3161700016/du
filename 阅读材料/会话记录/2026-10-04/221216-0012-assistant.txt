@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T221216+08:00 | role=assistant | blocks=text,tool-call,tool-call
+────────────
+Now let me read the core files that define the actual mechanism — the context book and how messages are assembled.

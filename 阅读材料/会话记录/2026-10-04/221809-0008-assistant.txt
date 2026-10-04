@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T221809+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+这一份解出了**很关键的信息**：`new-plugin-test\registry-mode\` 里已经有一份 **P0 已跑通的注册制实现**（约 1600 行，`build-messages.ts` / `trace.ts` / `agent.ts`），还有实施记录。先核你报的桌面端预设问题。

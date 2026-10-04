@@ -1,0 +1,18 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+has .git? False
+InfoLens 总大小:
+files=621 total=79.1 MB
+=== 该目录最大文件 ===
+
+  MB Name                                     
+  -- ----                                     
+4.72 领导 以中国式现代化全面推进强国建设、民族复兴伟业_qwen3-14b.json 
+4.62 公众号 CEO来信 寒武纪创始人陈天石_qwen3-14b.json       
+4.31 公众号 CEO来信 京东创始人刘强东_qwen3-14b.json        
+3.89 注意力的具象化.json                             
+ 3.7 小西 你的人生里，千万别有“流浪地球”式的大计划_qwen3.0-14b.json
+3.59 CoT｜反向传播归因动画.json                        
+
+
+

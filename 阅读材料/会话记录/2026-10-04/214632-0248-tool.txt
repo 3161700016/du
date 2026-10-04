@@ -1,0 +1,26 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+Soul chars(UTF8 .Length) = 33467
+Soul chars(encode) = 45892
+limit 100000
+=== dsh home recent sessions ===
+
+Mode   LastWriteTime      Name                  
+----   -------------      ----                  
+d----- 2026/9/1 14:10:33  .agent-presets        
+d----- 2026/10/3 19:24:35 dsh-runtimes          
+d----- 2026/9/30 14:39:40 mobile-remote         
+d----- 2026/9/30 13:11:10 profiles              
+d----- 2026/10/3 19:19:49 sessions              
+d----- 2026/10/4 16:42:58 storages              
+d----- 2026/8/27 23:42:42 synapse               
+-a---- 2026/8/24 18:57:06 .anonymous-user-id    
+-a---- 2026/9/30 13:47:06 .credentials.yaml     
+-a---- 2026/9/15 14:49:34 pexels-key.txt        
+-a---- 2026/9/4 21:32:30  pgy-mcp.json          
+-a---- 2026/9/4 21:04:09  restart-dsh.cmd       
+-a---- 2026/9/4 21:05:44  restart-dsh.log       
+-a---- 2026/9/30 13:47:12 settings.yaml.imported
+
+
+

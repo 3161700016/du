@@ -1,0 +1,40 @@
+[du-archive] 2026-10-04T230323+08:00 | role=tool | blocks=text
+────────────
+=== 谁提供 skill 工具 / 在哪个 bundle 行 ===
+packages\bundle\base\cordis.patch.yml:240: - id: skill-filesystem
+packages\bundle\base\cordis.patch.yml:241: name: '@deepseek-ai/dsh-skill-filesystem'
+packages\bundle\base\cordis.patch.yml:247: - id: tool-skill
+packages\bundle\base\cordis.patch.yml:248: name: '@deepseek-ai/dsh-tool-skill'
+packages\bundle\web-app\cordis.patch.yml:344: # a host skill-filesystem row — register into its global layer, while a preset's
+packages\bundle\web-app\cordis.patch.yml:345: # `skill-filesystem` registers into that preset's layer, and each agent reads the
+packages\bundle\web-app\cordis.patch.yml:347: # presets: the base host `skill-filesystem` row is disabled here (presets own local
+packages\bundle\web-app\cordis.patch.yml:348: # discovery), and `tool-skill` is what a preset mounts to give its agent the
+packages\bundle\web-app\cordis.patch.yml:351: - id: skill-filesystem
+packages\bundle\web-app\cordis.patch.yml:354: - id: tool-skill
+apps\cli\config\agent-presets\code\agent.cordis.yml:87: # `skill-filesystem` contributes local-root discovery for agents on this preset, and
+apps\cli\config\agent-presets\code\agent.cordis.yml:88: # `tool-skill` gives them the catalog and loader; the merged catalog also
+apps\cli\config\agent-presets\code\agent.cordis.yml:90: - id: skill-filesystem
+apps\cli\config\agent-presets\code\agent.cordis.yml:91: name: '@deepseek-ai/dsh-skill-filesystem'
+apps\cli\config\agent-presets\code\agent.cordis.yml:93: - id: tool-skill
+apps\cli\config\agent-presets\code\agent.cordis.yml:94: name: '@deepseek-ai/dsh-tool-skill'
+apps\cli\config\agent-presets\cordis\agent.cordis.yml:256: - id: skill-filesystem
+apps\cli\config\agent-presets\cordis\agent.cordis.yml:257: name: '@deepseek-ai/dsh-skill-filesystem'
+apps\cli\config\agent-presets\cordis\agent.cordis.yml:262: - id: tool-skill
+apps\cli\config\agent-presets\cordis\agent.cordis.yml:263: name: '@deepseek-ai/dsh-tool-skill'
+apps\cli\config\agent-presets\standard\agent.cordis.yml:80: # `skill-filesystem` contributes local-root discovery for agents on this preset, and
+apps\cli\config\agent-presets\standard\agent.cordis.yml:81: # `tool-skill` gives them the catalog and loader; the merged catalog also
+apps\cli\config\agent-presets\standard\agent.cordis.yml:83: - id: skill-filesystem
+apps\cli\config\agent-presets\standard\agent.cordis.yml:84: name: '@deepseek-ai/dsh-skill-filesystem'
+apps\cli\config\agent-presets\standard\agent.cordis.yml:86: - id: tool-skill
+apps\cli\config\agent-presets\standard\agent.cordis.yml:87: name: '@deepseek-ai/dsh-tool-skill'
+
+=== 四个系统预设各自挂了哪些工具 ===
+--- standard ---
+tool-bash, tool-pwsh, tool-fs, tool-fs-search, tool-jobs, skill-filesystem, tool-skill, tool-goal, tool-result-pruner, tool-subagent-control, tool-subagent-list-agents, tool-subagent, tool-subagent-fork, tool-subagent-codex, tool-subagent-claude-code, tool-workflow, tool-ralph, tool-ask-user, tool-todo, tool-web
+--- code ---
+tool-bash, tool-pwsh, tool-fs, tool-fs-search, tool-jobs, skill-filesystem, tool-skill, tool-goal, tool-result-pruner, tool-subagent-control, tool-subagent-list-agents, tool-subagent, tool-subagent-fork, tool-subagent-codex, tool-subagent-claude-code, tool-workflow, tool-ralph, tool-ask-user, tool-todo, tool-web, tool-presentation
+--- minimal ---
+
+--- cordis ---
+tool-bash, tool-pwsh, tool-fs, tool-fs-search, tool-jobs, tool-goal, tool-result-pruner, tool-subagent-control, tool-subagent-list-agents, tool-subagent, tool-subagent-fork, tool-subagent-codex, tool-subagent-claude-code, tool-workflow, tool-ralph, tool-ask-user, tool-todo, tool-web, tool-cordis, skill-filesystem, tool-skill
+

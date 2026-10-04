@@ -1,0 +1,10 @@
+[du-archive] 2026-10-04T215136+08:00 | role=tool | blocks=text
+────────────
+
+     [diag] s3.id = "session-selftest-1" | events = session/end-seed,user/message | 原型已换 = true | s3 的原型 === Session.pr
+ototype = true | s3.deriveMessages 是原型上的那个 = true | warnings = []
+  ✗ ③ 投影返回 系统事实 + 笔记块 + 本轮输入 len=1
+  ✗ ③ 第 1 条 = 系统事实 
+
+
+[exit code: 1]

@@ -1,0 +1,216 @@
+[du-archive] 2026-10-04T210300+08:00 | role=assistant | blocks=reasoning,text
+────────────
+八个问题逐个答，全部带代码事实。**先给你一张总图，因为有一件事和你可能的预期不同：真正要动的只有四件，其余全是"约定 + 系统本来就有的东西"。**
+
+# 0. 总图：新增 / 替换 / 复用什么
+
+| 模块 | 类型 | 落点 | 与默认系统的关系 |
+|---|---|---|---|
+| **① 笔记本内核**（链存储 + 侧车 + 标签维度 + 边 + 索引重建） | **真新增** | 新插件（preset 行） | 默认系统**没有**任何东西占这个位置 |
+| **② 投影覆盖** | **替换一个方法** | 插件 `apply()` 里覆写 `Session.prototype.deriveMessages` | 不改 loop、不加钩子；`ctx.effect` 注册回滚（卸载即还原） |
+| **③ 四个工具**（记一条/改标签/撤一条/翻旧账） | **真新增** | `ctx.tools.register`（preset 行） | 与 `tool-fs`/`tool-bash` 同级，走同一条工具流水线（沙箱/审批/呈现全部复用） |
+| **④ 机制说明 section** | **真新增** | `ctx.systemPrompt.section({order: 5, ...})` | 走默认机制，只是我们注册。⚠ 只注册 section，**不用** `systemPrompt.context()` |
+| ⑤ 策略链 / 预算 / 模式倾向 | **纯约定** | 就是笔记本里带"策略"标签的链 | 零新代码 |
+| ⑥ 分支接口 | **只留位** | 一个工具名 + 一个配置项 | P0 不实现 |
+| ⑦ 模型/用量自动标签 | **纯约定 + 读现有数据** | 从 `assistant/message.data.source`（含 provider/model/replayState）+ `usage`（含 cacheReadTokens）取 | 零新代码 |
+
+**"补充"的部分**：③ 的四个工具会给已有的工具目录**加四行**（模型看得见的工具表变了 → 会影响 `request/header.tools` 折叠 → 属正常变化，不破坏兼容）。
+
+---
+
+# 1. 与"系统自动塞进上下文的东西"的关系（这条最要紧）
+
+现有系统往请求里塞东西的通道一共**四条**，逐条说清在 v0.8 里怎么处置：
+
+| 通道 | 原生行为 | v0.8 处置 | 依据 |
+|---|---|---|---|
+| **claimed user 消息**（inbox → pre-step） | **无条件**落盘为 `user/message` 且带 `surfaceOp:'append'` ⇒ 之后每轮都跟着走 | **仍然无条件落盘**（它是"你说话了"这个事实，必须忠实记）——但**投影默认不吐它以外的历史** | `agent.ts:283` |
+| **工具结果** | **无条件** `tool/result` + `surfaceOp:'append'`（`tool-calls.ts:281-288`） | **仍然落盘**，但**投影默认不吐**。想让它进下一轮 ⇒ 必须注册（切片或创作） | 同上 |
+| **assistant 自己说的话** | **无条件** `assistant/message` + `surfaceOp:'append'`（正常路径 `agent.ts:400-409`） | **仍然落盘**；投影**默认不吐** ⇒ 这实现了你说的"想与说分离"：我写"这段不投影"的推演，下一轮真的不在我脑子里 | 同上 |
+| **`systemPrompt.context()`**（动态运行时快照） | 值变化才落一条 user 消息，**去重**；注册者只有 3 个（sandbox-policy / user-approval / subagent:delegation） | **我们不用它传笔记**（它会累积进历史）；**只借它传"系统事实"**：时间 / 分支标记 / 本轮模型 / 预算。理由：它是唯一"每轮可见但不累积"的通道（`runtime-context.ts:25-56`） | ✔ |
+
+**外加两个特例**：
+- **工具返回的 `additionalContexts`**（`tool-calls.ts:156` → `agent.ts:416` 进 next-step 收件箱）：会**绕过投影之前的注入**，但最终仍要经 `pre-step` claim 落盘 ⇒ 因此**也受投影管辖**。我们的工具不产 `additionalContexts`，所以不受影响。
+- **`agent-instructions`**（AGENTS.md 自动注入）：**disable**。这是唯一一条"工作区文件自动进上下文"的路，必须关。
+
+**结论一句话：没有任何一条通道能绕过投影。** 因为投影是请求 messages 的唯一来源（`agent.ts:341` 直接取 `deriveMessages()`）。
+
+---
+
+# 2. 单轮（一个 step）的完整瀑布
+
+我把原生顺序和我们的插入点画在一起，左列是原生、**粗体是我们**：
+
+```
+turn() 开始
+ ├─ session.append('turn/start')                       agent.ts:255
+ └─ while(true)  ← 一个 turn 内可能多个 step
+     │
+     ├─【步骤 1】preStep(target, position)              agent.ts:225
+     │   ① inbox.claim(target, turn)                    :229
+     │   ② systemPrompt.assemble(...)  ← 冻结 system+tools  :230
+     │   ③ renderContextSections + runtimeContext.project  :232-233
+     │   ④ waterfall('agent/pre-step', {messages: claimed,…})  :234-240
+     │        ★ 我们在这里不做事（P0）——见 §3 的理由
+     │   ⑤ 返回 {kind:'enter', messages, assembly}
+     │
+     ├─【步骤 2】落盘 claimed 消息                        agent.ts:282-284
+     │   ⑥ for msg of decision.messages: append('user/message', op:'append')
+     │
+     ├─【步骤 3】step(assembly)                          agent.ts:332
+     │   ⑦ renderPrompt(assembly) → system
+     │   ⑧ buildRequest(…, this.session.deriveMessages(), …)   :340-341
+     │        ★★★ 覆写点在这里：返回的数组就是模型看的 messages
+     │   ⑨ append('request/header')（首轮或变化时）      :485/:488
+     │   ⑩ append('request/context')（路由变化时）        :501
+     │   ⑪ waterfall('agent/request') → llm.prepareCall → stream   :457-468
+     │   ⑫ 流式回放 assistant/chunk                       :350
+     │   ⑬ append('assistant/message', op:'append')       :400
+     │        ★ 我们在这里（或下一步）把"本轮我写了什么、标签是什么"
+     │          记进笔记本 —— 见 §3 的三时机对比
+     │   ⑭ 若模型请求了工具：
+     │        append('tool/call')                         tool-calls.ts:263
+     │        ctx.tools.execute(...) 完整流水线（pre/execute/post/result）
+     │        append('tool/result', op:'append')          tool-calls.ts:281
+     │   ⑮ waterfall('agent/turn-stopping', …) → 关闭本 step
+     │
+     └─【步骤 4】turn/end                                 agent.ts:319
+```
+
+**关键点三条**：
+1. **投影发生在 ⑧，每次 step 都算一次**（一个 turn 里可能有多个 step）。所以投影必须是**纯函数 + 便宜**（笔记本内存投影）。
+2. **system 与 tools 在 ② 就冻结了**（`agent.ts:230`），`agent/pre-step`（④）拿不到它们 ⇒ **机制说明只能走 `section()`，不可能在 pre-step 里塞**。
+3. **`pre-step` 能替换即将进入的消息批**（`PreStepDecision` 只有 `kind`/`messages` 两个字段），但**P0 我们不用它**（理由见 §3）。
+
+---
+
+# 3. 注册动作放在工具之前、之后，还是穿插？
+
+**先给结论：注册动作是"模型的一次工具调用"，所以它天然发生在 assistant 消息之后、下一个 step 之前 —— 也就是说，它必然与工具调用在同一个 step 内并存（并列），而不是"之前"或"之后"。**
+
+具体序列（一个 step 内模型同时请求了"记一条"和"读文件"）：
+
+```
+assistant/message  ← 模型这一轮想完了，同时发出两个 tool-call：
+                      [记一条{…}] [读文件{…}]
+   ↓ 系统按模型给的顺序调度（maxParallelToolCalls 控制并发）
+tool/call → ctx.tools.execute → tool/result      ← 两个都走完整流水线
+   ↓ 结果落日志（但默认不进投影）
+下一轮 step：
+   投影 = 本轮 user 消息 + 笔记本里被召回的链（含刚才记的那条，如果它的标签命中召回）
+```
+
+**所以"注册发生在工具之前还是之后"这个问法，在 DSH 里其实没有选择余地 —— 它们都是同一个 assistant 回合里的 tool-call。** 真正的设计选择是另外三个：
+
+### 三个真正的时机选择（这才是你要决定的）
+
+| 方案 | 做法 | 优点 | 代价 |
+|---|---|---|---|
+| **A 显式工具**（v0.8 定稿选的） | 模型调 `记一条` | 唯一符合你的原则"没有显式动作就不进上下文"；标签由模型自己打（你说的"渡自己判断"） | 每次记录花一次工具往返 |
+| **B 系统自动收割** | 系统在 `assistant/message` 落盘时，自动把这一轮的 `reasoning`/`text` 块**切片**登记成链 | 零额外往返，记录完整 | **违反原则**：这是"系统无条件替我登记"。除非登记后仍**默认不投影**（等模型显式"提上来"）—— 那就成了"自动入册、显式投影"，是个折中 |
+| **C 内联打标 + 系统收割** | 模型在 reasoning 里写 `【type·importance·摘要】`，系统解析后自动登记 | 零往返 + 标签仍由模型给 | 依赖 v0.3 那个**从未验证过的赌注**（不污染可见输出、能随历史回传） |
+
+**我建议 A 为默认，B 作为可选增强（"自动入册、默认不投影"）**，C 留作以后。
+
+**为什么 P0 不用 `pre-step` 注入？** 因为 pre-step 的返回值会被**无条件 append 成 user/message**（`agent.ts:283`）⇒ **注入即永久进历史**（这正是 v0.4 §五-矛盾二 的坑）。而投影方案在 ⑧ 直接决定请求内容，**不落盘、不累积**。所以"注入走投影、不走 pre-step"是这条架构的关键取舍——**pre-step 留给将来的"临时插话"用**。
+
+---
+
+# 4. 多轮之间，请求是怎么重组的
+
+```
+第 N 轮请求 = system（常量机制说明 + 工具指导 section，逐轮不变）
+            + tools（工具 schema，逐轮不变）
+            + messages = 投影(第 N 轮)          ← 只有这一项逐轮变
+```
+
+**投影(第 N 轮) 的确切配方**（我建议的默认，可改）：
+
+| 位置 | 内容 | 来源 |
+|---|---|---|
+| 1 | 本轮 user 消息（原样透传，不加信封 —— DSH 明确要求 framing 由生产者烘进 content） | `claimed` |
+| 2 | **系统事实一条**：时间 / 分支标记 / 本轮模型与用量 / 预算 | `systemPrompt.context()` 快照（值不变不重复） |
+| 3 | 被召回的链，**按序**（默认：全部 active，按 id 升序；以后换算法） | 笔记本 |
+| 4 | （可选）上一轮 assistant 的最后一段 `text` | 笔记本里被登记的那条 |
+
+**"多轮重组"的实质**：每轮的 messages **不是上一轮的延长**，而是**重新算一遍**（`deriveMessages()` 每次 step 都被调）。所以：
+- **前缀稳定性**：只要召回结果不变、链的顺序不变，前缀就逐字相同 ⇒ **cache 命中**。一变就整段失效 ⇒ 所以"链的顺序"必须有确定性排序（按 id 或按标签稳定排序），**不能用随机/时间戳排**。
+- **轮次关联**：链上记 `turn`/`step`（自动），所以"哪条链属于哪轮"永远查得回，即使它已经不在投影里。
+- **撤出的效果**：`state=removed` ⇒ 下一轮投影里没有它 ⇒ **前缀在后面断掉，但前面不受影响**（比 replace 覆盖可见面温柔得多）。
+
+---
+
+# 5. 不同 agent 接口模式（completion / respond）里，提示词在哪个字段？
+
+**先纠一个前提：DSH 里没有"completion 模式 vs respond 模式"两种 agent 接口。** 我全仓搜过：没有 `respond`/`completion` 作为 agent 模式的东西（`respond` 只出现在客户端 RPC）。
+
+**DSH 只有一种请求形状**，字段固定四个（`packages/llm/llm/src/types.ts` 的 `GenerateOptions`）：
+
+```ts
+{ provider, model, reasoningEffort?, messages: Message[], system?: string,
+  tools?: ToolSchema[], temperature?, maxTokens?, stop?, sessionId?, purpose? }
+```
+
+组装处 `agent.ts:505-512` 就是把它冻结发出去：
+
+```ts
+const request = markAgentLoopRequest(deepFreeze({
+  ...header.config,                                   // provider/model/temperature/maxTokens/…
+  messages: boundaryMessages,                         // ← 投影
+  ...header.system !== undefined ? { system } : {},   // ← 机制说明 + sections
+  ...header.tools !== undefined ? { tools } : {},     // ← 工具 schema
+  sessionId, signal,
+}))
+```
+
+**然后由 adapter 负责翻译成各家的线上格式**（`llm` 的类型注释原话：*"Adapters alone translate provider wire messages"*）。以 DeepSeek 为例（`llm-deepseek/src/serialize.ts:382-383`）：
+
+```ts
+if (options.system !== undefined) {
+  messages.push({ role: 'system', content: options.system })
+}
+```
+
+⇒ 线上就是 OpenAI 兼容的 `[{role:'system',…}, {role:'user',…}, …]`。
+
+**所以答案是**：
+- `system` 字段 = 机制说明 + 所有 `section()`
+- `messages` 数组 = 投影结果（**代码块、工具 schema、笔记，全部在 message 的 content blocks 里**，不在 system 里）
+- 换任何 provider（GLM / pi-ai / openai-completions），**我们这边的组装逻辑一个字不用改** —— 改的只是 adapter。这是好事：**投影与 provider 完全解耦。**
+
+（如果你说的 completion/respond 是别的东西——比如某种"只回一次"vs"多轮循环"的调用方式——你告诉我具体指哪个，我再核。）
+
+---
+
+# 6. 标签可见性（你最后那条要求）
+
+你的要求：**"凡是模型认为有必要的标签都应该展示"** —— 我落成三条规则：
+
+| 规则 | 内容 |
+|---|---|
+| R1 | **模型显式标为可见的标签** ⇒ 一定展示（"模型认为有必要"的操作化） |
+| R2 | **系统标记**（时间/轮次/seq/模型/branch）⇒ 默认**折成一行**，除非模型要全 |
+| R3 | **模型没标的其余维度** ⇒ 汇总成统计行（如 `其余 4 维：(略)`），不逐个展开 |
+
+**形式**（我建议 inline 头，最省）：
+```
+[c-0042 · t17 · 推理/高/长期 · 来自 c-0031]  正文……
+```
+标签成本是小量，我核过两类值的量级：**正文省下来的量级 ≫ 标签加回去的量级**（尤其切片对比全文）。所以 R1/R2 默认开、R3 汇总，是安全的默认。
+
+**另外我要指出一件顺手得到的好处**：标签一旦可见，**模型就看得见自己过去的分类行为** —— 它写过的"策略"链会告诉它"你上一轮换过召回算法"，它写过的"教训"链会告诉它"你上次这么干踩了坑"。**标签本身就是一种低成本的元认知接口**（这正好回应 §2.7 那条"自省阈值"——不用额外机制，读自己的标签就是自省）。
+
+---
+
+# 7. 需要你定的（六件，我给建议）
+
+| # | 问题 | 我的建议 |
+|---|---|---|
+| 1 | 链在请求里的渲染格式 | Markdown 行 + inline 标签头（如上）；**不用 JSON**（模型读 JSON 更慢、更费 token） |
+| 2 | 正文（切片）默认可见性 | **默认可见**；模型可标"不投影"（这样才能实现"想与说分离"——我自己标注的推理不进下一轮） |
+| 3 | 链的排序 | 按 id 升序（确定性 ⇒ 保 cache 前缀）；以后由召回算法接管 |
+| 4 | 时间锚点进不进投影 | **进**（系统事实，你一直用它；且它属"系统自动标记"豁免） |
+| 5 | 分支标记放哪 | `systemPrompt.context()` 快照（每轮可见、只落一次、不累积） |
+| 6 | 边（from）的方向命名 | 你说要分**上位/下位**两种 from，我理解为：`up_from`（新判断 ← 被更新的旧观点）与 `down_from`（成果 ← 核心思想）。**我建议就把它们做成两个边类型名，方向仍统一为"从旧指向新"**，这样无环性质不变（只能引用更早的），而语义可分辨。要确认这个理解对不对 |
+
+这六条定完，P0 就可以直接开跑，不用再写方案。

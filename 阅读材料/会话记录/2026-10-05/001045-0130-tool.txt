@@ -1,0 +1,11 @@
+[du-archive] 2026-10-05T001045+08:00 | role=tool | blocks=text
+────────────
+[stderr]
+At line:1 char:426
++ ... ig.Substring($orig.Length-80); ""; "=== ���� L539 ��"β��"��ʲô ==="; $l=[IO ...
++                                                       ~~~~~~~~~~~
+Unexpected token 'β��"��ʲô ==="' in expression or statement.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnexpectedToken
+ 
+[exit code: 1]

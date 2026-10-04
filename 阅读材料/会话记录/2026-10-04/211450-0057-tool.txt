@@ -1,0 +1,24 @@
+[du-archive] 2026-10-04T211450+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\5080-agent系统-方案v0.8-定稿-20261004.md</path>
+<type>file</type>
+<content>
+295: | invariant 是独立 companion，生产 composition 未挂载 | `bundle/base/cordis.patch.yml`（零命中）· `core/agent-loop/src/invariant.ts:11-63` |
+296: | 读侧事件白名单（生成，48 项） | `session/src/known-event-types.ts:19-68` · 消费点 `session-persistence/src/coordinator.ts:1061-1065` |
+297: | `append` 不写 `ignorable` | `session/src/index.ts:627-633` |
+298: | `systemPrompt.context()` = 值不变不重复追加的快照通道 | `agent-loop/src/runtime-context.ts:25-56` |
+299: | `system-prompt/assemble` 可整体改写（除非有 `complete: true` section） | `system-prompt/src/index.ts:532-541` |
+300: | `agent/pre-step` 决策只有 `kind`/`messages`，改不了 system/tools | `core/agent/src/runtime-types.ts:52-55` · `agent.ts:230, 242` |
+301: | `AgentFactory` 接口 + 单槽 setFactory | `core/agent/src/index.ts:183-214, 372-381` |
+302: | profile patch 支持 `!!js` 表达式 | `~/.dsh/profiles/desktop/cordis.patch.yml` 首部注释 |
+303: 
+304: ## 附 B：素材与档案
+305: 
+306: 全部在 `项目/5080-agent系统/`：
+307: `项目摘要.txt`（七条已收敛结论 + 文件索引）· `5080-agent系统-方案v0.7-诊断-20261004.md`（为什么卡住）
+308: `历史方案/`（v0.3/v0.4/v0.5）· `渡-窗口上下文/`（第一代 fork 制协议与产物）
+309: `数据库日志/`（du_mem.db / du_v2.db / session.v4.jsonl，**单一可信源勿改**）· `逐轮导出/`（可读文本，由 导出.py 重建）
+310: `dsh侦察-20260930/`（context-assembly.md / plugin-deps.md）· `agent_v2/`（5080 第二代实机程序）
+
+(End of file - total 310 lines)
+</content>

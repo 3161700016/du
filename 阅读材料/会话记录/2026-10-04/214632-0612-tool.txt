@@ -1,0 +1,27 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+=== 找最终 body 组装处 ===
+[stderr]
+Exception calling "ReadAllLines" with "2" argument(s): "Could not find a part of the path 'C:\Users\31617\Desktop\渡\pac
+kages\llm\llm-deepseek\src\serialize.ts'."
+At line:1 char:252
++ ... ialize.ts"; $l=[IO.File]::ReadAllLines($f,[Text.Encoding]::UTF8); "== ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+ 
+Cannot index into a null array.
+At line:1 char:372
++ ... re-Object { $l[$_] -match "const body|body = \{|thinking: |reasoning_ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : NullArray
+ 
+Cannot index into a null array.
+At line:1 char:372
++ ... re-Object { $l[$_] -match "const body|body = \{|thinking: |reasoning_ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : NullArray
+ 
+

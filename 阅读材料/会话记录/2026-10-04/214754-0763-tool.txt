@@ -1,0 +1,15 @@
+[du-archive] 2026-10-04T214754+08:00 | role=tool | blocks=text
+────────────
+s2.deriveMessages = 0 条（期望 0）
+s3.id = "session-selftest-1" | events = session/end-seed,user/message
+s3.deriveMessages = 3 条（期望 3）
+  [0] user | 【系统事实 · 每轮自动】
+  [1] user | 【笔记本 · 你自己写下的条目，共 1 条】
+  [2] user | 本轮输入一句
+
+---- plugin logs ----
+  [du-notebook] apply 收到 config={"mode":"book"} ⇒ mode=book
+  [du-notebook] 已装载：mode=book dir=C:\Users\31617\Desktop\渡\项目\5080-agent系统\notebook sessionClass=ok
+  [du-notebook] 投影已接管（mode=book via SessionClass）
+  [du-notebook] 会话 session-selftest-1 已认领 ⇒ 投影接管（此前历史不再自动进入视野）
+

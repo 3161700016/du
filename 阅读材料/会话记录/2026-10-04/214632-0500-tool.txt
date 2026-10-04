@@ -1,0 +1,78 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\core\session\src\surface.ts</path>
+<type>file</type>
+<content>
+180:     && isEventSeq(op['start'])
+181:     && isEventSeq(op['end'])
+182: }
+183: 
+184: /** Validate event-local surface eligibility and return its operation. */
+185: function surfaceOpOf(event: SessionEvent): SurfaceOp | undefined {
+186:   const raw = event as SessionEvent & { surfaceOp?: unknown; sourceEventSeqs?: unknown }
+187:   if (!isSurfaceEligibleType(event.type)) {
+188:     if (raw.surfaceOp !== undefined) {
+189:       throw new Error(`session event "${event.type}" is not surface-eligible and cannot carry surfaceOp`)
+190:     }
+191:     if (raw.sourceEventSeqs !== undefined) {
+192:       throw new Error(`session event "${event.type}" is not surface-eligible and cannot carry sourceEventSeqs`)
+193:     }
+194:     return
+195:   }
+196:   const op = raw.surfaceOp
+197:   if (op === undefined) {
+198:     throw new Error(`session event "${event.type}" is surface-eligible and requires a surfaceOp marker`)
+199:   }
+200:   if (op === 'append') return op
+201:   if (op === null || typeof op !== 'object' || Array.isArray(op)) {
+202:     throw new Error(`session event "${event.type}" carries an invalid surfaceOp`)
+203:   }
+204:   if (!isReplaceOp(op)) {
+205:     throw new Error(`session event "${event.type}" carries an invalid replace surfaceOp`)
+206:   }
+207:   return op
+208: }
+209: 
+210: /** Validate cited source-event seqs against prior log entries and the replacement range. */
+211: function assertProvenance(
+212:   event: SessionEvent,
+213:   shadowedSeqs: readonly number[],
+214: ): void {
+215:   const raw = (event as SessionEvent & { sourceEventSeqs?: unknown }).sourceEventSeqs
+216:   const sources = new Set<number>()
+217:   if (raw !== undefined) {
+218:     if (!Array.isArray(raw)) {
+219:       throw new Error(`sourceEventSeqs on event at seq ${event.seq} must be an array when present`)
+220:     }
+221:     if (raw.length === 0 && event.type !== 'assistant/message') {
+222:       throw new Error('sourceEventSeqs must not be empty except on assistant/message')
+223:     }
+224:     let nonEarlierSource: number | undefined
+225:     for (const source of raw) {
+226:       if (!isEventSeq(source)) {
+227:         throw new Error(`session event "${event.type}" sourceEventSeqs must densely contain non-negative safe integers`)
+228:       }
+229:       sources.add(source)
+230:       if (nonEarlierSource === undefined && source >= event.seq) nonEarlierSource = source
+231:     }
+232:     if (sources.size !== raw.length) {
+233:       throw new Error('sourceEventSeqs must not contain duplicates')
+234:     }
+235:     if (nonEarlierSource !== undefined) {
+236:       throw new Error(`sourceEventSeqs must reference earlier events: ${nonEarlierSource} >= current seq ${event.seq}`)
+237:     }
+238:   }
+239:   const missing = shadowedSeqs.filter(seq => !sources.has(seq))
+240:   if (missing.length > 0) {
+241:     throw new Error(`surface replace: sourceEventSeqs must include every shadowed surface node; missing ${missing.join(', ')}`)
+242:   }
+243: }
+244: 
+245: /** Locate one replacement range without mutating the current fold state. */
+246: function replacementRange(
+247:   state: SurfaceFoldState,
+248:   op: Extract<SurfaceOp, { op: 'replace' }>,
+249: ): Pick<SurfaceReplacePlan, 'startIdx' | 'endIdx' | 'shadowedSeqs'> {
+
+(Showing lines 180-249 of 460. Use offset=250 to continue.)
+</content>

@@ -1,0 +1,16 @@
+[du-archive] 2026-10-04T220252+08:00 | role=tool | blocks=text
+────────────
+删除前存在 = False
+删除后存在 = False
+=== node_modules 现状 ===
+
+Name                         
+----                         
+.pnpm                        
+du-base                      
+.modules.yaml                
+.package-map.json            
+.pnpm-workspace-state-v1.json
+
+
+

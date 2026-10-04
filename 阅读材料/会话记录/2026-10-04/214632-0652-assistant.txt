@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T214632+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+形状一致 —— 我手写，完全绕开包导入。

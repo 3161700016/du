@@ -1,0 +1,6 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== app.asar/dsh 顶层 ===
+
+=== 找 agent-presets 配置行 ===
+[exit code: 1]

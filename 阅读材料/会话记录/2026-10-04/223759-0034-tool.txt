@@ -1,0 +1,59 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== pwd/dsh env ===
+
+Path                    
+----                    
+C:\Users\31617\Desktop\渡
+
+
+
+Name            Value                                       
+----            -----                                       
+DSH_HOME        C:\Users\31617\.dsh                         
+DSH_PROFILE     desktop                                     
+DSH_PROFILE_DIR C:\Users\31617\.dsh\profiles\desktop        
+DSH_SESSION_ID  session-032a4a28-f37a-45fa-ba8d-0a1e84d8e933
+DSH_SHELL       1                                           
+DSH_WEB_URL     http://127.0.0.1:19387                      
+
+
+=== new-plugin-test ===
+
+Mode   LastWriteTime      Length Name                           
+----   -------------      ------ ----                           
+d----- 2026/10/4 16:42:16        .dsh-registry-mode             
+d----- 2026/10/4 16:35:04        .probe2                        
+d----- 2026/10/4 16:36:05        .probe3                        
+d----- 2026/10/4 16:38:54        .probe4                        
+d----- 2026/10/4 16:35:40        registry-mode                  
+-a---- 2026/10/4 16:36:39 45660  .bootstrap-out.txt             
+-a---- 2026/10/4 16:36:39 350    .bootstrap.cmd                 
+-a---- 2026/10/4 16:37:19 46298  .dump-out.txt                  
+-a---- 2026/10/4 16:37:19 313    .dump.cmd                      
+-a---- 2026/10/4 16:38:04 924    .help-out.txt                  
+-a---- 2026/10/4 16:38:01 306    .help.cmd                      
+-a---- 2026/10/4 16:42:16 347    .probe-result.txt              
+-a---- 2026/10/4 16:36:57 842461 .schema-out.json               
+-a---- 2026/10/4 16:36:53 326    .schema.cmd                    
+-a---- 2026/10/4 16:38:15 395    .server-out.log                
+-a---- 2026/10/4 16:38:08 341    .server.cmd                    
+-a---- 2026/9/19 0:50:24  11087  5080-agent系统-方案v0.2-20260919.md
+-a---- 2026/10/3 19:57:05 18804  5080-agent系统-方案v0.3-20260919.md
+-a---- 2026/10/3 20:33:19 18306  5080-agent系统-方案v0.4-20260919.md
+-a---- 2026/10/3 20:52:38 10906  5080-agent系统-方案v0.5-20260919.md
+-a---- 2026/10/3 21:03:42 14112  5080-agent系统-方案v0.6-20260919.md
+
+
+=== 渡 workspace sessions today ===
+
+LastWriteTime      Length Name                                        
+-------------      ------ ----                                        
+2026/10/4 16:42:58        session-032a4a28-f37a-45fa-ba8d-0a1e84d8e933
+2026/9/30 13:11:17        session-e9e8f58c-6ba5-4960-97a3-9d001efb1a99
+2026/9/22 20:25:48        session-9a7d3dd8-edc5-44fe-bff2-f994ced0a634
+2026/9/18 19:28:39        session-8510113a-8664-4e07-b96d-24ad14cff9af
+2026/9/17 21:22:02        404f099a-80a4-4701-bc0d-3ce21c581dc1        
+
+
+

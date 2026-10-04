@@ -1,0 +1,49 @@
+[du-archive] 2026-10-04T223759+08:00 | role=assistant | blocks=reasoning,text
+────────────
+改好了。**你看到的是"普通创造模式"，因为上一版我挂在了 profile 层 —— 那等于改默认配置，正是你不要的。** 现在它是独立预设了。
+
+## 改动
+
+| | 之前（错） | 现在 |
+|---|---|---|
+| 挂载层 | profile 层 ⇒ **所有会话**（含标准/创造模式）都走笔记本 | **独立预设「渡·笔记本」** ⇒ 只有选它的会话走 |
+| profile 现状 | 多了 du-notebook 依赖 + patch 行 | 已撤（依赖删除、pnpm 剪枝、node_modules 干净）；那一行留 `disabled: true` 当**回退开关** |
+| 插件源码 | 工作区唯一一份 | 仍是工作区唯一一份 |
+
+预设目录长这样：
+
+```
+~/.dsh/.agent-presets/notebook/
+├── preset.yml            name: 渡·笔记本 · description · order
+├── agent.cordis.yml      persona 留空 · tool-fs/pwsh/search/skill/web/ask-user · compaction(auto:false) · du-notebook
+└── plugins/
+    └── du-notebook  →  Junction 指向 工作区 项目/5080-agent系统/du-notebook插件
+```
+
+**预设清单里现在已经能看到三个**：`du`（渡）、`im`（输入法·上下文内存）、**`notebook`（渡·笔记本）**。
+
+## 怎么用
+
+**不用再重启** —— 预设列表每次调用都重新扫盘（`agent-presets/src/index.ts:199-201` `list()` → `discoverPresets`）。
+
+1. **刷新页面**
+2. **新建会话时选「渡·笔记本」**
+
+⚠ 一个限制：**已有会话换不了预设**（预设是建会话时选定的）。所以本会话（创造模式）我不会切过去 —— 它一点没被影响，这正好也验证了"没动默认配置"。
+
+## 顺手解决的一个工程问题（值得记）
+
+预设侧的插件入口，我本来想用"转发文件"或 `file:` 依赖，两条都不行：
+
+- **转发文件**：ESM 的 `import` **不接受裸 Windows 绝对路径**（会 ERR_MODULE_NOT_FOUND），写相对路径要跨盘符根、上四层，易错
+- **`file:` 依赖**：pnpm 是**硬链接** ⇒ 就是今晚踩过的那个坑（改源码换 inode ⇒ 链接断 ⇒ profile 里还是旧的）
+
+最后用**目录联接（junction）**：它指向**路径**而不是 inode，所以**改工作区源码不会断链**。而且符号链接也需要管理员权限（失败），junction 不需要。
+
+重建命令我写进[开工记录 §1.1](项目/5080-agent系统/p0/开工记录-20261004夜.md)了，换机或误删时一条命令恢复。
+
+## 验证
+
+[check-preset.mjs](项目/5080-agent系统/p0/check-preset.mjs) **16 项全绿**，其中三条是关键的：入口读到的内容与工作区源码**逐字相同**（确为同一份，不是副本）· `du-notebook` 行指向 `./plugins/du-notebook` · profile 依赖与 node_modules 里都**没有**残留（不会双挂载）。
+
+**你刷新后如果「渡·笔记本」没出现**，告诉我 —— 我会去核 `dsh-agent-presets` 的扫描根是否包含这个目录（`resolvedRoots` 是构造时算一次的，但扫盘是每次调用）。

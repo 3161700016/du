@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T215548+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+`[diag4]` 定了案：那段是**测试的 mock 不真实**（假 agent 的会话挂在一个假原型上，补丁打到了假原型）。用真实 Session 做 mock。

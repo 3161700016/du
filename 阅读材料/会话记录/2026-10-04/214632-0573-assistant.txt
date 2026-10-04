@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T214632+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+三条都是关键，尤其第三条 —— **我上一条给你的顺序是错的**，你抓对了。先核两个事实再落文档。

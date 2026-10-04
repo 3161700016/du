@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+Error: grep search failed (exit 2): rg: D:\DeepSeekHarness\packages\core\home-paths\src: IO error for operation on D:\DeepSeekHarness\packages\core\home-paths\src: The system cannot find the path specified. (os error 3)

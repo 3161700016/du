@@ -1,0 +1,38 @@
+[du-archive] 2026-10-04T215444+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+241:     return true
+242:   }
+243: 
+244:   // ① apply 期若已有活会话，先装（热装场景）
+245:   try {
+246:     const any = ctx.get?.('sessions')?.list?.()?.[0]
+247:     if (any) installOn(any)
+248:   } catch { /* 没有就没有 */ }
+249: 
+250:   // ② 每个会话开始时都确保装上（首次冷启动就是这条生效，且在第一个 turn 之前）
+251:   ctx.on('agent/session-start', (payload) => {
+252:     try {
+253:       const s = payload?.agent?.session
+254:       if (s && !installOn(s)) ctx.logger?.warn?.('[du-notebook] ⚠ 拿不到运行时 Session 原型，投影未安装（本会话 = 默认 DSH 行为）')
+255:     } catch (e) {
+256:       ctx.logger?.warn?.(`[du-notebook] 装投影失败：${e}`)
+257:     }
+258:   })
+259: 
+260:   // ③ 卸载/重载时还原
+261:   ctx.effect(() => () => {
+262:     if (installedProto && originalDerive) {
+263:       installedProto.deriveMessages = originalDerive
+264:       ctx.logger?.info?.('[du-notebook] 投影已还原')
+265:     }
+266:   }, 'du-notebook.projection()')
+267: 
+268:   // ════════════════════════════════════════════════════════════════
+269:   // 第三件：工具
+270:   // ════════════════════════════════════════════════════════════════
+
+(Showing lines 241-270 of 428. Use offset=271 to continue.)
+</content>

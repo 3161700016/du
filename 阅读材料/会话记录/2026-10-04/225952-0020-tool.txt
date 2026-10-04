@@ -1,0 +1,38 @@
+[du-archive] 2026-10-04T225952+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+100:   }
+101: 
+102:   // ════════════════════════════════════════════════════════════════
+103:   // 第二件：投影（覆写 deriveMessages）
+104:   // ════════════════════════════════════════════════════════════════
+105: 
+106:   /** 取"本轮输入"：最后一个 step/start 之后的 user/message；都没有则取最后一条 */
+107:   function currentInputs(session) {
+108:     const evs = session.events ?? []
+109:     let lastStep = -1
+110:     for (let i = evs.length - 1; i >= 0; i--) if (evs[i]?.type === 'step/start') { lastStep = i; break }
+111:     const picked = []
+112:     for (let i = lastStep + 1; i < evs.length; i++) {
+113:       if (evs[i]?.type === 'user/message') picked.push(evs[i].data)
+114:     }
+115:     if (!picked.length) {
+116:       for (let i = evs.length - 1; i >= 0; i--) {
+117:         if (evs[i]?.type === 'user/message') { picked.push(evs[i].data); break }
+118:       }
+119:     }
+120:     return picked
+121:   }
+122: 
+123:   /**
+124:    * 取「本轮工作现场」—— 从最后一个 turn/start 起、到当前为止的全部消息型事件，
+125:    * 按面顺序逐字投影（assistant/message + tool/result + user/message）。
+126:    *
+127:    * ⚠ 这是 2026-10-04 那次死循环的修复（久阳报的 bug）：
+128:    *   旧实现在投影末尾只放了 `currentInputs(session)`（本步的 user 消息），
+129:    *   把**本 turn 内自己的工具调用与结果全挡在外面** ⇒ 模型每一步都失忆：
+
+(Showing lines 100-129 of 504. Use offset=130 to continue.)
+</content>

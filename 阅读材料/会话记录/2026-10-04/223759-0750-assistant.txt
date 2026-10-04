@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T223759+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+16/16 通过。最后确认一件事：**新预设要不要再重启才能看见**。

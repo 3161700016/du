@@ -1,0 +1,43 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== system prompt 中提到 GUI / preset / mode 的句子 ===
+  · You are interacting with the user through the DeepSeek Harness Web GUI at http://127.0.0.1:3080
+  · When the user refers to "this page", "this GUI", or "this app" without naming another target, they mean this GUI
+  · Starting another server does not update this GUI
+  · You are a coding agent powered by the deepseek-v4-flash model
+
+=== 最后几条 assistant 正文中的关键段（含 preset/notebook/registry）===
+  · ## 1. 这个模式是什么
+  · **registry-mode（注册制上下文循环）** —— 位于 `registry-mode/`，约 1600 行自足插件，替换 DSH 默认的 `dsh-agent-loop`。
+  · | | 默认循环 | registry-mode |
+  · ## 2. 我是否真在这个模式里跑
+  · - `.dsh-dev\registry-mode\request-trace.jsonl` 最后一行（今天 17:03）
+  · - 本机没有 3085 端口在监听，registry profile 从未被拉起
+  · 所以：**当前 GUI 是默认循环、灌满 standard preset**。registry-mode 只被无头验证过（`.headless.cmd` → `PONG`，一次请求、无重试）。
+  · P0 判据本身成立（「没有任何没被注册过的内容」——就 PONG 那次请求而言），但**判据的覆盖面远小于它读起来的样子**。这不是 bug，是 `P0-实施记录` 第三节已经写明的边界：本轮只接管了「日志 → 请求消息」，工具（24 个 schema）、预设人设系统提示词（2592 字）、技能目录（3095 字 user 注入）**仍由 preset 权威注入，不走册**。
+  · 要真正兑现原则，缺口是四件事：空预设、工具改由网关按纪律动态注册、技能目录改为可注册条目、工具派发接入（`agent.ts:448` 目前只 `logger.warn` 后忽略 tool-call）。
+  · ## 3. 「这个模式怎么用」
+  · **挂载**（`.dsh-registry-mode/profiles/registry/cordis.patch.yml`）：关掉 `agent-loop`（`setFactory` 是单槽，必须让位）→ `system-prompt` 配成什么都不加 → insert `registry-loop` 指向插件的**绝对路径**。
+  · set DSH_HOME=<绝对路径>\.dsh-registry-mode
+  · dsh --profile registry --no-open --port 3085 --host 127.0.0.1
+  · 1. **零运行时裸导入**。实测从任意挂载路径（含 preset 平面）都 `ERR_MODULE_NOT_FOUND`。所以 `index.ts`/`build-messages.ts` 里全是 `import type`（编译期擦除）+ `node:` 内置，`Inbox`、事件派发、`canonicalHeader`、`renderPrompt`、流组装器全部在 `runtime.ts` 本地实现。
+  · 你这个问句挂在我当前配置上有个后果值得先说清：**EigenFlux 的那套技能此刻正在往我的上下文里灌东西**，而这正是注册制模式存在的理由。我按系统提示的要求把它们载入并做了检查，但它们跟我刚才做的代码工作无关。
+  · 1. 想知道我对 registry-mode 的理解（上面已经答完，哪里说得不对请直接点）；
+  · 2. 想让我**把它真跑起来**（3085 端口、独立 DSH_HOME、无头验证）——这需要你确认可以用桌面 CLI，且不动 3080；
+
+=== 错误 / 异常 ===
+
+=== 最后 12 行事件类型 ===
+  seq=None  text-chunks
+  seq=2915  assistant/chunk
+  seq=2916  assistant/chunk
+  seq=None  text-chunks
+  seq=None  text-chunks
+  seq=None  text-chunks
+  seq=3044  assistant/chunk
+  seq=3045  assistant/chunk
+  seq=3046  assistant/chunk
+  seq=3047  assistant/message
+  seq=3048  step/end
+  seq=3049  turn/end
+

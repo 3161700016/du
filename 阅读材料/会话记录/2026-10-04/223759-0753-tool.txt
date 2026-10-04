@@ -1,0 +1,34 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== AgentPresets 的 list() 是否每次重新发现 ===
+--- L199 ---
+     * Every preset the configured roots currently supply.
+     * @returns the presets, first-root-wins per id.
+     */
+    async list(): Promise<AgentPreset[]> {
+      return await discoverPresets(this.resolvedRoots)
+    }
+  
+    /**
+     * Resolve one preset by id.
+     *
+     * A broken preset resolves — deleting one, reading one, and reporting one
+     * all need the row — and the mounting paths refuse it AFTER resolution
+     * through {@link resolveMountable}.
+     * @param id - the preset id, or `undefined` for {@link defaultId}.
+--- L200 ---
+     * @returns the presets, first-root-wins per id.
+     */
+    async list(): Promise<AgentPreset[]> {
+      return await discoverPresets(this.resolvedRoots)
+    }
+  
+    /**
+     * Resolve one preset by id.
+     *
+     * A broken preset resolves — deleting one, reading one, and reporting one
+     * all need the row — and the mounting paths refuse it AFTER resolution
+     * through {@link resolveMountable}.
+     * @param id - the preset id, or `undefined` for {@link defaultId}.
+     * @returns the resolved preset.
+

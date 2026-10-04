@@ -1,0 +1,14 @@
+[du-archive] 2026-10-04T221908+08:00 | role=tool | blocks=text
+────────────
+读取失败 D:/dsh-desktop/app/resources/app.asar/dsh/packages/bundle/web-app/cordis.patch.yml : ENOENT: no such file or directory, open 'D:\dsh-desktop\app\resources\app.asar\dsh\packages\bundle\web-app\cordis.patch.yml'
+读取失败 D:/dsh-desktop/app/resources/app.asar/dsh/packages/bundle/base/cordis.patch.yml : ENOENT: no such file or directory, open 'D:\dsh-desktop\app\resources\app.asar\dsh\packages\bundle\base\cordis.patch.yml'
+[stderr]
+node.exe : node:internal/modules/cjs/loader:1568
+At line:1 char:315
++ ... e="node" }; & $node -e "process.noAsar=false; const asar=require('asa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/cjs/loader:1568:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  throw err;
+

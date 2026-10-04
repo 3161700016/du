@@ -1,0 +1,17 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+写出 du_mem.txt（342071 字符）
+写出 du_v2.txt（98810 字符）
+写出 session.v4-摘要.txt（6957 字符）
+=== 抽验 assistant 文本是否取到 ===
+行数=0
+[stderr]
+Exception calling "ReadAllLines" with "2" argument(s): "Could not find a part of the path 'C:\Users\31617\Desktop\渡\逐轮导
+出\session.v4-摘要.txt'."
+At line:1 char:342
++ ... v4-摘要.txt"; $l=[IO.File]::ReadAllLines($f,[Text.Encoding]::UTF8); "行数 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+ 
+

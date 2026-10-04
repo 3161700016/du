@@ -1,0 +1,13 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== ls-files du-base ===
+项目/渡的大脑/du-base插件/index.js
+项目/渡的大脑/du-base插件/package.json
+项目/渡的大脑/du-base插件/profile-装机-20261004/cordis.patch.yml.bak
+项目/渡的大脑/du-base插件/profile-装机-20261004/package.json.bak
+=== status por 全部 du-base ===
+A  项目/渡的大脑/du-base插件/profile-装机-20261004/cordis.patch.yml.bak
+A  项目/渡的大脑/du-base插件/profile-装机-20261004/package.json.bak
+=== Soul 状态 ===
+Du_soul.txt
+

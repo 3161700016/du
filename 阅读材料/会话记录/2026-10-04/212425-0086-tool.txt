@@ -1,0 +1,30 @@
+[du-archive] 2026-10-04T212425+08:00 | role=tool | blocks=text
+────────────
+=== 线上请求体字段（serialize）===
+L23: thinking?: 'enabled' | 'disabled' | undefined
+L24: reasoningEffort?: 'off' | 'low' | 'high' | 'max' | undefined
+L27: interface ResolvedThinking {
+L28: thinking?: 'enabled' | 'disabled'
+L29: reasoningEffort?: 'low' | 'high' | 'max'
+L70: function reasoningEffort(effort: NonNullable<GenerateOptions['reasoningEffort']>): 'off' | 'low' | 'high' | 'max' {
+L76: 'UNSUPPORTED_REASONING_EFFORT',
+L80: /** Resolve one legal thinking/effort pair without exposing `off` as a wire effort. */
+L81: function resolveThinking(options: GenerateOptions, defaults: RequestDefaults): ResolvedThinking {
+L82: if (options.purpose === 'session-title') return { thinking: 'disabled' }
+L83: const effort = options.reasoningEffort === undefined
+L84: ? defaults.reasoningEffort
+L85: : reasoningEffort(options.reasoningEffort)
+L86: if (defaults.thinking === 'disabled' && effort !== undefined && effort !== 'off') {
+L89: 'UNSUPPORTED_REASONING_EFFORT',
+L92: if (effort === 'off') return { thinking: 'disabled' }
+L94: return { thinking: 'enabled', reasoningEffort: effort }
+L96: return defaults.thinking === undefined ? {} : { thinking: defaults.thinking }
+L115: function assertSupportedImageRoles(messages: readonly Message[]): void {
+L225: // (guides/thinking_mode.mdx) requires it on tool-call turns and ignores it
+
+=== wire 类型里的 thinking 字段 ===
+* guides/thinking_mode.mdx, guides/tool_calls.md), cross-checked against
+/** Thinking-mode toggle (top level, NOT inside extra_body on the wire). */
+thinking?: { type: 'enabled' | 'disabled' }
+/** Thinking effort (official levels). */
+

@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T212653+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+**关键结论出来了。** 固化证据 —— 这是 P0 最重要的一份记录。

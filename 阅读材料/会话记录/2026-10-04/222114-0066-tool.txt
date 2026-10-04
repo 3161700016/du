@@ -1,0 +1,26 @@
+[du-archive] 2026-10-04T222114+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\preset\agent-presets\src\index.ts</path>
+<type>file</type>
+<content>
+185:    * The preset id mounted when a caller names none.
+186:    *
+187:    * Read per call rather than cached: the settings document is hot-reloaded, so
+188:    * changing the default takes effect on the next session created and leaves
+189:    * every running session on the preset it was composed from.
+190:    */
+191:   get defaultId(): string {
+192:     return this.settings?.get().default ?? this.config.default
+193:   }
+194: 
+195:   /**
+196:    * Every preset the configured roots currently supply.
+197:    * @returns the presets, first-root-wins per id.
+198:    */
+199:   async list(): Promise<AgentPreset[]> {
+200:     return await discoverPresets(this.resolvedRoots)
+201:   }
+202: 
+
+(Showing lines 185-202 of 572. Use offset=203 to continue.)
+</content>

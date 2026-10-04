@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T001053+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+PowerShell 引号又给我添乱。用 Python 做这次修复（中文更稳）。

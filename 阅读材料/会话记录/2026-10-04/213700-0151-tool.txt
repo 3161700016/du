@@ -1,0 +1,28 @@
+[du-archive] 2026-10-04T213700+08:00 | role=tool | blocks=text
+────────────
+✓ Lockfile passes supply-chain policies (verified 4h ago)
+Progress: resolved 1, reused 0, downloaded 0, added 0
+
+Packages: +1
++
+Progress: resolved 2, reused 2, downloaded 0, added 1, done
+Done in 556ms using pnpm v11.23.0
+exit=0
+=== 链接形态 ===
+
+
+Name     : du-notebook
+LinkType : 
+Target   : {}
+
+
+
+=== 源码可见性 ===
+
+Name         Length
+----         ------
+index.mjs     21223
+package.json    545
+
+
+

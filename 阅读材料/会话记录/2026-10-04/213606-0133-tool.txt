@@ -1,0 +1,81 @@
+[du-archive] 2026-10-04T213606+08:00 | role=tool | blocks=text
+────────────
+=== DSH 安装位置与包分布 ===
+
+Name        
+----        
+.agents     
+.claude     
+.dsh-build  
+.github     
+.tools      
+apps        
+docs        
+examples    
+native      
+node_modules
+packages    
+patches     
+python      
+scripts     
+vendor      
+website     
+阅读材料        
+
+=== 是否有全局 node_modules 含 @deepseek-ai ===
+D:\DeepSeekHarness\node_modules\@deepseek-ai → True
+C:\Users\31617\.dsh\profiles\desktop\node_modules\@deepseek-ai → False
+C:\Users\31617\AppData\Local\pnpm\global\5\node_modules\@deepseek-ai → False
+
+=== web profile 的 node_modules 里有什么 ===
+
+
+
+Name                         
+----                         
+.bin                         
+.pnpm                        
+@deepseek-ai                 
+@standard-schema             
+ansi-regex                   
+ansi-styles                  
+argparse                     
+camelcase                    
+cliui                        
+color-convert                
+color-name                   
+decamelize                   
+dijkstrajs                   
+dsh-mobile-remote            
+dsh-synapse                  
+dshmarket                    
+du-base                      
+emoji-regex                  
+find-up                      
+get-caller-file              
+is-fullwidth-code-point      
+js-yaml                      
+locate-path                  
+p-limit                      
+p-locate                     
+p-try                        
+path-exists                  
+pngjs                        
+qrcode                       
+require-directory            
+require-main-filename        
+set-blocking                 
+string-width                 
+strip-ansi                   
+undici                       
+which-module                 
+wrap-ansi                    
+y18n                         
+yargs                        
+yargs-parser                 
+.modules.yaml                
+.package-map.json            
+.pnpm-workspace-state-v1.json
+
+
+

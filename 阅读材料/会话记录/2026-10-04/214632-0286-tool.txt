@@ -1,0 +1,11 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\Todo\总账.md</path>
+<type>file</type>
+<content>
+22: - [ ] 5080 端 Agent 系统（jev 判断层） #dev #久阳 <!--09-19-->
+23:   > 五层上下文+fork tree 底层化+思维链两表；方案 v0.2 结构定稿**待评审**（项目/渡的大脑/5080-agent系统-方案v0.2-20260919.md，v0.1 在案）。09-19 下午配合久阳 agent_v2 实机：预览随分支实时更新、user/assistant/思维链无视 fork 无条件连续、思维链清理（只留理解/进度/handoff）；久阳已获 **jev（TypeSafe）公测 key**，fork 回 09-17 21:38 节点实验（结果未知）。渡候令：思维动词/记忆召回设计（Choice/Score/Noul 各锁一类召回）＝09-15 悬置格的接续。本条 09-22 启动自查补录（09-19 会话未写日志未记账，补录见 日志2026-09-19.txt）
+24: - [ ] du-os 操作系统化 #dev <!--08-29-->
+
+(Showing lines 22-24 of 221. Use offset=25 to continue.)
+</content>

@@ -1,0 +1,78 @@
+[du-archive] 2026-10-04T221944+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\preset\agent-presets\src\discovery.ts</path>
+<type>file</type>
+<content>
+100:     const full = error instanceof Error ? error.message : String(error)
+101:     // First line only: js-yaml appends a multi-line code-frame snippet, and
+102:     // the reason is displayed on a roster card, not in a terminal.
+103:     return `the composition is not valid YAML: ${full.replace(/\n[\s\S]*$/, '')}`
+104:   }
+105:   return entryListProblem(rows)
+106: }
+107: 
+108: /**
+109:  * Whether `path` names an existing regular file.
+110:  * @param path - absolute path to test.
+111:  * @returns true when the path resolves to a file.
+112:  */
+113: async function isFile(path: string): Promise<boolean> {
+114:   try {
+115:     return (await stat(path)).isFile()
+116:   } catch {
+117:     // Any stat failure — absent, unreadable, a dangling link — means this
+118:     // directory does not present a composition, which is not an error: the
+119:     // directory simply is not a preset.
+120:     return false
+121:   }
+122: }
+123: 
+124: /**
+125:  * Scan one root for preset directories.
+126:  *
+127:  * An absent root yields no presets rather than throwing: the user root does
+128:  * not exist until the first locally authored preset, and naming a default
+129:  * that no root supplies already fails loud at resolution.
+130:  *
+131:  * Every directory whose name is a usable preset id is a roster row — broken
+132:  * when its composition is missing or unloadable. A directory named outside
+133:  * {@link PRESET_ID} is skipped instead: no copy could ever claim that name,
+134:  * so it blocks nothing, and reporting `.DS_Store`-grade residue as broken
+135:  * presets would teach users to ignore the marker.
+136:  * @param root - the directory and the trust its presets inherit.
+137:  * @returns the root's presets ordered by id.
+138:  */
+139: export async function scanRoot(root: PresetRoot): Promise<AgentPreset[]> {
+140:   const dir = resolve(expandHomePath(root.path))
+141:   let children
+142:   try {
+143:     children = await readdir(dir, { withFileTypes: true })
+144:   } catch (error) {
+145:     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return []
+146:     throw new Error(`agent-presets: cannot read preset root ${dir}: ${String(error)}`, { cause: error })
+147:   }
+148:   const found: AgentPreset[] = []
+149:   for (const child of children) {
+150:     if (!child.isDirectory() || !PRESET_ID.test(child.name)) continue
+151:     const directory = join(dir, child.name)
+152:     const path = join(directory, COMPOSITION_FILE)
+153:     const broken = await isFile(path)
+154:       ? await compositionProblem(path)
+155:       : `the composition file ${COMPOSITION_FILE} is missing — the directory still occupies the id; delete it or restore the file`
+156:     // Display text only, and never fatal: a preset with unreadable metadata
+157:     // still mounts, it just shows its id.
+158:     const metadata = await readPresetMetadata(directory)
+159:     found.push({
+160:       id: child.name, trust: root.trust, path, ...metadata,
+161:       ...broken === undefined ? {} : { broken },
+162:     })
+163:   }
+164:   // Declared order first so the shipped set reads by capability; everything
+165:   // else falls back to the id, which keeps authored presets stable.
+166:   return found.sort((left, right) => {
+167:     const byOrder = (left.order ?? Number.POSITIVE_INFINITY) - (right.order ?? Number.POSITIVE_INFINITY)
+168:     return byOrder === 0 ? left.id.localeCompare(right.id) : byOrder
+169:   })
+
+(Showing lines 100-169 of 186. Use offset=170 to continue.)
+</content>

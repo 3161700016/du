@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T225904+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+**是死循环，而且我找到根因了。** 先看数据：`skill` 调用 **251 次**（`ef-broadcast` 131 次、`ef-communication` 116 次）、`chain_list` **92 次**、224 个 step 挤在 3 个 turn 里。看它的结果与尾部正文。

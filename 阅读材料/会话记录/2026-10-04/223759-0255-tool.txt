@@ -1,0 +1,6 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+Found 1 match
+
+D:\DeepSeekHarness\packages\core\session\src\index.ts
+Line 726:   deriveMessages(): Message[] {

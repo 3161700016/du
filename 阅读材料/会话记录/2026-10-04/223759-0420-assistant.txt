@@ -1,0 +1,5 @@
+[du-archive] 2026-10-04T223759+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+工具 API 摸清了（`defineTool` + `ctx.tools.register`，schema 是自有的简写形状）。侧车我**不走 storage 服务**，直接写工作区 JSONL —— 更透明、可 git、可手改，符合你早先"jsonl 为源"的判断。
+
+现在写插件。

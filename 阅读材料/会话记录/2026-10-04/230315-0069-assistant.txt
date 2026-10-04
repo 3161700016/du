@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T230315+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+没有压缩（零 `compaction/*` 事件）。最后一条线索：`agent-preset/selected` 事件 + 那场会话加载的插件版本。

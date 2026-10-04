@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T212947+08:00 | role=tool | blocks=text
+────────────
+{"answers":[{"id":"next_step","selected":["直接开建 P0 插件（推荐）"]}]}

@@ -1,0 +1,5 @@
+[du-archive] 2026-10-05T000816+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+收束。先纠正一条：**`ptc` 确实是真模式（`preset-ptc` = PTC 模式），是我弄错了** —— 我当时只找了用户预设目录，没查 host 的预设行，就下了"不存在的名字"这个结论。这条错误要改掉，不然会留在记录里骗下一个我。
+
+先定位 Soul 的锚点段。

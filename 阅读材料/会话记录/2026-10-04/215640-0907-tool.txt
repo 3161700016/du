@@ -1,0 +1,33 @@
+[du-archive] 2026-10-04T215640+08:00 | role=tool | blocks=text
+────────────
+=== p0 目录 ===
+
+ KB Name                   
+ -- ----                   
+1.5 check-profile.mjs      
+7.7 e1-bare.mjs            
+  6 e1-repeat.mjs          
+7.1 e1-turn.mjs            
+1.5 run.py                 
+8.2 test-notebook-load.mjs 
+7.1 test-notebook-logic.mjs
+7.2 开工记录-20261004夜.md      
+7.1 实验一-记录-空笔记本能否自发注册.md   
+
+
+=== 插件目录 ===
+
+  KB Name        
+  -- ----        
+21.1 index.mjs   
+ 0.5 package.json
+
+
+=== 侧车目录 ===
+
+Name                     Length
+----                     ------
+session-selftest-1.jsonl    596
+
+
+

@@ -1,0 +1,10 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\项目摘要.txt</path>
+<type>file</type>
+<content>
+72: 待久阳评审 v0.7 草案（本目录将新增），未动手建。
+73: 下一步判据与最小实验见 v0.7。
+
+(End of file - total 73 lines)
+</content>

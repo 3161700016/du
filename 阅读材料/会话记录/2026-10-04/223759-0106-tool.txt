@@ -1,0 +1,44 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== gitignore ===
+# Claude Code 鏈湴閰嶇疆锛堝惈鏈満璺緞鍜屾潈闄愶紝涓嶅彲鍚屾锛?.claude/settings.local.json
+
+# Python 杩愯鏃跺瀮鍦?__pycache__/
+*.pyc
+*.pyo
+
+# IDE 閰嶇疆
+.idea/
+.vscode/
+
+# Windows 绯荤粺鏂囦欢
+desktop.ini
+
+# Office 涓存椂閿佹枃浠?~$*
+
+# 鏈嶅姟鍣ㄨ繍琛屾椂鏁版嵁
+椤圭洰/涔变簯椋炴浮/server/sessions/
+
+# 宓屽 git 浠撳簱锛堜笂娓稿厠闅嗭紝婧?GitHub锛涢」鐩憳瑕佸湪宸ヤ綔鍖鸿嚜绠＄悊锛?椤圭洰/dsh-mobile-remote/
+
+# 渚濊禆
+node_modules/
+
+# 鏈潵鍙兘鍑虹幇鐨勬晱鎰熸枃浠?*.log
+.env
+鑽夌绾?txt
+=== status counts ===
+total entries = 152
+untracked = 152
+=== top-level untracked paths ===
+
+Count Name                                                                    
+----- ----                                                                    
+  139 \351\230\205\350\257\273\346\235\220\346\226\231                        
+    5 \351\241\271\347\233\256                                                
+    5 \345\257\271\350\257\235\350\277\233\347\250\213\346\227\245\345\277\227
+    2 Todo                                                                    
+    1 \347\233\256\345\275\225.txt                                            
+
+
+

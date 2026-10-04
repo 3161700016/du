@@ -1,0 +1,27 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+用到的包： D:\DeepSeekHarness\packages\preset\agent-presets
+导出： AgentPresetSettingsSchema, AgentPresets, COMPOSITION_FILE, InvalidPresetIdError, METADATA_FILE, PresetExistsError, PresetMountError, PresetNotWritableError, SETTINGS_NAMESPACE, UnknownPresetError, __esModule, copyComposition
+
+=== 单扫用户根 === C:\Users\31617\.dsh\.agent-presets true
+  id=%-12s name=%-14s order=%-4s broken=notebook 渡·笔记本 5 （无 → 可挂载）
+  id=%-12s name=%-14s order=%-4s broken=du 渡 - （无 → 可挂载）
+  id=%-12s name=%-14s order=%-4s broken=im 输入法·上下文内存 - （无 → 可挂载）
+
+=== 单扫系统根 === D:\DeepSeekHarness\apps\cli\config\agent-presets true
+  id=%-12s name=%-14s broken=standard 标准模式 （无）
+  id=%-12s name=%-14s broken=code PTC 模式 （无）
+  id=%-12s name=%-14s broken=minimal 极简模式 （无）
+  id=%-12s name=%-14s broken=cordis 创造模式 （无）
+
+=== 两根合起来（= 宿主看到的名册）===
+  id=%-12s trust=%-7s name=%-14s broken=standard system 标准模式 （无）
+  id=%-12s trust=%-7s name=%-14s broken=code system PTC 模式 （无）
+  id=%-12s trust=%-7s name=%-14s broken=minimal system 极简模式 （无）
+  id=%-12s trust=%-7s name=%-14s broken=cordis system 创造模式 （无）
+  id=%-12s trust=%-7s name=%-14s broken=notebook user 渡·笔记本 （无）
+  id=%-12s trust=%-7s name=%-14s broken=du user 渡 （无）
+  id=%-12s trust=%-7s name=%-14s broken=im user 输入法·上下文内存 （无）
+
+总行数 = 7
+

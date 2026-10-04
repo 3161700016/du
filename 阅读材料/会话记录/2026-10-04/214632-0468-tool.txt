@@ -1,0 +1,20 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+写出 du_mem.txt（342071 字符）
+写出 du_v2.txt（98810 字符）
+写出 session.v4-摘要.txt（255432 字符）
+=== 抽验 ===
+行数=2688
+## assistant/message（352 条；reasoning 前 2500 字 + text 前 6000 字；跳过全空的工具轮）
+[reasoning] Need to check how reasoning content gets logged and stored in the session, specifically whether it's in `assistant/chunk` events with `reasoning` deltas or in `assistant/message`, to determine if thinking-chain data is already captured and where to tap into it.Looking at the broader picture: I can layer context through multiple injection points—system prompt sections for durable content, `PromptContext` for changing state, `agent/pre-step` waterfall for per-step injection, events for observation, and tools for agent-initiated actions. The context modules like `time-context` and `tmux-context` are solid reference implementations for the context injection pattern. For session management, I have real `fork()` and `agents.create` capabilities, though there's no "rollback the context" primitive—compaction with surface replacement is the closest equivalent. I should read through `time-context`'s source since it's the cleanest minimal example of injecting a dynamic context, plus the LLM reasoning streaming API, then evaluate the scope of this undertaking honestly before diving into the details.
+--- seq=19 ---
+
+I'll start by reading the referenced document, then build a reliable understanding of the DSH plugin environment.
+[tool-call glob {}]
+[tool-call pwsh {}]
+
+--- seq=27 ---
+
+[tool-call read {}]
+
+

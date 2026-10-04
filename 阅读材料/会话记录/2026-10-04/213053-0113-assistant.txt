@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T213053+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+开建。先摸清两个 API：工具注册的确切形状、storage 的用法。

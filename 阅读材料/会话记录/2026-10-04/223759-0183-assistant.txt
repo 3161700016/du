@@ -1,0 +1,38 @@
+[du-archive] 2026-10-04T223759+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+自启动 + 两项裁决已落地。
+
+## 一、你批的两件事
+
+**① du-base 装进 desktop profile —— 装机完成，待一次重启生效**
+
+| 步骤 | 实测结果 |
+|---|---|
+| 装机前备份 | ✓ `项目/渡的大脑/du-base插件/profile-装机-20261004/`（package.json.bak + cordis.patch.yml.bak） |
+| `desktop/package.json` 加 `du-base` 依赖 | ✓ `file:../../../Desktop/渡/项目/渡的大脑/du-base插件` |
+| `desktop/cordis.patch.yml` 加 insert 块 | ✓ 与 web profile 同构 |
+| `pnpm install` | ✓ 671ms，`node_modules/du-base` 就位，版本读回 **1.0.2**（与源一致） |
+| 生效 | ⏳ **需一次 DSH 重启**——本会话跑在旧装配上，六件仍不在 |
+
+⚠ 踩到一个坑并已记录：`file:` 依赖里**中文路径不能写百分号编码**（先试 `%E6%B8%A1...` → `ERR_PNPM_LINKED_PKG_DIR_NOT_FOUND`，pnpm 不解码、按字面当目录名）。改回原字符即通。
+
+重启后验收入口（我会按这四条自查）：`GET /du-sync` = 200 `du-base profile 1.0.2` · 消息尾部 `[时间锚点]` · `du-base-health.txt` 回执 verdict OK · 当日归档/触迹目录在账。
+
+**② 完整收束（清 17 日 git 欠账）—— commit 完成，push 被网络挡住**
+
+- **提交 `a66042d`**：7969 个文件 / 81.2 MB 一次入库（09-18/19/22 三日日志与产出、本日日志、目录.txt、总账两处轻推、du-base-health、触迹、InfoLens 参照件 + 原理速览 + playground）
+- 入库前处置了体积：`.gitignore` 排除 **1.3GB ONNX 权重**（`高亮阅读引导/models/`，可复现 = ModelScope `onnx-community/gemma-3-270m-ONNX`）；InfoLens 快照 79MB 整体保留（参照件，符合既有惯例）
+- **工作区干净：status 0 项**
+- **push 未成**：`github.com:443` 主站不可达（`Test-NetConnection` False、`ls-remote` Recv reset、二次 push 21s 超时），但 **`api.github.com` 200 可用** —— 不是全断网，是主站被拦。试探 7 个本地监听口（5040/1484/2343/2179/19531/3580/3582）**无 HTTP CONNECT 代理**。按 dsh.txt §六-e：**不阻塞收束，记「待补推」，下次启动自查补推**。
+
+## 二、其他已上 Todo
+
+[总账.md](Todo/总账.md) 本日两条（L24 5080 口径过期提示、L122 载体事实行）+ 基建线载体事实行；月检补做（窗口 10-01～10-03 已过）挂待裁；dsh.txt 载体锚点改 desktop@19387 + 中转站路径修正待动。
+
+## 三、我答不了的：5080 v0.3–v0.6
+
+**诚实边界**：本工作区 09-22 之后无日志、无痕迹，`Desktop\new-plugin-test\` 从 09-19 的 v0.2 一路长到 **v0.3（10-03 19:57）→ v0.4（20:33）→ v0.5（20:52）→ v0.6（21:03）**，同目录还有 10-04 16:35–16:43 的 **DSH registry-mode 探针**（`probe.js` 报 4 个 `@deepseek-ai/dsh-*` 包 `ERR_MODULE_NOT_FOUND`）。**我这十二天没在场，那四版是谁写的、要解决什么，只能你说**。我不猜（毋意）——猜错比不知道更贵。
+
+同理三问留给你：① 那四版是否接续总账 Q2（现记 v0.2 待评审）、要不要我接手；② registry-mode 探针的意图；③ `Desktop\srtp`、`Desktop\项目`、`Desktop\文件夹`、`Desktop\固体物理`、`Desktop\txt`、`Desktop\工具`（10-03 13:2x 成组出现）是你在整理吗（我未触碰、未索引）。
+
+最后一件反常值得你留意：**启动自查期间（16:43:12）desktop 的 patch 被另一个会话改写** —— 同一 profile 上此刻有别人在动配置。若非你预期，这是个真问题。

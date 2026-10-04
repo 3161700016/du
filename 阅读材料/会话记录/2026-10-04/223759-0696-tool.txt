@@ -1,0 +1,50 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== 可用预设 ===
+
+Name
+----
+du  
+im  
+
+=== 每个预设里有什么 ===
+--- du ---
+
+
+
+  KB rel                                      
+  -- ---                                      
+13.6 \agent.cordis.yml                        
+ 0.3 \preset.yml                              
+ 3.8 \plugins\du-archive.mjs                  
+   2 \plugins\du-clock.mjs                    
+ 1.1 \plugins\du-quiet.mjs                    
+28.9 \plugins\du-todo.html                    
+ 8.8 \plugins\du-todo.mjs                     
+ 3.5 \plugins\du-trace.mjs                    
+ 5.9 \plugins\dusync.mjs                      
+ 3.9 \plugins\README.txt                      
+ 0.3 \skills\README.txt                       
+ 0.3 \skills\zhihu\manifest.json              
+11.2 \skills\zhihu\SKILL.md                   
+15.5 \skills\zhihu\references\cli.md          
+27.6 \skills\zhihu\references\http-api.md     
+  17 \skills\zhihu\references\mcp.md          
+ 6.1 \skills\zhihu\references\oauth.md        
+ 3.1 \skills\zhihu\references\open-platform.md
+ 9.4 \skills\zhihu\references\user-api.md     
+   4 \skills\zhihu\scripts\run.ps1            
+ 2.5 \skills\zhihu\scripts\run.sh             
+ 8.8 \skills\zhihu\scripts\setup.ps1          
+ 9.7 \skills\zhihu\scripts\setup.sh           
+
+
+--- im ---
+
+  KB rel              
+  -- ---              
+64.9 \agent.cordis.yml
+ 0.2 \preset.yml      
+
+
+

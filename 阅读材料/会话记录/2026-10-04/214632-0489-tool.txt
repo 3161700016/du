@@ -1,0 +1,21 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+agent.ts:255: this.session.append('turn/start', { turn })
+agent.ts:279: this.session.append('step/start', { turn, step })
+agent.ts:283: this.session.append('user/message', message, { surfaceOp: 'append' })
+agent.ts:292: this.session.append('step/end', { turn, step })
+agent.ts:319: this.session.append('turn/end', { turn, reason: turnEnds! })
+agent.ts:341: turn, step, assembly.tools, system, this.session.deriveMessages(), signal,
+agent.ts:350: chunkSeqs.push(this.session.append('assistant/chunk', { turn, step, chunk }).seq)
+agent.ts:358: this.session.append('assistant/message', {
+agent.ts:367: }, { surfaceOp: 'append', sourceEventSeqs: chunkSeqs })
+agent.ts:400: this.session.append(
+agent.ts:408: { surfaceOp: 'append', sourceEventSeqs: chunkSeqs },
+agent.ts:485: this.session.append('request/header', { header, reason: baseline === undefined ? 'initial' : 'resume' })
+agent.ts:488: this.session.append('request/header', { header, reason: 'change' })
+agent.ts:501: session.append('request/context', requestContext)
+
+tool-calls.ts:263: const event = session.append('tool/call', { turn, step, callId: block.id, name: block.name, arguments: block.arguments })
+tool-calls.ts:281: session.append('tool/result', {
+tool-calls.ts:288: }, { surfaceOp: 'append', sourceEventSeqs: [callSeq] })
+

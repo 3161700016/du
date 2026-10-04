@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+{"answers":[{"id":"restart","selected":["先不动，等你说"]},{"id":"next","selected":["停手等你"]}]}

@@ -1,0 +1,68 @@
+[du-archive] 2026-10-04T215243+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+205: 
+206:     out.push(...currentInputs(session))
+207:     return out
+208:   }
+209: 
+210:   ctx.effect(() => {
+211:     let proto = SessionClass?.prototype
+212:     let how = 'SessionClass'
+213:     if (!proto || typeof proto.deriveMessages !== 'function') {
+214:       let anySession
+215:       try { anySession = ctx.get?.('sessions')?.list?.()?.[0] } catch { /* ignore */ }
+216:       proto = anySession ? Object.getPrototypeOf(anySession) : undefined
+217:       how = 'liveSession'
+218:     }
+219:     if (!proto || typeof proto.deriveMessages !== 'function') {
+220:       ctx.logger?.warn?.('[du-notebook] ⚠ 拿不到 Session 原型，投影覆盖未安装（本会话行为 = 默认 DSH）')
+221:       return
+222:     }
+223:     const original = proto.deriveMessages
+224:     const claimed = new Set()
+225:     if (process.env.DU_NOTEBOOK_DEBUG) {
+226:       let before = 'n/a'
+227:       try { before = /native code/.test(String(Session.prototype.deriveMessages)) ? 'native(未被改)' : 'patched(已被改)' } catch { /* ignore */ }
+228:       console.error(`[du-notebook][diag] install: proto===Session.prototype ? ${proto === SessionClass?.prototype} | Session.prototype 现状 = ${before}`)
+229:     }
+230: 
+231:     // 「认领」= 这个会话已经有了一条真正的用户消息（即对话真的开始了）。
+232:     // 一旦认领，投影就接管：它的记忆 = 笔记本，历史不再自动跟过来。
+233:     // 两条必要的豁免（单测实打实抓出来的）：
+234:     //   ① 尚无 user/message（会话构造瞬间、纯系统构造）⇒ 投影会是空数组 ⇒ 必须走原生
+235:     //   ② mode='direct' ⇒ 一律原生（A/B 对照的基准，逐字等于默认 DSH）
+236:     const shouldClaim = (session) => {
+237:       const evs = session.events
+238:       if (!evs || !evs.length) return false
+239:       for (let i = evs.length - 1; i >= 0; i--) if (evs[i]?.type === 'user/message') return true
+240:       return false
+241:     }
+242: 
+243:     proto.deriveMessages = function patched() {
+244:       console.log(`###DN-PATCHED### id=${String(this?.id)} mode=${mode} ctor=${this?.constructor?.name}`)
+245:       try {
+246:         if (mode === 'direct') return original.call(this)
+247:         const sid = String(this.id)
+248:         if (!claimed.has(sid)) {
+249:           if (!shouldClaim(this)) return original.call(this)
+250:           claimed.add(sid)
+251:           ctx.logger?.info?.(`[du-notebook] 会话 ${sid} 已认领 ⇒ 投影接管（此前历史不再自动进入视野）`)
+252:         }
+253:         const projected = project(this)
+254:         if (process.env.DU_NOTEBOOK_DEBUG) {
+255:           console.error(`[du-notebook][diag] sid=${sid} project ⇒ ${Array.isArray(projected) ? projected.length : typeof projected} 条`)
+256:         }
+257:         return projected
+258:       } catch (e) {
+259:         ctx.logger?.warn?.(`[du-notebook] 投影失败，回退原生：${e}`)
+260:         return original.call(this)
+261:       }
+262:     }
+263:     ctx.logger?.info?.(`[du-notebook] 投影已接管（mode=${mode} via ${how}）`)
+264:     return () => {
+
+(Showing lines 205-264 of 430. Use offset=265 to continue.)
+</content>

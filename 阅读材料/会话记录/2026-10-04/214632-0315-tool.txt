@@ -1,0 +1,96 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\profiles\desktop\cordis.patch.yml</path>
+<type>file</type>
+<content>
+1: # Your patch layer for this dsh profile, applied after every bundle layer:
+2: # a top-level YAML array of loader patch entries (id-targeted config
+3: # overrides, disables, and insert lists; `!!js` expressions allowed).
+4: - id: ui-settings-general
+5:   name: "@deepseek-ai/dsh-client-ui-settings-general"
+6:   config:
+7:     welcomeNoticeVersion: 2026-08-13.1
+8: - id: agent-default-model
+9:   name: "@deepseek-ai/dsh-agent-default-model"
+10:   config:
+11:     provider: deepseek-official
+12:     model: deepseek-flash
+13:     reasoningEffort: high
+14: - id: locale
+15:   name: "@deepseek-ai/dsh-client-locale"
+16:   config:
+17:     preference: zh
+18: - id: ui-conversation
+19:   name: "@deepseek-ai/dsh-client-ui-conversation"
+20:   config:
+21:     busyEnter: steer
+22: - id: permission
+23:   name: "@deepseek-ai/dsh-permission-presets"
+24:   config:
+25:     presets:
+26:       read-only:
+27:         sandbox: read-only
+28:         approval: ask
+29:       workspace-write:
+30:         sandbox: workspace-write
+31:         approval: ask
+32:       danger-full-access:
+33:         sandbox: danger-full-access
+34:         approval: never
+35:     defaultPreset: danger-full-access
+36: - id: ui-theme
+37:   name: "@deepseek-ai/dsh-client-ui-theme"
+38:   config:
+39:     preference: system
+40: - id: llm-deepseek
+41:   name: "@deepseek-ai/dsh-llm-deepseek-api-key"
+42:   config:
+43:     models:
+44:       - id: deepseek-flash
+45:         name: DeepSeek-Flash
+46:         contextWindow: 1000000
+47:         inputModalities:
+48:           - text
+49: - id: ui-chat
+50:   name: "@deepseek-ai/dsh-client-ui-chat"
+51:   config:
+52:     transcriptView: standard
+53:     performanceUsage: detailed
+54: - id: ui-settings
+55:   name: "@deepseek-ai/dsh-client-ui-settings"
+56:   config:
+57:     enabled: true
+58: - id: ui-settings-account
+59:   name: "@deepseek-ai/dsh-client-ui-settings-account"
+60:   config:
+61:     version: 1
+62:     step: done
+63:     usage: detailed
+64:     developerTools: true
+65:     purpose: null
+66:     process: standard
+67:     completion: api-key
+68: - id: llm-pi-ai
+69:   name: "@deepseek-ai/dsh-llm-pi-ai"
+70:   config:
+71:     providers:
+72:       packy:
+73:         displayName: packy-mimo
+74:         apiKeyEnv: PACKY_API_KEY
+75:         api: openai-completions
+76:         baseURL: https://www.packyapi.ai/v1
+77:         models:
+78:           - id: mimo-v2.5
+79:           - id: mimo-v2.6-pro
+80:             contextWindow: 1000000
+81:           - id: mimo-v2.6-pro-ultraspeed
+82:           - id: mimo-v2.6-flash
+83:           - id: mimo-v2.5-pro
+84: - id: agent-preset-registry
+85:   name: "@deepseek-ai/dsh-agent-preset-registry"
+86:   config:
+87:     default: standard
+88:     selectedDefault: ptc
+
+(End of file - total 88 lines)
+</content>

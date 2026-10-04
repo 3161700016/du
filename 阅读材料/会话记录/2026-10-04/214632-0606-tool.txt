@@ -1,0 +1,58 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\llm\llm-deepseek\src\index.ts</path>
+<type>file</type>
+<content>
+80: /** The single provider route this plugin owns. */
+81: const PROVIDER = 'deepseek-official'
+82: 
+83: const DEFAULT_MODELS: DeepSeekCatalogModel[] = [
+84:   { id: 'deepseek-v4-flash', name: 'DeepSeek-V4-Flash', contextWindow: DEFAULT_CONTEXT_WINDOW },
+85:   { id: 'deepseek-v4-pro', name: 'DeepSeek-V4-Pro', contextWindow: DEFAULT_CONTEXT_WINDOW },
+86:   {
+87:     id: 'deepseek-v4-flash-vision-exp',
+88:     name: 'DeepSeek-V4-Flash-Vision-Exp',
+89:     contextWindow: DEFAULT_CONTEXT_WINDOW,
+90:     inputModalities: ['text', 'image'],
+91:     imagePixelBudget: DEFAULT_REQUEST_IMAGE_PIXEL_BUDGET,
+92:     imageMaxBytes: DEFAULT_REQUEST_IMAGE_MAX_BYTES,
+93:   },
+94: ]
+95: 
+96: const MODEL_MODALITIES = ['text', 'image'] as const satisfies readonly ModelModality[]
+97: 
+98: /**
+99:  * Plugin config, validated by the same-named schemastery schema and doubling
+100:  * as the `llm-deepseek` settings-section shape. Every field is optional in
+101:  * yml: a missing API key resolves through {@link Config.apiKeyEnv} at each
+102:  * request (a request without any key fails with `MISSING_CREDENTIAL`, not at
+103:  * plugin load), omitted thinking mode uses the provider default, and omitted
+104:  * reasoning effort resolves to `high`.
+105:  */
+106: export interface Config {
+107:   /** Credential reference (environment-variable name) resolved per request; defaults to `DEEPSEEK_API_KEY`. */
+108:   apiKeyEnv?: string
+109:   /** Endpoint base; falls back to $DEEPSEEK_BASE_URL from a trusted environment layer, then the public API. */
+110:   baseURL?: string
+111:   /** Deployment thinking policy; `disabled` limits every conversation request to `off`. */
+112:   thinking?: 'enabled' | 'disabled'
+113:   /** Default thinking effort (default `high`); `off` disables thinking per request. */
+114:   reasoningEffort?: 'off' | 'low' | 'high' | 'max'
+115:   /** Default per-request output cap (default 256,000); a model's own cap and explicit request values win. */
+116:   maxTokens?: number
+117:   /** Positive context capacity used when the selected model has no exact value (default 1,000,000). */
+118:   defaultContextWindow?: number
+119:   /** Advisory models shown by discovery consumers; defaults to V4 Flash, V4 Pro, and V4 Flash Vision Exp. */
+120:   models?: DeepSeekCatalogModel[]
+121:   /** Maximum provider idle time while one stream read is outstanding (default five minutes). */
+122:   streamIdleTimeoutMs?: number
+123:   /** Maximum accumulated file-referenced image bytes per chat request (default 128 MiB). */
+124:   maxRequestFilesBytes?: number
+125:   /** Maximum accumulated base64 image payload after Files API fallback (default 20 MiB). */
+126:   maxInlineRequestImageBytes?: number
+127:   /** Maximum number of represented images per chat request (default 600). */
+128:   maxImagesPerRequest?: number
+129:   /** Raw-byte removal step after the request exceeds its file bound (default 64 MiB). */
+
+(Showing lines 80-129 of 467. Use offset=130 to continue.)
+</content>

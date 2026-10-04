@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T214021+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+DSH 的 session 事件要求 user/message 自带 `id`（校验很严）。改成用 `session.append` 构造真实事件，而不是造 seed。

@@ -1,0 +1,23 @@
+[du-archive] 2026-10-04T215125+08:00 | role=tool | blocks=text
+────────────
+[M] 模块里 diag 字样数 = 3
+[M] 测试侧 Session === 插件侧应同一个类（下面看 diag 的 proto===Session.prototype）
+[M] effects = 1 | labels = du-notebook.projection()
+[M] 原型已换 = true
+[M] dispose 是函数 = function
+[M] deriveMessages = 3 条
+   [0] user | 【系统事实 · 每轮自动】
+   [1] user | 【笔记本 · 你自己写下的条目，共 1 条】
+   [2] user | 本轮输入一句
+[M] warnings = []
+[stderr]
+node : [du-notebook][diag] install: proto===Session.prototype ? true | Session.prototype 现状 = n/a
+At line:1 char:256
++ ... 系统\p0"; $env:DU_NOTEBOOK_DEBUG="1"; node "debug-min.mjs" 2>&1 | Selec ...
++                                         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([du-notebook][d...totype 现状 = n/a:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[du-notebook][diag] patched 被调用 id=session-selftest-1 mode=book
+[du-notebook][diag] sid=session-selftest-1 project ⇒ 3 条
+

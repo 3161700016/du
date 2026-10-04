@@ -1,0 +1,36 @@
+[du-archive] 2026-10-04T213940+08:00 | role=tool | blocks=text
+────────────
+
+[1] apply 不抛 + 注册面完整
+  ✓ apply 未抛异常
+  ✓ name 导出正确
+  ✓ inject = [tools, systemPrompt]（并发启动下必须写全）
+  ✓ 注册了 3 个工具
+  ✓ 每个工具都有 output.render 函数（register 的硬要求）
+  ✓ 每个工具的参数是合法 JSON Schema
+  ✓ 机制说明以 section 注册（order=5，未用 systemPrompt.context）
+  ✓ 机制说明含实验一得出的关键句（"判断与结论"）
+  ✓ 投影覆写包在 ctx.effect 里（可回滚）
+
+[2] 原型覆写：真的接管了 deriveMessages
+  ✓ 原型上有 deriveMessages
+  ✓ 已被替换（非原生实现）
+  ✓ 真实 Session 上调 deriveMessages 不抛
+  ✗ 投影返回了消息数组 len=0
+
+[3] 工具 execute 真跑一遍（写入 → 撤出 → 列表）
+  ✓ chain_write 写入 2 条
+  ✓ chain_list 看到 2 条
+  ✓ chain_drop 撤出 1 条、剩 1 条
+  ✓ 侧车 JSONL 真的落盘了
+  ✓ JSONL 三行（2 add + 1 remove）
+     首行 = {"kind":"add","id":"c-0001","seq":0,"text":"自测第一条：任务描述","labels":{"type":"任务"},"edges":{},"auto":{"at":"2026-10-04 21:39
+
+[4] 渲染函数与 mode=direct
+  ✓ render 返回 ContentBlock[]
+     render 文本 = 已写入 2 条：c-0001, c-0002（笔记本共 2 条）
+  ✓ effect body 返回了清理函数（卸载即还原）
+
+结果：19 通过 / 1 失败
+exit=1
+

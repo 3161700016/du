@@ -1,0 +1,21 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+=== AgentRegistry 取当前 agent 的公开方法 ===
+L322: requireInitiator(): Agent {
+L474: enter(agent: Agent, owner: Agent | undefined): () => void {
+L549: announce(agent: Agent): void {
+L583: get(id: SessionId): Agent | undefined {
+L603: list(): Agent[] {
+
+=== tools.register 签名 ===
+L1037: register(definition: ToolDefinition): () => void {
+        const name = definition.name
+        const output = (definition as Partial<ToolDefinition>).output
+        if (output === undefined || typeof output !== 'object'
+          || typeof output.render !== 'function'
+L1060: { label: 'tools.register()' },
+        )
+      }
+    
+      /**
+

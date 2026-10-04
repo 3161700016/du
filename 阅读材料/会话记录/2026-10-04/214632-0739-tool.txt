@@ -1,0 +1,7 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+session.id = "session-selftest-1" | typeof = string
+events 长度(新建后) = 1 | 类型 = session/end-seed
+append 后 events = session/end-seed,user/message
+原生 deriveMessages 长度 = 1
+

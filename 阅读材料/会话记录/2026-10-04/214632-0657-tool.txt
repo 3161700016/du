@@ -1,0 +1,17 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+=== web profile 的 @deepseek-ai 内容（前 20）===
+
+Name              
+----              
+cosmokit          
+dsh-credentials   
+dsh-llm           
+dsh-sandbox-policy
+schemastery       
+
+
+
+=== 其中的 dsh-tools 是否可直接 require ===
+False
+

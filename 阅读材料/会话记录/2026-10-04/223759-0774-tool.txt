@@ -1,0 +1,38 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== 正在跑的 DSH 相关进程与命令行 ===
+PID 16036 [node.exe]
+    "C:\Program Files\Adobe\Adobe Creative Cloud Experience\libs\node.exe" "C:\Program Files\Adobe\Adobe Creative Cloud Experience\js\main.js"
+
+PID 32724 [DeepSeek Harness.exe]
+    "D:\dsh-desktop\app\DeepSeek Harness.exe" 
+
+PID 32076 [DeepSeek Harness.exe]
+    "D:\dsh-desktop\app\DeepSeek Harness.exe" --type=gpu-process --user-data-dir="C:\Users\31617\AppData\Roaming\@deepseek-ai/dsh-desktop" --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --field-trial-handle=2180,i,17940097102951548484,2254433084030820266,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=2184,i,4124668782916340925,17448131516646531510,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=2176 /prefetch:2
+
+PID 1608 [DeepSeek Harness.exe]
+    "D:\dsh-desktop\app\DeepSeek Harness.exe" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir="C:\Users\31617\AppData\Roaming\@deepseek-ai/dsh-desktop" --standard-schemes=dsh-app --secure-schemes=dsh-app --cors-schemes=dsh-app --fetch-schemes=dsh-app --streaming-schemes=dsh-app --code-cache-schemes=dsh-app --field-trial-handle=2180,i,17940097102951548484,2254433084030820266,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=2184,i,4124668782916340925,17448131516646531510,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2276 /prefetch:11
+
+PID 20960 [DeepSeek Harness.exe]
+    "D:\dsh-desktop\app\DeepSeek Harness.exe" --type=renderer --user-data-dir="C:\Users\31617\AppData\Roaming\@deepseek-ai/dsh-desktop" --standard-schemes=dsh-app --secure-schemes=dsh-app --cors-schemes=dsh-app --fetch-schemes=dsh-app --streaming-schemes=dsh-app --code-cache-schemes=dsh-app --app-path="D:\dsh-desktop\app\resources\app.asar" --enable-sandbox --video-capture-use-gpu-memory-buffer --lang=en-US --device-scale-factor=1.5 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=32914006615 --field-trial-handle=2180,i,17940097102951548484,2254433084030820266,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=2184,i,4124668782916340925,17448131516646531510,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2664 /prefetch:1
+
+PID 17404 [DeepSeek Harness.exe]
+    "D:\dsh-desktop\app\DeepSeek Harness.exe" --expose-internals D:\dsh-desktop\app\resources\app.asar\dsh\node_modules\@deepseek-ai\dsh-desktop-host\lib\index.js D:\dsh-desktop\app\resources\app.asar\dsh C:\Users\31617\.dsh\profiles\desktop D:\dsh-desktop\app\resources\runtime\primary-runtime D:\dsh-desktop\app\resources\runtime\pnpm\bin\pnpm.mjs D:\dsh-desktop\app\resources\runtime\bin
+
+PID 32544 [node.exe]
+    
+
+PID 15940 [node.exe]
+    
+
+PID 27892 [DeepSeek Harness.exe]
+    "D:\dsh-desktop\app\DeepSeek Harness.exe" D:\dsh-desktop\app\resources\app.asar\dsh\node_modules\@deepseek-ai\dsh-subprocess-local\lib\runner.js -- C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoLogo -NoProfile -NonInteractive -Command "[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); $OutputEncoding = [System.Text.UTF8Encoding]::new($false); [Console]::OutputEncoding=[Text.Encoding]::UTF8; \"=== 正在跑的 DSH 相关进程与命令行 ===\"; Get-CimInstance Win32_Process -Filter \"Name='node.exe' OR Name='DeepSeek Harness.exe' OR Name='dsh.exe'\" -ErrorAction SilentlyContinue | ForEach-Object { \"PID $($_.ProcessId) [$($_.Name)]`n    $($_.CommandLine)`n\" }; \"=== 监听端口（含 19387）===\"; foreach($p in @(19387,3080,3081,3082,3090,8080)){ $c=Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue; if($c){ $pid0=($c | Select-Object -First 1).OwningProcess; $proc=(Get-Process -Id $pid0 -ErrorAction SilentlyContinue).ProcessName; \"$p LISTENING (PID $pid0 = $proc)\" } else { \"$p -\" } }"
+
+=== 监听端口（含 19387）===
+19387 LISTENING (PID 17404 = DeepSeek Harness)
+3080 LISTENING (PID 15940 = node)
+3081 -
+3082 -
+3090 LISTENING (PID 15940 = node)
+8080 LISTENING (PID 10604 = ApplicationWebServer)
+

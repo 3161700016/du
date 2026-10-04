@@ -1,0 +1,133 @@
+[du-archive] 2026-10-04T230005+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+196:   /** 系统事实（时间/模型/预算）—— 属"系统自动标记"，豁免于"必须显式注册" */
+197:   function systemFacts(session) {
+198:     const nb = loadBook(String(session.id))
+199:     const active = [...nb.chains.values()].filter(c => c.state === 'active')
+200:     let model = 'unknown'
+201:     try {
+202:       const header = session.requestHeader?.()
+203:       if (header?.config) model = `${header.config.provider}/${header.config.model}`
+204:     } catch { /* 保持 unknown */ }
+205:     const lines = [
+206:       '【系统事实 · 每轮自动】',
+207:       `时间：${localISO(new Date())}（本进程启动于 ${localISO(bootAt)}）`,
+208:       `模型：${model}`,
+209:       `笔记本：${active.length} 条在用（累计写入 ${nb.nextSeq} 条）`,
+210:     ]
+211:     return { role: 'user', content: [{ type: 'text', text: lines.join('\n') }] }
+212:   }
+213: 
+214:   /** 渲染一条链：inline 标签头 + 正文（L8：R1 显式可见必展示 / R2 系统标记折一行 / R3 汇总） */
+215:   function renderChain(c) {
+216:     const auto = c.auto ?? {}
+217:     const sysBits = [c.id, auto.turn !== undefined ? `t${auto.turn}` : '',
+218:       auto.model ? String(auto.model).split('/').pop() : ''].filter(Boolean).join(' · ')
+219:     let head = `[${sysBits}]`
+220:     if (labelStyle === 'header' && c.labels && Object.keys(c.labels).length) {
+221:       const ents = Object.entries(c.labels)
+222:       head += ' ' + ents.slice(0, 4).map(([k, v]) => `${k}:${String(v)}`).join(' ')
+223:       if (ents.length > 4) head += ` (+${ents.length - 4}维)`
+224:     }
+225:     const edges = []
+226:     if (c.edges?.up_from?.length) edges.push(`←${c.edges.up_from.join(',')}`)
+227:     if (c.edges?.down_from?.length) edges.push(`⇤${c.edges.down_from.join(',')}`)
+228:     if (edges.length) head += ` ${edges.join(' ')}`
+229:     return `${head} ${c.text}`
+230:   }
+231: 
+232:   /** 笔记本投影（久阳批准的缓存友好顺序：笔记块在前、本轮输入在最后） */
+233:   function project(session) {
+234:     const out = []
+235:     const nb = loadBook(String(session.id))
+236: 
+237:     out.push(systemFacts(session))
+238: 
+239:     let active = [...nb.chains.values()].filter(c => c.state === 'active').sort((a, b) => a.seq - b.seq)
+240:     if (injectLimit > 0) active = active.slice(-injectLimit)
+241:     if (active.length) {
+242:       out.push({
+243:         role: 'user',
+244:         content: [{ type: 'text', text: `【笔记本 · 你自己写下的条目，共 ${active.length} 条】\n${active.map(renderChain).join('\n')}` }],
+245:       })
+246:     } else {
+247:       out.push({
+248:         role: 'user',
+249:         content: [{ type: 'text', text: '【笔记本 · 空的】你还没有往笔记本里写过任何东西。本轮之后你将看不到任何历史，除非你把它写进笔记本。' }],
+250:       })
+251:     }
+252: 
+253:     out.push(...currentInputs(session))
+254:     return out
+255:   }
+256: 
+257:   // ════════════════════════════════════════════════════════════════
+258:   // 第二件：投影 —— 覆写 Session.prototype.deriveMessages
+259:   // ════════════════════════════════════════════════════════════════
+260:   //
+261:   // 走过的两条弯路（都记下来，免得下次再撞）：
+262:   //   ① llm/stream 改写请求体 ⇒ 不通。waterfall 只替换**返回值**，不改下游入参
+263:   //      （llm/src/index.ts:995 把 options 作为闭包传给 adapterStream），所以拿不到"改参数重发"的口子。
+264:   //   ② 从别处解析 @deepseek-ai/dsh-session 再覆写它的 Session.prototype ⇒ 不可靠。
+265:   //      DSH 仓里有十几份 dsh-session 链接，解析出来的类未必是运行时那一个；
+266:   //      本插件真踩过：patch 装上了，但 patched() 从未被调用（而 /native code/ 自检还是假阳性）。
+267:   //
+268:   // 正确做法：**从运行时真正在用的那个会话实例上取原型**。
+269:   //   agent/session-start 是"session 生命周期开始、在第一个 turn 之前"的通知（emit），
+270:   //   载荷里带着活 agent ⇒ Object.getPrototypeOf(agent.session) 就是运行时那一份的原型。
+271:   //   在 apply 期若已经有活会话（例如本插件被热装），就先装一次。
+272: 
+273:   const claimed = new Set()
+274:   let installedProto = null
+275:   let originalDerive = null
+276: 
+277:   /** 「认领」= 这个会话已经有了一条真正的用户消息（对话真的开始了） */
+278:   function shouldClaim(session) {
+279:     const evs = session?.events
+280:     if (!evs || !evs.length) return false
+281:     for (let i = evs.length - 1; i >= 0; i--) if (evs[i]?.type === 'user/message') return true
+282:     return false
+283:   }
+284: 
+285:   /**
+286:    * 在给定原型上安装投影（传原型而不是会话实例：这样单测可以用一个最小对象代替真会话）。
+287:    * 两条豁免（单测实抓）：① 无 user/message 的会话（构造瞬间）→ 投影会是空数组，必须走原生
+288:    *                    ② mode='direct' → 一律原生（A/B 对照基准，逐字等于默认 DSH）
+289:    */
+290:   function installOn(proto) {
+291:     if (!proto || typeof proto.deriveMessages !== 'function') return false
+292:     if (installedProto === proto) return true
+293:     // 换原型（罕见：进程内出现第二份 Session 类）⇒ 先把旧的原样还回去
+294:     if (installedProto && originalDerive) installedProto.deriveMessages = originalDerive
+295:     const original = proto.deriveMessages
+296:     installedProto = proto
+297:     originalDerive = original
+298:     proto.deriveMessages = function patched() {
+299:       try {
+300:         if (mode === 'direct') return original.call(this)
+301:         const sid = String(this.id)
+302:         if (!claimed.has(sid)) {
+303:           if (!shouldClaim(this)) return original.call(this)
+304:           claimed.add(sid)
+305:           ctx.logger?.info?.(`[du-notebook] 会话 ${sid} 已认领 ⇒ 投影接管（此前历史不再自动进入视野）`)
+306:         }
+307:         return project(this)
+308:       } catch (e) {
+309:         ctx.logger?.warn?.(`[du-notebook] 投影失败，回退原生：${e}`)
+310:         return original.call(this)
+311:       }
+312:     }
+313:     ctx.logger?.info?.('[du-notebook] 投影已装在运行时那个 Session 原型上')
+314:     return true
+315:   }
+316: 
+317:   // ① apply 期若已有活会话，先装（热装场景）
+318:   try {
+319:     const any = ctx.get?.('sessions')?.list?.()?.[0]
+320:     if (any) installOn(Object.getPrototypeOf(any))
+
+(Showing lines 196-320 of 504. Use offset=321 to continue.)
+</content>

@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T214632+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+TypeScript 标注混进了 `.mjs`（Node 不认）。改成纯 JS。

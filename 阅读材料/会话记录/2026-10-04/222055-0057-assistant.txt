@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T222055+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+`workspace.json` 是共享的（同一个 DSH_HOME，同一份会话表），所以两个宿主读的是**同一个** `.agent-presets`。最后核一下客户端的预设选择器有没有按 trust 过滤。

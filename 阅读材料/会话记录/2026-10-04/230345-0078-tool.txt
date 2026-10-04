@@ -1,0 +1,535 @@
+[du-archive] 2026-10-04T230345+08:00 | role=tool | blocks=text
+────────────
+{
+  "platform": "host",
+  "provider": "Config",
+  "method": "listConfigs",
+  "data": {
+    "entries": [
+      {
+        "id": "include:open-in-app",
+        "patchId": "open-in-app",
+        "name": "@deepseek-ai/dsh-host-open-in-app",
+        "status": "schema"
+      },
+      {
+        "id": "include:ui-open-in-app",
+        "patchId": "ui-open-in-app",
+        "name": "@deepseek-ai/dsh-client-ui-open-in-app",
+        "status": "absent"
+      },
+      {
+        "id": "include:workspace",
+        "patchId": "workspace",
+        "name": "@deepseek-ai/dsh-workspace",
+        "status": "absent"
+      },
+      {
+        "id": "include:session-reference",
+        "patchId": "session-reference",
+        "name": "@deepseek-ai/dsh-session-reference",
+        "status": "schema"
+      },
+      {
+        "id": "include:file-reference-local",
+        "patchId": "file-reference-local",
+        "name": "@deepseek-ai/dsh-file-reference-local",
+        "status": "schema"
+      },
+      {
+        "id": "include:session-stats",
+        "patchId": "session-stats",
+        "name": "@deepseek-ai/dsh-session-stats",
+        "status": "absent"
+      },
+      {
+        "id": "include:session-turn-outline",
+        "patchId": "session-turn-outline",
+        "name": "@deepseek-ai/dsh-session-turn-outline",
+        "status": "absent"
+      },
+      {
+        "id": "include:directory-picker",
+        "patchId": "directory-picker",
+        "name": "@deepseek-ai/dsh-host-directory-picker-auto",
+        "status": "absent"
+      },
+      {
+        "id": "include:plugin-inventory",
+        "patchId": "plugin-inventory",
+        "name": "@deepseek-ai/dsh-host-plugin-inventory",
+        "status": "absent"
+      },
+      {
+        "id": "include:session-controller",
+        "patchId": "session-controller",
+        "name": "@deepseek-ai/dsh-api-session-controller",
+        "status": "schema"
+      },
+      {
+        "id": "include:job-controller",
+        "patchId": "job-controller",
+        "name": "@deepseek-ai/dsh-api-job-controller",
+        "status": "schema"
+      },
+      {
+        "id": "include:terminal-controller",
+        "patchId": "terminal-controller",
+        "name": "@deepseek-ai/dsh-api-terminal-controller",
+        "status": "schema"
+      },
+      {
+        "id": "include:workspace-files",
+        "patchId": "workspace-files",
+        "name": "@deepseek-ai/dsh-api-workspace-files",
+        "status": "schema"
+      },
+      {
+        "id": "include:ui-settings-account",
+        "patchId": "ui-settings-account",
+        "name": "@deepseek-ai/dsh-client-ui-settings-account",
+        "status": "schema"
+      },
+      {
+        "id": "include:account-controller",
+        "patchId": "account-controller",
+        "name": "@deepseek-ai/dsh-api-account-controller",
+        "status": "absent"
+      },
+      {
+        "id": "include:settings-controller",
+        "patchId": "settings-controller",
+        "name": "@deepseek-ai/dsh-api-settings-controller",
+        "status": "absent"
+      },
+      {
+        "id": "include:workspace-controller",
+        "patchId": "workspace-controller",
+        "name": "@deepseek-ai/dsh-api-workspace-controller",
+        "status": "schema"
+      },
+      {
+        "id": "include:cordis-host-runner",
+        "patchId": "cordis-host-runner",
+        "name": "@deepseek-ai/dsh-cordis-host-runner",
+        "status": "schema"
+      },
+      {
+        "id": "include:cordis-inspect-providers",
+        "patchId": "cordis-inspect-providers",
+        "name": "@deepseek-ai/dsh-tool-cordis/host",
+        "status": "absent"
+      },
+      {
+        "id": "include:web-startup",
+        "patchId": "web-startup",
+        "name": "@deepseek-ai/dsh-web-app/startup",
+        "status": "absent"
+      },
+      {
+        "id": "include:webserver",
+        "patchId": "webserver",
+        "name": "@deepseek-ai/dsh-host-webserver",
+        "status": "schema"
+      },
+      {
+        "id": "include:web-runtime",
+        "patchId": "web-runtime",
+        "name": "@deepseek-ai/dsh-web-app",
+        "status": "schema"
+      },
+      {
+        "id": "include:client-hmr",
+        "patchId": "client-hmr",
+        "name": "@deepseek-ai/dsh-client-hmr",
+        "status": "schema"
+      },
+      {
+        "id": "include:modules",
+        "patchId": "modules",
+        "name": "@deepseek-ai/dsh-client-modules",
+        "status": "absent"
+      },
+      {
+        "id": "include:connection",
+        "patchId": "connection",
+        "name": "@deepseek-ai/dsh-client-connection",
+        "status": "schema"
+      },
+      {
+        "id": "include:file-upload",
+        "patchId": "file-upload",
+        "name": "@deepseek-ai/dsh-client-file-upload",
+        "status": "absent"
+      },
+      {
+        "id": "include:api-remotes",
+        "patchId": "api-remotes",
+        "name": "@deepseek-ai/dsh-api-remotes",
+        "status": "absent"
+      },
+      {
+        "id": "include:cordis-client-runner",
+        "patchId": "cordis-client-runner",
+        "name": "@deepseek-ai/dsh-cordis-client-runner",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-theme",
+        "patchId": "ui-theme",
+        "name": "@deepseek-ai/dsh-client-ui-theme",
+        "status": "schema"
+      },
+      {
+        "id": "include:locale",
+        "patchId": "locale",
+        "name": "@deepseek-ai/dsh-client-locale",
+        "status": "schema"
+      },
+      {
+        "id": "include:shortcuts",
+        "patchId": "shortcuts",
+        "name": "@deepseek-ai/dsh-client-shortcuts",
+        "status": "schema"
+      },
+      {
+        "id": "include:ui-shortcuts",
+        "patchId": "ui-shortcuts",
+        "name": "@deepseek-ai/dsh-client-ui-shortcuts",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-layout",
+        "patchId": "ui-layout",
+        "name": "@deepseek-ai/dsh-client-ui-layout",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-renderer",
+        "patchId": "ui-renderer",
+        "name": "@deepseek-ai/dsh-client-ui-renderer",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-session",
+        "patchId": "ui-session",
+        "name": "@deepseek-ai/dsh-client-ui-session",
+        "status": "absent"
+      },
+      {
+        "id": "include:resources",
+        "patchId": "resources",
+        "name": "@deepseek-ai/dsh-client-resources",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-sidebar",
+        "patchId": "ui-sidebar",
+        "name": "@deepseek-ai/dsh-client-ui-sidebar",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-sidebar-right",
+        "patchId": "ui-sidebar-right",
+        "name": "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "status": "absent"
+      },
+      {
+        "id": "include:office-to-pdf",
+        "patchId": "office-to-pdf",
+        "name": "@deepseek-ai/dsh-office-to-pdf",
+        "status": "schema"
+      },
+      {
+        "id": "include:ui-sidebar-documentpreview",
+        "patchId": "ui-sidebar-documentpreview",
+        "name": "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
+        "status": "schema"
+      },
+      {
+        "id": "include:ui-sidebar-browser",
+        "patchId": "ui-sidebar-browser",
+        "name": "@deepseek-ai/dsh-client-ui-sidebar-browser",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-sidebar-terminal",
+        "patchId": "ui-sidebar-terminal",
+        "name": "@deepseek-ai/dsh-client-ui-sidebar-terminal",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-sidebar-files",
+        "patchId": "ui-sidebar-files",
+        "name": "@deepseek-ai/dsh-client-ui-sidebar-files",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-settings",
+        "patchId": "ui-settings",
+        "name": "@deepseek-ai/dsh-client-ui-settings",
+        "status": "schema"
+      },
+      {
+        "id": "include:ui-settings-general",
+        "patchId": "ui-settings-general",
+        "name": "@deepseek-ai/dsh-client-ui-settings-general",
+        "status": "schema"
+      },
+      {
+        "id": "include:ui-settings-models",
+        "patchId": "ui-settings-models",
+        "name": "@deepseek-ai/dsh-client-ui-settings-models",
+        "status": "schema"
+      },
+      {
+        "id": "include:ui-plugin-manager",
+        "patchId": "ui-plugin-manager",
+        "name": "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "status": "schema"
+      },
+      {
+        "id": "include:ui-settings-plugin-inventory",
+        "patchId": "ui-settings-plugin-inventory",
+        "name": "@deepseek-ai/dsh-client-ui-settings-plugin-inventory",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-conversation",
+        "patchId": "ui-conversation",
+        "name": "@deepseek-ai/dsh-client-ui-conversation",
+        "status": "schema"
+      },
+      {
+        "id": "include:ui-approval",
+        "patchId": "ui-approval",
+        "name": "@deepseek-ai/dsh-client-ui-approval",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-chat",
+        "patchId": "ui-chat",
+        "name": "@deepseek-ai/dsh-client-ui-chat",
+        "status": "schema"
+      },
+      {
+        "id": "include:ui-brand-official",
+        "patchId": "ui-brand-official",
+        "name": "@deepseek-ai/dsh-client-ui-brand-official",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-attachment",
+        "patchId": "ui-attachment",
+        "name": "@deepseek-ai/dsh-client-ui-attachment",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-tool",
+        "patchId": "ui-tool",
+        "name": "@deepseek-ai/dsh-client-ui-tool",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-cordis",
+        "patchId": "ui-cordis",
+        "name": "@deepseek-ai/dsh-client-ui-cordis",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-deliverables",
+        "patchId": "ui-deliverables",
+        "name": "@deepseek-ai/dsh-client-ui-deliverables",
+        "status": "absent"
+      },
+      {
+        "id": "include:workspace-changes",
+        "patchId": "workspace-changes",
+        "name": "@deepseek-ai/dsh-workspace-changes",
+        "status": "schema"
+      },
+      {
+        "id": "include:ui-workspace",
+        "patchId": "ui-workspace",
+        "name": "@deepseek-ai/dsh-client-ui-workspace",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-workflow-run",
+        "patchId": "ui-workflow-run",
+        "name": "@deepseek-ai/dsh-client-ui-workflow-run",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-input-trigger",
+        "patchId": "ui-input-trigger",
+        "name": "@deepseek-ai/dsh-client-ui-input-trigger",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-commands",
+        "patchId": "ui-commands",
+        "name": "@deepseek-ai/dsh-client-ui-commands",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-skill",
+        "patchId": "ui-skill",
+        "name": "@deepseek-ai/dsh-client-ui-skill",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-subagent",
+        "patchId": "ui-subagent",
+        "name": "@deepseek-ai/dsh-client-ui-subagent",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-reference",
+        "patchId": "ui-reference",
+        "name": "@deepseek-ai/dsh-client-ui-reference",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-jobs",
+        "patchId": "ui-jobs",
+        "name": "@deepseek-ai/dsh-client-ui-jobs",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-goal",
+        "patchId": "ui-goal",
+        "name": "@deepseek-ai/dsh-client-ui-goal",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-message-feedback",
+        "patchId": "ui-message-feedback",
+        "name": "@deepseek-ai/dsh-client-ui-message-feedback",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-model-selection",
+        "patchId": "ui-model-selection",
+        "name": "@deepseek-ai/dsh-client-ui-model-selection",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-permission",
+        "patchId": "ui-permission",
+        "name": "@deepseek-ai/dsh-client-ui-permission-presets",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-agent-preset",
+        "patchId": "ui-agent-preset",
+        "name": "@deepseek-ai/dsh-client-ui-agent-preset",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-settings-session-log",
+        "patchId": "ui-settings-session-log",
+        "name": "@deepseek-ai/dsh-client-ui-settings-session-log",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-settings-plugins",
+        "patchId": "ui-settings-plugins",
+        "name": "@deepseek-ai/dsh-client-ui-settings-plugins",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-settings-shell",
+        "patchId": "ui-settings-shell",
+        "name": "@deepseek-ai/dsh-client-ui-settings-shell",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-settings-agent-loop",
+        "patchId": "ui-settings-agent-loop",
+        "name": "@deepseek-ai/dsh-client-ui-settings-agent-loop",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-settings-subagent",
+        "patchId": "ui-settings-subagent",
+        "name": "@deepseek-ai/dsh-client-ui-settings-subagent",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-settings-web-search",
+        "patchId": "ui-settings-web-search",
+        "name": "@deepseek-ai/dsh-client-ui-settings-web-search",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-plan",
+        "patchId": "ui-plan",
+        "name": "@deepseek-ai/dsh-client-ui-plan",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-user-questions",
+        "patchId": "ui-user-questions",
+        "name": "@deepseek-ai/dsh-client-ui-user-questions",
+        "status": "absent"
+      },
+      {
+        "id": "include:ui-trajectory",
+        "patchId": "ui-trajectory",
+        "name": "@deepseek-ai/dsh-client-ui-trajectory",
+        "status": "absent"
+      },
+      {
+        "id": "include:agent-preset-registry",
+        "patchId": "agent-preset-registry",
+        "name": "@deepseek-ai/dsh-agent-preset-registry",
+        "status": "schema"
+      },
+      {
+        "id": "include:preset-standard",
+        "patchId": "preset-standard",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "status": "schema"
+      },
+      {
+        "id": "include:preset-ptc",
+        "patchId": "preset-ptc",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "status": "schema"
+      },
+      {
+        "id": "include:preset-minimal",
+        "patchId": "preset-minimal",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "status": "schema"
+      },
+      {
+        "id": "include:preset-cordis",
+        "patchId": "preset-cordis",
+        "name": "@deepseek-ai/dsh-agent-preset",
+        "status": "schema"
+      },
+      {
+        "id": "include:du-base",
+        "patchId": "du-base",
+        "name": "du-base",
+        "status": "absent"
+      },
+      {
+        "id": "126e7004",
+        "patchId": "126e7004",
+        "name": "@deepseek-ai/dsh-host-directory-picker-native",
+        "status": "absent"
+      },
+      {
+        "id": "b3b9e1a6",
+        "patchId": "b3b9e1a6",
+        "name": "@deepseek-ai/dsh-client-ui-directory-picker-native",
+        "status": "absent"
+      }
+    ],
+    "total": 187,
+    "nextOffset": null
+  }
+}

@@ -1,0 +1,10 @@
+[du-archive] 2026-10-04T215112+08:00 | role=tool | blocks=text
+────────────
+=== 插件里 diag 出现次数 ===
+3
+=== 字节数与行数 ===
+21142
+411
+=== profile 副本同步状态 ===
+ino 相同 = true | size 21142 21142 | dst diag 次数 = 3
+

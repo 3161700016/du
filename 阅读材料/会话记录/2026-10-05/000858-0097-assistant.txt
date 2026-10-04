@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T000858+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+写工具记住了"该文件已被读过"的旧状态，拒绝重建。换个路径：写到临时名再改名。

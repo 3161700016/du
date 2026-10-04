@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T214632+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+`tools.register` 要求 `output.render` 是函数（不能省）。我不想依赖包导入路径 —— 先看它把简写 schema 编译成什么形状，我照着手写。

@@ -1,0 +1,12 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+Found 7 matches
+
+D:\DeepSeekHarness\packages\preset\agent-presets\src\index.ts
+Line 139:     // here is derived. `defaultId` reads through on every call, so both of its
+Line 191:   get defaultId(): string {
+Line 209:    * @param id - the preset id, or `undefined` for {@link defaultId}.
+Line 214:     const wanted = id ?? this.defaultId
+Line 229:    * @param id - the preset id, or `undefined` for {@link defaultId}.
+Line 271:    * @param id - the preset id, or `undefined` for {@link defaultId}.
+Line 481:    * @param id - the preset id, or `undefined` for {@link defaultId}.

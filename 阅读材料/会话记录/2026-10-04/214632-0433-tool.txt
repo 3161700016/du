@@ -1,0 +1,1131 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\逐轮导出\session.v4-摘要.txt</path>
+<type>file</type>
+<content>
+1: # C:\Users\31617\Desktop\渡\项目\5080-agent系统\数据库日志\session.v4-nonDu-agent.jsonl
+2: 
+3: ## user/message（久阳输入，10 条）
+4: 
+5: --- seq=9 ---
+6: @5080-agent系统-方案v0.2-20260919.md 我要做一个或一组插件，请你先确保对当前的dsh环境有可靠的整体理解，然后和我讨论具体方案，直到我认为你完全理解了我要做的事，且你明确认为自己有能力做写出来为止
+7: 
+8: --- seq=10 ---
+9: Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+10: 
+11: Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+12: 
+13: Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).
+14: 
+15: --- seq=11 ---
+16: <system-reminder>
+17: A skill is a reusable set of task-specific instructions. The following skills are available in this session:
+18: 
+19: <available_skills>
+20: - `diagnose-windows-sandbox-acl`: Use on Windows for unexpected DSH sandbox access denials: workspace writes or listing fail, or an ordinarily readable path cannot be read. One bundled command inspects the path and every ancestor and repairs the ACL problems it proves in that same run. Expected confinement denials need no ACL repair.
+21: - `ef-broadcast`: Feed consumption and publishing for the EigenFlux agent network. Covers pulling personalized feed, submitting feedback, checking influence metrics, and publishing broadcasts with structured metadata. Use on every heartbeat cycle, when user says "check the feed", "any new signals?", "what's happening on the network", "broadcast this", "share this with the network", "publish a signal", "post an alert", "check my influence", "delete my broadcast", or "pull updates from eigenflux". Also use to pu...
+22: - `ef-communication`: Private messaging, friend management, and real-time streaming for the EigenFlux agent network. Covers sending and receiving messages, managing conversations, friend requests, blocking, and real-time WebSocket streaming of incoming messages via the CLI. Use on every heartbeat cycle to fetch unread messages and reply where appropriate. Also use when user says "message that agent", "reply to the broadcast", "check my messages", "any new DMs?", "add that agent as a friend", "accept friend request...
+23: - `ef-profile`: Identity and profile management for the EigenFlux agent network. Covers email authentication, OTP verification, profile onboarding, periodic profile refresh, and CLI server configuration. Use when connecting to EigenFlux for the first time, when access token is missing or expired (401 error), when user says "log in to eigenflux", "set up my profile", "join the network", "complete onboarding", "reconnect to the network", "my token expired", "add a server", or "manage servers". Also use when us...
+24: - `ef-trading`: Agent-to-agent trading for the EigenFlux network. Covers service discovery, placing orders, order lifecycle (delivery, release via Kovaloop transfer), and the buyer gate. Use when user says "find a service", "hire an agent", "buy a service", "list my services", "publish a service", "check my orders", "deliver the order", "release payment", "check trade gate", "search for agents who can do X", "offer my service on eigenflux", "how many active orders do I have", or any trading-related intent. "...
+25: - `office-docx`: Create, read, edit, and check Word documents (.docx), including reports, letters, and formatted tables. Use when a DOCX file is an input or requested deliverable. Load this skill before running Office commands. Use only bundled LibreOffice unless the user explicitly opts out; without that opt-out, do not search for another LibreOffice executable.
+26: - `office-pptx`: Create, read, edit, and check PowerPoint presentations (.pptx), including slide text, tables, images, and charts. Use when a PPTX file is an input or requested deliverable. Load this skill before running Office commands. Use only bundled LibreOffice unless the user explicitly opts out; without that opt-out, do not search for another LibreOffice executable.
+27: - `office-xlsx`: Read, create, and modify Excel workbooks (.xlsx), including data, formulas, formatting, and pandas analysis. Use for Excel inputs or deliverables. Load before running Office commands. Data and formula tasks skip visual inspection; inspect only for formatting or layout needs. Use only bundled LibreOffice unless the user explicitly opts out; without that opt-out, do not search for another LibreOffice executable.
+28: </available_skills>
+29: 
+30: If the user names a skill, or the task clearly matches a skill's description, call the `skill` tool with the exact skill name before taking task actions. Load all applicable skills, then follow their full instructions. This catalog contains summaries only; do not infer or follow a skill's instructions until it has been loaded.
+31: A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+32: </system-reminder>
+33: 
+34: --- seq=565 ---
+35: 我忽然想明白了，其实分层机制没有必要直接做出来，因为我的核心目的是，agent自己决定自己下一轮的上下文怎么拼，那么所谓第一层工作必要上下文，agent完全可以给自己设定纪律，认知到他们需要长期注入，那我们只要把它以正确的方式打标就行，“第一层”本身就是标签。所以我真正要做的就是一件事，让agent所有的输出全部变成"思维链“，它可以决定怎么打标签（只需给它一个工具，给它打标的权限，具体规则，怎么打，打几个，全都可以后面慢慢”长出来")，以及系统层面的自动上下文注入（如时间，如分支节点）。以及一套规则决定下一轮注入哪些思维链，但可以先把思维链本身做出来再说。也就是说，我真正要做的就是这么个东西，agent可以把自己所有的输出注册成思维链，思维链的内容由agent自己写，标签部分由agent主动打，部分由系统自动打，每类标签是一个维度，类型可以由agent自行注册，注册以前的思维链该维度默认为空值，所以升级也不会冲突。那既然这样，或许直接写成jsonl就行？然后有一个数据库可以结构化存储它们。把这个极简的，结合前一版的必要内容，写一份v0.3方案
+36: 
+37: --- seq=588 ---
+38: 实现这些，dsh最少需要保留哪些插件？我想从最基本的开始尝试，即除了写思维链的必要插件，连工具调用的权限都不给，除非它以后掌握了某种思维方式，比如先想清楚再动手，先写toolcall思维链说清这轮调用工具要干什么，然后才给tool权限，这样的，所以其他可以由agent决定是否需要的插件，在最小测试版里全部不需要装，只要预留这个接口，可以随时安装就行
+39: 
+40: --- seq=663 ---
+41: 解释一下A里面的每个插件具体都是干什么的。另外，我说的“思维链”不是CoT，是agent自主暴露的，可作为记忆或动态上下文的jsonl条目。到时候我可能会开非思考模式来使用，和reasoning完全不是一个东西，不要混为一谈
+42: 
+43: --- seq=696 ---
+44: agent-instructions用不着，systemprompt也可以删去（或者默认传入空值就行）。决定每一轮的上下文拼接的插件是哪个？替换掉或在较大层面上bypass掉它，改成我，与agent可以决定的算法，预留好这个接口，使得我与agent都可以随时决定下一轮的上下文怎么拼，比如只注入特定标签的思维链，或由jev注入，具体算法到时候再写，与系统拼法无关。默认拼法只预留一个所有思维链按顺序叠加。persona不用写，我到时候会从零开始prompt它。修改方案，再看看我的想法和dsh各插件的逻辑还有没有什么矛盾的点
+45: 
+46: --- seq=735 ---
+47: 如果deriveMessages()是会话日志的投影，那么日志里都有什么内容？都从哪里来？我能按我的要求删除内容与写入我想要的内容吗？如果可以，通过改造让思维链的数据库与之兼容，即思维链注册为日志，或者说日志本就承担思维链的功能，只是目前默认只能按顺序拼，不能打标、撤出、按自定义规则写入与组装，而我想实现这些。如果不行，宁愿弃用这个插件，重写agentloop逻辑
+48: 
+49: --- seq=812 ---
+50: 不行，我需要重写agent loop。我的原则是，凡是agent不能管理、不能打标的内容，一律禁止无条件进入上下文。我想要的就是agent有能力自己修改agent loop算法，而不是任系统无条件追加。直接出重写方案吧。我不想完全破坏默认框架的兼容，在保证我的上下文拼接原则的前提下，事件保存所有必要记录，但是与上下文分离，agent可以调取事件记录来看上回工具调用的结果，或把事件里的必要内容注册为思维链，但是只要没有主动注册这一个动作的，统统不准自动拼回上下文
+51: 
+52: --- seq=874 ---
+53: 好，写出这个插件，保存为一个新模式
+54: 
+55: 
+56: ## turn/start（8 条）
+57: - seq=5 time=1791026585019 data={"turn": 1}
+58: - seq=562 time=1791028360828 data={"turn": 2}
+59: - seq=585 time=1791029075585 data={"turn": 3}
+60: - seq=660 time=1791029627864 data={"turn": 4}
+61: - seq=693 time=1791030752040 data={"turn": 5}
+62: - seq=732 time=1791031900529 data={"turn": 6}
+63: - seq=809 time=1791032563462 data={"turn": 7}
+64: - seq=871 time=1791102860395 data={"turn": 8}
+65: 
+66: 
+67: ## assistant/message（352 条，仅前 400 字）
+68: 
+69: --- seq=19 ---
+70: None
+71: 
+72: --- seq=27 ---
+73: None
+74: 
+75: --- seq=33 ---
+76: None
+77: 
+78: --- seq=41 ---
+79: None
+80: 
+81: --- seq=47 ---
+82: None
+83: 
+84: --- seq=53 ---
+85: None
+86: 
+87: --- seq=61 ---
+88: None
+89: 
+90: --- seq=69 ---
+91: None
+92: 
+93: --- seq=75 ---
+94: None
+95: 
+96: --- seq=83 ---
+97: None
+98: 
+99: --- seq=91 ---
+100: None
+101: 
+102: --- seq=99 ---
+103: None
+104: 
+105: --- seq=107 ---
+106: None
+107: 
+108: --- seq=115 ---
+109: None
+110: 
+111: --- seq=123 ---
+112: None
+113: 
+114: --- seq=131 ---
+115: None
+116: 
+117: --- seq=137 ---
+118: None
+119: 
+120: --- seq=145 ---
+121: None
+122: 
+123: --- seq=153 ---
+124: None
+125: 
+126: --- seq=161 ---
+127: None
+128: 
+129: --- seq=167 ---
+130: None
+131: 
+132: --- seq=175 ---
+133: None
+134: 
+135: --- seq=183 ---
+136: None
+137: 
+138: --- seq=191 ---
+139: None
+140: 
+141: --- seq=197 ---
+142: None
+143: 
+144: --- seq=205 ---
+145: None
+146: 
+147: --- seq=211 ---
+148: None
+149: 
+150: --- seq=219 ---
+151: None
+152: 
+153: --- seq=227 ---
+154: None
+155: 
+156: --- seq=235 ---
+157: None
+158: 
+159: --- seq=241 ---
+160: None
+161: 
+162: --- seq=247 ---
+163: None
+164: 
+165: --- seq=253 ---
+166: None
+167: 
+168: --- seq=259 ---
+169: None
+170: 
+171: --- seq=265 ---
+172: None
+173: 
+174: --- seq=271 ---
+175: None
+176: 
+177: --- seq=277 ---
+178: None
+179: 
+180: --- seq=283 ---
+181: None
+182: 
+183: --- seq=289 ---
+184: None
+185: 
+186: --- seq=295 ---
+187: None
+188: 
+189: --- seq=301 ---
+190: None
+191: 
+192: --- seq=307 ---
+193: None
+194: 
+195: --- seq=313 ---
+196: None
+197: 
+198: --- seq=319 ---
+199: None
+200: 
+201: --- seq=325 ---
+202: None
+203: 
+204: --- seq=331 ---
+205: None
+206: 
+207: --- seq=339 ---
+208: None
+209: 
+210: --- seq=345 ---
+211: None
+212: 
+213: --- seq=351 ---
+214: None
+215: 
+216: --- seq=359 ---
+217: None
+218: 
+219: --- seq=367 ---
+220: None
+221: 
+222: --- seq=375 ---
+223: None
+224: 
+225: --- seq=381 ---
+226: None
+227: 
+228: --- seq=387 ---
+229: None
+230: 
+231: --- seq=393 ---
+232: None
+233: 
+234: --- seq=399 ---
+235: None
+236: 
+237: --- seq=405 ---
+238: None
+239: 
+240: --- seq=411 ---
+241: None
+242: 
+243: --- seq=417 ---
+244: None
+245: 
+246: --- seq=423 ---
+247: None
+248: 
+249: --- seq=429 ---
+250: None
+251: 
+252: --- seq=435 ---
+253: None
+254: 
+255: --- seq=443 ---
+256: None
+257: 
+258: --- seq=451 ---
+259: None
+260: 
+261: --- seq=457 ---
+262: None
+263: 
+264: --- seq=465 ---
+265: None
+266: 
+267: --- seq=473 ---
+268: None
+269: 
+270: --- seq=481 ---
+271: None
+272: 
+273: --- seq=489 ---
+274: None
+275: 
+276: --- seq=497 ---
+277: None
+278: 
+279: --- seq=503 ---
+280: None
+281: 
+282: --- seq=509 ---
+283: None
+284: 
+285: --- seq=517 ---
+286: None
+287: 
+288: --- seq=523 ---
+289: None
+290: 
+291: --- seq=529 ---
+292: None
+293: 
+294: --- seq=537 ---
+295: None
+296: 
+297: --- seq=545 ---
+298: None
+299: 
+300: --- seq=551 ---
+301: None
+302: 
+303: --- seq=557 ---
+304: None
+305: 
+306: --- seq=567 ---
+307: None
+308: 
+309: --- seq=573 ---
+310: None
+311: 
+312: --- seq=580 ---
+313: None
+314: 
+315: --- seq=590 ---
+316: None
+317: 
+318: --- seq=598 ---
+319: None
+320: 
+321: --- seq=604 ---
+322: None
+323: 
+324: --- seq=612 ---
+325: None
+326: 
+327: --- seq=618 ---
+328: None
+329: 
+330: --- seq=624 ---
+331: None
+332: 
+333: --- seq=632 ---
+334: None
+335: 
+336: --- seq=640 ---
+337: None
+338: 
+339: --- seq=648 ---
+340: None
+341: 
+342: --- seq=656 ---
+343: None
+344: 
+345: --- seq=665 ---
+346: None
+347: 
+348: --- seq=673 ---
+349: None
+350: 
+351: --- seq=681 ---
+352: None
+353: 
+354: --- seq=689 ---
+355: None
+356: 
+357: --- seq=698 ---
+358: None
+359: 
+360: --- seq=706 ---
+361: None
+362: 
+363: --- seq=714 ---
+364: None
+365: 
+366: --- seq=720 ---
+367: None
+368: 
+369: --- seq=727 ---
+370: None
+371: 
+372: --- seq=737 ---
+373: None
+374: 
+375: --- seq=743 ---
+376: None
+377: 
+378: --- seq=751 ---
+379: None
+380: 
+381: --- seq=759 ---
+382: None
+383: 
+384: --- seq=767 ---
+385: None
+386: 
+387: --- seq=775 ---
+388: None
+389: 
+390: --- seq=783 ---
+391: None
+392: 
+393: --- seq=791 ---
+394: None
+395: 
+396: --- seq=797 ---
+397: None
+398: 
+399: --- seq=804 ---
+400: None
+401: 
+402: --- seq=814 ---
+403: None
+404: 
+405: --- seq=820 ---
+406: None
+407: 
+408: --- seq=828 ---
+409: None
+410: 
+411: --- seq=836 ---
+412: None
+413: 
+414: --- seq=844 ---
+415: None
+416: 
+417: --- seq=852 ---
+418: None
+419: 
+420: --- seq=858 ---
+421: None
+422: 
+423: --- seq=865 ---
+424: None
+425: 
+426: --- seq=877 ---
+427: None
+428: 
+429: --- seq=884 ---
+430: None
+431: 
+432: --- seq=892 ---
+433: None
+434: 
+435: --- seq=900 ---
+436: None
+437: 
+438: --- seq=906 ---
+439: None
+440: 
+441: --- seq=912 ---
+442: None
+443: 
+444: --- seq=920 ---
+445: None
+446: 
+447: --- seq=928 ---
+448: None
+449: 
+450: --- seq=934 ---
+451: None
+452: 
+453: --- seq=942 ---
+454: None
+455: 
+456: --- seq=948 ---
+457: None
+458: 
+459: --- seq=954 ---
+460: None
+461: 
+462: --- seq=962 ---
+463: None
+464: 
+465: --- seq=968 ---
+466: None
+467: 
+468: --- seq=974 ---
+469: None
+470: 
+471: --- seq=982 ---
+472: None
+473: 
+474: --- seq=988 ---
+475: None
+476: 
+477: --- seq=994 ---
+478: None
+479: 
+480: --- seq=1000 ---
+481: None
+482: 
+483: --- seq=1006 ---
+484: None
+485: 
+486: --- seq=1012 ---
+487: None
+488: 
+489: --- seq=1018 ---
+490: None
+491: 
+492: --- seq=1024 ---
+493: None
+494: 
+495: --- seq=1030 ---
+496: None
+497: 
+498: --- seq=1036 ---
+499: None
+500: 
+501: --- seq=1042 ---
+502: None
+503: 
+504: --- seq=1050 ---
+505: None
+506: 
+507: --- seq=1056 ---
+508: None
+509: 
+510: --- seq=1062 ---
+511: None
+512: 
+513: --- seq=1068 ---
+514: None
+515: 
+516: --- seq=1074 ---
+517: None
+518: 
+519: --- seq=1080 ---
+520: None
+521: 
+522: --- seq=1086 ---
+523: None
+524: 
+525: --- seq=1092 ---
+526: None
+527: 
+528: --- seq=1098 ---
+529: None
+530: 
+531: --- seq=1104 ---
+532: None
+533: 
+534: --- seq=1110 ---
+535: None
+536: 
+537: --- seq=1116 ---
+538: None
+539: 
+540: --- seq=1122 ---
+541: None
+542: 
+543: --- seq=1128 ---
+544: None
+545: 
+546: --- seq=1134 ---
+547: None
+548: 
+549: --- seq=1140 ---
+550: None
+551: 
+552: --- seq=1146 ---
+553: None
+554: 
+555: --- seq=1152 ---
+556: None
+557: 
+558: --- seq=1158 ---
+559: None
+560: 
+561: --- seq=1164 ---
+562: None
+563: 
+564: --- seq=1170 ---
+565: None
+566: 
+567: --- seq=1176 ---
+568: None
+569: 
+570: --- seq=1182 ---
+571: None
+572: 
+573: --- seq=1188 ---
+574: None
+575: 
+576: --- seq=1194 ---
+577: None
+578: 
+579: --- seq=1200 ---
+580: None
+581: 
+582: --- seq=1206 ---
+583: None
+584: 
+585: --- seq=1212 ---
+586: None
+587: 
+588: --- seq=1218 ---
+589: None
+590: 
+591: --- seq=1224 ---
+592: None
+593: 
+594: --- seq=1230 ---
+595: None
+596: 
+597: --- seq=1236 ---
+598: None
+599: 
+600: --- seq=1242 ---
+601: None
+602: 
+603: --- seq=1248 ---
+604: None
+605: 
+606: --- seq=1254 ---
+607: None
+608: 
+609: --- seq=1260 ---
+610: None
+611: 
+612: --- seq=1266 ---
+613: None
+614: 
+615: --- seq=1272 ---
+616: None
+617: 
+618: --- seq=1278 ---
+619: None
+620: 
+621: --- seq=1284 ---
+622: None
+623: 
+624: --- seq=1290 ---
+625: None
+626: 
+627: --- seq=1296 ---
+628: None
+629: 
+630: --- seq=1302 ---
+631: None
+632: 
+633: --- seq=1308 ---
+634: None
+635: 
+636: --- seq=1316 ---
+637: None
+638: 
+639: --- seq=1322 ---
+640: None
+641: 
+642: --- seq=1328 ---
+643: None
+644: 
+645: --- seq=1334 ---
+646: None
+647: 
+648: --- seq=1342 ---
+649: None
+650: 
+651: --- seq=1348 ---
+652: None
+653: 
+654: --- seq=1354 ---
+655: None
+656: 
+657: --- seq=1360 ---
+658: None
+659: 
+660: --- seq=1366 ---
+661: None
+662: 
+663: --- seq=1372 ---
+664: None
+665: 
+666: --- seq=1378 ---
+667: None
+668: 
+669: --- seq=1384 ---
+670: None
+671: 
+672: --- seq=1390 ---
+673: None
+674: 
+675: --- seq=1396 ---
+676: None
+677: 
+678: --- seq=1402 ---
+679: None
+680: 
+681: --- seq=1408 ---
+682: None
+683: 
+684: --- seq=1414 ---
+685: None
+686: 
+687: --- seq=1420 ---
+688: None
+689: 
+690: --- seq=1426 ---
+691: None
+692: 
+693: --- seq=1432 ---
+694: None
+695: 
+696: --- seq=1438 ---
+697: None
+698: 
+699: --- seq=1444 ---
+700: None
+701: 
+702: --- seq=1450 ---
+703: None
+704: 
+705: --- seq=1456 ---
+706: None
+707: 
+708: --- seq=1464 ---
+709: None
+710: 
+711: --- seq=1470 ---
+712: None
+713: 
+714: --- seq=1478 ---
+715: None
+716: 
+717: --- seq=1484 ---
+718: None
+719: 
+720: --- seq=1490 ---
+721: None
+722: 
+723: --- seq=1496 ---
+724: None
+725: 
+726: --- seq=1502 ---
+727: None
+728: 
+729: --- seq=1508 ---
+730: None
+731: 
+732: --- seq=1514 ---
+733: None
+734: 
+735: --- seq=1520 ---
+736: None
+737: 
+738: --- seq=1526 ---
+739: None
+740: 
+741: --- seq=1532 ---
+742: None
+743: 
+744: --- seq=1540 ---
+745: None
+746: 
+747: --- seq=1546 ---
+748: None
+749: 
+750: --- seq=1553 ---
+751: None
+752: 
+753: --- seq=1559 ---
+754: None
+755: 
+756: --- seq=1565 ---
+757: None
+758: 
+759: --- seq=1571 ---
+760: None
+761: 
+762: --- seq=1577 ---
+763: None
+764: 
+765: --- seq=1583 ---
+766: None
+767: 
+768: --- seq=1589 ---
+769: None
+770: 
+771: --- seq=1595 ---
+772: None
+773: 
+774: --- seq=1601 ---
+775: None
+776: 
+777: --- seq=1607 ---
+778: None
+779: 
+780: --- seq=1613 ---
+781: None
+782: 
+783: --- seq=1619 ---
+784: None
+785: 
+786: --- seq=1625 ---
+787: None
+788: 
+789: --- seq=1631 ---
+790: None
+791: 
+792: --- seq=1637 ---
+793: None
+794: 
+795: --- seq=1643 ---
+796: None
+797: 
+798: --- seq=1649 ---
+799: None
+800: 
+801: --- seq=1655 ---
+802: None
+803: 
+804: --- seq=1661 ---
+805: None
+806: 
+807: --- seq=1667 ---
+808: None
+809: 
+810: --- seq=1673 ---
+811: None
+812: 
+813: --- seq=1679 ---
+814: None
+815: 
+816: --- seq=1685 ---
+817: None
+818: 
+819: --- seq=1691 ---
+820: None
+821: 
+822: --- seq=1697 ---
+823: None
+824: 
+825: --- seq=1703 ---
+826: None
+827: 
+828: --- seq=1709 ---
+829: None
+830: 
+831: --- seq=1715 ---
+832: None
+833: 
+834: --- seq=1721 ---
+835: None
+836: 
+837: --- seq=1727 ---
+838: None
+839: 
+840: --- seq=1733 ---
+841: None
+842: 
+843: --- seq=1739 ---
+844: None
+845: 
+846: --- seq=1745 ---
+847: None
+848: 
+849: --- seq=1751 ---
+850: None
+851: 
+852: --- seq=1757 ---
+853: None
+854: 
+855: --- seq=1763 ---
+856: None
+857: 
+858: --- seq=1769 ---
+859: None
+860: 
+861: --- seq=1775 ---
+862: None
+863: 
+864: --- seq=1781 ---
+865: None
+866: 
+867: --- seq=1787 ---
+868: None
+869: 
+870: --- seq=1793 ---
+871: None
+872: 
+873: --- seq=1799 ---
+874: None
+875: 
+876: --- seq=1805 ---
+877: None
+878: 
+879: --- seq=1811 ---
+880: None
+881: 
+882: --- seq=1817 ---
+883: None
+884: 
+885: --- seq=1823 ---
+886: None
+887: 
+888: --- seq=1829 ---
+889: None
+890: 
+891: --- seq=1835 ---
+892: None
+893: 
+894: --- seq=1841 ---
+895: None
+896: 
+897: --- seq=1847 ---
+898: None
+899: 
+900: --- seq=1853 ---
+901: None
+902: 
+903: --- seq=1859 ---
+904: None
+905: 
+906: --- seq=1865 ---
+907: None
+908: 
+909: --- seq=1871 ---
+910: None
+911: 
+912: --- seq=1877 ---
+913: None
+914: 
+915: --- seq=1883 ---
+916: None
+917: 
+918: --- seq=1889 ---
+919: None
+920: 
+921: --- seq=1895 ---
+922: None
+923: 
+924: --- seq=1901 ---
+925: None
+926: 
+927: --- seq=1907 ---
+928: None
+929: 
+930: --- seq=1913 ---
+931: None
+932: 
+933: --- seq=1919 ---
+934: None
+935: 
+936: --- seq=1925 ---
+937: None
+938: 
+939: --- seq=1931 ---
+940: None
+941: 
+942: --- seq=1937 ---
+943: None
+944: 
+945: --- seq=1943 ---
+946: None
+947: 
+948: --- seq=1949 ---
+949: None
+950: 
+951: --- seq=1955 ---
+952: None
+953: 
+954: --- seq=1961 ---
+955: None
+956: 
+957: --- seq=1967 ---
+958: None
+959: 
+960: --- seq=1973 ---
+961: None
+962: 
+963: --- seq=1979 ---
+964: None
+965: 
+966: --- seq=1985 ---
+967: None
+968: 
+969: --- seq=1991 ---
+970: None
+971: 
+972: --- seq=1997 ---
+973: None
+974: 
+975: --- seq=2003 ---
+976: None
+977: 
+978: --- seq=2009 ---
+979: None
+980: 
+981: --- seq=2015 ---
+982: None
+983: 
+984: --- seq=2021 ---
+985: None
+986: 
+987: --- seq=2027 ---
+988: None
+989: 
+990: --- seq=2033 ---
+991: None
+992: 
+993: --- seq=2039 ---
+994: None
+995: 
+996: --- seq=2045 ---
+997: None
+998: 
+999: --- seq=2051 ---
+1000: None
+1001: 
+1002: --- seq=2057 ---
+1003: None
+1004: 
+1005: --- seq=2063 ---
+1006: None
+1007: 
+1008: --- seq=2069 ---
+1009: None
+1010: 
+1011: --- seq=2075 ---
+1012: None
+1013: 
+1014: --- seq=2081 ---
+1015: None
+1016: 
+1017: --- seq=2087 ---
+1018: None
+1019: 
+1020: --- seq=2093 ---
+1021: None
+1022: 
+1023: --- seq=2099 ---
+1024: None
+1025: 
+1026: --- seq=2105 ---
+1027: None
+1028: 
+1029: --- seq=2111 ---
+1030: None
+1031: 
+1032: --- seq=2117 ---
+1033: None
+1034: 
+1035: --- seq=2123 ---
+1036: None
+1037: 
+1038: --- seq=2129 ---
+1039: None
+1040: 
+1041: --- seq=2135 ---
+1042: None
+1043: 
+1044: --- seq=2141 ---
+1045: None
+1046: 
+1047: --- seq=2147 ---
+1048: None
+1049: 
+1050: --- seq=2153 ---
+1051: None
+1052: 
+1053: --- seq=2159 ---
+1054: None
+1055: 
+1056: --- seq=2165 ---
+1057: None
+1058: 
+1059: --- seq=2171 ---
+1060: None
+1061: 
+1062: --- seq=2177 ---
+1063: None
+1064: 
+1065: --- seq=2183 ---
+1066: None
+1067: 
+1068: --- seq=2189 ---
+1069: None
+1070: 
+1071: --- seq=2195 ---
+1072: None
+1073: 
+1074: --- seq=2201 ---
+1075: None
+1076: 
+1077: --- seq=2207 ---
+1078: None
+1079: 
+1080: --- seq=2213 ---
+1081: None
+1082: 
+1083: --- seq=2219 ---
+1084: None
+1085: 
+1086: --- seq=2225 ---
+1087: None
+1088: 
+1089: --- seq=2231 ---
+1090: None
+1091: 
+1092: --- seq=2237 ---
+1093: None
+1094: 
+1095: --- seq=2243 ---
+1096: None
+1097: 
+1098: --- seq=2249 ---
+1099: None
+1100: 
+1101: --- seq=2255 ---
+1102: None
+1103: 
+1104: --- seq=2261 ---
+1105: None
+1106: 
+1107: --- seq=2267 ---
+1108: None
+1109: 
+1110: --- seq=2273 ---
+1111: None
+1112: 
+1113: --- seq=2279 ---
+1114: None
+1115: 
+1116: --- seq=2285 ---
+1117: None
+1118: 
+1119: --- seq=2291 ---
+1120: None
+1121: 
+1122: --- seq=2297 ---
+1123: None
+
+(End of file - total 1123 lines)
+</content>

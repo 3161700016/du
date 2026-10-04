@@ -1,0 +1,25 @@
+[du-archive] 2026-10-04T230134+08:00 | role=tool | blocks=text
+────────────
+
+[5] 认领后投影：撤出的那条不在，剩下的在，边可读
+  ✓ 投影 ≥3 条
+  ✓ 第 2 条 = 笔记本块
+  ✓ 撤出的 c-0001 不作为条目出现
+  ✓ c-0002 在笔记块里
+  ✓ 边仍然指向 c-0001（引用是引用，内容不回来）
+  ✓ 全部 user + content blocks（surface 合约）
+     笔记块 = [c-0002 · t1] type:结论 ←c-0001 自测第二条：结论（比第一条高）
+
+[5b] 回归：本 turn 的工作现场（死循环根因）
+  ✓ 本 turn 的 assistant 消息在投影里（工具调用配对的必需一半）
+  ✓ 本 turn 的 tool/result 在投影里（模型能看见自己刚拿到的结果）
+  ✓ 本 turn 的 user 输入也在
+  ✓ tool/result 紧随其 assistant tool-call 之后（provider 配对顺序）
+  ✓ 稳定前缀仍在前（系统事实 → 笔记本块）⇒ 缓存友好顺序未被破坏
+     投影条数 = 5 | 角色序列 = user,user,user,assistant,user
+
+[6] mode=direct 基准：原样调用被保存的原生实现
+  ✓ direct 模式逐字等于原生（A/B 对照基准成立）
+
+结果：32 通过 / 0 失败
+

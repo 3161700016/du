@@ -1,0 +1,31 @@
+[du-archive] 2026-10-04T211644+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\项目摘要.txt</path>
+<type>file</type>
+<content>
+62: 【技术锚点（DSH，经 09-30 侦察实证）】
+63: · 一次请求 = system(systemPrompt.assemble) + tools(schema) + messages(session.deriveMessages())
+64: · 硬不变式：request.messages 必须逐字等于 session.deriveMessages()（agent-loop/invariant.ts）
+65:   ⇒ 「改上下文」的唯一合法途径 = 在 step 边界前往 session 日志 / surface 写什么
+66: · 日志物理不可删；「撤出可见面」= append 一条 surfaceOp:{op:'replace',start,end} 节点（compaction 的机制）
+67: · 最强调度钩子 = agent/pre-step waterfall（可 reject 整步、可替换即将进入的消息批）
+68: · 模型侧目前**没有任何**「编辑我自己上下文」的工具面——缺的正是这一层（六项缺口见 context-assembly.md §F）
+69: 
+70: 
+71: 【状态】
+72: 【v0.8 定稿的六条锁定决定（2026-10-04 久阳逐条确认，此后不再重开）】
+73: L1 分身 = 标签，不是模式、不是框架特性。不预先规定任何标签类（作用域/召回规则/身份标记/并行任务/分身间通信全部到时候一边测一边定）
+74: L2 只预留一个接口：创建并行 API 请求（带分支标记）。其余"规则与结构自然会长出来"
+75: L3 Soul 层保留整份文档（每次完整重写=更新，价值在整体自洽、不可打散）；外部记忆全部打散成链（价值在可被选取）
+76: L4 "空册"只管 messages 一列；system 里的常量机制说明与工具 schema 是接口，不算内容
+77: L5 分身路线不再需要"跨 fork 继承笔记"——笔记本只有一本，分的是请求，不是记忆
+78: L6 实施路径：覆写 Session.prototype.deriveMessages 一个方法（不重写 loop、不改 DSH 源码）+ 笔记本走侧车存储（不碰会话日志事件词汇表）
+79: 
+80: 【状态】
+81: 🟢 方案已定稿（v0.8 定稿版）。下一步 = 开跑 P0 四项（覆写投影 / 侧车笔记本 / 记一条+撤一条 / 机制说明入 section）；
+82: P0 唯一不可预测的赌注 = 只有机制说明、空笔记本的模型能不能自己做出"记一条"这个动作——先跑它。
+83: 分身只留接口，P0 不实现。停止判据四条见定稿 §八。
+84: 
+
+(End of file - total 84 lines)
+</content>

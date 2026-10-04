@@ -1,0 +1,613 @@
+[du-archive] 2026-10-04T230336+08:00 | role=tool | blocks=text
+────────────
+{
+  "platform": "host",
+  "provider": "Config",
+  "method": "listConfigs",
+  "data": {
+    "entries": [
+      {
+        "id": "include",
+        "patchId": "include",
+        "name": "cordis:include",
+        "status": "tree"
+      },
+      {
+        "id": "include:tool-plugin-manager",
+        "patchId": "tool-plugin-manager",
+        "name": "@deepseek-ai/dsh-plugin-manager/tools",
+        "status": "inactive"
+      },
+      {
+        "id": "include:plugin-manager",
+        "patchId": "plugin-manager",
+        "name": "@deepseek-ai/dsh-plugin-manager",
+        "status": "schema"
+      },
+      {
+        "id": "include:timer",
+        "patchId": "timer",
+        "name": "@deepseek-ai/cordis-plugin-timer",
+        "status": "absent"
+      },
+      {
+        "id": "include:hmr",
+        "patchId": "hmr",
+        "name": "@deepseek-ai/dsh-hmr",
+        "status": "schema"
+      },
+      {
+        "id": "include:llm",
+        "patchId": "llm",
+        "name": "@deepseek-ai/dsh-llm",
+        "status": "absent"
+      },
+      {
+        "id": "include:deepseek-llm-api-extensions",
+        "patchId": "deepseek-llm-api-extensions",
+        "name": "@deepseek-ai/dsh-deepseek-llm-api-extensions",
+        "status": "absent"
+      },
+      {
+        "id": "include:session",
+        "patchId": "session",
+        "name": "@deepseek-ai/dsh-session",
+        "status": "absent"
+      },
+      {
+        "id": "include:session-log-deepseek",
+        "patchId": "session-log-deepseek",
+        "name": "@deepseek-ai/dsh-session-log-deepseek",
+        "status": "schema"
+      },
+      {
+        "id": "include:typert",
+        "patchId": "typert",
+        "name": "@deepseek-ai/dsh-typert-registry",
+        "status": "absent"
+      },
+      {
+        "id": "include:typert-loader",
+        "patchId": "typert-loader",
+        "name": "@deepseek-ai/dsh-typert-loader",
+        "status": "schema"
+      },
+      {
+        "id": "include:typert-gateway",
+        "patchId": "typert-gateway",
+        "name": "@deepseek-ai/dsh-api-gateway",
+        "status": "schema"
+      },
+      {
+        "id": "include:session-title",
+        "patchId": "session-title",
+        "name": "@deepseek-ai/dsh-session-title",
+        "status": "schema"
+      },
+      {
+        "id": "include:session-title-llm",
+        "patchId": "session-title-llm",
+        "name": "@deepseek-ai/dsh-session-title-first-prompt-llm",
+        "status": "schema"
+      },
+      {
+        "id": "include:user-questions",
+        "patchId": "user-questions",
+        "name": "@deepseek-ai/dsh-user-questions",
+        "status": "schema"
+      },
+      {
+        "id": "include:agent",
+        "patchId": "agent",
+        "name": "@deepseek-ai/dsh-agent",
+        "status": "absent"
+      },
+      {
+        "id": "include:plugin-package-inventory-deepseek",
+        "patchId": "plugin-package-inventory-deepseek",
+        "name": "@deepseek-ai/dsh-plugin-package-inventory-deepseek",
+        "status": "schema"
+      },
+      {
+        "id": "include:agent-default-model",
+        "patchId": "agent-default-model",
+        "name": "@deepseek-ai/dsh-agent-default-model",
+        "status": "schema"
+      },
+      {
+        "id": "include:jobs",
+        "patchId": "jobs",
+        "name": "@deepseek-ai/dsh-jobs-local",
+        "status": "schema"
+      },
+      {
+        "id": "include:llm-retry",
+        "patchId": "llm-retry",
+        "name": "@deepseek-ai/dsh-llm-retry",
+        "status": "schema"
+      },
+      {
+        "id": "include:config-editor",
+        "patchId": "config-editor",
+        "name": "@deepseek-ai/dsh-config-editor",
+        "status": "absent"
+      },
+      {
+        "id": "include:settings",
+        "patchId": "settings",
+        "name": "@deepseek-ai/dsh-settings",
+        "status": "absent"
+      },
+      {
+        "id": "include:authorization",
+        "patchId": "authorization",
+        "name": "@deepseek-ai/dsh-authorization",
+        "status": "absent"
+      },
+      {
+        "id": "include:deepseek-account",
+        "patchId": "deepseek-account",
+        "name": "@deepseek-ai/dsh-deepseek-account-platform",
+        "status": "schema"
+      },
+      {
+        "id": "include:credentials",
+        "patchId": "credentials",
+        "name": "@deepseek-ai/dsh-credentials-local",
+        "status": "schema"
+      },
+      {
+        "id": "include:llm-pi-ai",
+        "patchId": "llm-pi-ai",
+        "name": "@deepseek-ai/dsh-llm-pi-ai",
+        "status": "schema"
+      },
+      {
+        "id": "include:session-persistence-jsonl",
+        "patchId": "session-persistence-jsonl",
+        "name": "@deepseek-ai/dsh-session-persistence-jsonl",
+        "status": "schema"
+      },
+      {
+        "id": "include:attachment-local",
+        "patchId": "attachment-local",
+        "name": "@deepseek-ai/dsh-attachment-local",
+        "status": "schema"
+      },
+      {
+        "id": "include:session-query-sqlite",
+        "patchId": "session-query-sqlite",
+        "name": "@deepseek-ai/dsh-session-query-sqlite",
+        "status": "schema"
+      },
+      {
+        "id": "include:session-projection",
+        "patchId": "session-projection",
+        "name": "@deepseek-ai/dsh-session-projection",
+        "status": "absent"
+      },
+      {
+        "id": "include:storage",
+        "patchId": "storage",
+        "name": "@deepseek-ai/dsh-storage",
+        "status": "absent"
+      },
+      {
+        "id": "include:storage-json",
+        "patchId": "storage-json",
+        "name": "@deepseek-ai/dsh-storage-json",
+        "status": "schema"
+      },
+      {
+        "id": "include:storage-domain",
+        "patchId": "storage-domain",
+        "name": "@deepseek-ai/dsh-storage-domain",
+        "status": "schema"
+      },
+      {
+        "id": "include:session-projection-cache",
+        "patchId": "session-projection-cache",
+        "name": "@deepseek-ai/dsh-session-projection-cache",
+        "status": "schema"
+      },
+      {
+        "id": "include:otel",
+        "patchId": "otel",
+        "name": "@deepseek-ai/dsh-otel",
+        "status": "absent"
+      },
+      {
+        "id": "include:session-telemetry-otel",
+        "patchId": "session-telemetry-otel",
+        "name": "@deepseek-ai/dsh-session-telemetry-otel",
+        "status": "schema"
+      },
+      {
+        "id": "include:subprocess",
+        "patchId": "subprocess",
+        "name": "@deepseek-ai/dsh-subprocess-local",
+        "status": "absent"
+      },
+      {
+        "id": "include:sandbox",
+        "patchId": "sandbox",
+        "name": "@deepseek-ai/dsh-sandbox-local",
+        "status": "schema"
+      },
+      {
+        "id": "include:sandbox-policy",
+        "patchId": "sandbox-policy",
+        "name": "@deepseek-ai/dsh-sandbox-policy",
+        "status": "schema"
+      },
+      {
+        "id": "include:bash-sandbox",
+        "patchId": "bash-sandbox",
+        "name": "@deepseek-ai/dsh-bash-sandbox",
+        "status": "inactive"
+      },
+      {
+        "id": "include:pwsh-sandbox",
+        "patchId": "pwsh-sandbox",
+        "name": "@deepseek-ai/dsh-pwsh-sandbox",
+        "status": "schema"
+      },
+      {
+        "id": "include:approval",
+        "patchId": "approval",
+        "name": "@deepseek-ai/dsh-user-approval",
+        "status": "schema"
+      },
+      {
+        "id": "include:permission",
+        "patchId": "permission",
+        "name": "@deepseek-ai/dsh-permission-presets",
+        "status": "schema"
+      },
+      {
+        "id": "include:shell-env",
+        "patchId": "shell-env",
+        "name": "@deepseek-ai/dsh-shell-env",
+        "status": "schema"
+      },
+      {
+        "id": "include:tool-bash",
+        "patchId": "tool-bash",
+        "name": "@deepseek-ai/dsh-tool-bash",
+        "status": "inactive"
+      },
+      {
+        "id": "include:tool-pwsh",
+        "patchId": "tool-pwsh",
+        "name": "@deepseek-ai/dsh-tool-pwsh",
+        "status": "inactive"
+      },
+      {
+        "id": "include:tool-jobs",
+        "patchId": "tool-jobs",
+        "name": "@deepseek-ai/dsh-tool-jobs",
+        "status": "inactive"
+      },
+      {
+        "id": "include:fs-observation-policy",
+        "patchId": "fs-observation-policy",
+        "name": "@deepseek-ai/dsh-fs-observation-policy",
+        "status": "absent"
+      },
+      {
+        "id": "include:tool-fs",
+        "patchId": "tool-fs",
+        "name": "@deepseek-ai/dsh-tool-fs",
+        "status": "inactive"
+      },
+      {
+        "id": "include:tool-fs-search",
+        "patchId": "tool-fs-search",
+        "name": "@deepseek-ai/dsh-tool-fs-search",
+        "status": "inactive"
+      },
+      {
+        "id": "include:agent-instructions",
+        "patchId": "agent-instructions",
+        "name": "@deepseek-ai/dsh-agent-instructions",
+        "status": "inactive"
+      },
+      {
+        "id": "include:skill",
+        "patchId": "skill",
+        "name": "@deepseek-ai/dsh-skill",
+        "status": "schema"
+      },
+      {
+        "id": "include:skill-filesystem",
+        "patchId": "skill-filesystem",
+        "name": "@deepseek-ai/dsh-skill-filesystem",
+        "status": "inactive"
+      },
+      {
+        "id": "include:skill-badge",
+        "patchId": "skill-badge",
+        "name": "@deepseek-ai/dsh-skill-badge",
+        "status": "inactive"
+      },
+      {
+        "id": "include:tool-skill",
+        "patchId": "tool-skill",
+        "name": "@deepseek-ai/dsh-tool-skill",
+        "status": "inactive"
+      },
+      {
+        "id": "include:commands",
+        "patchId": "commands",
+        "name": "@deepseek-ai/dsh-commands",
+        "status": "absent"
+      },
+      {
+        "id": "include:command-feedback",
+        "patchId": "command-feedback",
+        "name": "@deepseek-ai/dsh-command-feedback",
+        "status": "absent"
+      },
+      {
+        "id": "include:goal",
+        "patchId": "goal",
+        "name": "@deepseek-ai/dsh-goal",
+        "status": "schema"
+      },
+      {
+        "id": "include:goal-round-driver",
+        "patchId": "goal-round-driver",
+        "name": "@deepseek-ai/dsh-goal-round-driver",
+        "status": "absent"
+      },
+      {
+        "id": "include:command-goal",
+        "patchId": "command-goal",
+        "name": "@deepseek-ai/dsh-command-goal",
+        "status": "inactive"
+      },
+      {
+        "id": "include:plan-mode",
+        "patchId": "plan-mode",
+        "name": "@deepseek-ai/dsh-plan-mode",
+        "status": "inactive"
+      },
+      {
+        "id": "include:token-meter",
+        "patchId": "token-meter",
+        "name": "@deepseek-ai/dsh-token-meter",
+        "status": "schema"
+      },
+      {
+        "id": "include:compaction-basic",
+        "patchId": "compaction-basic",
+        "name": "@deepseek-ai/dsh-compaction-basic",
+        "status": "inactive"
+      },
+      {
+        "id": "include:command-compact",
+        "patchId": "command-compact",
+        "name": "@deepseek-ai/dsh-command-compact",
+        "status": "inactive"
+      },
+      {
+        "id": "include:subagent",
+        "patchId": "subagent",
+        "name": "@deepseek-ai/dsh-subagent",
+        "status": "schema"
+      },
+      {
+        "id": "include:subagent-spawn-in-process",
+        "patchId": "subagent-spawn-in-process",
+        "name": "@deepseek-ai/dsh-subagent-spawn-in-process",
+        "status": "schema"
+      },
+      {
+        "id": "include:subagent-fork-in-process",
+        "patchId": "subagent-fork-in-process",
+        "name": "@deepseek-ai/dsh-subagent-fork-in-process",
+        "status": "schema"
+      },
+      {
+        "id": "include:tool-subagent-control",
+        "patchId": "tool-subagent-control",
+        "name": "@deepseek-ai/dsh-tool-subagent-control",
+        "status": "inactive"
+      },
+      {
+        "id": "include:tool-subagent-list-agents",
+        "patchId": "tool-subagent-list-agents",
+        "name": "@deepseek-ai/dsh-tool-subagent-control/list-agents",
+        "status": "inactive"
+      },
+      {
+        "id": "include:tool-subagent",
+        "patchId": "tool-subagent",
+        "name": "@deepseek-ai/dsh-tool-subagent",
+        "status": "inactive"
+      },
+      {
+        "id": "include:tool-subagent-fork",
+        "patchId": "tool-subagent-fork",
+        "name": "@deepseek-ai/dsh-tool-subagent",
+        "status": "inactive"
+      },
+      {
+        "id": "include:ptc-runtime",
+        "patchId": "ptc-runtime",
+        "name": "@deepseek-ai/dsh-ptc-runtime-node",
+        "status": "schema"
+      },
+      {
+        "id": "include:workflow-ptc",
+        "patchId": "workflow-ptc",
+        "name": "@deepseek-ai/dsh-workflow-ptc",
+        "status": "inactive"
+      },
+      {
+        "id": "include:tool-workflow",
+        "patchId": "tool-workflow",
+        "name": "@deepseek-ai/dsh-tool-workflow",
+        "status": "inactive"
+      },
+      {
+        "id": "include:timeout-policy",
+        "patchId": "timeout-policy",
+        "name": "@deepseek-ai/dsh-tool-call-timeout-policy",
+        "status": "absent"
+      },
+      {
+        "id": "include:spill-local",
+        "patchId": "spill-local",
+        "name": "@deepseek-ai/dsh-spill-local",
+        "status": "schema"
+      },
+      {
+        "id": "include:spill-policy",
+        "patchId": "spill-policy",
+        "name": "@deepseek-ai/dsh-spill-policy",
+        "status": "schema"
+      },
+      {
+        "id": "include:session-checkpoint-policy",
+        "patchId": "session-checkpoint-policy",
+        "name": "@deepseek-ai/dsh-session-checkpoint-policy",
+        "status": "absent"
+      },
+      {
+        "id": "include:tool-result-pruner",
+        "patchId": "tool-result-pruner",
+        "name": "@deepseek-ai/dsh-compaction-tool-result-pruner",
+        "status": "inactive"
+      },
+      {
+        "id": "include:image-offload",
+        "patchId": "image-offload",
+        "name": "@deepseek-ai/dsh-compaction-image-offload",
+        "status": "absent"
+      },
+      {
+        "id": "include:tool-todo",
+        "patchId": "tool-todo",
+        "name": "@deepseek-ai/dsh-tool-todo",
+        "status": "inactive"
+      },
+      {
+        "id": "include:tool-goal",
+        "patchId": "tool-goal",
+        "name": "@deepseek-ai/dsh-tool-goal",
+        "status": "inactive"
+      },
+      {
+        "id": "include:tool-ralph",
+        "patchId": "tool-ralph",
+        "name": "@deepseek-ai/dsh-tool-ralph",
+        "status": "inactive"
+      },
+      {
+        "id": "include:repeat-tool-reminder",
+        "patchId": "repeat-tool-reminder",
+        "name": "@deepseek-ai/dsh-repeat-tool-reminder",
+        "status": "schema"
+      },
+      {
+        "id": "include:web",
+        "patchId": "web",
+        "name": "@deepseek-ai/dsh-web",
+        "status": "schema"
+      },
+      {
+        "id": "include:web-search-deepseek",
+        "patchId": "web-search-deepseek",
+        "name": "@deepseek-ai/dsh-web-search-deepseek",
+        "status": "schema"
+      },
+      {
+        "id": "include:web-fetch-http",
+        "patchId": "web-fetch-http",
+        "name": "@deepseek-ai/dsh-web-fetch-http",
+        "status": "schema"
+      },
+      {
+        "id": "include:tool-web",
+        "patchId": "tool-web",
+        "name": "@deepseek-ai/dsh-tool-web",
+        "status": "inactive"
+      },
+      {
+        "id": "include:mcp-resources",
+        "patchId": "mcp-resources",
+        "name": "@deepseek-ai/dsh-mcp-resources",
+        "status": "absent"
+      },
+      {
+        "id": "include:tools",
+        "patchId": "tools",
+        "name": "@deepseek-ai/dsh-tools",
+        "status": "schema"
+      },
+      {
+        "id": "include:system-prompt",
+        "patchId": "system-prompt",
+        "name": "@deepseek-ai/dsh-system-prompt",
+        "status": "schema"
+      },
+      {
+        "id": "include:agent-loop",
+        "patchId": "agent-loop",
+        "name": "@deepseek-ai/dsh-agent-loop",
+        "status": "schema"
+      },
+      {
+        "id": "include:fs-sandbox",
+        "patchId": "fs-sandbox",
+        "name": "@deepseek-ai/dsh-fs-sandbox",
+        "status": "schema"
+      },
+      {
+        "id": "include:llm-deepseek",
+        "patchId": "llm-deepseek",
+        "name": "@deepseek-ai/dsh-llm-deepseek-api-key",
+        "status": "schema"
+      },
+      {
+        "id": "include:llm-deepseek-account",
+        "patchId": "llm-deepseek-account",
+        "name": "@deepseek-ai/dsh-llm-deepseek-account",
+        "status": "schema"
+      },
+      {
+        "id": "include:desktop-product-telemetry",
+        "patchId": "desktop-product-telemetry",
+        "name": "@deepseek-ai/dsh-host-product-telemetry-otel",
+        "status": "schema"
+      },
+      {
+        "id": "include:product-analytics",
+        "patchId": "product-analytics",
+        "name": "@deepseek-ai/dsh-client-product-analytics",
+        "status": "schema"
+      },
+      {
+        "id": "include:subagent-model-selection-settings",
+        "patchId": "subagent-model-selection-settings",
+        "name": "@deepseek-ai/dsh-tool-subagent/model-selection-settings",
+        "status": "schema"
+      },
+      {
+        "id": "include:message-feedback",
+        "patchId": "message-feedback",
+        "name": "@deepseek-ai/dsh-message-feedback",
+        "status": "schema"
+      },
+      {
+        "id": "include:session-log-download",
+        "patchId": "session-log-download",
+        "name": "@deepseek-ai/dsh-session-log-export",
+        "status": "schema"
+      }
+    ],
+    "total": 187,
+    "nextOffset": 100
+  }
+}

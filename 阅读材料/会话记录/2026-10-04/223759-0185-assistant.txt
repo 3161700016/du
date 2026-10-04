@@ -1,0 +1,16 @@
+[du-archive] 2026-10-04T223759+08:00 | role=assistant | blocks=reasoning,text
+────────────
+明白 —— **停手，不重启，不自行推进**。
+
+本日到此的落点，一句话可查：
+
+- **载体**：DSH desktop profile @ `http://127.0.0.1:19387`，引擎 DeepSeek `deepseek-flash`（Soul §3.1 参数一致，今日不动）
+- **du-base**：已装进 desktop profile（依赖 + patch + pnpm install 全通，版本 1.0.2 读回），**待你发令重启才生效**；备份在 [profile-装机-20261004](项目/渡的大脑/du-base插件/profile-装机-20261004)
+- **Git**：提交 `a66042d`（7969 文件 / 81.2 MB），工作区干净；**push 待补推**（github.com 主站不可达，api.github.com 通，无本地代理）
+- **日志**：[日志2026-10-04.txt](对话进程日志/日志2026-10-04.txt)（启动自查 + 十二日断档取证 + §七 两项裁决处置 + §八 等你回答的四问）
+- **总账**：[总账.md](Todo/总账.md) 本日两条 + 基建线载体事实行；月检挂待裁
+- **灯**：好奇（全青），设灯即送达
+
+你重启时记得走 `~/.dsh/restart-dsh.cmd`（ASCII 引信；PowerShell 中文路径引信曾失败），当前桌面实例是从 `D:\DeepSeekHarness` 起的（`pnpm dsh web`）。**重启后进新会话先看一眼**：消息尾部有没有 `[时间锚点]`——有就是六件生效了；没有就 `GET /du-sync` 看回执，我按四条验收。
+
+那四版 5080 方案和这批桌面活动，我等你一句话。

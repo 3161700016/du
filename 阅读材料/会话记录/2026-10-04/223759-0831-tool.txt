@@ -1,0 +1,19 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== 谁在调用 agentPresets（客户端链路）===
+packages\client\connection\src\client\fixture.ts:2792: agentPresets: {
+packages\client\connection\src\client\fixture.ts:3207: case 'agentPreset.list': return this.api.agentPresets.list(request)
+packages\client\connection\src\client\fixture.ts:3208: case 'agentPreset.select': return this.api.agentPresets.select(request)
+packages\client\connection\src\client\fixture.ts:3209: case 'agentPreset.read': return this.api.agentPresets.read(request)
+packages\client\connection\src\client\fixture.ts:3210: case 'agentPreset.copy': return this.api.agentPresets.copy(request)
+packages\client\connection\src\client\fixture.ts:3211: case 'agentPreset.openDocument': return this.api.agentPresets.openDocument(request, new AbortController().signal)
+packages\client\connection\src\client\fixture.ts:3212: case 'agentPreset.remove': return this.api.agentPresets.remove(request)
+packages\client\connection\tests\fake-api.client.ts:179: readonly agentPresets: IApiClient['agentPresets'] = {
+packages\client\runtime\tests\fake-api.client.ts:232: readonly agentPresets: IApiClient['agentPresets'] = {
+packages\client\ui-agent-preset\src\client\index.ts:126: hooks: { agentPresets: controller.store },
+packages\client\ui-agent-preset\src\client\seat-store.ts:66: private readonly api: Pick<IApiClient, 'agentPresets'>,
+packages\client\ui-agent-preset\src\client\seat-store.ts:87: const response = await this.api.agentPresets.list({})
+packages\client\ui-agent-preset\src\client\seat-store.ts:163: const response = await this.api.agentPresets.select({ sessionId: session.id, agentPreset: staged })
+packages\client\ui-agent-preset\src\client\section-store.ts:136: private readonly api: Pick<IApiClient, 'agentPresets' | 'settings'>,
+packages\client\ui-agent-preset\src\client\section-store.ts:196: const response = await this.api.agentPresets.read({ agentPreset: id })
+

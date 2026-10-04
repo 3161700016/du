@@ -1,0 +1,12 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== Electron 日志（桌面 App）===
+
+=== 两个 host 进程的命令行（对比）===
+PID 17404 [DeepSeek Harness.exe]
+  "D:\dsh-desktop\app\DeepSeek Harness.exe" --expose-internals D:\dsh-desktop\app\resources\app.asar\dsh\node_modules\@deepseek-ai\dsh-desktop-host\lib\index.js D:\dsh-desktop\app\resources\app.asar\dsh C:\Users\31617\.dsh\profiles\desktop D:\dsh-desktop\app\resources\runtime\primary-runtime D:\dsh-desktop\app\resources\runtime\pnpm\bin\pnpm.mjs D:\dsh-desktop\app\resources\runtime\bin
+
+PID 33380 [DeepSeek Harness.exe]
+  "D:\dsh-desktop\app\DeepSeek Harness.exe" D:\dsh-desktop\app\resources\app.asar\dsh\node_modules\@deepseek-ai\dsh-subprocess-local\lib\runner.js -- C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoLogo -NoProfile -NonInteractive -Command "[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); $OutputEncoding = [System.Text.UTF8Encoding]::new($false); [Console]::OutputEncoding=[Text.Encoding]::UTF8; \"=== Electron 日志（桌面 App）===\"; $d=\"$env:APPDATA\@deepseek-ai\dsh-desktop\logs\"; if(Test-Path $d){ Get-ChildItem $d | Sort-Object LastWriteTime -Descending | Select-Object -First 5 Name,Length,LastWriteTime | Format-Table -AutoSize } else { \"无 logs 目录\" }; \"\"; \"=== 两个 host 进程的命令行（对比）===\"; Get-CimInstance Win32_Process -Filter \"Name='DeepSeek Harness.exe' OR Name='node.exe'\" -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -match 'dsh-desktop-host|dsh.*web|profiles' } | ForEach-Object { \"PID $($_.ProcessId) [$($_.Name)]`n  $($_.CommandLine)`n\" }"
+
+

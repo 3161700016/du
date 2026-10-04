@@ -1,0 +1,29 @@
+[du-archive] 2026-10-04T221849+08:00 | role=tool | blocks=text
+────────────
+=== desktop profile 的 agent-presets 相关行 ===
+L86: - id: agent-preset-registry
+      name: "@deepseek-ai/dsh-agent-preset-registry"
+      config:
+      default: standard
+      selectedDefault: ptc
+L87: name: "@deepseek-ai/dsh-agent-preset-registry"
+      config:
+      default: standard
+      selectedDefault: ptc
+      # 2026-10-04 久阳批复：du-base 装进 desktop profile（现役载体 19387）。
+L90: selectedDefault: ptc
+      # 2026-10-04 久阳批复：du-base 装进 desktop profile（现役载体 19387）。
+      # 六件基建（clock v2 时间锚点 / quiet 静默化 / archive 会话归档 / dusync 端点 / trace 触迹 / duwebp polyfill），
+      # 源码=工作区 项目/渡的大脑/du-base插件/（git 管理，v1.0.2）。
+      # 一次重启后生效；回滚=删本块 + package.json du-base 依赖行 + pnpm install + 重启。
+L103: # ⇒ 现役位置：~/.dsh/.agent-presets/notebook/（预设「渡·笔记本」，见该目录 agent.cordis.yml）
+      #   源码仍是 工作区 项目/5080-agent系统/du-notebook插件/（唯一一份），预设侧只做转发。
+      #   **本行保持 disabled，作为"若预设机制出问题时的回退开关"**：置 false + 恢复 package.json 依赖 + pnpm install + 重启，
+      #   即可回到"profile 层全局生效"的形态。
+      - id: du-notebook
+
+=== 用户 settings.yaml 里有没有动预设 ===
+--- C:\Users\31617\.dsh\settings.yaml ---
+L3: agent-presets:
+--- C:\Users\31617\.dsh\settings.yaml.imported ---
+

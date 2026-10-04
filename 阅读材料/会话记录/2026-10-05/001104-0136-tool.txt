@@ -1,0 +1,7 @@
+[du-archive] 2026-10-05T001104+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\p0\check-soul.py</path>
+<type>file</type>
+<content>
+Created file
+</content>

@@ -1,0 +1,13 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+[master a66042d] 日志2026-10-04 收束 + 十七日欠账清理（09-18/09-19/09-22 三日日志与产出补账）·du-base 装进 desktop profile·09-30 DSH 源码侦察考古·1.3GB 模型权重入 .gitignore
+=== 终态（本报告以此哈希为准）===
+a66042d 2026-10-04 16:50:22 +0800
+日志2026-10-04 收束 + 十七日欠账清理（09-18/09-19/09-22 三日日志与产出补账）·du-base 装进 desktop profile·09-30 DSH 源码侦察考古·1.3GB 模型权重入 .gitignore
+status=0  待推=1
+=== 装机终态复核 ===
+desktop deps: { "name": "dsh-profile-desktop", "private": true, "dependencies": { "du-base": "file:../../../Desktop/娓?椤圭洰/娓＄殑澶ц剳/du-ba
+node_modules/du-base: True
+[stderr]
+warning: in the working copy of '对话进程日志/日志2026-10-04.txt', LF will be replaced by CRLF the next time Git touches it
+

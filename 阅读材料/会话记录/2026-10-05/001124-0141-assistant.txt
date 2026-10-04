@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T001124+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+锚点顺序正了。现在补录"今日 Soul 变更"到日志（dsh.txt §五 要求），然后进 git。

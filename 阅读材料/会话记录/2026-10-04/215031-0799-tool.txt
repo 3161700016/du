@@ -1,0 +1,7 @@
+[du-archive] 2026-10-04T215031+08:00 | role=tool | blocks=text
+────────────
+src ino=844424930956686 size=21142
+dst ino=16888498603137488 size=21223
+独立副本（改动不会自动同步！）
+dst 里有 diag 代码吗 = false
+

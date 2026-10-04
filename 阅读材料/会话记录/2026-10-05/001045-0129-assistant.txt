@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T001045+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+确认：这处乱码是 **09-17 锚点的尾段被并进了新行**（我造成的）。HEAD 里有完整原文，用它精确修复。

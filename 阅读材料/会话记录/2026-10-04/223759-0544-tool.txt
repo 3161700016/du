@@ -1,0 +1,20 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== 测试里 s3 段 ===
+L73: const mkHeader = (id) => ({ version: 0, id, createdAt: Date.now(), cwd: 'C:\\Users\\31617\\Desktop\\渡' })
+L74: const mkUser = (text, id) => ({ role: 'user', id, content: [{ type: 'text', text }] })
+L84: const s2 = Session.create(SessionId('session-selftest-seedonly'), [], mkHeader(SessionId('session-selftest-seedonly')))
+L117: const claimed = SessionId('session-selftest-1')
+L118: const s3 = Session.create(claimed, [], mkHeader(claimed))
+L119: s3.append('user/message', mkUser('本轮输入一句', 'm-claimed-1'), { surfaceOp: 'append' })
+L121: try { msgs = s3.deriveMessages() } catch (e) { err = e }
+
+=== 插件里 patched 段 ===
+L224: const claimed = new Set()
+L231: const shouldClaim = (session) => {
+L240: if (mode === 'direct') return original.call(this)
+L242: if (!claimed.has(sid)) {
+L243: if (!shouldClaim(this)) return original.call(this)
+L244: claimed.add(sid)
+L250: return original.call(this)
+

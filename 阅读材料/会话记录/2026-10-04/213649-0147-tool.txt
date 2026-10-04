@@ -1,0 +1,23 @@
+[du-archive] 2026-10-04T213649+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\profiles\desktop\cordis.patch.yml</path>
+<type>file</type>
+<content>
+84:           - id: mimo-v2.6-flash
+85:           - id: mimo-v2.5-pro
+86: - id: agent-preset-registry
+87:   name: "@deepseek-ai/dsh-agent-preset-registry"
+88:   config:
+89:     default: standard
+90:     selectedDefault: ptc
+91: # 2026-10-04 久阳批复：du-base 装进 desktop profile（现役载体 19387）。
+92: # 六件基建（clock v2 时间锚点 / quiet 静默化 / archive 会话归档 / dusync 端点 / trace 触迹 / duwebp polyfill），
+93: # 源码=工作区 项目/渡的大脑/du-base插件/（git 管理，v1.0.2）。
+94: # 一次重启后生效；回滚=删本块 + package.json du-base 依赖行 + pnpm install + 重启。
+95: # 备份：项目/渡的大脑/du-base插件/profile-装机-20261004/（package.json.bak / cordis.patch.yml.bak）
+96: - insert:
+97:     - id: du-base
+98:       name: du-base
+
+(End of file - total 98 lines)
+</content>

@@ -1,0 +1,53 @@
+[du-archive] 2026-10-04T223759+08:00 | role=assistant | blocks=reasoning,text
+────────────
+复核完了。**一条是坏消息（我上一轮的判断错了），一条是好消息（我把一条约束说过头了），一条是真正的新发现。**
+
+## 一、坏消息：乙路（薄委托换 session 子类）不成立
+
+三重锁，全在源码里：
+
+| 锁 | 位置 |
+|---|---|
+| `SessionStore.prepare()` 末行硬编码 `return Session.create(...)`，返回**裸 Session**，无覆盖槽 | `session/src/index.ts:863-889` |
+| `Session` 构造是 **private**，只有 `create`/`fromRestore` 两个静态入口、且返回基类 ⇒ **TS 层面连子类都写不出来**（`super()` 没有可达目标） | `:482` / `:495` / `:499` |
+| `ctx.sessions` 单 provider —— 第二个 provider 直接 throw | `reflect.ts:289-291` |
+
+还有一刀更关键：`AgentLoop.prepare/setupAndPublish/resumeWith` **全是 private**，`PreparedAgent.publish` 也在 private 链上。所以"包装工厂内部委托默认 loop、只把 session 换掉"这条路**在类型层面就断了**——想自己控制 session，就得自己重写那整段编排（`sessions.enter → agents.enter → sessions.announce → agents.announce → emitAgentSessionStart` + 回滚/取消/ownership）。
+
+**我上一轮说"乙丙等价、乙是唯一答案"，错了。** 当时我基于"`deriveMessages()` 是公开方法"就推了下去，没有核到 session 是被谁造出来的。
+
+## 二、好消息：我此前的一条判断说过头了
+
+我在 v0.7 里写"**硬不变式**把上下文管理与日志写入焊死"。**措辞过强。**
+
+`agent-loop-invariant` 和 `session-invariant` 是**独立 companion 插件**，而在你这份 checkout 的生产 composition 里**根本没有被加载** —— `packages/bundle/base/cordis.patch.yml` 451 行里 grep `invariant` **零命中**，它们只活在测试宿主（`scripts/test-invariants.ts:46`）。
+
+所以准确的说法是：**"请求 ≡ deriveMessages()" 是结构事实，不是运行时守卫。** `agent.ts:341` 就是直接取那个方法，**没有任何东西会在运行期拦住你**。这对实施是**好消息**（风险比 v0.6 估的低），但不改变"投影是唯一入口"这个结构结论。
+
+## 三、真正的新发现：墙在**读侧**，不在写侧
+
+这一条推翻了我对 v0.5/v0.6 的一句转述，而且比它们写的更硬：
+
+- **写侧毫无阻力**：`Session.append()` 不查任何事件类型表
+- **读侧有一张生成的 48 项白名单** `KNOWN_SESSION_EVENT_TYPES`（我逐项看过，全是仓内 `SessionEventMap` 成员），不在其中且不带 `ignorable: true` 的事件会让 `load/resume` 抛 `SessionFormatUnsupportedError`
+- **而 `Session.append` 不写 `ignorable`** ⇒ 插件**无法**自证"可忽略"
+- 文件自述写得很清楚：*"Downstream (out-of-repo) plugin events are outside this list by construction; a registration surface for them is deferred until such a consumer exists."*
+
+**⇒ `context/*` 这类自定义事件一旦写进会话日志，这个会话之后 resume 就打不开 —— 除非改 DSH 源码。** v0.5 §6-1 把这写成"可接受，代价是回退版本读不了"；实际比那更硬：**本版本自己也读不了**（取决于插件是否先挂）。而 v0.6 的整个 §四（册 = log-only 事件 + 投影折叠）踩在这面墙上。
+
+## 四、于是长出两条取代乙路的新路
+
+| 路径 | 做法 | 要不要改 DSH 源码 | 代价 |
+|---|---|---|---|
+| **丙′·册走侧车** | 会话日志**完全不碰**（保持 DSH 标准事件词汇，零 catalog 问题）；册存在**侧车**（`ctx.storage`/`storageDomain`，按 sessionId/实例分键）+ 内存投影；`deriveMessages()` 用**原型覆写**接入 | **不要** | 中；fork 继承需显式复制侧车 |
+| **丙″·改 checkout** | 把 `context/upsert` 等并入 `SessionEventMap`，重跑 `pnpm run gen-persistence-catalog`（脚本在库、`verify-persistence-catalog` 已进 doc-sync 校验）⇒ 册成为**一等日志事件**，天然随 fork/持久化/回放继承 | **要**（forever 维护一份树差） | 中 + 长期维护 |
+
+**丙′ 有一个意外的大好处**：侧车按 sessionId / instanceId 建档 ⇒ **"实例级册 + 分支指针"可以住在侧车里，完全不用动 DSH 的持久化层**。这正是你那条"跨 fork 全局面"里我上轮说"要动持久化层"的担心 —— **在侧车方案里它自动消失**。你那句"我对 fork 的理解可能有了新变化"，说不定正好和这条对上。
+
+按我自己立的判据（§六-6.4 "让语义只有一个家"）：丙′ 是**册的语义只有一个家**，丙″ 是**日志的语义只有一个家** —— 两条都合格，取舍在于**你愿意维护多大的树差**。
+
+顺带两条会影响实现的小硬事实：`agent/pre-step` 的决策**只有 `kind`/`messages` 两个字段**，改不了 system/tools（它们在 waterfall 之前就冻结了）⇒ **机制说明只能走 `system-prompt.section()`**；以及 `assistant/message` 作 replace 载体时必须指向当前打开的 step（`session-invariant` 没给它豁免），`tool/result` 反而豁免了 —— **所以我们的占位符也该用 `user/message`**（compaction 就是这么躲的）。
+
+全部写进 [v0.8 §3.4/§3.5/§3.6](项目/5080-agent系统/5080-agent系统-方案v0.8-合并-20261004.md) 了，含完整证据行号。
+
+**一个你来定的选择**（我不替你定，因为它涉及你"插件还是改框架"的一贯立场）：**你愿意维护一份 DSH 树差吗？** 愿意 ⇒ 丙″ 更干净（册是一等公民、fork 自动继承、无侧车同步）；不愿意 ⇒ 丙′，一行 DSH 源码都不动，但侧车要自己管 fork 复制与实例索引。

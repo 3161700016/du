@@ -1,0 +1,6 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+写出 du_mem.txt（342071 字符）
+写出 du_v2.txt（98810 字符）
+写出 session.v4-摘要.txt（14884 字符）
+

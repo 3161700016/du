@@ -1,0 +1,35 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== session 包导出 Session 吗 ===
+export * from './types.ts'
+export { SessionPreparation } from './preparation.ts'
+export type { SessionPreparationOptions } from './preparation.ts'
+export type { AssistantMessage, ToolResultMessage, UserMessage } from '@deepseek-ai/dsh-llm'
+export { isJsonValue, snapshotJsonValue } from './json.ts'
+export type { JsonValue } from './json.ts'
+export { interruptedTurnClosers, TOOL_NOT_STARTED, TOOL_OUTCOME_UNKNOWN } from './repair.ts'
+export { decodeStorageRecord, packChunkRuns } from './chunk-rows.ts'
+export type { ChunkRow, StorageRecord } from './chunk-rows.ts'
+export type { SessionSurface, SurfaceFoldReplacement, SurfaceFoldResult } from './surface.ts'
+export { deriveEventMessage, foldSurface, isAppendSurfaceEvent, isReplacementSurfaceEvent, isSurfaceEvent, isSurfaceEligibleType } from './surface.ts'
+export { canonicalHeader, foldRequestHeader, headerEquals } from './request-header.ts'
+export { KNOWN_SESSION_EVENT_TYPES } from './known-event-types.ts'
+export function adoptSessionEvent<T extends SessionEvent>(event: T): T {
+export function snapshotSessionEvent<T extends SessionEvent>(event: T): T {
+export class Session {
+export type SessionForkSource = Session | SessionId
+export type SessionForkErrorCode =
+export class SessionForkError extends Error {
+export class SessionStore extends Service {
+=== gen-persistence-catalog 脚本 ===
+
+Name                      
+----                      
+gen-persistence-catalog.ts
+=== package.json scripts 里的相关项 ===
+"gen-persistence-catalog": "tsx scripts/gen-persistence-catalog.ts",
+"verify-persistence-catalog": "tsx scripts/gen-persistence-catalog.ts --check",
+=== 生产 composition 是否挂 invariant ===
+
+
+

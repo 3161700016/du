@@ -1,0 +1,18 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+=== 含 du-base 的路径 ===
+项目/渡的大脑/du-base-health.txt
+项目/渡的大脑/du-base插件/profile-装机-20261004/cordis.patch.yml.bak
+项目/渡的大脑/du-base插件/profile-装机-20261004/package.json.bak
+=== 含 Soul 的路径 ===
+=== 未暂存的改动 ===
+M  .gitignore
+M  Todo/久阳的任务.md
+M  Todo/总账.md
+M  对话进程日志/日志2026-09-17.txt
+M  目录.txt
+M  阅读材料/会话记录/触迹/2026-09-17.jsonl
+M  阅读材料/会话记录/触迹/Todo.changes.jsonl
+M  阅读材料/会话记录/触迹/Todo.select.json
+M  项目/渡的大脑/du-base-health.txt
+

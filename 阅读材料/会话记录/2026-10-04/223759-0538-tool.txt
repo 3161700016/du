@@ -1,0 +1,5 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+插件源码里有 apply 回显吗 = true
+logs after apply = ["[du-notebook] apply 收到 config={\"mode\":\"book\"} ⇒ mode=book","[du-notebook] 已装载：mode=book dir=C:\\Users\\31617\\Desktop\\渡\\项目\\5080-agent系统\\notebook sessionClass=ok"]
+

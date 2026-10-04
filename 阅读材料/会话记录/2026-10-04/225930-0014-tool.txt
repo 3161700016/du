@@ -1,0 +1,53 @@
+[du-archive] 2026-10-04T225930+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+128:     try {
+129:       const header = session.requestHeader?.()
+130:       if (header?.config) model = `${header.config.provider}/${header.config.model}`
+131:     } catch { /* 保持 unknown */ }
+132:     const lines = [
+133:       '【系统事实 · 每轮自动】',
+134:       `时间：${localISO(new Date())}（本进程启动于 ${localISO(bootAt)}）`,
+135:       `模型：${model}`,
+136:       `笔记本：${active.length} 条在用（累计写入 ${nb.nextSeq} 条）`,
+137:     ]
+138:     return { role: 'user', content: [{ type: 'text', text: lines.join('\n') }] }
+139:   }
+140: 
+141:   /** 渲染一条链：inline 标签头 + 正文（L8：R1 显式可见必展示 / R2 系统标记折一行 / R3 汇总） */
+142:   function renderChain(c) {
+143:     const auto = c.auto ?? {}
+144:     const sysBits = [c.id, auto.turn !== undefined ? `t${auto.turn}` : '',
+145:       auto.model ? String(auto.model).split('/').pop() : ''].filter(Boolean).join(' · ')
+146:     let head = `[${sysBits}]`
+147:     if (labelStyle === 'header' && c.labels && Object.keys(c.labels).length) {
+148:       const ents = Object.entries(c.labels)
+149:       head += ' ' + ents.slice(0, 4).map(([k, v]) => `${k}:${String(v)}`).join(' ')
+150:       if (ents.length > 4) head += ` (+${ents.length - 4}维)`
+151:     }
+152:     const edges = []
+153:     if (c.edges?.up_from?.length) edges.push(`←${c.edges.up_from.join(',')}`)
+154:     if (c.edges?.down_from?.length) edges.push(`⇤${c.edges.down_from.join(',')}`)
+155:     if (edges.length) head += ` ${edges.join(' ')}`
+156:     return `${head} ${c.text}`
+157:   }
+158: 
+159:   /** 笔记本投影（久阳批准的缓存友好顺序：笔记块在前、本轮输入在最后） */
+160:   function project(session) {
+161:     const out = []
+162:     const nb = loadBook(String(session.id))
+163: 
+164:     out.push(systemFacts(session))
+165: 
+166:     let active = [...nb.chains.values()].filter(c => c.state === 'active').sort((a, b) => a.seq - b.seq)
+167:     if (injectLimit > 0) active = active.slice(-injectLimit)
+168:     if (active.length) {
+169:       out.push({
+170:         role: 'user',
+171:         content: [{ type: 'text', text: `【笔记本 · 你自己写下的条目，共 ${active.length} 条】\n${active.map(renderChain).join('\n')}` }],
+172:       })
+
+(Showing lines 128-172 of 431. Use offset=173 to continue.)
+</content>

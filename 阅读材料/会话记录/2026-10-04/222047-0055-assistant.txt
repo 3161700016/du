@@ -1,0 +1,5 @@
+[du-archive] 2026-10-04T222047+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+**关键事实到手了**：用 DSH 自己的发现代码扫，名册是 **7 条** —— `standard / code / minimal / cordis`（系统）+ **`notebook「渡·笔记本」 / du / im`（用户层）**，`notebook` **没有 broken 标记**（可挂载）。
+
+所以问题不在预设本身。查两个宿主各自的 `DSH_HOME`。:3080 那个节点的命令行是空的（提升权限），用 WMI 取不到环境 —— 试 node 宿主自己的机制。

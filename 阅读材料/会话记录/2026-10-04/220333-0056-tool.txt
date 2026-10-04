@@ -1,0 +1,40 @@
+[du-archive] 2026-10-04T220333+08:00 | role=tool | blocks=text
+────────────
+
+[1] 插件入口（loader 契约）
+  ✓ name 导出 = du-notebook
+  ✓ inject 是数组且非空
+  ✓ apply 是函数
+
+[2] 单一源码（联接，不是复制）
+  ✓ 预设入口是链接/指向工作区（不是独立副本）
+  ✓ 工作区源码是真身（有 name 导出）
+  ✓ 入口读到的内容与工作区源码**逐字相同**（确为同一份）
+
+[3] agent.cordis.yml 可解析 + 顶层行
+  ✓ YAML 解析成功，顶层行数 ≥5
+     persona → @deepseek-ai/dsh-persona
+     tool-bash → @deepseek-ai/dsh-tool-bash
+     tool-pwsh → @deepseek-ai/dsh-tool-pwsh
+     tool-fs → @deepseek-ai/dsh-tool-fs
+     tool-fs-search → @deepseek-ai/dsh-tool-fs-search
+     skill-filesystem → @deepseek-ai/dsh-skill-filesystem
+     tool-skill → @deepseek-ai/dsh-tool-skill
+     tool-web → @deepseek-ai/dsh-tool-web
+     compaction(group)
+     tool-ask-user → @deepseek-ai/dsh-tool-ask-user
+     du-notebook → ./plugins/du-notebook
+  ✓ du-notebook 行指向 ./plugins/du-notebook
+  ✓ mode=book
+  ✓ persona 无 config（留空 ⇒ 人格全由机制说明给）
+  ✓ agent-instructions 未挂载（符合 v0.8 L3/L4）
+  ✓ preset.yml 有 name + description
+  ✓ preset.yml 有 order（排序用）
+
+[4] 不与 profile 双挂载
+  ✓ desktop profile 依赖里没有 du-notebook
+  ✓ profile node_modules 里也没有残留副本
+  ✓ profile patch 里那一行已 disabled（留作回退开关）
+
+结果：16 通过 / 0 失败
+

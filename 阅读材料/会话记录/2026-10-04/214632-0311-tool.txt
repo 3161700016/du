@@ -1,0 +1,29 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+
+Name                 Length LastWriteTime     
+----                 ------ -------------     
+cordis.patch.yml.bak   2382 2026/10/4 16:43:12
+package.json.bak        211 2026/9/30 13:11:10
+
+
+=== pnpm/node tools ===
+True
+
+Name       
+----       
+pnpm       
+pnpm.CMD   
+pnpm.ps1   
+pnpx       
+pnpx.CMD   
+pnpx.ps1   
+yarn       
+yarn.CMD   
+yarn.ps1   
+yarnpkg    
+yarnpkg.CMD
+yarnpkg.ps1
+
+
+

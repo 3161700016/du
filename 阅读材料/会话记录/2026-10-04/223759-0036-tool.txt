@@ -1,0 +1,60 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== probe-result ===
+registry-mode-probe: {
+  "self": "file:///C:/Users/31617/Desktop/new-plugin-test/registry-mode/src/probe.js",
+  "@deepseek-ai/dsh-agent": "FAIL:ERR_MODULE_NOT_FOUND",
+  "@deepseek-ai/dsh-session": "FAIL:ERR_MODULE_NOT_FOUND",
+  "@deepseek-ai/dsh-llm": "FAIL:ERR_MODULE_NOT_FOUND",
+  "@deepseek-ai/dsh-system-prompt": "FAIL:ERR_MODULE_NOT_FOUND"
+}
+
+=== desktop profile ===
+
+Mode   LastWriteTime      Length Name               
+----   -------------      ------ ----               
+-a---- 2026/10/4 16:43:12   2382 cordis.patch.yml   
+-a---- 2026/10/4 13:01:08    223 cordis.yml         
+-a---- 2026/9/30 13:11:10    211 package.json       
+-a---- 2026/9/30 13:11:10     61 pnpm-workspace.yaml
+
+
+
+=== package.json ===
+{
+  "name": "dsh-profile-desktop",
+  "private": true,
+  "dependencies": {},
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app"
+      ]
+    }
+  }
+}
+
+=== web profile ===
+
+Mode   LastWriteTime      Length Name               
+----   -------------      ------ ----               
+d----- 2026/8/25 1:18:29         .dsh-market        
+d----- 2026/9/17 20:02:03        node_modules       
+-a---- 2026/9/4 22:12:20  1967   cordis.patch.yml   
+-a---- 2026/9/30 13:43:50 223    cordis.yml         
+-a---- 2026/9/4 22:12:20  492    package.json       
+-a---- 2026/9/4 22:12:51  11870  pnpm-lock.yaml     
+-a---- 2026/8/25 1:14:42  108    pnpm-workspace.yaml
+
+
+
+=== agent presets ===
+
+Mode   LastWriteTime     Name
+----   -------------     ----
+d----- 2026/9/4 22:15:22 du  
+d----- 2026/9/1 14:10:33 im  
+
+
+

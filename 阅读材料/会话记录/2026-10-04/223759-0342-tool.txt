@@ -1,0 +1,19 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== agent 接口里与 completion / respond 有关的字段 ===
+consumed-work.ts:35: * that accounts for that input. Only a `completed` end does not: it had
+consumed-work.ts:44: case 'completed':
+inbox.ts:64: * Remove and return the complete batch proposed for one step, publishing
+index.ts:103: * Initial replay/fork history. A fork supplies a balanced completed-turn
+index.ts:104: * prefix of the parent's log. The complete seed must be contiguous from seq
+index.ts:200: * @returns the owned handle after setup, both announcements, and loop start complete.
+index.ts:211: * @returns the owned handle after setup, both announcements, and loop start complete.
+index.ts:331: * Custom drivers and test harnesses wrap their complete returned foreground
+index.ts:403: * @returns the handle after setup, rollback-covered publication, and loop start complete.
+index.ts:422: * @returns the handle after setup, rollback-covered publication, and loop start complete.
+index.ts:462: * first completes setup while the agent is unpublished, then assigns the
+model-selection.ts:9: /** Complete provider, model, and optional reasoning effort selected for one live Agent. */
+runtime-types.ts:155: * @param payload.agent - the newly registered agent with its live session and completed setup.
+
+=== 全仓搜 respond/completion 模式名 ===
+

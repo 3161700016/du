@@ -1,0 +1,21 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+=== git config proxy ===
+=== env proxy ===
+=== 代理类进程 ===
+
+  Id ProcessName      
+  -- -----------      
+7796 PgyVisitorEntSafe
+5536 PgyVisitorEntSvr 
+
+
+=== 端口探测（常见代理口）===
+5040 OPEN
+1484 OPEN
+2343 OPEN
+2179 OPEN
+19531 OPEN
+3580 OPEN
+3582 OPEN
+

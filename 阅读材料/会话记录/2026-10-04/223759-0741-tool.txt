@@ -1,0 +1,32 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+
+[1] 转发入口（loader 契约）
+[stderr]
+node : node:internal/modules/esm/resolve:271
+At line:1 char:228
++ ... 7\Desktop\渡\项目\5080-agent系统\p0"; node "check-preset.mjs" 2>&1 | Selec ...
++                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/esm/resolve:271:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\31617\.dsh\.agent-presets\Desktop\渡\项目\5080-agent系统\du-noteb
+ook插件\index.mjs' imported from C:\Users\31617\.dsh\.agent-presets\notebook\plugins\du-notebook\index.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:992:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+    at #resolve (node:internal/modules/esm/loader:683:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:253:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/31617/.dsh/.agent-presets/Desktop/%E6%B8%A1/%E9%A1%B9%E7%9B%AE/5080-agent%E7%B3%BB%E7%BB%9F/du
+-notebook%E6%8F%92%E4%BB%B6/index.mjs'
+}
+Node.js v24.18.0
+[exit code: 1]

@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T001116+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+Soul 完整（542 行，所有旧锚点在，段落健在，`【】` 配对）。只剩顺序问题 —— 10-04 排到了 09-17 前面。按时间序调正。

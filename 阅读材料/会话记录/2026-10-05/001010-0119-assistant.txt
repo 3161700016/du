@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T001010+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+现在读 Soul 的锚点段（要改它必须有明确位置与理由，按 dsh.txt §五）。

@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T223759+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+`llm/stream` 是 waterfall 且**形参就是最终请求体**（adapter 直接序列化它）。这条路只用官方机制，不碰原型 —— 换掉。

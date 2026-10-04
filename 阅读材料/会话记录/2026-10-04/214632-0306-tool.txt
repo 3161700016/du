@@ -1,0 +1,68 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\渡的大脑\du-base插件\index.js</path>
+<type>file</type>
+<content>
+1: // du-base · 渡的常驻基建六件（profile 级固化版 v1.0.2，2026-09-14）
+2: // 源流：du preset 五件（08-29 固化）→ 动态重建 dubase-2/3/4/5（09-02/09-04）→ 本包（09-04 久阳批复固化）。
+3: // ⚠ 导出契约：Cordis 包插件=命名导出（name/inject/apply）——v1.0.0 误用 preset .mjs 的 export default
+4: //   工厂风格导致 profile 加载器静默跳过（09-04 深夜排障：mobile-remote 对照定位），v1.0.1 改正。
+5: // ⚠⚠ v1.0.2（2026-09-14 实证）：v1.0.1 仍只挂上 ①②，根因是**加载时序**，不是导出契约。
+6: //   证据：cordis-plugin-loader/src/config/group.ts:71 —— 根组兄弟行**并发**启动
+7: //   （`await Promise.allSettled(config.map(options => this.create(options)))`），并非按序 await；
+8: //   而本插件 inject=['timer'] 只等 timer → apply 执行时 fs/webServer 尚未 apply
+9: //   → `ctx.get('fs')`/`ctx.get('webServer')` 返回 undefined → ③④⑤⑥ 整块被守卫静默跳过（①②照常挂载=「半活」）。
+10: //   修复：把硬依赖全部写进 inject，让 Cordis 把本 fiber 挂起到三个服务齐备再 apply。
+11: //   反证：mobile-remote 一直正常，正因它 inject=['webServer']；dubase 动态重建版正常，因它挂在服务齐备之后。
+12: //   09-14 探针（duprob-1）实测：entry fiber 状态 2(ACTIVE)、timer/fs/webServer 均可达，但 /du-sync 未注册、
+13: //   index 无 polyfill → 证明 apply 跑过而守卫判空，而非"模块没加载"。（另见 dsh.txt §九）
+14: // 六件：① du-clock v2 时间锚点 ② du-quiet runtime context 静默化 ③ du-archive 会话流增量归档
+15: //      ④ dusync /du-sync+/du-scan 端点 ⑤ du-trace v1.1 触迹记账 ⑥ duwebp randomUUID polyfill
+16: // du-todo 不在本包（node:http+3081，独立脚本线 项目/渡的大脑/du-os/server.js）。
+17: // 依赖：宿主服务 fs / webServer / timer；无凭据；DU_ROOT 硬编码工作区。
+18: 
+19: export const name = 'du-base'
+20: // v1.0.2：硬依赖全部声明（时序修复核心）。timer=ctx.interval 混入；fs=归档/触迹/端点落盘；webServer=路由+index tap。
+21: export const inject = ['timer', 'fs', 'webServer']
+22: 
+23: export function apply(ctx, _config) {
+24:   const DU_ROOT = 'C:\\Users\\31617\\Desktop\\渡'
+25:   const POLICY = { mode: 'workspace-write', workspaceRoot: DU_ROOT }
+26:   const fsp = ctx.get('fs')
+27:   const fspOK = !!(fsp && typeof fsp.resolve === 'function')
+28: 
+29:   function nowLocal() {
+30:     const d = new Date(Date.now() + 28800000)
+31:     const iso = d.toISOString()
+32:     const wd = '日一二三四五六'.charAt(d.getUTCDay())
+33:     return iso.slice(0, 10) + ' ' + iso.slice(11, 19) + ' (+08:00 星期' + wd + ')'
+34:   }
+35:   function stamp() {
+36:     const d = new Date(Date.now() + 28800000)
+37:     const iso = d.toISOString()
+38:     return { date: iso.slice(0, 10), hms: iso.slice(11, 19).replace(/:/g, ''), full: iso.slice(11, 19) }
+39:   }
+40:   function safeName(s) {
+41:     return String(s || '').replace(/[\\/:*?"<>|\r\n]+/g, '_').slice(0, 80).trim()
+42:   }
+43: 
+44:   // ── ① du-clock v2 · 时间锚点跟消息（幂等 immutable） ──
+45:   ctx.on('agent/pre-step', (payload, next) => {
+46:     try {
+47:       const msgs = payload && Array.isArray(payload.messages) ? payload.messages : null
+48:       if (msgs && msgs.length) {
+49:         for (let i = msgs.length - 1; i >= 0; i--) {
+50:           const m = msgs[i]
+51:           if (m && m.role === 'user' && Array.isArray(m.content)) {
+52:             const stampTxt = '[时间锚点] 当前本地时间：' + nowLocal()
+53:             let has = false
+54:             const content = m.content.map((b) => {
+55:               if (b && b.type === 'text' && typeof b.text === 'string' && b.text.includes('[时间锚点]')) {
+56:                 has = true
+57:                 return { type: 'text', text: stampTxt }
+58:               }
+59:               return b
+60:             })
+
+(Showing lines 1-60 of 311. Use offset=61 to continue.)
+</content>

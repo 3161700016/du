@@ -1,0 +1,38 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\p0\test-notebook-load.mjs</path>
+<type>file</type>
+<content>
+108: const nbFile = path.join('C:\\Users\\31617\\Desktop\\渡\\项目\\5080-agent系统\\notebook', 'session-selftest-1.jsonl')
+109: ok(fs.existsSync(nbFile), '侧车 JSONL 真的落盘了', nbFile)
+110: if (fs.existsSync(nbFile)) {
+111:   const lines = fs.readFileSync(nbFile, 'utf8').trim().split('\n')
+112:   ok(lines.length === 3, 'JSONL 三行（2 add + 1 remove）', `实际 ${lines.length}`)
+113:   console.log('     首行 =', lines[0].slice(0, 120))
+114: }
+115: 
+116: console.log('\n[2c] 投影：已认领的会话走笔记本')
+117: const claimed = SessionId('session-selftest-1')
+118: const s3 = Session.create(claimed, [], mkHeader(claimed))
+119: s3.append('user/message', mkUser('本轮输入一句', 'm-claimed-1'), { surfaceOp: 'append' })
+120: let msgs = null, err = null
+121: try { msgs = s3.deriveMessages() } catch (e) { err = e }
+122: // 诊断：确认 patch 是否真的作用到这个会话
+123: console.log('     [diag] s3.id =', JSON.stringify(String(s3.id)),
+124:   '| events =', s3.events.map(e => e.type).join(','),
+125:   '| 原型已换 =', !/native code/.test(String(Session.prototype.deriveMessages)),
+126:   '| warnings =', JSON.stringify(warnings))
+127: ok(!err, '③ 已认领会话：deriveMessages 不抛', err?.message)
+128: ok(Array.isArray(msgs) && msgs.length >= 3, '③ 投影返回 系统事实 + 笔记块 + 本轮输入', `len=${msgs?.length}`)
+129: if (Array.isArray(msgs) && msgs.length) {
+130:   ok(msgs[0].role === 'user' && Array.isArray(msgs[0].content), '③ 第 1 条是 user + content blocks（surface 合约）')
+131:   ok(String(msgs[0].content[0].text).includes('系统事实'), '③ 第 1 条 = 系统事实')
+132:   ok(String(msgs[1].content[0].text).includes('笔记本'), '③ 第 2 条 = 笔记本块')
+133:   ok(String(msgs[msgs.length - 1].content[0].text) === '本轮输入一句', '③ 最后一条 = 本轮输入（变化在末尾，前缀可缓存）')
+134:   console.log('     投影首条 =', String(msgs[0].content[0].text).split('\n')[0])
+135:   console.log('     笔记块 =', String(msgs[1].content[0].text).split('\n').slice(1).join(' / ').slice(0, 160))
+136: }
+137: 
+
+(Showing lines 108-137 of 154. Use offset=138 to continue.)
+</content>

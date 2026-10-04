@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T223759+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+预设机制清楚了：目录 + `preset.yml`（可选显示名）+ `agent.cordis.yml`（agent 平面组合，可用 `./plugins/*.mjs` 相对路径）。先看一个**用户自建**预设（`im`）的最小结构，照它写。

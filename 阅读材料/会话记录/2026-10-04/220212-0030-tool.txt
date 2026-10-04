@@ -1,0 +1,7 @@
+[du-archive] 2026-10-04T220212+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\.agent-presets\notebook\agent.cordis.yml</path>
+<type>file</type>
+<content>
+Created file
+</content>

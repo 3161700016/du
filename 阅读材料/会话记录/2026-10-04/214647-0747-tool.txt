@@ -1,0 +1,50 @@
+[du-archive] 2026-10-04T214647+08:00 | role=tool | blocks=text
+────────────
+
+[1] apply 不抛 + 注册面完整
+  ✓ apply 未抛异常
+  ✓ name 导出正确
+  ✓ inject = [tools, systemPrompt]（并发启动下必须写全）
+  ✓ 注册了 3 个工具
+  ✓ 每个工具都有 output.render 函数（register 的硬要求）
+  ✓ 每个工具的参数是合法 JSON Schema
+  ✓ 机制说明以 section 注册（order=5，未用 systemPrompt.context）
+  ✓ 机制说明含实验一得出的关键句（"判断与结论"）
+  ✓ 投影覆写包在 ctx.effect 里（可回滚）
+
+[2] 原型覆写：真的接管了 deriveMessages
+  ✓ 原型上有 deriveMessages
+  ✓ 已被替换（非原生实现）
+  ✓ ① 无事件的会话：投影不介入（返回原生结果 = 空数组），不会造出假消息
+  ✓ ② 只有 seed、没有用户消息的会话走原生（返回空，不造假消息）
+
+[2b] 工具真跑一遍（写入 → 列表 → 撤出）—— 让会话被"认领"
+  ✓ chain_write 写入 2 条
+  ✓ chain_list 看到 2 条
+  ✓ chain_drop 撤出 1 条、剩 1 条
+  ✓ 侧车 JSONL 真的落盘了
+  ✓ JSONL 三行（2 add + 1 remove）
+     首行 = {"kind":"add","id":"c-0001","seq":0,"text":"自测第一条：任务描述","labels":{"type":"任务"},"edges":{},"auto":{"at":"2026-10-04 21:46
+
+[2c] 投影：已认领的会话走笔记本
+  ✓ ③ 已认领会话：deriveMessages 不抛
+  ✗ ③ 投影返回 系统事实 + 笔记块 + 本轮输入 len=1
+  ✓ ③ 第 1 条是 user + content blocks（surface 合约）
+  ✗ ③ 第 1 条 = 系统事实 
+exit=1
+[stderr]
+node : file:///C:/Users/31617/Desktop/%E6%B8%A1/%E9%A1%B9%E7%9B%AE/5080-agent%E7%B3%BB%E7%BB%9F/p0/test-notebook-load.m
+js:127
+At line:1 char:348
++ ... top\渡\项目\5080-agent系统\p0"; node "test-notebook-load.mjs" 2>&1 | Selec ...
++                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (file:///C:/User...ok-load.mjs:127:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  ok(String(msgs[1].content[0].text).includes('笔记本'), '③ 第 2 条 = 笔记本块')
+                    ^
+TypeError: Cannot read properties of undefined (reading 'content')
+    at file:///C:/Users/31617/Desktop/%E6%B8%A1/%E9%A1%B9%E7%9B%AE/5080-agent%E7%B3%BB%E7%BB%9F/p0/test-notebook-load.m
+js:127:21
+Node.js v24.18.0
+

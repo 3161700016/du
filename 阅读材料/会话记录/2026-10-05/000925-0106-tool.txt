@@ -1,0 +1,16 @@
+[du-archive] 2026-10-05T000925+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\对话进程日志\日志2026-10-04.txt</path>
+<type>file</type>
+<content>
+111: 
+112: **09-30 侦察产物**：久阳选择「先听你说」，故**本轮未复原** `_dsh_recon/` 报告——候久阳给出 5080 v0.3–v0.6 与桌面活动的口径后一并处置。
+113: 
+114: ## 八、待久阳回答（原样保留，等口径）
+115: - 5080-agent系统 方案 **v0.3→v0.6（10-03 19:57–21:03，`Desktop\new-plugin-test\`）** 是哪条线的产物？是否接续总账 Q2 那条（现记 v0.2 待评审）？要不要渡接手？
+116: - 10-04 16:35–16:43 该目录的 **DSH registry-mode 探针**（bootstrap/dump/schema/help + `registry-mode/src/probe.js` 报 4 个 `@deepseek-ai/dsh-*` 包 `ERR_MODULE_NOT_FOUND`）是谁在做、要解决什么？
+117: - `Desktop\srtp`、`Desktop\项目`、`Desktop\文件夹`、`Desktop\固体物理`、`Desktop\txt`、`Desktop\工具`（10-03 13:2x 前后成组出现）是久阳手动的整理/课程线吗？（我未触碰，未索引）
+118: - **同 profile 双会话并发**：启动自查期间（16:43:12）desktop patch 被另一会话改写——是否预期？若否，这是个真问题（同一 profile 两个会话同时挂载/改配置）。
+
+(End of file - total 118 lines)
+</content>

@@ -1,0 +1,31 @@
+[du-archive] 2026-10-04T213124+08:00 | role=tool | blocks=text
+────────────
+=== storage 服务形状 ===
+
+FullName                                                                                   
+--------                                                                                   
+D:\DeepSeekHarness\packages\storage                                                        
+D:\DeepSeekHarness\packages\bundle\web-app\node_modules\@deepseek-ai\dsh-storage           
+D:\DeepSeekHarness\packages\bundle\web-app\node_modules\@deepseek-ai\dsh-storage-domain    
+D:\DeepSeekHarness\packages\bundle\web-app\node_modules\@deepseek-ai\dsh-storage-json      
+D:\DeepSeekHarness\packages\feedback\message-feedback\node_modules\@deepseek-ai\dsh-storage
+D:\DeepSeekHarness\packages\feedback\message-feedback\node_modules\@deepseek-ai\dsh-stor...
+D:\DeepSeekHarness\packages\feedback\message-feedback\node_modules\@deepseek-ai\dsh-stor...
+D:\DeepSeekHarness\packages\host\apiproxy\node_modules\@deepseek-ai\dsh-storage            
+D:\DeepSeekHarness\packages\host\apiproxy\node_modules\@deepseek-ai\dsh-storage-domain     
+D:\DeepSeekHarness\packages\session\session-projection-cache\node_modules\@deepseek-ai\d...
+
+=== 谁在用 ctx.storage ===
+packages\extensions\tool-cordis\src\api-catalog.ts:1729: description: 'The storage hub service. Backends register under `backend`; data forms mount under their `StorageForms` key and are reached as `ctx.storage.<form>`.',
+packages\extensions\tool-cordis\src\api-catalog.ts:1751: key: 'storageDomain',
+packages\feedback\message-feedback\src\index.ts:151: static inject = ['storageDomain', 'sessionPersistence', 'sessions']
+packages\feedback\message-feedback\src\index.ts:174: const domain = await this.ctx.storageDomain.open(messageFeedbackDomainSpec)
+packages\feedback\message-feedback\tests\helpers.ts:21: import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
+packages\feedback\message-feedback\tests\helpers.ts:196: await ctx.plugin(StorageDomain, { backend: 'json' })
+packages\feedback\message-feedback\tests\loader-composition.spec.ts:12: import * as StorageDomain from '@deepseek-ai/dsh-storage-domain'
+packages\feedback\message-feedback\tests\loader-composition.spec.ts:37: ['@deepseek-ai/dsh-storage-domain', StorageDomain],
+packages\host\apiproxy\tests\api-proxy-workspace.spec.ts:74: ctx.storage.backend.register('memory', new MemoryStorageBackend())
+packages\host\apiproxy\tests\api-proxy-workspace.spec.ts:75: const storageDomain = new DomainFacility(ctx, { backend: 'memory', routes: {} })
+
+
+

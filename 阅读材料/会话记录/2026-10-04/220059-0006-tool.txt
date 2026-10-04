@@ -1,0 +1,22 @@
+[du-archive] 2026-10-04T220059+08:00 | role=tool | blocks=text
+────────────
+=== preset.yml 的 schema / 必需字段 ===
+packages\preset\agent-presets\lib\types\metadata.d.ts:20: export declare const METADATA_FILE = "preset.yml";
+packages\preset\agent-presets\lib\types\metadata.d.ts:22: export interface PresetMetadata {
+packages\preset\agent-presets\src\metadata.ts:25: export const METADATA_FILE = 'preset.yml'
+packages\preset\agent-presets\src\metadata.ts:28: export interface PresetMetadata {
+packages\preset\agent-presets\tests\discovery.spec.ts:41: await writeFile(join(root, id, 'preset.yml'), `order: ${String(order)}\n`)
+packages\preset\agent-presets\tests\discovery.spec.ts:60: await writeFile(join(root, id, 'preset.yml'), 'order: 1\n')
+
+=== 预设如何被发现与列出 ===
+
+FullName                                                                                       
+--------                                                                                       
+D:\DeepSeekHarness\packages\api\remotes\node_modules\@deepseek-ai\dsh-agent-presets            
+D:\DeepSeekHarness\packages\bundle\web-app\node_modules\@deepseek-ai\dsh-agent-presets         
+D:\DeepSeekHarness\packages\bundle\web-app\node_modules\@deepseek-ai\dsh-client-ui-agent-preset
+D:\DeepSeekHarness\packages\client\ui-agent-preset                                             
+D:\DeepSeekHarness\packages\host\apiproxy\node_modules\@deepseek-ai\dsh-agent-presets          
+
+
+

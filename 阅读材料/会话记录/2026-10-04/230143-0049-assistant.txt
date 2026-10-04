@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T230143+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+回归测试 32/32 通过。收尾：清理那次死循环留下的笔记本（否则新会话会被旧链条带着继续打转）。

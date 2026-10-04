@@ -1,0 +1,26 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== discovery.ts 的扫描时机（谁调用它）===
+authoring.ts:144: // The roster check upstream only sees discovered presets; a directory with
+authoring.ts:164: // A half-copied directory would be invisible to discovery at best and a
+authoring.ts:191: // the one the writable root owns, whatever discovery reported.
+discovery.ts:2: * Filesystem discovery of agent presets. A preset is a directory holding
+discovery.ts:4: * its display text; the directory name is the preset id. Discovery
+discovery.ts:8: * Discovery also owns preset HEALTH: a directory whose composition is
+discovery.ts:14: * @module @deepseek-ai/dsh-agent-presets/discovery
+discovery.ts:175: * @returns every discovered preset, first-root-wins per id.
+discovery.ts:177: export async function discoverPresets(roots: readonly PresetRoot[]): Promise<AgentPreset[]> {
+index.ts:16: * This package owns the preset vocabulary, filesystem discovery, and the
+index.ts:32: import { discoverPresets, USER_PRESET_DIR } from './discovery.ts'
+index.ts:53: export { COMPOSITION_FILE, discoverPresets, scanRoot } from './discovery.ts'
+
+=== api-remotes / apiproxy 里列预设的端点 ===
+packages\host\apiproxy\src\api-proxy.ts:341: details: { agentPreset: error.presetId, available: [...error.available] },
+packages\host\apiproxy\src\api-proxy.ts:348: details: { agentPreset: error.presetId, reason: error.reason },
+packages\host\apiproxy\src\api-proxy.ts:480: agentPreset?: string
+packages\host\apiproxy\src\api-proxy.ts:485: const agentPreset = resolveSessionPreset({ header, events })
+packages\host\apiproxy\src\api-proxy.ts:490: ...agentPreset === undefined ? {} : { agentPreset },
+packages\host\apiproxy\src\api-proxy.ts:943: function noRoster(agentPreset: string): RpcError {
+packages\host\apiproxy\src\api-proxy.ts:947: details: { agentPreset, available: [] },
+packages\host\apiproxy\src\api-proxy.ts:952: function presetError(agentPreset: string, error: unknown): RpcError {
+

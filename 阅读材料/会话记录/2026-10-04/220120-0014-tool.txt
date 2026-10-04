@@ -1,0 +1,37 @@
+[du-archive] 2026-10-04T220120+08:00 | role=tool | blocks=text
+────────────
+总行数=536
+=== 非注释、非 text 块的顶层结构（只看 - id:/name: 行）===
+L3: - id: persona
+=== 末尾 30 行 ===
+      nabenshuwdlsanbiammneiyibiandouzaitongyytingxialaixiangtongyijianmeiyoudaandshi → 那本书我读了三遍，每一遍都在同一页停下来，想同一件没有答案的事。
+      ynatiandajiabaxueshimaopaoxiangtiankongyouyigerenpaowanjiukulshuiyemeiyouwennweishenme → 毕业那天大家把学士帽抛向天空，有一个人抛完就哭了，谁也没有问为什么。
+      taxiulsanniandzhongbiaopuuqnianguanlchuchuanglihaibaizehyikuaimeirenlaiqudejiushoubuao → 他修了三年的钟表铺去年关了，橱窗里还摆着一块没人来取的旧手表。
+      yeliddappaidliangdaoliangdianchaofendguoqihpzijiuweipiaomanzhengtiaojie → 夜里的大排档亮到两点，炒粉的锅气混着啤酒味，飘满整条街。
+      kaoguduizainapianshamoliwalzhengzlianggexiataincairnagnabanmianbhchonbjiantiarni → 考古队在那片沙漠里挖了整整两个夏天，才让那半面壁画重见天日。
+      xlzaitielushangliecheuqanxianwandianhoucheshiliyourenksdanqbuzhidaoshuidquzi → 雪落在铁路上，列车全线晚点，候车室里有人开始弹起不知道谁的曲子。
+      waipobuszdnaatjidemeiyigejieqigaizuosbmirenherilidouzhun → 外婆不识字，但她记得每一个节气该做什么，比任何日历都准。
+      naniandxuexiadebiwangniaznaoshiyiyuejiubazhejggecaochanggaizhulwomenazixuelitilzuihouyichangqiu → 那年的雪下得比往年早，十一月就把整个操场盖住了，我们在雪里踢了最后一场球。
+      tabeibaoliyyzhuangzheybkuoqinozudaonaerchuidaonaerjushuoshizaiqinghaihubianxuehuide → 他背包里永远装着一把口琴，走到哪儿吹到哪儿，据说是在青海湖边学会的。
+      changtuchezaipanshanlsuhangzhuanlsushibadaowansijizaimeiyigewandaoantongdouyishenglaba → 长途车在盘山路上转了四十八道弯，司机在每一个弯道都按同一声喇叭。
+      chengshiydhsenyeliangzhedechuanghuyueduomeiyishanhoumianodushiyibumeirenkandediaanshiju → 城市越大，深夜亮着的窗户越多，每一扇后面都是一部没人看的电视剧。
+      bowuguandejiangjieyuanshuozhezjnofxiangdewxbclyiqiannianhirenhechengnuodoujiu → 博物馆的讲解员说，这尊佛像的微笑保持了一千年，比任何承诺都久。
+      huochezhantsdefbbjechudameicisongrenwodouzainalidaozhanhuochebiancengyigedian → 火车站台上的风比别处大，每次送人我都在那里站到火车变成一个点。
+      laojiedshibanlubeimodefaliagjmseiyikhaixiamiandoumaizhejidairendejiaoyin → 老街的石板路被磨得发亮，据说每一块下面都埋着几代人的脚印。
+      tabanafengxindulsanbianranhozuhehaofanghuixfxiangshoquiydbierendchuntian → 他把那封信读了三遍，然后折好放回信封，像收起一段别人的春天。
+      caoyuasnhangdetianqishuobianjiubianqianyfienzhonghsqingtianxiayifenzyudianjiuzajinzhanpgeng → 草原上的天气说变就变，前一分钟还是晴天，下一分钟雨点就砸进帐篷。
+      natiaoteiluxiuleqiniancgdesuidaoyigejieyigezuizhagndyaokaisyfenzhong → 那条铁路修了七年，穿过的隧道一个接一个，最长的要开十一分钟。
+      tazairjlixiejintiandefenghwnxiangnanianxiatianchuiderenxiangegishuidagedainhua → 她在日记里写：今天的风很像那年夏天，吹得人想给谁打个电话。
+      sydebianlidianshicsdexinzangshouyintaidedengyongyuanliangzhegeiwwanguidrenliuyikouerde → 深夜的便利店是城市的心脏，收银台的灯永远亮着，给晚归的人留一口热的。
+      youxierenyibeizlizuaiyuandiyouxierenyizizailushangtamentanlundshitongyichangyu → 有些人一辈子留在原地，有些人一直在路上，他们谈论的是同一场雨。
+      jutongjiyigerenyishengpingjunuaoshiyizouwangongligouraodiqiulianguqanbanquozongshizouhuitongyitiaojie → 据统计，一个人一生平均要走十一万公里，够绕地球两圈半，却总是走回同一条街。
+      nzqiaociuhazoqheilangandrengeshuixiangwanglzzyibainian → 那座桥修好之前，河两岸的人隔水相望了整整一百年。
+      houniaomeinianqiutianzsjgzhopianshidibirenheyigejinianrdoushoushi → 候鸟每年秋天准时经过这片湿地，比任何一个纪念日都守时。
+      tatuixuunatianbabangongsdedongxizuhangjiniygezhixiangzuishangmianshinapenyanglershiniandell → 他退休那天把办公室的东西装进一个纸箱，最上面是那盆养了二十年的绿萝。
+      shenyexiedaimaderendouyoutengyigezhniianzaishizhyicizheciyidingbuyy → 深夜写代码的人都有同一个执念：再试最后一次，这次一定不一样。
+      hcguoqiaodshihouzhengjhiecexiangdouzaixiangyourenzaishuimengliwjlfusgou → 火车过桥的时候整节车厢都在响，有人在睡梦里握紧了扶手。
+      nazhanglaozhaopianshangshiliugerenhoulaitamnesanluozaiwugechngshizymeicouqiguo → 那张老照片上是六个人，后来他们散落在五个城市，再也没凑齐过。
+      gebitshagndegonglubizhidishenxiangtianbiankaiyigexiaoshifnegjnigyilmdoumeibian → 戈壁滩上的公路笔直地伸向天边，开一个小时，风景一厘米都没变。
+      tabaiezhimaizailnaekshuxiameiyougaosurennherenjutidefangwei → 他把戒指埋在了那棵树下，没有告诉任何人具体的方位。
+      chuntianlaidshihouemiyouyishijiushimoutianzaoshangnituranfxlisuhulvl → 春天来的时候没有仪式，就是某天早上你突然发现柳树绿了。
+

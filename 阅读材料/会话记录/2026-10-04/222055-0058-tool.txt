@@ -1,0 +1,6 @@
+[du-archive] 2026-10-04T222055+08:00 | role=tool | blocks=text
+────────────
+=== ui-agent-preset 里怎么取名册 ===
+
+=== 客户端 API 面（apiproxy 里给浏览器的 presets 方法）===
+

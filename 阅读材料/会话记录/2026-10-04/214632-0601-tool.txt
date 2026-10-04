@@ -1,0 +1,41 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+=== DSH 凭据文件结构（只看键名，不打印密文）===
+version: <hidden>
+refs:
+  DEEPSEEK_API_KEY: <hidden>
+  ZAI_CODING_CN_API_KEY: <hidden>
+  PACKY_GROK_API_KEY: <hidden>
+  OPENROUTER_API_KEY: <hidden>
+  PACKY_API_KEY: <hidden>
+records:
+  client-connection/browser-session:
+    kind: <hidden>
+    payload:
+      version: <hidden>
+      secret: <hidden>
+  deepseek-account-platform/device:
+    kind: <hidden>
+    payload:
+      id: <hidden>
+  deepseek-account-platform/default:
+    kind: <hidden>
+    payload:
+      version: <hidden>
+      token: <hidden>
+      issuer: <hidden>
+
+=== settings.yaml 里的 llm 段（同样脱敏）===
+
+Name                  
+----                  
+settings.yaml.imported
+node_modules          
+cordis.patch.yml      
+cordis.yml            
+package.json          
+pnpm-lock.yaml        
+pnpm-workspace.yaml   
+
+
+

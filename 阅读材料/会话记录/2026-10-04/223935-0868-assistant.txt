@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T223935+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+`mount.ts` 用 Cordis 的 `Include` 挂载，而 `Include` 会把相对说明符**按组合文件所在目录**解析 —— 这正是我依赖的语义（`du` 预设已经这么用通了）。收尾：清掉我早先留下的孤儿转发目录，并做一次针对这两个报错点的配置核对。

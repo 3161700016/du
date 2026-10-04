@@ -1,0 +1,35 @@
+[du-archive] 2026-10-04T223918+08:00 | role=tool | blocks=text
+────────────
+=== cli 的命令/选项定义 ===
+
+Name               
+----               
+args.ts            
+bin.ts             
+dump-config.ts     
+plugin.ts          
+process-shutdown.ts
+profile-boot.ts    
+args.ts:2: * Commander adapter for the `dsh` command line.
+args.ts:10: * `dsh --profile tui --resume abc` boots the tui profile with `--resume abc`,
+args.ts:11: * and `dsh --profile web -h` prints the web app's help, not this one's.
+args.ts:13: * `web` is a hardcoded alias for `--profile web`; `plugin` manages a profile's
+args.ts:18: import { Command, CommanderError } from 'commander'
+args.ts:50: /** Launcher flags shared by the default command and the `web` alias. */
+args.ts:66: dsh --profile web                          boot the web profile (same as: dsh web)
+args.ts:67: dsh --profile headless "run the tests"     answer one task, print the result, and exit
+args.ts:68: dsh --profile tui --patch ./extra.yml      boot a custom profile with one extra overlay
+args.ts:69: dsh --profile tui --resume <session>       arguments after the launcher flags reach the app
+args.ts:70: dsh --profile web --help                   the web app's own flags and help
+args.ts:71: dsh plugin --profile tui add <package>     install a plugin into the tui profile
+args.ts:77: * @param program - the command whose options were parsed (the root, or the `web` alias).
+args.ts:79: * @param options - the launcher flags commander collected.
+args.ts:83: function resolveBoot(program: Command, profile: string, options: BootOptions, args: string[]): DshInvocation {
+args.ts:92: // The dump is boot-free: it never runs app command-line providers, so it
+args.ts:116: const program: Command = new Command()
+args.ts:130: .argument('[args...]', 'arguments for the booted profile\'s app (see: dsh --profile <name> --help)')
+args.ts:131: .option('--profile <name>', 'the profile under $DSH_HOME/profiles to boot')
+args.ts:140: program.error('error: --profile <name> is required')
+
+
+

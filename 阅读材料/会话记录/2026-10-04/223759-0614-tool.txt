@@ -1,0 +1,36 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== llm/stream 事件签名 ===
+--- index.ts:65 ---
+       *   Hand-built calls do not carry that marker; their messages already obey
+       *   the immutable creation contract.
+       * @mode waterfall
+       */
+      'llm/stream'(this: LlmRuntime, options: GenerateOptions, next: () => AsyncIterable<StreamChunk>): AsyncIterable<StreamChunk>
+  
+    }
+  }
+  
+  /** Structured provider facts and cause accepted by {@link LlmError}. */
+  export interface LlmErrorOptions extends ErrorOptions {
+    /** Valid HTTP status observed at the provider boundary. */
+    status?: number
+    /** Positive finite provider-requested delay in milliseconds. */
+    providerRetryAfterMs?: number
+--- index.ts:995 ---
+      prepared?: PreparedDispatch,
+    ): AsyncIterable<StreamChunk> {
+      return this.ctx.waterfall(
+        this,
+        'llm/stream',
+        options,
+        () => this.adapterStream(options, prepared),
+      )
+    }
+  }
+  
+  /** Convert one adapter throw into the stream protocol's terminal outcome. */
+  function adapterFailureChunk(error: unknown, signal?: AbortSignal): StreamChunk {
+    const failure = normalizeLlmFailure(error)
+    return {
+

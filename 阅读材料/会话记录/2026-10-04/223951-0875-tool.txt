@@ -1,0 +1,22 @@
+[du-archive] 2026-10-04T223951+08:00 | role=tool | blocks=text
+────────────
+
+[③] du-notebook 入口（原报错：Cannot find module … index.json）
+  ✓ name 指到具体 .mjs 文件
+  ✓ 按“相对组合文件目录”解析后是个真实**文件**（ESM 只接受文件，不接受目录）
+  ✓ 该文件经 junction 落回工作区源码（单一源码）
+  ✓ 用的是相对说明符（Include 按组合目录解析，正是我们要的语义）
+
+[④] plugins/ 下应只有 du-notebook 一个联接（早先"转发文件"方案已清掉）
+  ✓ du-notebook 是预期的目录联接
+  ✓ plugins/ 下只有一个条目（无遗留）
+
+结果：10 通过 / 0 失败
+
+=== 用 DSH 自己的发现再确认一次：notebook 是否仍无 broken ===
+
+  id=%-12s name=%-14s order=%-4s broken=notebook 渡·笔记本 5 （无 → 可挂载）
+  id=%-12s trust=%-7s name=%-14s broken=notebook user 渡·笔记本 （无）
+
+
+[exit code: 1]

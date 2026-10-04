@@ -1,0 +1,5 @@
+[du-archive] 2026-10-04T233624+08:00 | role=assistant | blocks=text,tool-call
+────────────
+The fill-in-the-blank test resolves cleanly against my notebook: **I can't fill it.** No entry among c-0001…c-0006 records anything I said to you last turn — my notebook contains only judgments, disciplines, and self-assessments. Whatever question I asked you is gone, because I never wrote it down.
+
+Let me register the fix first, then output it exactly.

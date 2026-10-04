@@ -1,0 +1,38 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== DSH_HOME 下的日志目录 ===
+
+Mode   LastWriteTime      Name                  
+----   -------------      ----                  
+d----- 2026/10/4 22:01:33 .agent-presets        
+d----- 2026/10/3 19:24:35 dsh-runtimes          
+d----- 2026/10/4 22:12:45 mobile-remote         
+d----- 2026/9/30 13:11:10 profiles              
+d----- 2026/10/3 19:19:49 sessions              
+d----- 2026/10/4 22:12:43 storages              
+d----- 2026/8/27 23:42:42 synapse               
+-a---- 2026/8/24 18:57:06 .anonymous-user-id    
+-a---- 2026/9/30 13:47:06 .credentials.yaml     
+-a---- 2026/9/15 14:49:34 pexels-key.txt        
+-a---- 2026/9/4 21:32:30  pgy-mcp.json          
+-a---- 2026/9/4 21:04:09  restart-dsh.cmd       
+-a---- 2026/9/4 21:05:44  restart-dsh.log       
+-a---- 2026/10/4 22:12:09 settings.yaml         
+-a---- 2026/9/30 13:47:12 settings.yaml.imported
+
+
+--- C:\Users\31617\.dsh\storages ---
+
+LastWriteTime         KB Name                                             
+-------------         -- ----                                             
+2026/10/4 22:19:21 108.9 session-032a4a28-f37a-45fa-ba8d-0a1e84d8e933.json
+2026/10/4 22:12:43 421.7 session_projcache.json                           
+2026/10/4 22:11:04   6.1 workspace.json                                   
+2026/10/4 22:09:22     4 session-125edb1e-67f9-4a1d-b6b3-79327b9adaf5.json
+2026/10/4 21:46:22   5.4 session-aa175b45-79d1-456e-a538-fd560392d5e6.json
+2026/10/4 17:13:02  31.3 a48664fd-85d1-4d11-9bb9-d09c23398902.json        
+2026/10/4 17:03:40   117 session-116d99d1-98b6-41f4-ae9a-fc209fa49a10.json
+2026/10/4 16:42:55   5.2 session-e9e8f58c-6ba5-4960-97a3-9d001efb1a99.json
+
+
+

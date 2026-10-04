@@ -1,0 +1,29 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+=== deepseek adapter 的缓存相关（cacheReadTokens / prompt_cache）===
+file-store.ts:190: const cached = await this.index.get(scope, version.variantId, now, marginMs)
+file-store.ts:191: if (cached !== undefined) return { record: cached, uploaded: false }
+translate.ts:46: * Map wire usage fields. DeepSeek's `prompt_tokens` INCLUDES cache hits
+translate.ts:47: * (`prompt_tokens = prompt_cache_hit_tokens + prompt_cache_miss_tokens`,
+translate.ts:49: * DISJOINT counts, so cache reads are subtracted out of `inputTokens`.
+translate.ts:51: * @returns disjoint harness counts; cache/reasoning fields present only when the wire reported them.
+translate.ts:54: const cacheRead = usage.prompt_tokens_details?.cached_tokens ?? usage.prompt_cache_hit_tokens
+translate.ts:57: inputTokens: usage.prompt_tokens - (cacheRead ?? 0),
+translate.ts:59: ...cacheRead !== undefined ? { cacheReadTokens: cacheRead } : {},
+types.ts:160: * Wire token accounting. `prompt_tokens` INCLUDES cache hits (it equals
+types.ts:161: * `prompt_cache_hit_tokens + prompt_cache_miss_tokens`); `mapUsage` subtracts
+types.ts:163: * `prompt_tokens_details.cached_tokens` is the OpenAI-compat spelling of the
+types.ts:169: prompt_cache_hit_tokens?: number
+types.ts:170: prompt_cache_miss_tokens?: number
+types.ts:171: prompt_tokens_details?: { cached_tokens?: number }
+
+=== usage 里缓存字段 ===
+packages\llm\llm\lib\types\types.d.ts:119: * reported separately as `cacheReadTokens`/`cacheWriteTokens` (billed input =
+packages\llm\llm\lib\types\types.d.ts:126: cacheReadTokens?: number;
+packages\llm\llm\lib\types\types.d.ts:127: cacheWriteTokens?: number;
+packages\llm\llm\src\types.ts:131: * reported separately as `cacheReadTokens`/`cacheWriteTokens` (billed input =
+packages\llm\llm\src\types.ts:138: cacheReadTokens?: number
+packages\llm\llm\src\types.ts:139: cacheWriteTokens?: number
+packages\llm\llm-deepseek\src\translate.ts:59: ...cacheRead !== undefined ? { cacheReadTokens: cacheRead } : {},
+packages\llm\llm-deepseek\tests\translate.spec.ts:298: cacheReadTokens: 256,
+

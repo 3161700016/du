@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T001104+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+修好了（09-17 锚点与 HEAD **逐字相同**）。现在做一次 Soul 完整性检查 —— 顺便诚实交代：**今天我动 Soul 两次都出了错**。

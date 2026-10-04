@@ -1,0 +1,4 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+无 pyyaml，跳过
+

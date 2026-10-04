@@ -1,0 +1,63 @@
+[du-archive] 2026-10-04T213337+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\core\tools\src\schema.ts</path>
+<type>file</type>
+<content>
+540:  * validation. Replay-only presenters validate softly and fall back to generic
+541:  * rendering for obsolete logged arguments.
+542:  * @param options - typed definition and optional finalizer and presenters.
+543:  * @returns A registry-ready definition.
+544:  */
+545: export function defineTool<const S extends ParameterSchemaSpec, const O extends ValueSchemaSpec>(
+546:   options: DefineToolOptions<S, O>,
+547: ): ToolDefinition {
+548:   // Object-literal methods do not use `this`; retaining references is safe.
+549:   // oxlint-disable-next-line typescript/unbound-method
+550:   const userExecute = options.execute
+551:   // oxlint-disable-next-line typescript/unbound-method
+552:   const userFinalizeContent = options.finalizeContent
+553:   // oxlint-disable-next-line typescript/unbound-method
+554:   const userRender = options.output.render
+555:   // oxlint-disable-next-line typescript/unbound-method
+556:   const userPresentationMeta = options.output.presentationMeta
+557:   // oxlint-disable-next-line typescript/unbound-method
+558:   const userPresentCall = options.presentCall
+559:   // oxlint-disable-next-line typescript/unbound-method
+560:   const userPresentResult = options.presentResult
+561:   // oxlint-disable-next-line typescript/unbound-method
+562:   const userIsConcurrencySafe = options.isConcurrencySafe
+563:   if (options.timeoutMs !== undefined && (!Number.isFinite(options.timeoutMs) || options.timeoutMs <= 0)) {
+564:     throw new Error(`defineTool(${options.name}): timeoutMs must be a positive finite number`)
+565:   }
+566:   const parameters = parameterSchemaSpecToJsonSchema(options.parameters)
+567:   const outputSchema = valueSchemaSpecToJsonSchema(options.output.schema)
+568:   const validate = (args: unknown): string[] => validateJsonSchemaValue(parameters, args, '')
+569:   const tool: ToolDefinition = {
+570:     name: options.name,
+571:     description: options.description,
+572:     parameters: parameters as unknown as Record<string, unknown>,
+573:     output: {
+574:       schema: outputSchema,
+575:       render(args: unknown, value: JsonValue): ContentBlock[] {
+576:         return userRender(args as InferArgs<S>, value as unknown as InferValue<NoInfer<O>>)
+577:       },
+578:       ...userPresentationMeta !== undefined ? {
+579:         presentationMeta(args: unknown, value: JsonValue): JsonValue {
+580:           return userPresentationMeta(args as InferArgs<S>, value as unknown as InferValue<NoInfer<O>>)
+581:         },
+582:       } : {},
+583:     },
+584:     ...(options.timeoutMs !== undefined ? { timeoutMs: options.timeoutMs } : {}),
+585:     async execute(args: unknown, exec: ToolRunContext): Promise<JsonValue> {
+586:       const violations = validate(args)
+587:       if (violations.length > 0) throw new ToolArgsError(violations)
+588:       return userExecute(args as InferArgs<S>, exec) as Promise<JsonValue>
+589:     },
+590:   }
+591:   if (userFinalizeContent) {
+592:     tool.finalizeContent = (exec, result) => userFinalizeContent(exec, result)
+593:   }
+594:   // Presentation is display-only and may run on REPLAY of arbitrary logged args
+
+(Showing lines 540-594 of 617. Use offset=595 to continue.)
+</content>

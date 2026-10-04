@@ -1,0 +1,44 @@
+[du-archive] 2026-10-04T215523+08:00 | role=tool | blocks=text
+────────────
+const wr = await w.execute({ entries: [
+  { text: '自测第一条：任务描述', labels: { type: '任务' } },
+  { text: '自测第二条：结论（比第一条高）', labels: { type: '结论' } },
+] })
+const lr = await l.execute({})
+const drr = await dr.execute({ ids: [lr.items[0].id], reason: '自测撤出' })
+ok(wr?.written === 2, 'chain_write 写入 2 条', JSON.stringify(wr))
+ok(lr?.count === 2, 'chain_list 看到 2 条')
+ok(drr?.dropped?.length === 1 && drr.remaining === 1, 'chain_drop 撤出 1 条、剩 1 条', JSON.stringify(drr))
+ok(fs.existsSync(nbFile), '侧车 JSONL 落盘', nbFile)
+if (fs.existsSync(nbFile)) {
+  const lines = fs.readFileSync(nbFile, 'utf8').trim().split('\n')
+  ok(lines.length === 3, 'JSONL 三行（2 add + 1 remove）', `实际 ${lines.length}`)
+}
+
+console.log('\n[4] 认领后投影：系统事实 + 笔记块 + 本轮输入，且撤出的那条不在')
+const out = s.deriveMessages()
+ok(out.length >= 3, '投影 ≥3 条', `len=${out.length}`)
+if (out.length >= 3) {
+  ok(String(out[0].content[0].text).includes('系统事实'), '第 1 条 = 系统事实')
+  ok(String(out[1].content[0].text).includes('笔记本'), '第 2 条 = 笔记本块')
+  ok(String(out[out.length - 1].content[0].text) === '本轮输入一句', '最后一条 = 本轮输入（变化在末尾 ⇒ 前缀可缓存）')
+  ok(!String(out[1].content[0].text).includes('[c-0001'), '撤出的 c-0001 不作为条目出现')
+  ok(String(out[1].content[0].text).includes('[c-0002'), 'c-0002 在笔记块里')
+  ok(out.every(m => m.role === 'user' && Array.isArray(m.content)), '全部 user + content blocks（surface 合约）')
+  console.log('     笔记块 =', String(out[1].content[0].text).split('\n').slice(1).join(' / ').slice(0, 150))
+}
+
+console.log('\n[5] mode=direct 基准：与原生逐字相同')
+// 独立 ctx（自己的 listeners），会话用一个带原生 deriveMessages 的独立原型
+const listeners2 = new Map()
+const directProto = { deriveMessages: pristineDerive }
+const directSession = Object.create(directProto)
+directSession.id = TEST_SID
+directSession.events = fakeSession.events
+directSession.requestHeader = fakeSession.requestHeader
+const ctx2 = {
+  logger: { info: () => {}, warn: () => {} },
+  get: () => undefined,
+  tools: { register: () => () => {} },
+  systemPrompt: { section: () => () => {} },
+

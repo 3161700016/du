@@ -1,0 +1,26 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== 客户端怎么取预设列表（端点名）===
+
+Name            
+----            
+css-modules.d.ts
+index.ts        
+invariant.ts    
+
+=== api-proxy 里预设相关的服务/方法名 ===
+L14: import type {} from '@deepseek-ai/dsh-agent-presets/types'
+L36: } from '@deepseek-ai/dsh-agent-presets'
+L37: import type { PresetBearingSession } from '@deepseek-ai/dsh-agent-presets'
+L942: /** The roster is absent: this deployment composes no agent presets at all. */
+L946: message: 'this deployment composes no agent presets',
+L1066: const presetSwitches = new Map<SessionId, Promise<unknown>>()
+L1163: * shares the host composition, which is the behavior before presets existed.
+L1172: const presets = ctx.get('agentPresets')
+L1173: if (presets === undefined) {
+L1181: const resolvedId = (await presets.resolve(presetId)).id
+L1186: await presets.mount(agentCtx, resolvedId)
+L1543: const presets = ctx.get('agentPresets')
+
+
+

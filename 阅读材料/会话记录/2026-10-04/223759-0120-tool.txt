@@ -1,0 +1,39 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\.gitignore</path>
+<type>file</type>
+<content>
+1: # Claude Code 本地配置（含本机路径和权限，不可同步）
+2: .claude/settings.local.json
+3: 
+4: # Python 运行时垃圾
+5: __pycache__/
+6: *.pyc
+7: *.pyo
+8: 
+9: # IDE 配置
+10: .idea/
+11: .vscode/
+12: 
+13: # Windows 系统文件
+14: desktop.ini
+15: 
+16: # Office 临时锁文件
+17: ~$*
+18: 
+19: # 服务器运行时数据
+20: 项目/乱云飞渡/server/sessions/
+21: 
+22: # 嵌套 git 仓库（上游克隆，源=GitHub；项目摘要在工作区自管理）
+23: 项目/dsh-mobile-remote/
+24: 
+25: # 依赖
+26: node_modules/
+27: 
+28: # 未来可能出现的敏感文件
+29: *.log
+30: .env
+31: 草稿纸.txt
+
+(End of file - total 31 lines)
+</content>

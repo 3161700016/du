@@ -1,0 +1,26 @@
+[du-archive] 2026-10-04T230039+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\.agent-presets\notebook\agent.cordis.yml</path>
+<type>file</type>
+<content>
+48:     sampleOverCapGlobResults: false
+49: 
+50: # ── skills（让渡能自己加载技能）────────────────────────────────────────────
+51: 
+52: - id: skill-filesystem
+53:   name: '@deepseek-ai/dsh-skill-filesystem'
+54: 
+55: - id: tool-skill
+56:   name: '@deepseek-ai/dsh-tool-skill'
+57: 
+58: # ── 只读网络（只读检索不需要单独批准，2026-09-14 久阳裁定）─────────────────
+59: 
+60: - id: tool-web
+61:   name: '@deepseek-ai/dsh-tool-web'
+62:   config:
+63:     fetch: false
+64:     searchTimeoutMs: 60000
+65: 
+
+(Showing lines 48-65 of 117. Use offset=66 to continue.)
+</content>

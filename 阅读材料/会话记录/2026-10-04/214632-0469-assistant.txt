@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T214632+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+While the code verification runs, let me write the project index.

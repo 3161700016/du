@@ -1,0 +1,40 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== 文件信息 ===
+
+Length LastWriteTime     
+------ -------------     
+300309 2026/10/4 22:16:10
+=== 行数 ===
+257
+=== 类型分布 ===
+
+
+
+Count Name                     
+----- ----                     
+   83 assistant/chunk          
+   53 PARSE_ERR                
+   38 tool-call-chunks         
+   20 tool/call                
+   12 step/start               
+   12 step/end                 
+   11 assistant/message        
+    9 tool/result              
+    4 text-chunks              
+    2 agent/inbox/spliced      
+    2 user/message             
+    1 turn/end                 
+    1 approval/decided         
+    1 approval/asked           
+    1 sandbox/mode             
+    1 approval/policy          
+    1 session                  
+    1 permission/preset        
+    1 request/context          
+    1 session/title-llm-request
+    1 turn/start               
+    1 request/header           
+
+
+

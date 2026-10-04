@@ -1,0 +1,42 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\preset\agent-presets\src\preset.ts</path>
+<type>file</type>
+<content>
+60:    */
+61:   includeUserRoot: boolean
+62: }
+63: 
+64: /**
+65:  * No configured root supplies the requested preset.
+66:  *
+67:  * Separate from a mount failure because the two mean different things to a
+68:  * caller: an unknown id is a bad request, while an unusable composition is a
+69:  * broken preset the deployment must fix.
+70:  */
+71: export class UnknownPresetError extends Error {
+72:   constructor(
+73:     /** The id that was requested. */
+74:     readonly presetId: string,
+75:     /** Ids the roster does supply, for the caller to offer instead. */
+76:     readonly available: readonly string[],
+77:   ) {
+78:     super(`agent-presets: preset "${presetId}" not found (available: ${available.join(', ') || 'none'})`)
+79:   }
+80: }
+81: 
+82: /** A preset exists but its composition cannot be installed. */
+83: export class PresetMountError extends Error {
+84:   constructor(
+85:     /** The preset whose composition failed. */
+86:     readonly presetId: string,
+87:     /** Why it failed, without this package's own message prefix. */
+88:     readonly reason: string,
+89:     options?: ErrorOptions,
+90:   ) {
+91:     super(`agent-presets: preset "${presetId}" failed to mount: ${reason}`, options)
+92:   }
+93: }
+
+(End of file - total 93 lines)
+</content>

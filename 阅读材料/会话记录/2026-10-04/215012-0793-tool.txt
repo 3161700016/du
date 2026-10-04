@@ -1,0 +1,8 @@
+[du-archive] 2026-10-04T215012+08:00 | role=tool | blocks=text
+────────────
+exit=1
+=== 日志行数 ===
+48
+=== 含 diag 的行 ===
+     [diag] s3.id = "session-selftest-1" | events = session/end-seed,user/message | 原型已换 = true | warnings = []
+

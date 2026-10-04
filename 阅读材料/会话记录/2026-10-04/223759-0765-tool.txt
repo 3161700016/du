@@ -1,0 +1,18 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\项目摘要.txt</path>
+<type>file</type>
+<content>
+86: + "说"不自动追加已达成；"听"（注册 user message）降级为以后
+87: 
+88: 【状态】
+89: 🟢 方案已定稿（v0.8 定稿版，正文 §零–§十 + 附录 C/D）。
+90: 🟢 **P0 已开工（2026-10-04 夜）**：`p0/` 下有实验一记录 + 开工记录；`du-notebook插件/` 是 P0 骨架（侧车笔记本 + 投影 + chain_write/chain_drop/chain_list + 机制说明），
+91:    已装进 desktop profile（依赖 + patch 行 + pnpm install 完成），**待一次重启生效**。
+92:    测试：纯逻辑 15 项 + mock 装载 27 项 + profile 静态校验，全绿；回滚 = patch 那行 `disabled: true`，A/B 对照 = `config.mode: direct`。
+93:    侧车数据在 `notebook/<sessionId>.jsonl`（JSONL 追加为源）。
+94:    四条工程教训（硬链接不同步 / dsh-session 多份链接 / llm-stream 改不了请求体 / 自检被探针污染）见 开工记录 §四。
+95: 
+
+(End of file - total 95 lines)
+</content>

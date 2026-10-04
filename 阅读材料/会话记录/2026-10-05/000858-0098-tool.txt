@@ -1,0 +1,7 @@
+[du-archive] 2026-10-05T000858+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\du-soul-selfloop.restore.txt</path>
+<type>file</type>
+<content>
+Created file
+</content>

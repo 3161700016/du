@@ -1,0 +1,17 @@
+[du-archive] 2026-10-04T225959+08:00 | role=tool | blocks=text
+────────────
+=== 函数定义出现次数 ===
+function project( → 2
+function currentInputs( → 1
+function currentTurnWindow( → 1
+function systemFacts( → 1
+function installOn( → 1
+第二件： → 2
+
+=== project 的位置 ===
+L168: function project(session) {
+L190: if (window.length) out.push(...window)
+L191: else out.push(...currentInputs(session))   // 兜底：turn 尚未开（极少）
+L233: function project(session) {
+L253: out.push(...currentInputs(session))
+

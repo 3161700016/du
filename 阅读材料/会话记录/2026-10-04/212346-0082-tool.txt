@@ -1,0 +1,29 @@
+[du-archive] 2026-10-04T212346+08:00 | role=tool | blocks=text
+────────────
+=== deepseek 支持的模型 id / baseURL ===
+adapter.ts:72: baseURL: string
+adapter.ts:87: models: readonly DeepSeekCatalogModel[]
+adapter.ts:498: throw new LlmError(`DeepSeek API stream from ${connection.baseURL} failed`, 'TRANSPORT', { cause: error })
+adapter.ts:534: const fileConnection = { baseURL: connection.baseURL, apiKey }
+adapter.ts:607: response = await fetch(`${connection.baseURL}/chat/completions`, {
+adapter.ts:616: `DeepSeek API request to ${connection.baseURL} failed`,
+file-store.ts:23: baseURL: string
+file-store.ts:128: baseURL: connection.baseURL,
+file-store.ts:149: const scope = deepSeekFileScope(connection.baseURL, connection.apiKey)
+file-store.ts:187: const scope = deepSeekFileScope(connection.baseURL, connection.apiKey)
+file-store.ts:248: deepSeekFileScope(connection.baseURL, connection.apiKey),
+file-store.ts:268: const scope = deepSeekFileScope(connection.baseURL, connection.apiKey)
+file-store.ts:328: await this.index.clear(deepSeekFileScope(connection.baseURL, connection.apiKey))
+files-api.ts:71: baseURL: string
+files-api.ts:129: private readonly baseURL: string
+files-api.ts:137: this.baseURL = options.baseURL.replace(/\/+$/u, '')
+files-api.ts:147: response = await this.fetchImpl(`${this.baseURL}${path}`, {
+files-api.ts:154: throw new LlmError(`DeepSeek Files API request to ${this.baseURL} failed`, 'TRANSPORT', { cause: error })
+index.ts:83: const DEFAULT_MODELS: DeepSeekCatalogModel[] = [
+index.ts:110: baseURL?: string
+
+=== 用户 patch 里的 deepseek 片段 ===
+  name: "@deepseek-ai/dsh-client-ui-settings-general"
+  name: "@deepseek-ai/dsh-agent-default-model"
+    provider: deepseek-official
+

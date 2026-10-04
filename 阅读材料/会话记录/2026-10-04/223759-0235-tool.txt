@@ -1,0 +1,58 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\导出.py</path>
+<type>file</type>
+<content>
+55:                 continue
+56:             t = o.get("type")
+57:             if t == "user/message":
+58:                 users.append((o.get("seq"), o.get("time"), o.get("data")))
+59:             elif t == "turn/start":
+60:                 turns.append((o.get("seq"), o.get("time"), o.get("data")))
+61:             elif t == "assistant/message":
+62:                 assistants.append((o.get("seq"), o.get("time"), o.get("data")))
+63: 
+64:     def flat(c, always=False):
+65:         """content 既可能是字符串，也可能是 {text:...} / content block 数组。"""
+66:         if c is None:
+67:             return ""
+68:         if isinstance(c, str):
+69:             return c
+70:         if isinstance(c, dict):
+71:             d = c.get("data") if "data" in c and isinstance(c.get("data"), dict) else c
+72:             if isinstance(d.get("text"), str):
+73:                 return d["text"]
+74:             if isinstance(d.get("content"), (str, list)):
+75:                 return flat(d["content"], always)
+76:             return json.dumps(c, ensure_ascii=False)
+77:         if isinstance(c, list):
+78:             out = []
+79:             for b in c:
+80:                 if isinstance(b, str):
+81:                     out.append(b)
+82:                 elif isinstance(b, dict):
+83:                     if isinstance(b.get("text"), str):
+84:                         out.append(b["text"])
+85:                     elif isinstance(b.get("content"), (str, list, dict)):
+86:                         out.append(flat(b["content"], always))
+87:                     elif b.get("type") in ("tool-call", "tool_call") or b.get("toolName") or b.get("name"):
+88:                         out.append("[tool-call %s %s]" % (b.get("toolName") or b.get("name"),
+89:                                                           json.dumps(b.get("input") or b.get("args") or {}, ensure_ascii=False)[:120]))
+90:                     else:
+91:                         out.append(json.dumps(b, ensure_ascii=False))
+92:                 else:
+93:                     out.append(str(b))
+94:             return "\n".join(out)
+95:         return str(c)
+96: 
+97:     L = ["# %s" % path, "", "## user/message（久阳输入，%d 条）" % len(users)]
+98:     for s, tm, d in users:
+99:         L.append("\n--- seq=%s ---" % s)
+100:         L.append(flat((d or {}).get("content")))
+101:     L.append("\n\n## turn/start（%d 条）" % len(turns))
+102:     for s, tm, d in turns:
+103:         L.append("- seq=%s time=%s data=%s" % (s, tm, json.dumps(d, ensure_ascii=False)[:200]))
+104:     L.append("\n\n## assistant/message（%d 条，仅前 400 字）" % len(assistants))
+
+(Showing lines 55-104 of 125. Use offset=105 to continue.)
+</content>

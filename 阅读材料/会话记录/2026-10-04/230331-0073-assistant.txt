@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T230331+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+我先用运行时探针把"现在到底装了什么"问清楚 —— 这比我继续读记录更直接。

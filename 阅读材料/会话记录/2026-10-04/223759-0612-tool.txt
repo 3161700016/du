@@ -1,0 +1,9 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+
+###PROBE### 进入 2c | 源码 diag 数 = 2 | env = undefined | effects = 1 | effects[0] 已调 = 有
+  ✗ ③ 投影返回 系统事实 + 笔记块 + 本轮输入 len=1
+  ✗ ③ 第 1 条 = 系统事实 
+
+
+[exit code: 1]

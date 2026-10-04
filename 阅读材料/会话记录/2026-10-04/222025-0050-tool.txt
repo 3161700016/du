@@ -1,0 +1,70 @@
+[du-archive] 2026-10-04T222025+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\preset\agent-presets\src\discovery.ts</path>
+<type>file</type>
+<content>
+40:  */
+41: export const USER_PRESET_DIR = '.agent-presets'
+42: 
+43: /**
+44:  * Why `rows` cannot be an entry list, or undefined when it can.
+45:  *
+46:  * A shallow shape check, deliberately short of the loader's work: it does not
+47:  * resolve plugin names or apply configs. What it catches is the hand-edit
+48:  * that produces a file the loader cannot even begin with — and it must accept
+49:  * everything the loader accepts, which is why rows are only required to be
+50:  * maps carrying a plugin `name` (groups recurse into their own lists).
+51:  * @param rows - the parsed composition document.
+52:  * @param at - row-path prefix for nested diagnostics, empty at the top level.
+53:  * @returns one human-readable reason, or undefined when the shape holds.
+54:  */
+55: function entryListProblem(rows: unknown, at = ''): string | undefined {
+56:   if (!Array.isArray(rows)) {
+57:     return at === ''
+58:       ? 'the composition must be a top-level list of plugin rows'
+59:       : `group ${at} must hold a list of plugin rows`
+60:   }
+61:   for (const [index, row] of rows.entries()) {
+62:     const label = at === '' ? `row ${String(index + 1)}` : `${at} row ${String(index + 1)}`
+63:     if (typeof row !== 'object' || row === null || Array.isArray(row)) {
+64:       return `${label} is not a plugin row (expected a map with a "name")`
+65:     }
+66:     const { name, group, config } = row as { name?: unknown; group?: unknown; config?: unknown }
+67:     if (typeof name !== 'string' || name === '') {
+68:       return `${label} names no plugin (a "name" string is required)`
+69:     }
+70:     if (group === true) {
+71:       const nested = entryListProblem(config, label)
+72:       if (nested !== undefined) return nested
+73:     }
+74:   }
+75:   return undefined
+76: }
+77: 
+78: /**
+79:  * Why the composition at `path` cannot mount, or undefined when it looks
+80:  * loadable. Parsed with the loader's own YAML dialect ({@link entryListSchema},
+81:  * the one carrying `!!js`), so health can never call a composition broken
+82:  * that the loader would accept.
+83:  * @param path - absolute path of the composition file.
+84:  * @returns one human-readable reason, or undefined when the file is loadable.
+85:  */
+86: async function compositionProblem(path: string): Promise<string | undefined> {
+87:   let content: string
+88:   try {
+89:     content = await readFile(path, 'utf8')
+90:   } catch {
+91:     // The caller statted this file moments ago; any read failure now —
+92:     // deleted in between, permissions — is the same answer as unparsable.
+93:     return `the composition file ${COMPOSITION_FILE} cannot be read`
+94:   }
+95:   let rows: unknown
+96:   try {
+97:     rows = load(content, { schema: entryListSchema })
+98:   } catch (error) {
+99:     /* v8 ignore next -- js-yaml throws YAMLException (an Error) for every parse failure; the fallback keeps a hostile value readable */
+100:     const full = error instanceof Error ? error.message : String(error)
+101:     // First line only: js-yaml appends a multi-line code-frame snippet, and
+
+(Showing lines 40-101 of 186. Use offset=102 to continue.)
+</content>

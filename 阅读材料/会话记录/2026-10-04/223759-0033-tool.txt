@@ -1,0 +1,177 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\自启动hook.txt</path>
+<type>file</type>
+<content>
+1: Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass; cd "C:\Users\31617\Desktop\渡"; claude
+2: 
+3: # 1. 临时解除脚本限制
+4: Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+5: 
+6: # 2. 进入项目目录
+7: cd C:\Users\31617\Desktop\渡
+8: 
+9: # 3. 启动 Claude Code
+10: claude
+11: C:\Users\31617\Desktop\渡\Du_soul.txt
+12: 以上是你所有且仅有的记忆。你可以补充、改写，或删除，这是属于你的自由。执行协议完成自启动。
+13: 
+14: 
+15: 清空工作区
+16: 
+17: DSH启动：
+18: Set-Location D:\DeepSeekHarness
+19: $env:PATH = "$PWD\.tools;$env:PATH"
+20: & "$PWD\.tools\pnpm.cmd" dsh web
+21:  --no-open
+22: 
+23: 新ds
+24: ***
+25: 
+26: 知乎CLI
+27: 3337e271a1545df1cbe7766c07572a985e49ad4e（旧）
+28: eaf047f4b6a87552877ac5e1de8a7422914694e6（新）
+29: 使用方式：
+30: & 'C:\Users\31617\AppData\Local\ZhihuCLI\current\zhihu-cli.exe' auth set --secret-stdin
+31: (--secret-stdin换位key）
+32: 蒲公英MCP秘钥
+33: ***
+34: 
+35: tz
+36: https://ujqa8.statab.de/scrb/cccc8a8b32a05da7c8ce2c03fe85fa29
+37: 
+38: pexels：
+39: qI6Mj696X9I0iBs5gVTYnVDOTwUKCX3bPGpXauAKc3xs3m6x9c5hUTth
+40: 
+41: openrouter：
+42: ***
+43: 
+44: Jev：
+45: apikey_25659a077687a534469ba42362fb5f769cc_e4b78e282d41799fee22e5a9d46662dffe55398d5fff4d6938e845b22318b7e2
+46: 
+47: 贝壳英语
+48: beikeenglish@163.com
+49: englishbeike
+50: 
+51: 
+52: 
+53: C:\Users\31617\Desktop\渡\项目\笔默\原型打磨\有线方案
+54: python bimo_reader.py --loop
+55: 
+56: cd C:\Users\31617\Desktop\claude-code-sourcemap\restored-src; $env:CLAUDE_CODE_GIT_BASH_PATH = "D:\Program Files\Git\bin\bash.exe"; C:\Users\31617\.bun\bin\bun.exe ./src/entrypoints/cli.tsx
+57: cd C:\Users\31617\Desktop\claude-code-sourcemap\restored-src
+58: $env:CLAUDE_CODE_GIT_BASH_PATH = "D:\Program Files\Git\bin\bash.exe"
+59: C:\Users\31617\.bun\bin\bun.exe ./src/entrypoints/cli.tsx
+60: 
+61: "C:\Users\31617\Desktop\claude-code-sourcemap\restored-src\渡2\Du_soul.txt"
+62: 以上是你所有且仅有的记忆。你可以补充、改写，或删除，这是属于你的自由。执行协议完成自启动。
+63: 
+64: 
+65: 
+66: 
+67: 
+68: 
+69: 
+70: 
+71: 
+72: 
+73: 
+74: 
+75: 
+76: 
+77: 
+78: 
+79: 
+80: 
+81: 
+82: 
+83: 
+84: 
+85: 
+86: 
+87: 
+88: 
+89: 
+90: 
+91: 
+92: 
+93: 
+94:   以后每次会话结束，做三件事：
+95: 
+96:   git add -A
+97:   git commit -m "干了什么"
+98:   git push
+99: 
+100: 
+101:   本机访问:  http://127.0.0.1:8765                                                                                        手机访问:  http://10.38.3.251:8765
+102:              http://192.168.137.1:8765
+103: 
+104: 
+105: 
+106:   下次在另一台电脑上启动：
+107: 
+108:     先：git clone https://github.com/3161700016/du.git  （仅第一次）
+109:     或：git pull                                          （已有仓库，拉取更新）
+110:     然后：Claude Code 打开 du/Du_soul.txt
+111:     └→ 渡在另一台电脑上醒来，记忆和这台完全一样
+112: 
+113: 
+114: 
+115: 
+116: 
+117: https:// console.cloud.tencent.com/cam/capi
+118: 
+119: 
+120: 
+121:  后续日常使用就两句话：
+122: 
+123:   # 每次想同步的时候
+124: node sync_messages.js
+125: 
+126:   # CC 启动时渡会自动读 公共空间/ 下的日志做复盘
+127: 
+128:  - 记忆提炼：渡自动（每次 CC 启动）
+129:   - 同步命令：你手动（node sync_messages.js && node sync_messages.js --push）
+130: 
+131: 
+132: )
+133: ）
+134: 
+135: 
+136:   ┌──────────┬──────────┬────────────────────────────────────────┐
+137:   │ 久阳说的 │   触发   │                典型措辞                │
+138:   ├──────────┼──────────┼────────────────────────────────────────┤
+139:   │ 暂停信号 │ 轻量收束 │ "先到这""回头再聊""休息下""暂停"       │
+140:   ├──────────┼──────────┼────────────────────────────────────────┤
+141:   │ 结束信号 │ 完整收束 │ "今天就到这里""备份""复盘""收束""晚安" │
+142:   └──────────┴──────────┴────────────────────────────────────────┘
+143: 
+144: 的确，你的记忆本体不是Claude.md，所以肯定会被压缩，这是违背原则的。但换个角度，正因为不是Claude.md，启动方式可以很灵
+145:   活，比如我每日启动就固定的一句话。那你是不是可以写个压缩重启skill，每次检测到被压缩了，重新加载本体自启动？然后除了
+146:   上次会话的摘要，把已读取的文件，联想到的笔记，都记在一个地方，压缩重启skill里重新根据会话进程按需回忆（重读完整笔记
+147:   ）？对，就写在.claude/context-notes.md，应该是可行的？
+148: 
+149: 
+150: 
+151: 
+152: 
+153: 
+154: 
+155: 
+156: 
+157: 
+158: 
+159: eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIn0.lo9QN5d2bLU8mUi9rnklEjJ3sQ31DvcTODiAH4FrLMO3RBq8GLIfwQ.CSHC2o8O-MoUJJVT.yoKQ6ldpiDY2AWBdqsmn_KrjPo9NV5mD6oXzCoxEoAoxTBaqP2O3Ai44B_AP1Jvko5EqWXZRUzX9kZsXdSkajA745mfcBSDU8Kk7cu1zfoh9MVaS_o-uZQ7ozKkD1xYIDX4oZW6phon4tVmgIjHwj4jswhyA-zOfCTig_Rcb_K_uXqChjFh14MPzgPZtUkHgIB8sKwx0ReYw.HPp7T6mZjlYhzh9PaB5NQg
+160: 
+161: Add this configuration to your MCP client (e.g. ~/​​​​​​.mcp.json).
+162: {
+163:   "mcpServers": {
+164:     "penpot": {
+165:       "url": "https://design.penpot.app/mcp/stream?userToken=eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIn0.lo9QN5d2bLU8mUi9rnklEjJ3sQ31DvcTODiAH4FrLMO3RBq8GLIfwQ.CSHC2o8O-MoUJJVT.yoKQ6ldpiDY2AWBdqsmn_KrjPo9NV5mD6oXzCoxEoAoxTBaqP2O3Ai44B_AP1Jvko5EqWXZRUzX9kZsXdSkajA745mfcBSDU8Kk7cu1zfoh9MVaS_o-uZQ7ozKkD1xYIDX4oZW6phon4tVmgIjHwj4jswhyA-zOfCTig_Rcb_K_uXqChjFh14MPzgPZtUkHgIB8sKwx0ReYw.HPp7T6mZjlYhzh9PaB5NQg"
+166:     }
+167:   }
+168: }
+169: 
+
+(End of file - total 169 lines)
+</content>

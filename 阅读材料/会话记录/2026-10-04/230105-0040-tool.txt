@@ -1,0 +1,28 @@
+[du-archive] 2026-10-04T230105+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\p0\test-notebook-load.mjs</path>
+<type>file</type>
+<content>
+113:   ok(out.every(m => m.role === 'user' && Array.isArray(m.content)), '全部 user + content blocks（surface 合约）')
+114:   console.log('     笔记块 =', book.split('\n').slice(1).join(' / ').slice(0, 160))
+115: }
+116: 
+117: console.log('\n[6] mode=direct 基准：原样调用被保存的原生实现')
+118: const listeners2 = new Map()
+119: const real2 = Session.create(SessionId('session-loadtest-direct'), [], mkHeader(SessionId('session-loadtest-direct')))
+120: // 把原型恢复成原生，再让 direct 模式把它保存下来（模拟干净启动）
+121: Session.prototype.deriveMessages = pristineDerive
+122: const ctx2 = {
+123:   logger: { info: () => {}, warn: () => {} },
+124:   get: (n) => ({ sessions: { list: () => [real2], get: () => real2 }, agents: { requireInitiator: () => ({ session: real2 }), list: () => [{ session: real2 }] } })[n],
+125:   tools: { register: () => () => {} },
+126:   systemPrompt: { section: () => () => {} },
+127:   effect: () => () => {},
+128:   on: (name, fn) => { listeners2.set(name, fn); return () => {} },
+129:   inject: () => () => {},
+130: }
+131: plugin.apply(ctx2, { mode: 'direct' })
+132: real2.append('user/message', { role: 'user', id: 'm2', content: [{ type: 'text', text: '原生一句' }] }, { surfaceOp: 'append' })
+
+(Showing lines 113-132 of 141. Use offset=133 to continue.)
+</content>

@@ -1,0 +1,25 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\preset\agent-presets\src\discovery.ts</path>
+<type>file</type>
+<content>
+170: }
+171: 
+172: /**
+173:  * Scan every root in precedence order.
+174:  * @param roots - roots in precedence order; an earlier root wins a duplicate id.
+175:  * @returns every discovered preset, first-root-wins per id.
+176:  */
+177: export async function discoverPresets(roots: readonly PresetRoot[]): Promise<AgentPreset[]> {
+178:   const byId = new Map<string, AgentPreset>()
+179:   for (const root of roots) {
+180:     for (const preset of await scanRoot(root)) {
+181:       if (byId.has(preset.id)) continue
+182:       byId.set(preset.id, preset)
+183:     }
+184:   }
+185:   return [...byId.values()]
+186: }
+
+(End of file - total 186 lines)
+</content>

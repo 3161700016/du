@@ -1,0 +1,9 @@
+[du-archive] 2026-10-04T213902+08:00 | role=tool | blocks=text
+────────────
+YAML OK，条目数 = 14
+id 序列： ui-settings-general | agent-default-model | locale | ui-conversation | permission | ui-theme | llm-deepseek | ui-chat | ui-settings | ui-settings-account | llm-pi-ai | agent-preset-registry | insert:[du-base] | du-notebook
+du-notebook 行 = {"id":"du-notebook","name":"du-notebook","config":{"mode":"book","injectLimit":0,"labelStyle":"header"}}
+package.json OK，依赖 = [ 'du-base', 'du-notebook' ]
+du-notebook 入口存在 = true
+du-base 入口存在 = true
+

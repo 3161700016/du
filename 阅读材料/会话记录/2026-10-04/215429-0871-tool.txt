@@ -1,0 +1,53 @@
+[du-archive] 2026-10-04T215429+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+196:   //   agent/session-start 是"session 生命周期开始、在第一个 turn 之前"的通知（emit），
+197:   //   载荷里带着活 agent ⇒ Object.getPrototypeOf(agent.session) 就是运行时那一份的原型。
+198:   //   在 apply 期若已经有活会话（例如本插件被热装），就先装一次。
+199: 
+200:   const claimed = new Set()
+201:   let installedProto = null
+202:   let originalDerive = null
+203: 
+204:   /** 「认领」= 这个会话已经有了一条真正的用户消息（对话真的开始了） */
+205:   function shouldClaim(session) {
+206:     const evs = session?.events
+207:     if (!evs || !evs.length) return false
+208:     for (let i = evs.length - 1; i >= 0; i--) if (evs[i]?.type === 'user/message') return true
+209:     return false
+210:   }
+211: 
+212:   /**
+213:    * 在给定会话实例的原型上安装投影。
+214:    * 两条豁免（单测实抓）：① 无 user/message 的会话（构造瞬间）→ 投影会是空数组，必须走原生
+215:    *                    ② mode='direct' → 一律原生（A/B 对照基准，逐字等于默认 DSH）
+216:    */
+217:   function installOn(session) {
+218:     const proto = session && Object.getPrototypeOf(session)
+219:     if (!proto || typeof proto.deriveMessages !== 'function') return false
+220:     if (installedProto === proto) return true
+221:     // 换原型（罕见：进程内出现第二份 Session 类）⇒ 先把旧的原样还回去
+222:     if (installedProto && originalDerive) installedProto.deriveMessages = originalDerive
+223:     const original = proto.deriveMessages
+224:     installedProto = proto
+225:     originalDerive = original
+226:     proto.deriveMessages = function patched() {
+227:       try {
+228:         if (mode === 'direct') return original.call(this)
+229:         const sid = String(this.id)
+230:         if (!claimed.has(sid)) {
+231:           if (!shouldClaim(this)) return original.call(this)
+232:           claimed.add(sid)
+233:           ctx.logger?.info?.(`[du-notebook] 会话 ${sid} 已认领 ⇒ 投影接管（此前历史不再自动进入视野）`)
+234:         }
+235:         return project(this)
+236:       } catch (e) {
+237:         ctx.logger?.warn?.(`[du-notebook] 投影失败，回退原生：${e}`)
+238:         return original.call(this)
+239:       }
+240:     }
+
+(Showing lines 196-240 of 429. Use offset=241 to continue.)
+</content>

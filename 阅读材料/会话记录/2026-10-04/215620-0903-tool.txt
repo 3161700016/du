@@ -1,0 +1,14 @@
+[du-archive] 2026-10-04T215620+08:00 | role=tool | blocks=text
+────────────
+Done in 575ms using pnpm v11.23.0
+profile 副本同步 = true | size 21560
+
+结果：15 通过 / 0 失败
+  ✓ direct 模式逐字等于原生（A/B 对照基准成立）
+
+结果：27 通过 / 0 失败
+du-notebook 行 = {"id":"du-notebook","name":"du-notebook","config":{"mode":"book","injectLimit":0,"labelStyle":"header"}}
+package.json OK，依赖 = [ 'du-base', 'du-notebook' ]
+du-notebook 入口存在 = true
+du-base 入口存在 = true
+

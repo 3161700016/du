@@ -1,0 +1,25 @@
+[du-archive] 2026-10-04T215025+08:00 | role=tool | blocks=text
+────────────
+L21: const effects = []
+L30:     effect: (fn, label) => { effects.push({ fn, label }); return () => {} },
+L66: ok(effects.length === 1 && effects[0].label === 'du-notebook.projection()', '投影覆写包在 ctx.effect 里（可回滚）')
+L148: const eff0 = effects[0]
+
+=== du-notebook 插件被链接了几份 ===
+
+FullName                                                     
+--------                                                     
+C:\Users\31617\Desktop\渡\项目\5080-agent系统\du-notebook插件       
+C:\Users\31617\.dsh\profiles\desktop\node_modules\du-notebook
+
+
+[stderr]
+Grep : The term 'Grep' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the
+ spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:251
++ ... 17\Desktop\渡\项目\5080-agent系统\p0\test-notebook-load.mjs"; Grep -ErrorA ...
++                                                              ~~~~
+    + CategoryInfo          : ObjectNotFound: (Grep:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+

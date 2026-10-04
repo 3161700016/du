@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T220219+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+预设建好了。现在**从 profile 层撤掉**（那是动默认配置的地方），并把撤回记录写成可复原的形态。

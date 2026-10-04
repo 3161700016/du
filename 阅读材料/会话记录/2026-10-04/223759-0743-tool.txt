@@ -1,0 +1,17 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== 方式 A：目录符号链接（开发模式需权限）===
+符号链接失败：Administrator privilege required for this operation.
+=== 方式 B：目录联接（junction，无需开发者模式）===
+junction 建立成功
+=== 验证 ===
+
+
+Name     : du-notebook
+LinkType : Junction
+Target   : {C:\Users\31617\Desktop\渡\项目\5080-agent系统\du-notebook插件}
+
+
+
+True
+

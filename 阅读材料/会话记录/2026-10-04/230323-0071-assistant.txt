@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T230323+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+`agent-preset/selected` 显示 **`notebook` 确实被选中了**，但机制说明没进 system，而且工具表里**有 `skill`** —— 我的预设里没有它。查一件事定性：`eeffect` 那个 skill 工具是谁提供的。

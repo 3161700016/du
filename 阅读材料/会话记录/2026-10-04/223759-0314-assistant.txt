@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T223759+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+定稿。我把 v0.8 整体重写一遍 —— 因为今天有四个决定把原来的骨架改动了（侧车取代日志事件、覆写取代重写循环、分身变成标签、Soul 定为整份）。

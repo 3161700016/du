@@ -1,0 +1,23 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\profiles\desktop\package.json</path>
+<type>file</type>
+<content>
+1: {
+2:   "name": "dsh-profile-desktop",
+3:   "private": true,
+4:   "dependencies": {
+5:     "du-base": "file:../../../Desktop/渡/项目/渡的大脑/du-base插件"
+6:   },
+7:   "dsh": {
+8:     "profile": {
+9:       "bundles": [
+10:         "@deepseek-ai/dsh-base",
+11:         "@deepseek-ai/dsh-web-app"
+12:       ]
+13:     }
+14:   }
+15: }
+
+(End of file - total 15 lines)
+</content>

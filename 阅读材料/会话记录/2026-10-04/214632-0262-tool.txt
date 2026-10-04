@@ -1,0 +1,58 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+=== led.py exists? ===
+
+Name       
+----       
+lark-base  
+lark-shared
+Zotero文献库  
+他者之窗       
+学术英语写作     
+微信文章订阅     
+思维链        
+浏览器控制      
+灯光控制       
+联想链        
+蒲公英MCP     
+议论文        
+记忆专家检索     
+飞书导入       
+
+
+
+Name        Length LastWriteTime     
+----        ------ -------------     
+.idea              2026/8/3 7:22:09  
+__pycache__        2026/7/19 16:59:46
+led.py      10115  2026/7/30 15:40:28
+led_raw.py  6307   2026/7/19 16:28:53
+灯光控制.md     3087   2026/7/21 16:55:05
+
+
+=== du-os server ===
+True
+=== 中转站 ===
+False
+=== session projcache model ===
+{
+  "version": 7,
+  "record": {
+    "identity": {
+      "formatVersion": 4,
+      "createdAt": 1791103378429,
+      "cwd": "C:\\Users\\31617\\Desktop\\娓?,
+      "isSeeded": false,
+      "inheritedEventCount": 0
+    },
+    "rows": {
+      "title": {
+        "ver": 1,
+        "seq": 117,
+        "val": "鏉渟oul璁板繂鍒濆鍖栧崗璁?
+      },
+      "titleInput": {
+        "ver": 3,
+        "seq": 117,
+        "va
+

@@ -1,0 +1,17 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\阅读材料\会话记录\2026-09-30\143611-4366-assistant.txt</path>
+<type>file</type>
+<content>
+1: [du-archive] 2026-09-30T143611+08:00 | role=assistant | blocks=reasoning,text
+2: ────────────
+3: 【侦察回报轮·非对话】装配路径报告已交付（`_dsh_recon/context-assembly.md`，A-F 六问带 file:line）；插件依赖报告已落盘（`_dsh_recon/plugin-deps.md`，227 包/453 条插件记录全量表，101KB，subagent 尚在收尾格式化）。**与上一轮结论零冲突，三处精化**，已并入主报告 §6：
+4: 
+5: 1. **「日志=思维链本体」有运行时不变式背书**：`invariant.ts:39-42` 强制 request.messages ≡ 日志派生（`agent.ts:341` 发请求直接取 `session.deriveMessages()`）——主线前半句不是比喻，是被断言强制的事实。重构只需让「清单编辑」走同一条记账路。
+6: 2. **注入面比预想更窄**：`context()` 以 user 角色快照进历史，注册者仅 3 个（sandbox-policy/user-approval/subagent:delegation）；context 包四插件反而走 pre-step；`section()` 约 25 个注册者。「框架思考」与「观」动词的改造面非常小。
+7: 3. **精确缺口五件**（F 节）：模型可调用的上下文编辑工具面（底层 append/replace/compactRegion 都在，只差工具皮）、model 来源的 source/审计语义、配平约束 API 化（tool-call/result 对不拆散）、tokenMeter 预算反馈、与 compaction 事务锁/RTCP 快照的协同规则。这直接把第①步『认知工具位』的验收标准补齐了：工具皮要包的正是 `additionalContexts`（增）与 surface replace（删改）这两个已被验证的底层。
+8: 
+9: 另记一笔（§2.7 纪律）：更新主报告时 edit 一次报『file changed』，grep 核对结构完好后重读再试成功——按老毛病的正面做法处理，没丢东西。
+
+(End of file - total 9 lines)
+</content>

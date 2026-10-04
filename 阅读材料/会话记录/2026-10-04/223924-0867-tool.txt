@@ -1,0 +1,78 @@
+[du-archive] 2026-10-04T223924+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\preset\agent-presets\src\mount.ts</path>
+<type>file</type>
+<content>
+1: /**
+2:  * Mount one preset composition under an agent's scope context, then prove the
+3:  * result is usable before the agent is published.
+4:  *
+5:  * The scope context is what makes the composition per-session: entry contexts
+6:  * chain to the context the subtree was plugged into, so every `ctx.tools`
+7:  * and `ctx.systemPrompt` registration inside the preset files into that
+8:  * agent's layer and unwinds with it. Two guards make that safe. A row that
+9:  * never reached a usable state is rejected, because a directly-plugged subtree
+10:  * is absent from `ctx.loader.entries()` and no boot audit covers it. A row that
+11:  * published a service into the ROOT realm is rejected, because such a service
+12:  * is process-global rather than per-session and the second session mounting the
+13:  * same preset collides with the first.
+14:  * @module @deepseek-ai/dsh-agent-presets/mount
+15:  */
+16: 
+17: import { isAbsolute } from 'node:path'
+18: import { pathToFileURL } from 'node:url'
+19: import { Context, type Fiber } from '@deepseek-ai/cordis'
+20: import { Include } from '@deepseek-ai/cordis-plugin-include'
+21: import type { EntryTree } from '@deepseek-ai/cordis-plugin-loader'
+22: import { scopeOf, scopeParentOf, type ScopeKey } from '@deepseek-ai/dsh-scope'
+23: import { PresetMountError, type AgentPreset } from './preset.ts'
+24: 
+25: /** What one mounted subtree publishes about itself for the audit to read. */
+26: interface MountedTree {
+27:   /** The rows the composition created. */
+28:   readonly tree: EntryTree
+29:   /**
+30:    * The subtree's own fiber. Captured here rather than taken from
+31:    * `ctx.plugin()`, which hands back a thenable `Object.create(fiber)` wrapper
+32:    * that is never identical to the fiber appearing in a parent chain.
+33:    */
+34:   readonly fiber: Fiber
+35: }
+36: 
+37: /**
+38:  * Subtrees captured by config identity. A subtree plugged directly (rather than
+39:  * created as a loader entry) never links itself to an `Entry`, so this is the
+40:  * only handle to the rows it created; config objects are minted per mount, so
+41:  * concurrent mounts cannot collide.
+42:  */
+43: const mounted = new WeakMap<object, MountedTree>()
+44: 
+45: /**
+46:  * The base URL bare specifiers resolve against, per pending mount, keyed by the
+47:  * same config object. Recorded before the subtree is plugged, because `Include`
+48:  * rewrites its own context's `baseUrl` to the composition's directory and the
+49:  * pre-mount value is the only handle on where the harness itself lives.
+50:  */
+51: const harnessBase = new WeakMap<object, string>()
+52: 
+53: /**
+54:  * Include subclass that publishes its tree and fiber for the audit, and never
+55:  * writes to the file it read.
+56:  */
+57: class PresetTree extends Include {
+58:   constructor(ctx: Context, config: Include.Config) {
+59:     super(ctx, config)
+60:     mounted.set(config, { tree: this, fiber: ctx.fiber })
+61:   }
+62: 
+63:   /**
+64:    * Resolve a bare specifier from the harness rather than from the preset.
+65:    *
+66:    * `EntryTree.import()` resolves against the tree's own `baseUrl`, which
+67:    * `Include` sets to the composition's directory. That is right for a
+68:    * relative specifier — a preset's own files travel with it — and wrong for
+69:    * a package name: a locally authored preset lives under the user's home,
+70:    * where Node's upward `node_modules` walk never reaches the harness's own
+
+(Showing lines 1-70 of 381. Use offset=71 to continue.)
+</content>

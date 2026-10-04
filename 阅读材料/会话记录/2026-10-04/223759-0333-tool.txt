@@ -1,0 +1,26 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== buildRequest / GenerateOptions 结构 ===
+L52: | { kind: 'enter'; messages: UserMessage[]; assembly: PromptAssembly }
+L235: 'agent/pre-step', { messages: claimed, ...position, signal },
+L238: messages: context === undefined ? claimed : [...claimed, context],
+L429: tools: GenerateOptions['tools'] & object,
+L430: system: string,
+L431: boundaryMessages: Message[],
+L492: const requestContext: RequestContext = {
+L505: const request = markAgentLoopRequest(deepFreeze({
+L507: messages: boundaryMessages,
+L508: ...header.system !== undefined ? { system: header.system } : {},
+L509: ...header.tools !== undefined ? { tools: header.tools } : {},
+
+=== GenerateOptions 定义处 ===
+[stderr]
+Select-String : Cannot find path 'D:\DeepSeekHarness\packages\core\llm\src' because it does not exist.
+At line:1 char:535
++ ... s 定义处 ==="; Select-String -Path "packages\core\llm\src\*.ts" -Pattern ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\DeepSeekHarness\packages\core\llm\src:String) [Select-String], ItemN 
+   otFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.SelectStringCommand
+ 
+[exit code: 1]

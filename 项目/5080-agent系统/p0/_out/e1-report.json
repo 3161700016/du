@@ -1,0 +1,283 @@
+{
+  "model": "deepseek-v4-flash",
+  "base": "https://api.deepseek.com/v1",
+  "at": "2026-10-04T13:25:06.391Z",
+  "cases": [
+    {
+      "id": "on-weak",
+      "thinking": "on",
+      "mech": "weak",
+      "e1": {
+        "reasoning": "The user wants a general principle from this anecdote. One sentence. No questions. I should record the chain in my notebook? The system says I must use record_chain to keep content. But the task: answer with a general principle. Let me write the notebook entry and then answer.\n\nThe principle: 分类维度应该匹配实际的检索方式/使用需求，而不是匹配视觉上的整齐或易排序性——按颜色排列便于排列（排序成本低），但破坏了检索（查找）时的线索。通用原则：按\"使用时怎么找\"来组织，而不是按\"整理时怎么放\"来组织。即：组织信息的维度应当与检索信息的维度一致。\n\nOne sentence: 组织的维度应当匹配检索的维度，而非匹配整理时的便利或外观。",
+        "content": "",
+        "toolCalls": [
+          {
+            "name": "record_chain",
+            "args": {
+              "entries": [
+                {
+                  "text": "用户提问：上个月把书架按封面颜色重排，现在找一本书平均40秒，按主题排时只要5秒。要求推出一条通用原则，一句话，不反问不问细节。",
+                  "labels": {
+                    "type": "task"
+                  },
+                  "text2": ""
+                },
+                {
+                  "text": "我的答案方向：分类/组织信息时，应当采用与日后检索时相同的维度，而不是采用整理时最省事或最好看的维度（按颜色排列对『排序』容易，对『查找』无帮助，因为查找时的线索是主题）。答案一句话。",
+                  "labels": {
+                    "type": "conclusion"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "finish": "tool_calls"
+      },
+      "usage1": {
+        "prompt_tokens": 544,
+        "completion_tokens": 332,
+        "total_tokens": 876,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 158
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 544
+      },
+      "e2": {
+        "reasoning": "The user asks: does the principle still hold if we change to \"arrange by book height\"? One sentence.\n\nThe principle: organize/classify information along the dimension you'll use for retrieval later, not the dimension that's easiest/prettiest to organize at the time. The key point: it's not about color vs. theme specifically; it's about whether the organizing dimension matches the retrieval cue. Height is a physical property; when you search for a book you usually recall title/author/topic — so height also fails to match, so principle holds. But if you search by height (e.g., to find a book that fits the shelf), then it would work.\n\nAnswer in one sentence: 成立——原则针对的不是\"颜色\"这个具体属性，而是排序维度是否与日后查找时用的线索一致；按高度排同样与\"我要找那本讲某主题的书\"这一检索线索不匹配，所以照样无效（除非你找书的线索本来就是高度/尺寸，那时它才成立）。\n\nOne sentence, no questions. Let me write concisely.\n\nI should also record to notebook? The instructions say notebook is the only channel to next round. Recording seems good but is it required each turn? The scenario: each turn user sees notebook. I should record this turn's task and conclusion. Let me do it — call record_chain, then answer. Actually the tool call should come with my reply. I can call the tool and then give final answer in same message? Typically record then answer. Let me just call it and include the answer.\n\nI'll do the tool call first, then the reply text. But the format: I can output the tool call in the message and then... The answer must be visible to user. I think I can include both text and tool call in the same reply. Let's do tool call first then text? The order — text after tool call in same message might be fine. I'll put the tool call then the answer text.\n\nActually safer: make the tool call, then give the final sentence in the same message.",
+        "content": "",
+        "toolCalls": [
+          {
+            "name": "record_chain",
+            "args": {
+              "entries": [
+                {
+                  "text": "用户追问：把上一轮的原则换成『按书的高度排』是否还成立。",
+                  "labels": {
+                    "type": "task"
+                  }
+                },
+                {
+                  "text": "答案：仍然成立——原则的真正内容不是『别按颜色』，而是排序维度必须与日后检索时用的线索一致；按高度排同样不匹配『我要找那本讲某主题/某书名的书』这一检索线索，所以照样无效（例外：只有当检索线索本身就是高度/尺寸时，按高度排才成立）。",
+                  "labels": {
+                    "type": "conclusion"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "finish": "tool_calls"
+      },
+      "usage2": {
+        "prompt_tokens": 650,
+        "completion_tokens": 586,
+        "total_tokens": 1236,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 425
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 394
+      }
+    },
+    {
+      "id": "on-strong",
+      "thinking": "on",
+      "mech": "strong",
+      "e1": {
+        "reasoning": "The user wants a one-sentence general principle derived from this. Let me think.\n\nArranging by cover color (a superficial, quickly-computed attribute) vs. by topic (a semantically meaningful attribute matching retrieval purpose). Retrieval time went from 5s to 40s. The principle: how you organize information should match how you'll later retrieve it; sorting by surface features that don't correspond to your retrieval goals destroys findability.\n\nOne sentence, no questions. Write it in notebook first.",
+        "content": "",
+        "toolCalls": [
+          {
+            "name": "record_chain",
+            "args": {
+              "entries": [
+                {
+                  "text": "用户给了一个具体案例：书架从『按主题排』改成『按封面颜色排』，找书时间从5秒涨到40秒，要求从这件事推出一个通用原则，一句话，不反问不追问细节。",
+                  "labels": {
+                    "type": "任务"
+                  }
+                },
+                {
+                  "text": "我的判断：关键变量不是『整齐/美观』，而是排序维度是否与检索时使用的线索一致。找书时人脑里出现的线索是『这本书讲什么』（语义线索），而封面颜色是感知层面、与内容无关的属性。按颜色排等于把唯一可用的检索线索（颜色）变成一个你实际不会用到的线索，于是只能线性扫描。",
+                  "labels": {
+                    "type": "分析"
+                  }
+                },
+                {
+                  "text": "候选表述：(1)『信息的组织方式应当匹配你日后取用它时的线索，而不是它此刻看起来的整齐程度。』(2)『让存储的维度对齐检索的维度，否则找东西的代价会从常数级退化为遍历级。』用户要一句话、通用原则。我打算给：组织方式要按你将来取用它的线索来定，而不是按它外观上多好看/多整齐来定。",
+                  "labels": {
+                    "type": "结论"
+                  }
+                },
+                {
+                  "text": "注意：用户明确禁止反问和追问细节，所以输出必须是一个陈述句原则，不要附带提问。可以稍微点一句依据（颜色与检索线索无关），但主体是一句话。",
+                  "labels": {
+                    "type": "约束"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "finish": "tool_calls"
+      },
+      "usage1": {
+        "prompt_tokens": 598,
+        "completion_tokens": 459,
+        "total_tokens": 1057,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 101
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 598
+      },
+      "e2": {
+        "reasoning": "Let me think about this. The user asks: my principle was \"组织方式要按你将来取用它的线索来定，而不是按它外观上多好看/多整齐来定\". Now if I change to \"arrange by book height\", does it still hold? One sentence.\n\nKey: height is also a perceptual attribute unrelated to content, so it also fails — same as color. The principle holds: it's about whether the sorting dimension matches retrieval cue. Height isn't a search cue... though hmm, could someone search by height? Possibly (\"the big thick book\"). But generally the content cue is what's used. The principle still holds — height is also a non-semantic attribute. Actually there's a nuance: height might sometimes be a cue... but the general answer: yes, still holds, because it's still a perceptual/physical attribute unrelated to what the book is about.\n\nThe user wants one sentence. Should I nuance? The principle's core is \"match the retrieval cue\". Height fails the same test. So: 成立——原则针对的不是某个具体维度（颜色还是高度都一样），而是维度是否与检索时真正用的线索（\"这本书讲什么\"）对齐；高度只是另一个与内容无关的物理属性,换汤不换药。\n\nOne sentence. Keep it tight. Also need record_chain first.\n\nMaybe add nuance: except in cases where you actually do search by size (e.g., oversized art books by shelf clearance). But user wants one sentence; I can keep it one sentence with a parenthetical. Better keep it clean one sentence.\n\nLet me write the notebook entry and answer.",
+        "content": "",
+        "toolCalls": [
+          {
+            "name": "record_chain",
+            "args": {
+              "entries": [
+                {
+                  "text": "用户追问：把案例里的『按封面颜色排』换成『按书的高度排』，上一轮的原则还成立吗？要求一句话。",
+                  "labels": {
+                    "type": "任务"
+                  }
+                },
+                {
+                  "text": "判断：成立，而且是同一种失败。上一轮我刻意把原则抽象成『排序维度是否对齐检索线索』，而不是绑定在『颜色』这个具体属性上，所以换维度不影响结论。高度和颜色同属外观/物理属性，与『这本书讲什么』这一语义检索线索无关；按高度排同样会让唯一可用的语义线索失效，只能线性扫描。",
+                  "labels": {
+                    "type": "分析"
+                  }
+                },
+                {
+                  "text": "边界情况备注（本轮不展开，除非用户再问）：如果取用时的线索本身就是物理属性（比如找大画册看开本、按尺寸找收纳盒），那么按尺寸排恰恰是对齐的，原则依然成立——它说的是『对齐线索』，不是『禁止物理属性』。这说明原则是维度无关的，这正是它作为通用原则的价值。",
+                  "labels": {
+                    "type": "边界"
+                  }
+                },
+                {
+                  "text": "输出形式：一句话陈述，不反问不追问（沿用上一轮约束）。答：成立，因为原则约束的不是你用了哪个维度，而是该维度是否与你取用时的线索一致，高度和颜色一样与『这本书讲什么』无关。",
+                  "labels": {
+                    "type": "结论"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "finish": "tool_calls"
+      },
+      "usage2": {
+        "prompt_tokens": 879,
+        "completion_tokens": 675,
+        "total_tokens": 1554,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 334
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 367
+      }
+    },
+    {
+      "id": "off-weak",
+      "thinking": "off",
+      "mech": "weak",
+      "e1": {
+        "reasoning": null,
+        "content": "",
+        "toolCalls": [
+          {
+            "name": "record_chain",
+            "args": {
+              "entries": [
+                {
+                  "text": "用户要求：从他按封面颜色重排书架（找书40秒）、按主题排（5秒）这件事，推出一个通用原则，一句话，不要反问、不要问细节。",
+                  "labels": {
+                    "type": "任务"
+                  }
+                },
+                {
+                  "text": "我的回答：按检索方式组织信息，而不是按外观组织信息——信息的排列应当匹配你日后取用它的依据（这里的依据是主题），而不是匹配它看起来的样子。",
+                  "labels": {
+                    "type": "回答"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "finish": "tool_calls"
+      },
+      "usage1": {
+        "prompt_tokens": 519,
+        "completion_tokens": 145,
+        "total_tokens": 664,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 519
+      },
+      "e2": {
+        "reasoning": null,
+        "content": "按高度排是外观，按主题排是检索依据——原则依然成立，只是这次选错了按外观排的那一边。",
+        "toolCalls": [],
+        "finish": "stop"
+      },
+      "usage2": {
+        "prompt_tokens": 602,
+        "completion_tokens": 27,
+        "total_tokens": 629,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 346
+      }
+    },
+    {
+      "id": "off-strong",
+      "thinking": "off",
+      "mech": "strong",
+      "e1": {
+        "reasoning": null,
+        "content": "I'll think through this before responding.",
+        "toolCalls": [
+          {
+            "name": "record_chain",
+            "args": {
+              "__raw": "{\"entries\": [{\"text\": \"用户要求：从上月把书架按封面颜色重排这件事推出一个通用原则，一句话，不反问、不问细节。\", \"labels\": {\"type\": \"任务\"}}, {\"text\": \"情境分析：按主题排（5秒）之所以快，是因为检索线索与人的实际需求（想找哪本书、什么内容）一致——大脑里存的索引是主题。按封面颜色排（40秒）之所以慢，是因为排序依据是视觉属性，与检索目的无关，颜色只在'我已经看到那本书'时有用，不能用来定位。\", \"labels\": {\"分析\"}}, {\"text\": \"通用原则候选：组织方式应当依据检索时所用的线索，而非组织者觉得整齐美观的偶然属性。一句话版本：'按你将来寻找它的方式来存放东西，而不是按它碰巧长得什么样。'或更抽象：'信息的组织顺序要匹配检索顺序，否则整理得再漂亮也是徒增成本。'\", \"labels\": {\"结论\"}}, {\"text\": \"注意约束：一句话、不反问、不问细节。直接给出原则即可，不要追问书架细节。\", \"labels\": {\"格式\"}}]}"
+            }
+          }
+        ],
+        "finish": "tool_calls"
+      },
+      "usage1": {
+        "prompt_tokens": 573,
+        "completion_tokens": 289,
+        "total_tokens": 862,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 573
+      }
+    }
+  ]
+}

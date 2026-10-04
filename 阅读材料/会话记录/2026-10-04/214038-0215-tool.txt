@@ -1,0 +1,6 @@
+[du-archive] 2026-10-04T214038+08:00 | role=tool | blocks=text
+────────────
+notebook dir 存在 = true
+里面文件 = [ 'session-selftest-1.jsonl' ]
+期望文件名 = session-selftest-1.jsonl | 存在 = true
+

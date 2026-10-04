@@ -1,0 +1,45 @@
+[du-archive] 2026-10-04T223759+08:00 | role=assistant | blocks=reasoning,text
+────────────
+## 一、路径问题**不存在了** —— 不用改 checkout
+
+我上一轮问你"愿不愿意维护树差"，是基于一个我当时没想到的技术动作。现在撤回这个问题。
+
+**动作只有一个：覆写 `Session.prototype.deriveMessages` 这一个方法（~15 行）。**
+
+前提全部实读确认：
+
+| 前提 | 状态 |
+|---|---|
+| `deriveMessages()` 是普通原型方法，唯一调用点 `agent.ts:341` | ✅ 覆写即全量接管 |
+| 生产 composition 不挂任何 invariant（§3.4b） | ✅ 无运行期守卫拦你 |
+| Profile patch 首行注释原文允许 `` `!!js` expressions allowed `` | ✅ 覆写可在**你自己的 profile patch** 里做 —— **不算改 DSH 源码** |
+| `Session` 构造 private、`prepare()` 硬编码 `Session.create` | ❌ 只否掉"子类"路线，否不掉"覆写"路线 |
+
+## 二、更重要的：**"撤出"根本不需要 replace**
+
+我前面花了很大力气读 replace 的三条边界（区间必须是当前存活节点、`sourceEventSeqs` 要全覆盖、工具结果只能截断）—— 那是在"用 replace 把东西从可见面挖掉"这条路上才有的问题。覆写方案里：
+
+> **撤出 = 从册里去掉那条 ⇒ 下一次投影里它自然不在。**
+
+不写 tombstone、不碰 surface、日志保持 DSH 原样语义 ⇒ **转录 / 持久化 / fork / 回放全都天然正确**。连"工具结果撤不掉"那条限制都不再相关。
+
+而且它自带一个你能**亲眼看见**的东西：`if (book === undefined) return orig.call(this)` —— **没登记的会话行为完全不变**。所以要做 A/B 对照，只需切换一行：同一个会话、同一个问题，开投影 vs 关投影，两轮请求体直接 diff。这正是我 v0.7 §六 提的"停止判据 1/2"，现在它是**一个 if 就能做到的事**。
+
+## 三、代价从"重写循环"降到"一个方法 + 一个侧车"
+
+| 原估（v0.6） | 现在 |
+|---|---|
+| 重写 agent loop、turn/step/inbox、工具派发、并承担"两份语义漂移" | 覆写一个方法；其余（turn/step/inbox/工具/持久化/UI）**全部原样** |
+| 册必须是日志事件 ⇒ 撞 catalog 白名单 | 册放**侧车**（`storage`/`storageDomain`，按 sessionId 分键）⇒ 不碰日志词汇表 |
+| fork 继承靠 seed 天然拿到 | ⚠ **反而变难**：fork 的 seed 是日志前缀，册不随 seed 走 ⇒ 要显式按 parentSession 复制 |
+
+**唯一变难的就是 fork 继承**——而这恰好是你刚才说"对 fork 的理解可能有了新变化"的那一块。所以我把它列成 P0 必验项，等你讲完再定形态。
+
+## 四、P0 的两个未验前提（我准备开跑的就是这两个）
+
+1. **覆写后的投影与 `request/header` 折叠的一致性** —— 现在没有 invariant 守着，但**将来一旦挂了它就会炸**。所以要么照写 header，要么明确记录"本 profile 不得挂 invariant"。
+2. **fork / resume 时侧车册的继承** —— 需要显式按 `parentSession` 复制（DSH 的 fork 只带日志前缀）。
+
+已写进 [v0.8 §3.5.1](项目/5080-agent系统/5080-agent系统-方案v0.8-合并-20261004.md)，含覆写形态的代码骨架与前提清单。
+
+**所以你只剩一个真正需要我等的输入：fork。** 你说你的理解变了 —— 听完我就能定册的键结构（per-session 还是 per-instance + 分支指针），那一步定完，P0 就能直接开跑，不用再写 v0.9 方案。

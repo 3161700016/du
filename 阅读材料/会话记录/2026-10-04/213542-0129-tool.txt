@@ -1,0 +1,35 @@
+[du-archive] 2026-10-04T213542+08:00 | role=tool | blocks=text
+────────────
+=== parameterSchemaSpecToJsonSchema ===
+  export function parameterSchemaSpecToJsonSchema(spec: ParameterSchemaSpec): ParameterJsonSchema {
+    const compiled = compilePropertyMap(spec, 'parameters')
+    const schema: ParameterJsonSchema = {
+      type: 'object',
+      properties: compiled.properties,
+      ...(compiled.required === undefined ? {} : { required: compiled.required }),
+    }
+    assertSupportedJsonSchema(schema)
+    return schema
+  }
+  
+  /** Invalid model-generated arguments for a typed tool. */
+  export class ToolArgsError extends HarnessError {
+    /** Individual violations in schema-walk order. */
+    readonly violations: string[]
+  
+    constructor(violations: string[]) {
+      super(`invalid arguments: ${violations.join('; ')}`, 'INVALID_ARGS')
+      this.name = 'ToolArgsError'
+      this.violations = violations
+    }
+  }
+  
+  /**
+   * Validate model-generated arguments against an implicit parameter schema.
+   * @param spec - declared parameter schema.
+   * @param args - candidate arguments, however malformed.
+   * @returns Path-qualified violations; empty means valid.
+   */
+  export function validateArgs(spec: ParameterSchemaSpec, args: unknown): string[] {
+    return validateJsonSchemaValue(parameterSchemaSpecToJsonSchema(spec), args, '')
+

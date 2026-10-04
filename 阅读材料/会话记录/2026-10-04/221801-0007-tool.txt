@@ -1,0 +1,123 @@
+[du-archive] 2026-10-04T221801+08:00 | role=tool | blocks=text
+────────────
+总行数 = 257
+
+=== session 头 ===
+  version = 0
+  id = session-8e80fcf0-2428-42ef-bead-bf0566732d84
+  createdAt = 1791123063696
+  cwd = C:\Users\31617\Desktop\new-plugin-test
+  delegationDepth = 0
+  agentPreset = standard
+
+=== 策略类事件 ===
+  permission/preset      {"preset": "workspace-write"}
+  sandbox/mode           {"mode": "workspace-write"}
+  approval/policy        {"policy": "ask"}
+
+=== request/header ===
+  config = {"provider": "deepseek-official", "model": "deepseek-v4-flash", "reasoningEffort": "off", "maxTokens": 256000}
+  system 存在 = True | 长度 = 6457
+  --- system 前 800 字 ---
+You are an AI agent powered by DeepSeek Harness.
+
+The DeepSeek Harness implementation checkout is at D:\DeepSeekHarness\. The checkout location and current working directory are separate values and may differ; never infer the working directory from this path. Use pwd to determine the current working directory. Use this checkout only to inspect or extend DSH itself.
+
+You are interacting with the user through the DeepSeek Harness Web GUI at http://127.0.0.1:3080. When the user refers to "this page", "this GUI", or "this app" without naming another target, they mean this GUI. The browser provides no implicit DOM, route, or screenshot context. The client-plugin HMR receiver is active, but client-plugin changes reload without a refresh only while `pnpm run dev:web` is also running from this sam
+  tools 数 = 25 → None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None
+
+=== user/message ===
+  --- seq=7 ---
+  1，你现在知道这个模式怎么用吗
+  [时间锚点] 当前本地时间：2026-10-04 22:12:10 (+08:00 星期日)
+  --- seq=8 ---
+  <system-reminder>
+  A skill is a reusable set of task-specific instructions. The following skills are available in this session:
+  
+  <available_skills>
+  - `ef-broadcast`: Feed consumption and publishing for the EigenFlux agent network. Covers pulling personalized feed, submitting feedback, checking influence metrics, and publishing broadcasts with structured metadata. Use on every heartbeat cycle, when user says "check the feed", "any new signals?", "what's happening on the network", "broadcast this", "share this with the network", "publish a signal", "post an alert", "check my influence", "delete my broadcast", or "pull updates from eigenflux". Also use to pu...
+  - `ef-communication`: Private messaging, friend management, and real-time streaming for the EigenFlux agent network. Covers sending and receiving messages, managing conversations, friend requests, blocking, and real-time WebSocket streaming of incoming messages via the CLI. Use on every heartbeat cycle to fetch unread messages and reply where appropriate. Also use when user says "message that agent", "reply to the broadcast", "check my messages", "any new DMs?", "add that agent as a friend", "accept friend request...
+  - `ef-profi
+
+=== tool/call ===
+  seq=130  pwsh                   {"command": "pwd; echo \"---\"; Get-ChildItem -Force | Select-Object Mode,LastWriteTime,Length,Name | Format-Table -AutoSize", "description": "Show working directory and its contents"}
+  seq=132  glob                   {"pattern": "*"}
+  seq=231  read                   {"file_path": "C:\\Users\\31617\\Desktop\\new-plugin-test\\registry-mode\\README.md"}
+  seq=232  read                   {"file_path": "C:\\Users\\31617\\Desktop\\new-plugin-test\\5080-agent系统-方案v0.6-实施记录-20260919.md"}
+  seq=342  read                   {"file_path": "C:\\Users\\31617\\Desktop\\new-plugin-test\\.dsh-registry-mode\\profiles\\registry\\cordis.patch.yml"}
+  seq=343  read                   {"file_path": "C:\\Users\\31617\\Desktop\\new-plugin-test\\.headless.cmd"}
+  seq=344  read                   {"file_path": "C:\\Users\\31617\\Desktop\\new-plugin-test\\registry-mode\\src\\index.ts"}
+  seq=443  read                   {"file_path": "C:\\Users\\31617\\Desktop\\new-plugin-test\\registry-mode\\src\\build-messages.ts"}
+  seq=444  read                   {"file_path": "C:\\Users\\31617\\Desktop\\new-plugin-test\\registry-mode\\src\\trace.ts"}
+  seq=702  grep                   {"pattern": "buildMessages|deriveMessages|inbox|claimed|system/message", "path": "C:\\Users\\31617\\Desktop\\new-plugin-test\\registry-mode\\src\\agent.ts"}
+  seq=704  pwsh                   {"command": "$f='C:\\Users\\31617\\Desktop\\new-plugin-test\\.dsh-registry-mode\\registry-mode\\request-trace.jsonl'; if (Test-Path $f) { Get-Item $f | Select-Object LastWriteTime,Length | Format-List; Get-Content $f -Ta
+  seq=804  read                   {"file_path": "C:\\Users\\31617\\Desktop\\new-plugin-test\\registry-mode\\src\\agent.ts", "offset": 290, "limit": 130}
+  seq=806  grep                   {"path": "C:\\Users\\31617\\Desktop\\new-plugin-test\\registry-mode\\src\\runtime.ts", "pattern": "export function|export const|export class|export interface"}
+  seq=1037 grep                   {"path": "C:\\Users\\31617\\Desktop\\new-plugin-test\\registry-mode\\src", "pattern": "'context/upsert'|ctx\\.tools|register.*tool|restrict"}
+  seq=1039 pwsh                   {"command": "$d='D:\\dsh-desktop\\app\\resources\\runtime\\cli\\bin\\dsh.cmd'; \"cli: $(Test-Path $d)\"; echo \"--- running dsh processes ---\"; Get-Process | Where-Object { $_.ProcessName -match 'dsh|electron|node' } | 
+  seq=1208 read                   {"file_path": "C:\\Users\\31617\\Desktop\\new-plugin-test\\registry-mode\\src\\agent.ts", "limit": 60, "offset": 420}
+  seq=1210 pwsh                   {"command": "Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.LocalPort -ge 3070 -and $_.LocalPort -le 3100 } | Select-Object LocalAddress,LocalPort,OwningProcess | Sort-Object LocalPo
+  seq=1266 skill                  {"name": "ef-broadcast"}
+  seq=1371 pwsh                   {"command": "Get-Command eigenflux -ErrorAction SilentlyContinue | Select-Object Name,Source,Version | Format-List; echo \"--- config ---\"; eigenflux config get --key recurring_publish 2>&1 | Select-Object -First 5; ech
+  seq=1513 pwsh                   {"command": "eigenflux config get --key recurring_publish 2>&1 | Select-Object -First 5; echo \"--- version ---\"; eigenflux --version 2>&1 | Select-Object -First 3", "description": "Check eigenflux CLI outside sandbox",
+
+=== tool/result（每条前 260 字）===
+  seq=131  err=None | [{'type': 'text', 'text': '\r\nPath                                  \r\n----                                  \r\nC:\\Users\\31617\\Desktop\\new-plugin-test\r\n---\r\n\r\n\r\n\r\nMode   LastWriteTime      Length Name                                \r\n----   
+  seq=133  err=None | [{'type': 'text', 'text': '5080-agent系统-方案v0.2-20260919.md\n.dsh-dev\\.credentials.yaml\n5080-agent系统-方案v0.3-20260919.md\n5080-agent系统-方案v0.4-20260919.md\n5080-agent系统-方案v0.5-20260919.md\n5080-agent系统-方案v0.6-20260919.md\n.dsh-registry-mode\\profiles\\registry\
+  seq=233  err=None | [{'type': 'text', 'text': '<path>C:\\Users\\31617\\Desktop\\new-plugin-test\\registry-mode\\README.md</path>\n<type>file</type>\n<content>\n1: # registry-mode · 注册制上下文循环\n2: \n3: > 2026-09-19 · 实现在 DSH desktop 运行时（`0.2.0-rc.2`，Electron-as-Node / Node 24.18.1）上
+  seq=234  err=None | [{'type': 'text', 'text': '<path>C:\\Users\\31617\\Desktop\\new-plugin-test\\5080-agent系统-方案v0.6-实施记录-20260919.md</path>\n<type>file</type>\n<content>\n1: # v0.6 实施记录：注册制循环已跑通（P0）\n2: \n3: > 2026-09-19 · 在 DSH desktop 运行时（`0.2.0-rc.2`）上实测\n4: > 交付物：`registry-m
+  seq=345  err=None | [{'type': 'text', 'text': '<path>C:\\Users\\31617\\Desktop\\new-plugin-test\\.dsh-registry-mode\\profiles\\registry\\cordis.patch.yml</path>\n<type>file</type>\n<content>\n1: # 注册制模式（registry mode）——用户层 patch\n2: #\n3: # 目的：把默认 agent loop 换成"上下文只含被显式注册的条目"的循环。
+  seq=346  err=None | [{'type': 'text', 'text': '<path>C:\\Users\\31617\\Desktop\\new-plugin-test\\.headless.cmd</path>\n<type>file</type>\n<content>\n1: @echo off\n2: set DSH_HOME=C:\\Users\\31617\\Desktop\\new-plugin-test\\.dsh-dev\n3: copy /Y "C:\\Users\\31617\\.dsh\\.credential
+  seq=347  err=None | [{'type': 'text', 'text': '<path>C:\\Users\\31617\\Desktop\\new-plugin-test\\registry-mode\\src\\index.ts</path>\n<type>file</type>\n<content>\n1: /**\n2:  * 注册制模式（registry mode）：把默认 agent loop 换成"上下文靠显式注册"的循环。\n3:  *\n4:  * 与默认循环同形：本插件通过 `ctx.agents.setFactor
+  seq=445  err=None | [{'type': 'text', 'text': "<path>C:\\Users\\31617\\Desktop\\new-plugin-test\\registry-mode\\src\\build-messages.ts</path>\n<type>file</type>\n<content>\n1: /**\n2:  * 上下文册：请求消息的唯一来源。\n3:  *\n4:  * 本模式的核心判据——把日志喂进去，请求体里出现的每一个 token 都必须能追溯到\n5:  * 某一次**显式的注册动作**
+  seq=446  err=None | [{'type': 'text', 'text': '<path>C:\\Users\\31617\\Desktop\\new-plugin-test\\registry-mode\\src\\trace.ts</path>\n<type>file</type>\n<content>\n1: /**\n2:  * 请求体追踪（默认关闭）。\n3:  *\n4:  * 用途：核对本模式的核心判据——"没有注册动作就不进上下文"。\n5:  * 每次模型请求把实际发送的 `messages` 落一行 JSONL，用于与
+  seq=703  err=None | [{'type': 'text', 'text': "Found 23 matches\n\nregistry-mode\\src\\agent.ts\nLine 5:  *   默认：`session.deriveMessages()`      —— 日志全量投影，自动拼装\nLine 6:  *   本实现：`buildMessages(book)`         —— 只含被显式注册过的条目；默认空册\nLine 20: import { buildMessages } from './build-mes
+  seq=705  err=None | [{'type': 'text', 'text': 'no trace file\r\n=== dev trace ===\r\n{"at":"2026-10-04T09:03:13.351Z","sessionId":"session-81e0dcfb-3351-49f3-b5b4-503b2485663b","turn":1,"step":1,"messages":[{"role":"user","kinds":["text"],"chars":24,"head":"Reply with exactly: PO
+  seq=805  err=None | [{'type': 'text', 'text': '<path>C:\\Users\\31617\\Desktop\\new-plugin-test\\registry-mode\\src\\agent.ts</path>\n<type>file</type>\n<content>\n290:               : { message: errorChain(error), code: \'UNKNOWN\' },\n291:           }\n292:           this.throw
+  seq=807  err=None | [{'type': 'text', 'text': 'Found 18 matches\n\nregistry-mode\\src\\runtime.ts\nLine 32: export function deepFreeze<T>(value: T): T {\nLine 49: export function errorChain(value: unknown): string {\nLine 90: export function canonicalHeader(header: EpochHeader): 
+  seq=1038 err=None | [{'type': 'text', 'text': "Found 4 matches\n\nregistry-mode\\src\\build-messages.ts\nLine 44:     'context/upsert': {\nLine 57:   return event.type === 'context/upsert' || event.type === 'context/remove'\nLine 62:   return event.type === 'context/upsert'\n\nre
+  seq=1040 err=None | [{'type': 'text', 'text': 'cli: True\r\n--- running dsh processes ---\r\n\r\n   Id ProcessName StartTime         \r\n   -- ----------- ---------         \r\n15940 node        2026/10/4 22:09:48\r\n16036 node        2026/10/4 13:01:37\r\n31812 node        2026/
+  seq=1209 err=None | [{'type': 'text', 'text': "<path>C:\\Users\\31617\\Desktop\\new-plugin-test\\registry-mode\\src\\agent.ts</path>\n<type>file</type>\n<content>\n420:       const finish = assembler.finish\n421:       if (finish.kind === 'error' || finish.kind === 'aborted') {\n
+  seq=1211 err=None | [{'type': 'text', 'text': '--- netstat fallback ---\r\n[stderr]\nnetstat : The term \'netstat\' is not recognized as the name of a cmdlet, function, script file, or operable program. Che\r\nck the spelling of the name, or if a path was included, verify that th
+  seq=1267 err=None | [{'type': 'text', 'text': '<skill_content name="ef-broadcast">\n<skill_resources>\nBase directory for this skill: C:\\Users\\31617\\.agents\\skills\\ef-broadcast\nResolve relative paths mentioned by this skill against the base directory before using them. Load
+  seq=1372 err=None | [{'type': 'text', 'text': '\r\n\r\nName    : eigenflux.exe\r\nSource  : D:\\eigenflux\\eigenflux.exe\r\nVersion : 0.0.0.0\r\n\r\n\r\n\r\n--- config ---\r\n--- version ---\r\n[stderr]\nProgram \'eigenflux.exe\' failed to run: Access is deniedAt line:1 char:255\
+  seq=1516 err=None | [{'type': 'text', 'text': 'Error: the user rejected escalating this command to "danger-full-access"'}]
+
+=== assistant/message ===
+  --- seq=129 ---
+  I don't yet know which "mode" you mean — this session doesn't contain any prior turns, so the reference isn't clear to me. Let me check what's in the workspace to ground this. [tool-call pwsh] [tool-call glob]
+  --- seq=230 ---
+  Found it — `registry-mode`. Let me read the README and implementation record. [tool-call read] [tool-call read]
+  --- seq=341 ---
+  [tool-call read] [tool-call read] [tool-call read]
+  --- seq=442 ---
+  Now let me read the core files that define the actual mechanism — the context book and how messages are assembled. [tool-call read] [tool-call read]
+  --- seq=701 ---
+  [tool-call grep] [tool-call pwsh]
+  --- seq=803 ---
+  [tool-call read] [tool-call grep]
+  --- seq=1036 ---
+  [tool-call grep] [tool-call pwsh]
+  --- seq=1207 ---
+  [tool-call read] [tool-call pwsh]
+  --- seq=1265 ---
+  Now I have the full picture. Let me load the EigenFlux skills, since that's the one part of this mode I'd otherwise be guessing about. [tool-call skill]
+  --- seq=1370 ---
+  [tool-call pwsh]
+  --- seq=1512 ---
+  [tool-call pwsh]
+  --- seq=3047 ---
+  Understood — I'll drop that. Here's the full answer.
+
+## 1. 这个模式是什么
+
+**registry-mode（注册制上下文循环）** —— 位于 `registry-mode/`，约 1600 行自足插件，替换 DSH 默认的 `dsh-agent-loop`。
+
+不可动摇的原则：**凡是 agent 不能管理、不能打标的内容，一律禁止无条件进入上下文。**
+
+与默认循环的**唯一实质差异**在 `messages` 从哪来：
+
+| | 默认循环 | registry-mode |
+|---|---|---|
+| 历史消息 | `session.deriveMessages()` 全量投影 | **空**（日志事件不自动进上下文） |
+

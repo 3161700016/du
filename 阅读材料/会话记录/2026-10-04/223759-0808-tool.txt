@@ -1,0 +1,8 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+Found 3 matches
+
+D:\DeepSeekHarness\packages\preset\agent-presets\src\discovery.ts
+Line 14:  * @module @deepseek-ai/dsh-agent-presets/discovery
+Line 41: export const USER_PRESET_DIR = '.agent-presets'
+Line 146:     throw new Error(`agent-presets: cannot read preset root ${dir}: ${String(error)}`, { cause: error })

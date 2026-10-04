@@ -1,0 +1,37 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+已暂存=7969  合计=81.2 MB
+=== 抽查关键项是否在册 ===
+✗  Du_soul.txt
+✓  目录.txt
+✓  .gitignore
+✓  对话进程日志/日志2026-10-04.txt
+✓  对话进程日志/日志2026-09-22.txt
+✓  Todo/总账.md
+✗  项目/渡的大脑/du-base插件/index.js
+✓  项目/笔默/高亮阅读引导/InfoLens-原理速览.md
+=== 模型是否被排除 ===
+0
+[stderr]
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '项目/笔默/高亮阅读引导/InfoLens/client/src/assets/demos/causal_flow/CN-EN翻译.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '项目/笔默/高亮阅读引导/InfoLens/client/src/assets/demos/causal_flow/CoT｜the capital of the state where Dallas is located.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '项目/笔默/高亮阅读引导/InfoLens/client/src/assets/demos/causal_flow/CoT｜反向传播归因动画.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '项目/笔默/高亮阅读引导/InfoLens/client/src/assets/demos/causal_flow/CoT｜多“跳”推理.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '项目/笔默/高亮阅读引导/InfoLens/client/src/assets/demos/causal_flow/CoT｜最长两条河的入海口｜草稿链.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '项目/笔默/高亮阅读引导/InfoLens/client/src/assets/demos/causal_flow/CoT｜苏州所在省的省会.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '项目/笔默/高亮阅读引导/InfoLens/client/src/assets/demos/causal_flow/CoT｜苏州所在省的省会城市里最高的山.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '项目/笔默/高亮阅读引导/InfoLens/client/src/assets/demos/causal_flow/Tool _ 马斯克.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '项目/笔默/高亮阅读引导/InfoLens/client/src/assets/demos/causal_flow/Tool-call｜北京天气.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '项目/笔默/高亮阅读引导/InfoLens/client/src/assets/demos/causal_flow/Write a sonnet about love.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '项目/笔默/高亮阅读引导/InfoLens/client/src/assets/demos/causal_flow/attention.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '项目/笔默/高亮阅读引导/InfoLens/client/src/assets/demos/causal_flow/order.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '项目/笔默/高亮阅读引导/InfoLens/client/src/assets/demos/causal_flow/strawberry里有几个r.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '项目/笔默/高亮阅读引导/InfoLens/client/src/assets/demos/causal_flow/text+矩阵 写诗.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '项目/笔默/高亮阅读引导/InfoLens/client/src/assets/demos/causal_flow/写一首绝句，主题是春天.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '项目/笔默/高亮阅读引导/InfoLens/client/src/assets/demos/causal_flow/注意力 诗 螺旋版.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '项目/笔默/高亮阅读引导/InfoLens/client/src/assets/demos/causal_flow/注意力的具象化.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '项目/笔默/高亮阅读引导/InfoLens/client/src/assets/demos/causal_flow/矩阵 写诗.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '项目/笔默/高亮阅读引导/InfoLens/client/src/assets/demos/causal_flow/过拟合｜李白 将进酒.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '项目/笔默/高亮阅读引导/InfoLens/client/src/assets/demos/causal_flow/闪电效果 _ 马斯克.json', LF will be replaced by CRLF the next time Git touches it
+

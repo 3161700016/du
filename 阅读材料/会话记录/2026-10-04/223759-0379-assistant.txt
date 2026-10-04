@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T223759+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+开干。先摸清可用的入口和凭据。

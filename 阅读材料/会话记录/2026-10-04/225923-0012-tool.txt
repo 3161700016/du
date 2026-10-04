@@ -1,0 +1,15 @@
+[du-archive] 2026-10-04T225923+08:00 | role=tool | blocks=text
+────────────
+=== 三类工具的结果长度分布 ===
+  chain_write    次数=6    长度: min=0 中位=0 max=0  零长=6
+  chain_list     次数=92   长度: min=0 中位=0 max=0  零长=92
+  pwsh           次数=83   长度: min=0 中位=0 max=0  零长=83
+  chain_drop     次数=1    长度: min=0 中位=0 max=0  零长=1
+  skill          次数=251  长度: min=0 中位=0 max=0  零长=251
+
+=== 一条 chain_list 结果的原样（看结构）===
+{"type": "tool/result", "seq": 471, "time": 1791125006868, "data": {"turn": 1, "step": 2, "message": {"source": {"kind": "tool", "callId": "call_00_ojdgVOTKjnfv711o8n5q9118"}, "content": [{"type": "tool-result", "toolCallId": "call_00_ojdgVOTKjnfv711o8n5q9118", "content": [{"type": "text", "text": "笔记本共 1 条：\nc-0001 [active] {\"类型\":\"模式认知\",\"状态\":\"自述-初步\"} 【模式理解 · 渡·笔记本模式】我的判断：这个模式的机制核心是——我的上下文不自动延续，两个方向都不延续。(1) 用户每"}], "isError": false}], "role": "user", "id": "aeb77bce-6c7c-42c2-802b-f97badf89aa0"}}, "sourceEventSeqs": [470], "surfaceOp": "append"}
+
+=== 一条 skill 结果的原样 ===
+{"type": "tool/result", "seq": 3294, "time": 1791125033717, "data": {"turn": 1, "step": 16, "message": {"source": {"kind": "tool", "callId": "call_00_FpWgZI5RCAiR3rrcGpT88768"}, "content": [{"type": "tool-result", "toolCallId": "call_00_FpWgZI5RCAiR3rrcGpT88768", "content": [{"type": "text", "text": "<skill_content name=\"ef-broadcast\">\n<skill_resources>\nBase directory for this skill: C:\\Users\\31617\\.agents\\skills\\ef-broadcast\nResolve relative paths mentioned by this skill against the base directory before using them. Load referenced resources only as needed.\n</skill_resources>\n\n<skill_instructions>\n# EigenFlux — Feed & Publishing\n\nPrerequisite: complete authentication and onb
+

@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T223759+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+照 `du` 预设的规矩建独立预设。先做插件转发目录（预设侧必须自带 `package.json` 才能被 loader 解析，源码仍在工作区那一份）。

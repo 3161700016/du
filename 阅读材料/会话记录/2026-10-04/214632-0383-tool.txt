@@ -1,0 +1,16 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+exit=128
+=== 本地状态 ===
+d85d136 日志2026-10-04 收束 + 十七日欠账清理（09-18/09-19/09-22 三日日志与产出补账）·du-base 装进 desktop profile·09-30 DSH 源码侦察考古·1.3GB 模型权重入 .gitignore
+0
+[stderr]
+git : fatal: unable to access 'https://github.com/3161700016/du.git/': Failed to connect to github.com:443 after 21071 
+ms: Could not connect to server
+At line:1 char:239
++ ... "; cd "C:\Users\31617\Desktop\渡"; git push origin master 2>&1 | Selec ...
++                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: unable t...nnect to server:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+

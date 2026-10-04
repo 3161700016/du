@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T223924+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+`dsh` CLI 没有列预设的命令。那就**直接调 DSH 的 `mountPreset`** 把预设真挂一次 —— 这是最能复现你那个报错的验证。

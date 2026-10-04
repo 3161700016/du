@@ -1,0 +1,13 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+
+[du-notebook][diag] install: proto===Session.prototype ? true | Session.prototype 现状 = n/a
+[du-notebook][diag] patched 被调用 id=session-selftest-seedonly mode=book
+[du-notebook][diag] patched 被调用 id=session-selftest-1 mode=book
+[du-notebook][diag] sid=session-selftest-1 project ⇒ 3 条
+
+=== 同一诊断跑真实测试 ===
+     [diag] s3.id = "session-selftest-1" | events = session/end-seed,user/message | 原型已换 = true | warnings = []
+
+
+

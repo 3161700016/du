@@ -1,0 +1,39 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== 当前会话环境 ===
+
+Name            Value                                       
+----            -----                                       
+DSH_HOME        C:\Users\31617\.dsh                         
+DSH_PROFILE     desktop                                     
+DSH_PROFILE_DIR C:\Users\31617\.dsh\profiles\desktop        
+DSH_SESSION_ID  session-032a4a28-f37a-45fa-ba8d-0a1e84d8e933
+DSH_SHELL       1                                           
+DSH_WEB_URL     http://127.0.0.1:19387                      
+
+
+=== 3080/3081 端口 ===
+3080 -
+3081 -
+3082 -
+3090 -
+19387 LISTENING
+=== du-base health ===
+{
+  "at": "2026-10-04 21:59:15 (+08:00 鏄熸湡鏃?",
+  "plugin": "du-base v1.0.2",
+  "inject": "timer,fs,webServer",
+  "fs": "ok",
+  "webServer": "ok",
+  "parts": {
+    "clock": true,
+    "quiet": true,
+    "archive": true,
+    "trace": true,
+    "dusync": true,
+    "duwebp": true
+  },
+  "verdict": "OK"
+}
+
+

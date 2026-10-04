@@ -1,0 +1,12 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+Found 7 matches
+
+D:\DeepSeekHarness\packages\core\session\src\index.ts
+Line 425: export class Session {
+Line 705:   /** {@link SurfaceManager.replaceGeneration} the cache was built under. */
+Line 719:    * {@link SessionSurface.replaceGeneration}) rebuilds. The returned array is
+Line 726:   deriveMessages(): Message[] {
+Line 729:     const generation = surface.replaceGeneration
+Line 779: export class SessionForkError extends Error {
+Line 792: export class SessionStore extends Service {

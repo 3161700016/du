@@ -1,0 +1,18 @@
+[du-archive] 2026-10-04T212340+08:00 | role=tool | blocks=text
+────────────
+=== DSH 提供的工具面（看有哪些可用）===
+=== Node/pnpm 版本 ===
+v24.18.0
+=== 沙箱内可否起 node 进程并抓 stdout（回忆：受限模式下命名管道会 EPERM，本会话是 danger-full-access，应不受限）===
+node-ok v24.18.0
+[stderr]
+& : The term 'C:\Program Files\nodejs\node.exe' is not recognized as the name of a cmdlet, function, script file, or op
+erable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try agai
+n.
+At line:1 char:264
++ ...  "=== Node/pnpm 版本 ==="; & "C:\Program Files\nodejs\node.exe" --versi ...
++                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Program Files\nodejs\node.exe:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+

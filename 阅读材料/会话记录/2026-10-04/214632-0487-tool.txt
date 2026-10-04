@@ -1,0 +1,78 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\core\agent-loop\src\agent.ts</path>
+<type>file</type>
+<content>
+220:         if (wakeRequested && this.inbox.hasPending) this.wakeDriver()
+221:       }
+222:     }
+223:   }
+224: 
+225:   private async preStep(target: InboxTarget, position: { turn: number; step: number }): Promise<PreparedStep> {
+226:     /* v8 ignore next -- private callers establish the running phase before proposing a step */
+227:     if (this.phase.kind !== 'running') throw new Error(`agent "${this.id}": pre-step outside running phase`)
+228:     const signal = this.phase.abort.signal
+229:     const claimed = this.inbox.claim(target, position.turn)
+230:     const assembly = await this.loopCtx.systemPrompt.assemble(assembleContextFor(this, signal))
+231:     signal.throwIfAborted()
+232:     const sections = renderContextSections(assembly)
+233:     const context = this.runtimeContext.project(joinContextSections(sections), sections)
+234:     const decision = await this.dispatch.waterfall(
+235:       'agent/pre-step', { messages: claimed, ...position, signal },
+236:       (): Promise<PreStepDecision> => Promise.resolve<PreStepDecision>({
+237:         kind: 'enter',
+238:         messages: context === undefined ? claimed : [...claimed, context],
+239:       }),
+240:     )
+241:     signal.throwIfAborted()
+242:     return decision.kind === 'reject' ? decision : { ...decision, assembly }
+243:   }
+244: 
+245:   /** Open one turn before claiming its first proposed step. */
+246:   private async turn(): Promise<boolean> {
+247:     if (this.phase.kind !== 'running') {
+248:       this.throwError(new Error(`agent "${this.id}": turn without driver reservation`))
+249:     }
+250:     const phase = this.phase
+251:     const { signal } = phase.abort
+252:     signal.throwIfAborted()
+253:     const turn = phase.turn + 1
+254:     try {
+255:       this.session.append('turn/start', { turn })
+256:     } catch (error: unknown) {
+257:       this.throwError(error)
+258:     }
+259:     phase.turn = turn
+260:     let turnEnds: TurnEndReason | null = null
+261:     let target: InboxTarget = 'next-turn'
+262:     try {
+263:       while (true) {
+264:         signal.throwIfAborted()
+265:         const step = phase.step + 1
+266:         const decision = await this.preStep(target, { turn, step })
+267:         if (decision.kind === 'reject') {
+268:           turnEnds = { kind: 'blocked' }
+269:           return false
+270:         }
+271:         if (turnEnds && decision.messages.length === 0) break
+272:         // A removed waking message or an enter decision rewritten to empty
+273:         // still owns the initial turn boundary, but it spends no model call.
+274:         if (phase.step === 0 && decision.messages.length === 0) {
+275:           turnEnds = { kind: 'completed' }
+276:           return false
+277:         }
+278:         signal.throwIfAborted()
+279:         this.session.append('step/start', { turn, step })
+280:         phase.step = step
+281:         try {
+282:           for (const message of decision.messages) {
+283:             this.session.append('user/message', message, { surfaceOp: 'append' })
+284:           }
+285:           // max-tokens is sticky: once any step hits the ceiling, later steps
+286:           // that complete normally must not downgrade the turn outcome.
+287:           const stepEnd = await this.step(decision.assembly)
+288:           // max-tokens stays sticky: a later completed step must not
+289:           // downgrade the turn outcome.
+
+(Showing lines 220-289 of 515. Use offset=290 to continue.)
+</content>

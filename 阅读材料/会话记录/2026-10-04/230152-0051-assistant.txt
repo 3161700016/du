@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T230152+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+**工具结果其实全都有内容**（我第一版诊断脚本读错了嵌套：正文在 `data.message.content[0].content[0].text`）。修完三件事，我也把记录写清了。先跑一遍全部检查。

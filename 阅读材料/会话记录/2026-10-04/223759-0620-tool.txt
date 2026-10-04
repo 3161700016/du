@@ -1,0 +1,22 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+262:     }
+263:     ctx.logger?.info?.(`[du-notebook] 投影已接管（mode=${mode} via ${how}）`)
+264:     return () => {
+265:       proto.deriveMessages = original
+266:       ctx.logger?.info?.('[du-notebook] 投影已还原')
+267:     }
+268:   }, 'du-notebook.projection()')
+269: 
+270:   // ════════════════════════════════════════════════════════════════
+271:   // 第三件：工具
+272:   // ════════════════════════════════════════════════════════════════
+273:   function currentAgent() {
+274:     try {
+275:       const agents = ctx.get?.('agents')
+
+(Showing lines 262-275 of 430. Use offset=276 to continue.)
+</content>

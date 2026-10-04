@@ -1,0 +1,11 @@
+[du-archive] 2026-10-04T213853+08:00 | role=tool | blocks=text
+────────────
+[stderr]
+At line:16 char:37
++ raw=raw.replace(/!!js\s+[^\n]+/g,'\"<js>\"');
++                                     ~
+The '<' operator is reserved for future use.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : RedirectionNotSupported
+ 
+[exit code: 1]

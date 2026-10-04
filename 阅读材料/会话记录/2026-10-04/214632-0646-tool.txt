@@ -1,0 +1,23 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+=== defineTool 定义处 ===
+schema.ts:545: export function defineTool<const S extends ParameterSchemaSpec, const O extends ValueSchemaSpec>(
+
+=== tools.register 里对 output.render 的处理（前 40 行）===
+[stderr]
+Exception calling "ReadAllLines" with "2" argument(s): "Could not find a part of the path 'C:\Users\31617\Desktop\渡\pac
+kages\core\tools\src\index.ts'."
+At line:1 char:544
++ ... \index.ts"; $l=[IO.File]::ReadAllLines($f,[Text.Encoding]::UTF8); $l[ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+ 
+Cannot index into a null array.
+At line:1 char:598
++ ... nes($f,[Text.Encoding]::UTF8); $l[1035..1075] | ForEach-Object { $_ }
++                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : NullArray
+ 
+[exit code: 1]

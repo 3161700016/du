@@ -1,0 +1,38 @@
+[du-archive] 2026-10-04T223859+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\p0\check-preset.mjs</path>
+<type>file</type>
+<content>
+44: if (!yaml) { console.log('  (未找到 js-yaml，跳过 YAML 校验)') } else {
+45:   let raw = fs.readFileSync(path.join(PRESET, 'agent.cordis.yml'), 'utf8')
+46:   raw = raw.replace(/!!js[^\n]*/g, 'placeholder')
+47:   try {
+48:     const doc = yaml.load(raw)
+49:     const rows = (doc || []).map(r => r.id + (r.group ? '(group)' : ' → ' + String(r.name)))
+50:     ok(Array.isArray(doc) && doc.length >= 5, 'YAML 解析成功，顶层行数 ≥5', `实际 ${doc?.length}`)
+51:     console.log('     ' + rows.join('\n     '))
+52:     const nb = (doc || []).find(r => r.id === 'du-notebook')
+53:     ok(nb && nb.name === './plugins/du-notebook', 'du-notebook 行指向 ./plugins/du-notebook', JSON.stringify(nb))
+54:     ok(nb?.config?.mode === 'book', 'mode=book')
+55:     const persona = (doc || []).find(r => r.id === 'persona')
+56:     ok(persona && persona.config === undefined, 'persona 无 config（留空 ⇒ 人格全由机制说明给）')
+57:     ok(!(doc || []).some(r => r.id === 'agent-instructions'), 'agent-instructions 未挂载（符合 v0.8 L3/L4）')
+58:   } catch (e) { ok(false, 'YAML 解析失败', e.message) }
+59: 
+60:   const pmeta = yaml.load(fs.readFileSync(path.join(PRESET, 'preset.yml'), 'utf8'))
+61:   ok(pmeta?.name === '渡·笔记本' && typeof pmeta?.description === 'string', 'preset.yml 有 name + description', JSON.stringify(pmeta?.name))
+62:   ok(typeof pmeta?.order === 'number', 'preset.yml 有 order（排序用）')
+63: }
+64: 
+65: console.log('\n[4] 不与 profile 双挂载')
+66: const profPkg = JSON.parse(fs.readFileSync(path.join(HOME, '.dsh', 'profiles', 'desktop', 'package.json'), 'utf8'))
+67: ok(!('du-notebook' in (profPkg.dependencies ?? {})), 'desktop profile 依赖里没有 du-notebook')
+68: ok(!fs.existsSync(path.join(HOME, '.dsh', 'profiles', 'desktop', 'node_modules', 'du-notebook')), 'profile node_modules 里也没有残留副本')
+69: const patch = fs.readFileSync(path.join(HOME, '.dsh', 'profiles', 'desktop', 'cordis.patch.yml'), 'utf8')
+70: ok(/id: du-notebook\n\s+name: du-notebook\n\s+disabled: true/.test(patch), 'profile patch 里那一行已 disabled（留作回退开关）')
+71: 
+72: console.log(`\n结果：${pass} 通过 / ${fail} 失败`)
+73: process.exit(fail === 0 ? 0 : 1)
+
+(End of file - total 73 lines)
+</content>

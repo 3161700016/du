@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+{"answers":[{"id":"carrier","selected":["把 du-base 装进 desktop，19387 定为长期形态（推荐）"]},{"id":"next","selected":["完整收束：清 17 日 git 欠账（commit+push）","先听你说 5080 v0.3–v0.6 与那批桌面活动是什么"],"custom":"其他先上todo"}]}

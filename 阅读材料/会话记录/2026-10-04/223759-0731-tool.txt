@@ -1,0 +1,28 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\profiles\desktop\cordis.patch.yml</path>
+<type>file</type>
+<content>
+90:     selectedDefault: ptc
+91: # 2026-10-04 久阳批复：du-base 装进 desktop profile（现役载体 19387）。
+92: # 六件基建（clock v2 时间锚点 / quiet 静默化 / archive 会话归档 / dusync 端点 / trace 触迹 / duwebp polyfill），
+93: # 源码=工作区 项目/渡的大脑/du-base插件/（git 管理，v1.0.2）。
+94: # 一次重启后生效；回滚=删本块 + package.json du-base 依赖行 + pnpm install + 重启。
+95: # 备份：项目/渡的大脑/du-base插件/profile-装机-20261004/（package.json.bak / cordis.patch.yml.bak）
+96: - insert:
+97:     - id: du-base
+98:       name: du-base
+99: # 2026-10-04 夜 · P0 开工：du-notebook（渡的笔记本）
+100: # 三件套：侧车链条存储（JSONL 追加为源）+ 覆写 Session.prototype.deriveMessages 的投影 + 三个工具（chain_write/chain_drop/chain_list）
+101: # 依据：项目/5080-agent系统/5080-agent系统-方案v0.8-定稿-20261004.md（L1–L13）· p0/实验一记录
+102: # config.mode: book = 走笔记本投影；direct = 完全走原生（A/B 对照用，行为逐字等于默认 DSH）
+103: # 回滚：把下面这行 disabled 置 true，或删本块 + package.json 依赖行 + pnpm install
+104: - id: du-notebook
+105:   name: du-notebook
+106:   config:
+107:     mode: book
+108:     injectLimit: 0
+109:     labelStyle: header
+
+(End of file - total 109 lines)
+</content>

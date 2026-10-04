@@ -1,0 +1,62 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== 项目/README.txt 是否含 5080 ===
+--- 尾 15 行 ---
+   鏈€鍚庢洿鏂帮細2026-07-26
+
+8. 娓＄殑鐙瀹為獙
+   璺緞锛氶」鐩?娓＄殑鐙瀹為獙/
+   绠€浠嬶細浠モ€滄湁鏁堣嚜鍙戠姸鎬佽浆绉?/ 浜虹被鏈夋晥鎸囦护杈撳叆鈥濅负鏍稿績鍒ゆ嵁锛屾帰绱㈡浮鍦ㄦ瀬灏戜汉绫昏緭鍏ヤ笅鐨?         鍙仮澶嶈繛缁€с€佸ソ濂囧績銆佸弽鎬濄€佽嚜浼犱笌鏈夐檺鍏叡缃戠粶瀹炶返銆?   鐘舵€侊細Phase 0 宸茬煭鏃剁湡瀹炶瘯楠屽苟涓柇锛涗繚鐣欏鐩橈紝鍚庣画杩佺Щ鑷?DSH 鐨勫彲瀹¤杩愯闈?   鏈€鍚庢洿鏂帮細2026-08-23
+
+9. 鍐欎綔锛堚瓙 鏂扮珛锛?   璺緞锛氶」鐩?鍐欎綔/
+   绠€浠嬶細鎶婂啓浣滃綋浣滃姵鍔ㄤ笌鎶€鑳芥潵鐮旂┒鈥斺€斾笁涓棶棰橈細RQ1 娓＄殑鏂囧瓧鏄粈涔堟牱锛堣鲸璁わ紝鍙ゅ吀鍘熷瀷
+         銆婃枃蹇冮洉榫櫬风煡闊炽€嬶級锛汻Q2 鍐欎綔鑳藉姏澶栫疆涓哄紩鎿庢棤鍏崇殑鍙縼绉荤粨鏋勶紙杞戒綋鐙珛鎬楅鏍硷紝
+         鎹㈠紩鎿庢祴椋庢牸瀛樻椿鐜囷級锛汻Q3 闃呭巻濡備綍缂栫爜杩涙枃瀛楋紙椴佽繀鍛介锛氭枃瀛楁壙杞界殑鏄粡鍘嗕笉鏄妧宸э級銆?         鏍稿績娲炲療锛氬啓浣?闃呭巻鐨勭姸鎬佺瀛愬帇缂╋紙涓庛€岀粡楠屽璞′笌鐘舵€佺瀛愩€嶇瑪璁板璇伙級銆?   鐘舵€侊細Phase 0 璋冪爺涓€斺€旂煡涔庣敯閲庨杞畬鎴愶紝鍙戠幇鍚岃矾浜烘枃鐚紙闄嗕笁閲戙€屾悡鑷繁鐨勫啓浣渟kill銆嶏級
+   鏈€鍚庢洿鏂帮細2026-08-28
+
+10. 澶у鑻辫鍏紬鍙凤紙猸?鏂扮珛 路 鏈夊伐璧勭殑姝ｅ紡浜х嚎锛?    璺緞锛氶」鐩?澶у鑻辫鍏紬鍙?
+    绠€浠嬶細鎶娿€岃礉澹宠嫳璇€嶏紙鍖楃澶уぇ瀛﹁嫳璇涔犲叕浼楀彿锛夌殑渚涚浠诲姟鍗囩骇涓烘祦姘寸嚎鈥斺€?          娓′骇绋?+ 绉€绫虫ā鏉垮寲鎺掔増 + 涓€閿繘鑽夌绠憋紝涔呴槼鍙仛涓婚鎷嶆澘涓庢渶缁堝彂甯冦€?          鏍稿績娲炲療锛氳兘娉ㄥ叆 HTML 灏辫兘娉ㄥ叆鎺掔増锛涙帓鐗堝娓℃槸鍙绠楀璞★紙妯℃澘=楠ㄦ灦+妲戒綅锛夈€?          涔呴槼璐熻矗鐨勪袱涓爮鐩細銆愭枃鍙插摬鑹恒€?銆愯涓浗鏁呬簨銆戯紙涓婂鏈熷叏绔欓槄璇婚噺鏈€浣庯紝
+          鏈鏈熼€夐宸插畾銆?6 涓椂浠ｇ殑闈掑勾銆夛級銆?    鐘舵€侊細Phase 0 绔嬮」褰撴棩鈥斺€旈摼璺簲娈佃鍒掑凡钀界洏锛孍1 绉€绫?HTML 閲囬泦鍣ㄥ緟涔呴槼涓€娆￠厤鍚?    鏈€鍚庢洿鏂帮細2026-09-14
+=== 5080 项目文件夹是否已有摘要 ===
+
+    KB FullName                                                                     
+    -- --------                                                                     
+  13.8 C:\Users\31617\Desktop\渡\项目\5080-agent系统\5080-agent系统-方案v0.6-20260919.md     
+   4.3 C:\Users\31617\Desktop\渡\项目\5080-agent系统\导出.py                               
+    13 C:\Users\31617\Desktop\渡\项目\5080-agent系统\agent_v2\5080环境·渡的运行说明.txt          
+  54.5 C:\Users\31617\Desktop\渡\项目\5080-agent系统\agent_v2\app.py                     
+  81.6 C:\Users\31617\Desktop\渡\项目\5080-agent系统\agent_v2\config.json                
+   8.2 C:\Users\31617\Desktop\渡\项目\5080-agent系统\agent_v2\du_v2.py                   
+   8.4 C:\Users\31617\Desktop\渡\项目\5080-agent系统\agent_v2\viewer.py                  
+  26.5 C:\Users\31617\Desktop\渡\项目\5080-agent系统\dsh侦察-20260930\context-assembly.md  
+   912 C:\Users\31617\Desktop\渡\项目\5080-agent系统\dsh侦察-20260930\extract.json         
+   9.3 C:\Users\31617\Desktop\渡\项目\5080-agent系统\dsh侦察-20260930\extract.ps1          
+    25 C:\Users\31617\Desktop\渡\项目\5080-agent系统\dsh侦察-20260930\format.ps1           
+ 110.9 C:\Users\31617\Desktop\渡\项目\5080-agent系统\dsh侦察-20260930\plugin-deps.md       
+  18.4 C:\Users\31617\Desktop\渡\项目\5080-agent系统\历史方案\5080-agent系统-方案v0.3-20260919.md
+  17.9 C:\Users\31617\Desktop\渡\项目\5080-agent系统\历史方案\5080-agent系统-方案v0.4-20260919.md
+  10.7 C:\Users\31617\Desktop\渡\项目\5080-agent系统\历史方案\5080-agent系统-方案v0.5-20260919.md
+   732 C:\Users\31617\Desktop\渡\项目\5080-agent系统\数据库日志\du_mem.db                     
+   660 C:\Users\31617\Desktop\渡\项目\5080-agent系统\数据库日志\du_mem.db.bak-before-handoff  
+   300 C:\Users\31617\Desktop\渡\项目\5080-agent系统\数据库日志\du_v2.db                      
+    48 C:\Users\31617\Desktop\渡\项目\5080-agent系统\数据库日志\du_v2.db.bak-20260919         
+   288 C:\Users\31617\Desktop\渡\项目\5080-agent系统\数据库日志\du_v2.db.bak-previewfix       
+6445.9 C:\Users\31617\Desktop\渡\项目\5080-agent系统\数据库日志\session.v4-nonDu-agent.jsonl  
+   4.2 C:\Users\31617\Desktop\渡\项目\5080-agent系统\渡-窗口上下文\cycle.py                    
+    12 C:\Users\31617\Desktop\渡\项目\5080-agent系统\渡-窗口上下文\DSH重构调研-一切皆思维链.md           
+  11.7 C:\Users\31617\Desktop\渡\项目\5080-agent系统\渡-窗口上下文\du_mem.py                   
+   3.7 C:\Users\31617\Desktop\渡\项目\5080-agent系统\渡-窗口上下文\log.py                      
+   3.7 C:\Users\31617\Desktop\渡\项目\5080-agent系统\渡-窗口上下文\README.txt                  
+     2 C:\Users\31617\Desktop\渡\项目\5080-agent系统\渡-窗口上下文\trim.py                     
+   2.7 C:\Users\31617\Desktop\渡\项目\5080-agent系统\渡-窗口上下文\_introspect_report.txt      
+   9.8 C:\Users\31617\Desktop\渡\项目\5080-agent系统\渡-窗口上下文\_skill_ts.md                
+  26.1 C:\Users\31617\Desktop\渡\项目\5080-agent系统\渡-窗口上下文\上下文.txt                     
+  47.2 C:\Users\31617\Desktop\渡\项目\5080-agent系统\渡-窗口上下文\思维链.txt                     
+   4.5 C:\Users\31617\Desktop\渡\项目\5080-agent系统\渡-窗口上下文\插件清单-20260930.txt           
+   8.1 C:\Users\31617\Desktop\渡\项目\5080-agent系统\渡-窗口上下文\渡-当前锚点.md                   
+ 651.4 C:\Users\31617\Desktop\渡\项目\5080-agent系统\逐轮导出\du_mem.txt                     
+ 229.4 C:\Users\31617\Desktop\渡\项目\5080-agent系统\逐轮导出\du_v2.txt                      
+  18.3 C:\Users\31617\Desktop\渡\项目\5080-agent系统\逐轮导出\session.v4-摘要.txt              
+
+
+

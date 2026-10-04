@@ -1,0 +1,14 @@
+[du-archive] 2026-10-04T214841+08:00 | role=tool | blocks=text
+────────────
+  [info] [du-notebook] apply 收到 config={"mode":"book"} ⇒ mode=book
+  [info] [du-notebook] 已装载：mode=book dir=C:\Users\31617\Desktop\渡\项目\5080-agent系统\notebook sessionClass=ok
+  [info] [du-notebook] 投影已接管（mode=book via SessionClass）
+registered = chain_write,chain_drop,chain_list
+写入 = {"written":2,"ids":["c-0001","c-0002"],"total":2} | 撤出 = {"dropped":["c-0001"],"remaining":1}
+s2 = 0 条
+  [info] [du-notebook] 会话 session-selftest-1 已认领 ⇒ 投影接管（此前历史不再自动进入视野）
+s3 = 3 条   warnings = []
+  [0] user | 【系统事实 · 每轮自动】
+  [1] user | 【笔记本 · 你自己写下的条目，共 1 条】
+  [2] user | 本轮输入一句
+

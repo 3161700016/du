@@ -1,0 +1,83 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\core\session\src\surface.ts</path>
+<type>file</type>
+<content>
+290:   events: readonly SessionEvent[],
+291:   baseSeq: number,
+292: ): void {
+293:   if (event.type !== 'tool/result') return
+294:   if (shadowedSeqs.length !== 1) {
+295:     throw new Error('tool/result surface replacement must rewrite exactly one current node')
+296:   }
+297:   for (const originalSeq of shadowedSeqs) {
+298:     const original = events[originalSeq - baseSeq]
+299:     if (original?.type !== 'tool/result') {
+300:       throw new Error('tool/result surface replacement must target a current tool/result')
+301:     }
+302:     const originalRest = { ...original.data } as Record<string, unknown>
+303:     const replacementRest = { ...event.data } as Record<string, unknown>
+304:     const originalResult = original.data.message.content[0]
+305:     const replacementResult = event.data.message.content[0]
+306:     originalRest['message'] = {
+307:       ...original.data.message,
+308:       content: [{ ...originalResult, content: null }],
+309:     }
+310:     replacementRest['message'] = {
+311:       ...event.data.message,
+312:       content: [{ ...replacementResult, content: null }],
+313:     }
+314:     if (!isDeepEqualJson(originalRest, replacementRest)) {
+315:       throw new Error('tool/result surface replacement may change only content')
+316:     }
+317:   }
+318: }
+319: 
+320: /** Validate one event at its replay boundary and prepare its atomic fold transition. */
+321: function planSurfaceEvent(
+322:   state: SurfaceFoldState,
+323:   event: SessionEvent,
+324:   expectedSeq: number,
+325:   events: readonly SessionEvent[],
+326:   baseSeq: number,
+327: ): SurfacePlan | undefined {
+328:   if (event.seq !== expectedSeq) {
+329:     throw new Error(`session event seq ${event.seq} is not contiguous; expected ${expectedSeq}`)
+330:   }
+331:   const surfaceOp = surfaceOpOf(event)
+332:   if (surfaceOp === undefined) return
+333:   if (surfaceOp === 'append') {
+334:     assertProvenance(event, [])
+335:     return { kind: 'append', seq: event.seq }
+336:   }
+337:   const range = replacementRange(state, surfaceOp)
+338:   assertProvenance(event, range.shadowedSeqs)
+339:   assertToolResultRewrite(event, range.shadowedSeqs, events, baseSeq)
+340:   return {
+341:     kind: 'replace',
+342:     seq: event.seq,
+343:     start: surfaceOp.start,
+344:     end: surfaceOp.end,
+345:     ...range,
+346:   }
+347: }
+348: 
+349: /** Apply one event and return replacement metadata only when one occurred. */
+350: function applySurfaceEvent(
+351:   state: SurfaceFoldState,
+352:   event: SessionEvent,
+353:   expectedSeq: number,
+354:   events: readonly SessionEvent[],
+355:   baseSeq: number,
+356: ): SurfaceFoldReplacement | undefined {
+357:   const plan = planSurfaceEvent(state, event, expectedSeq, events, baseSeq)
+358:   return applySurfacePlan(state, plan)
+359: }
+360: 
+361: /** Commit one previously validated surface transition. */
+362: function applySurfacePlan(
+363:   state: SurfaceFoldState,
+364:   plan: SurfacePlan | undefined,
+
+(Showing lines 290-364 of 460. Use offset=365 to continue.)
+</content>

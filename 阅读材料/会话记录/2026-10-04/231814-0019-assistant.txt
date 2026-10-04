@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T231814+08:00 | role=assistant | blocks=text,tool-call,tool-call
+────────────
+I'll register what I intend to say as a "说" chain entry first, then deliver it.

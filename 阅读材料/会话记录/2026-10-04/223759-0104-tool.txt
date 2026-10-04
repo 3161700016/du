@@ -1,0 +1,30 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== node_modules ===
+
+Mode   LastWriteTime      Name                         
+----   -------------      ----                         
+d----- 2026/10/4 16:47:58 .pnpm                        
+d----- 2026/10/4 16:47:58 du-base                      
+-a---- 2026/10/4 16:47:58 .modules.yaml                
+-a---- 2026/10/4 16:47:58 .package-map.json            
+-a---- 2026/10/4 16:47:58 .pnpm-workspace-state-v1.json
+
+
+=== du-base target ===
+
+Name                 Length
+----                 ------
+profile-装机-20261004        
+index.js             16492 
+package.json         506   
+cordis.patch.yml.bak 2382  
+package.json.bak     211   
+
+
+=== package.json du-base version ===
+1.0.2
+=== index.js head ===
+// du-base 路 娓＄殑甯搁┗鍩哄缓鍏欢锛坧rofile 绾у浐鍖栫増 v1.0.2锛?026-09-14锛?// 婧愭祦锛歞u preset 浜斾欢锛?8-29 鍥哄寲锛夆啋 鍔ㄦ€侀噸寤?dubase-2/3/4/5锛?9-02/09-04锛夆啋 鏈寘锛?9-04 涔呴槼鎵瑰鍥哄寲锛夈€?// 鈿?瀵煎嚭濂戠害锛欳ordis 鍖呮彃浠?鍛藉悕瀵煎嚭锛坣ame/inject/apply锛夆€斺€攙1.0.0 璇敤 preset .mjs 鐨?export default
+//   宸ュ巶椋庢牸瀵艰嚧 profile 鍔犺浇鍣ㄩ潤榛樿烦杩囷紙09-04 娣卞鎺掗殰锛歮obile-remote 瀵圭収瀹氫綅锛夛紝v1.0.1 鏀规銆?// 鈿犫殸 v1.0.2锛?026-09-14 瀹炶瘉锛夛細v1.0.1 浠嶅彧鎸備笂 鈶犫憽锛屾牴鍥犳槸**鍔犺浇鏃跺簭**锛屼笉鏄鍑哄绾︺€?//   璇佹嵁锛歝ordis-plugin-loader/src/config/group.ts:71 鈥斺€?鏍圭粍鍏勫紵琛?*骞跺彂**鍚姩
+

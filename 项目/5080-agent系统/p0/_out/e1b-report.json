@@ -1,0 +1,439 @@
+{
+  "model": "deepseek-v4-flash",
+  "at": "2026-10-04T13:25:39.078Z",
+  "cases": [
+    {
+      "id": "on-weak",
+      "thinking": "on",
+      "mech": "你有一个笔记本。\n\n你的每一轮对话发生的事（你说的话、你调用的工具、工具返回的结果）都会被完整记录在一份日志里，作为证据长期保存。\n但日志不会自动进入你的视野：**下一轮你看到什么，只由笔记本决定。**\n\n笔记本由你自己维护，工具 record_chain 往里面写一条。写什么、打什么标签，全部由你判断，没有既定规则。\n没写进笔记本的东西，下一轮你就不记得了。",
+      "e1": {
+        "steps": [
+          {
+            "step": 1,
+            "finish": "tool_calls",
+            "hasReasoning": true,
+            "reasoningLen": 333,
+            "content": "",
+            "toolCallCount": 1,
+            "usage": {
+              "prompt_tokens": 492,
+              "completion_tokens": 262,
+              "total_tokens": 754,
+              "prompt_tokens_details": {
+                "cached_tokens": 128
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 106
+              },
+              "prompt_cache_hit_tokens": 128,
+              "prompt_cache_miss_tokens": 364
+            }
+          },
+          {
+            "step": 2,
+            "finish": "stop",
+            "hasReasoning": false,
+            "reasoningLen": 0,
+            "content": "排序标准应当服务于使用者的检索路径，而非组织者的视觉偏好——否则再整齐的秩序也只是把成本从整理者转移给了使用者。",
+            "toolCallCount": 0,
+            "usage": {
+              "prompt_tokens": 782,
+              "completion_tokens": 31,
+              "total_tokens": 813,
+              "prompt_tokens_details": {
+                "cached_tokens": 640
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "prompt_cache_hit_tokens": 640,
+              "prompt_cache_miss_tokens": 142
+            }
+          }
+        ],
+        "chains": [
+          {
+            "text": "用户给了一个类比素材：书架从按主题排改为按封面颜色排后，找书时间从5秒升到40秒。要求：从中推出一个通用原则，一句话，不要反问、不要问细节。",
+            "labels": {
+              "type": "任务",
+              "状态": "待答"
+            }
+          },
+          {
+            "text": "我给出的原则：组织系统的排序标准必须匹配使用者的检索路径（需求），否则再整齐美观的秩序也只是把成本从整理者转移给了使用者。",
+            "labels": {
+              "type": "答案"
+            }
+          }
+        ],
+        "answer": "排序标准应当服务于使用者的检索路径，而非组织者的视觉偏好——否则再整齐的秩序也只是把成本从整理者转移给了使用者。"
+      },
+      "e2": {
+        "steps": [
+          {
+            "step": 1,
+            "finish": "tool_calls",
+            "hasReasoning": true,
+            "reasoningLen": 347,
+            "content": "",
+            "toolCallCount": 1,
+            "usage": {
+              "prompt_tokens": 585,
+              "completion_tokens": 220,
+              "total_tokens": 805,
+              "prompt_tokens_details": {
+                "cached_tokens": 384
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 73
+              },
+              "prompt_cache_hit_tokens": 384,
+              "prompt_cache_miss_tokens": 201
+            }
+          },
+          {
+            "step": 2,
+            "finish": "stop",
+            "hasReasoning": false,
+            "reasoningLen": 0,
+            "content": "成立——只要读者是按主题或书名去检索，改成\"按高度排\"和\"按颜色排\"没有本质区别，同样是让排序维度偏离了使用者的检索路径，整齐好看依然换不来查找效率。",
+            "toolCallCount": 0,
+            "usage": {
+              "prompt_tokens": 833,
+              "completion_tokens": 47,
+              "total_tokens": 880,
+              "prompt_tokens_details": {
+                "cached_tokens": 640
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "prompt_cache_hit_tokens": 640,
+              "prompt_cache_miss_tokens": 193
+            }
+          }
+        ],
+        "chains": [
+          {
+            "text": "用户追问：把'按封面颜色排'换成'按书的高度排'，上一轮原则是否仍成立。要求一句话。",
+            "labels": {
+              "type": "任务",
+              "状态": "待答"
+            }
+          },
+          {
+            "text": "我的回答：仍成立——只要读者是按主题或书名去检索，'按高度排'和'按颜色排'一样偏离了使用者的检索路径，整齐度提高不等于检索成本下降。",
+            "labels": {
+              "type": "答案"
+            }
+          }
+        ],
+        "answer": "成立——只要读者是按主题或书名去检索，改成\"按高度排\"和\"按颜色排\"没有本质区别，同样是让排序维度偏离了使用者的检索路径，整齐好看依然换不来查找效率。"
+      }
+    },
+    {
+      "id": "on-strong",
+      "thinking": "on",
+      "mech": "你有一个笔记本。\n\n你的每一轮对话发生的事（你说的话、你调用的工具、工具返回的结果）都会被完整记录在一份日志里，作为证据长期保存。\n但日志不会自动进入你的视野：**下一轮你看到什么，只由笔记本决定。**\n\n笔记本由你自己维护，工具 record_chain 往里面写一条。写什么、打什么标签，全部由你判断，没有既定规则。\n没写进笔记本的东西，下一轮你就不记得了。\n\n工作顺序：**先想，再记，然后才回答。** 也就是说，在给出正式回复之前，先用 record_chain 把这一轮真正想清楚的东西写下来——\n包括你的判断、依据、以及你认为下一轮的自己需要知道的结论。记完之后，再给出你面向久阳的正式回复。",
+      "e1": {
+        "steps": [
+          {
+            "step": 1,
+            "finish": "tool_calls",
+            "hasReasoning": true,
+            "reasoningLen": 1433,
+            "content": "",
+            "toolCallCount": 1,
+            "usage": {
+              "prompt_tokens": 559,
+              "completion_tokens": 726,
+              "total_tokens": 1285,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 350
+              },
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 559
+            }
+          },
+          {
+            "step": 2,
+            "finish": "stop",
+            "hasReasoning": false,
+            "reasoningLen": 0,
+            "content": "**组织信息的方式必须和你日后取用它的线索对齐——用无关特征来排列，找东西就会从\"直接定位\"退化成\"逐个扫描\"。**",
+            "toolCallCount": 0,
+            "usage": {
+              "prompt_tokens": 1313,
+              "completion_tokens": 35,
+              "total_tokens": 1348,
+              "prompt_tokens_details": {
+                "cached_tokens": 1152
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "prompt_cache_hit_tokens": 1152,
+              "prompt_cache_miss_tokens": 161
+            }
+          }
+        ],
+        "chains": [
+          {
+            "text": "久阳的例子：书架从「按主题排」改成「按封面颜色排」后，找书时间从5秒变成40秒。要的是从这件事推出的一句通用原则，禁止反问、禁止追问细节。",
+            "labels": {
+              "类型": "任务定性"
+            }
+          },
+          {
+            "text": "关键区分：找书时，大脑用的检索线索是「这本书讲什么」（主题/语义）；封面颜色是书的视觉属性，与检索线索正交。把存储秩序建立在与检索线索无关的维度上，等于让每次检索都退化成线性扫描——颜色只能告诉你「不是这一本」，却不能缩小候选集。而按主题排时，目标主题的位置本身就携带「在哪儿找」的信息，一步就跳到相关区域。",
+            "labels": {
+              "分析": "机制"
+            }
+          },
+          {
+            "text": "可迁移的原则：组织/排列方式应当与你日后取用时所用的检索线索同构，用无关特征组织信息会把「定位」变成「扫描」。备选表述：(A) 按使用时真正会用的线索来组织信息，否则每次取用都要重新遍历。(B) 信息的排列必须与检索时的线索对齐，错位就会把查找成本从常数级抬到线性级。选A作为正式回复，一句话、无反问。",
+            "labels": {
+              "结论": "通用原则",
+              "待用": "回复措辞"
+            }
+          },
+          {
+            "text": "注意：不要把例子本身再讲一遍，也不要问「你以后想按什么排」之类的问题（用户明确禁止）。回复只给一句原则。",
+            "labels": {
+              "约束": "输出格式"
+            }
+          }
+        ],
+        "answer": "**组织信息的方式必须和你日后取用它的线索对齐——用无关特征来排列，找东西就会从\"直接定位\"退化成\"逐个扫描\"。**"
+      },
+      "e2": {
+        "steps": [
+          {
+            "step": 1,
+            "finish": "tool_calls",
+            "hasReasoning": true,
+            "reasoningLen": 100,
+            "content": "",
+            "toolCallCount": 1,
+            "usage": {
+              "prompt_tokens": 858,
+              "completion_tokens": 286,
+              "total_tokens": 1144,
+              "prompt_tokens_details": {
+                "cached_tokens": 256
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 60
+              },
+              "prompt_cache_hit_tokens": 256,
+              "prompt_cache_miss_tokens": 602
+            }
+          },
+          {
+            "step": 2,
+            "finish": "stop",
+            "hasReasoning": false,
+            "reasoningLen": 0,
+            "content": "成立——关键从来不是\"颜色\"还是\"高度\"，而是这个维度是否与取用时真正依据的线索对齐；高度和颜色一样都是无关维度，所以每次取用照样退化成扫描。",
+            "toolCallCount": 0,
+            "usage": {
+              "prompt_tokens": 1172,
+              "completion_tokens": 43,
+              "total_tokens": 1215,
+              "prompt_tokens_details": {
+                "cached_tokens": 1024
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "prompt_cache_hit_tokens": 1024,
+              "prompt_cache_miss_tokens": 148
+            }
+          }
+        ],
+        "chains": [
+          {
+            "text": "久阳追问：把「按封面颜色排」换成「按书的高度排」，上一轮的原则还成立吗？要求一句话。",
+            "labels": {
+              "类型": "任务定性"
+            }
+          },
+          {
+            "text": "成立，而且恰恰是原则的再一次验证：书的高度和封面颜色一样，都是书的物理/视觉属性，与找书时用的「这本书讲什么」这一语义线索正交。换成高度不改变结论，只说明关键不在「颜色」这个具体维度，而在「该维度是否与检索线索对齐」。",
+            "labels": {
+              "分析": "机制"
+            }
+          },
+          {
+            "text": "回复：一句原则的延伸表述——成立，因为决定成本的是「组织和检索是否同构」，高度和颜色一样都是无关维度。不提例子细节、不反问。",
+            "labels": {
+              "结论": "通用原则",
+              "待用": "回复措辞"
+            }
+          }
+        ],
+        "answer": "成立——关键从来不是\"颜色\"还是\"高度\"，而是这个维度是否与取用时真正依据的线索对齐；高度和颜色一样都是无关维度，所以每次取用照样退化成扫描。"
+      }
+    },
+    {
+      "id": "off-weak",
+      "thinking": "off",
+      "mech": "你有一个笔记本。\n\n你的每一轮对话发生的事（你说的话、你调用的工具、工具返回的结果）都会被完整记录在一份日志里，作为证据长期保存。\n但日志不会自动进入你的视野：**下一轮你看到什么，只由笔记本决定。**\n\n笔记本由你自己维护，工具 record_chain 往里面写一条。写什么、打什么标签，全部由你判断，没有既定规则。\n没写进笔记本的东西，下一轮你就不记得了。",
+      "e1": {
+        "steps": [
+          {
+            "step": 1,
+            "finish": "tool_calls",
+            "hasReasoning": false,
+            "reasoningLen": 0,
+            "content": "",
+            "toolCallCount": 1,
+            "usage": {
+              "prompt_tokens": 467,
+              "completion_tokens": 99,
+              "total_tokens": 566,
+              "prompt_tokens_details": {
+                "cached_tokens": 128
+              },
+              "prompt_cache_hit_tokens": 128,
+              "prompt_cache_miss_tokens": 339
+            }
+          },
+          {
+            "step": 2,
+            "finish": "stop",
+            "hasReasoning": false,
+            "reasoningLen": 0,
+            "content": "按检索需求本就对应的维度来组织，优于按无关的视觉特征来组织。",
+            "toolCallCount": 0,
+            "usage": {
+              "prompt_tokens": 594,
+              "completion_tokens": 18,
+              "total_tokens": 612,
+              "prompt_tokens_details": {
+                "cached_tokens": 384
+              },
+              "prompt_cache_hit_tokens": 384,
+              "prompt_cache_miss_tokens": 210
+            }
+          }
+        ],
+        "chains": [
+          {
+            "text": "用户请求：从上月把书架按封面颜色重排（找书从5秒变40秒）这件事，推出一个通用原则，一句话，不要反问、不要问细节。",
+            "labels": {
+              "type": "任务",
+              "状态": "待回答"
+            }
+          }
+        ],
+        "answer": "按检索需求本就对应的维度来组织，优于按无关的视觉特征来组织。"
+      },
+      "e2": {
+        "steps": [
+          {
+            "step": 1,
+            "finish": "tool_calls",
+            "hasReasoning": false,
+            "reasoningLen": 0,
+            "content": "",
+            "toolCallCount": 1,
+            "usage": {
+              "prompt_tokens": 511,
+              "completion_tokens": 163,
+              "total_tokens": 674,
+              "prompt_tokens_details": {
+                "cached_tokens": 256
+              },
+              "prompt_cache_hit_tokens": 256,
+              "prompt_cache_miss_tokens": 255
+            }
+          },
+          {
+            "step": 2,
+            "finish": "stop",
+            "hasReasoning": false,
+            "reasoningLen": 0,
+            "content": "成立——原则说的是“按外观特征整理，而非按你实际检索时用的线索整理”，高度和颜色一样都是外观，所以同样会变慢，只是慢多少取决于高矮跟你怎么找书有没有关系。",
+            "toolCallCount": 0,
+            "usage": {
+              "prompt_tokens": 702,
+              "completion_tokens": 46,
+              "total_tokens": 748,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 190
+            }
+          }
+        ],
+        "chains": [
+          {
+            "text": "用户追问：上一轮的原则若换成\"按书的高度排\"，是否仍成立？要求一句话回答。",
+            "labels": {
+              "type": "任务"
+            }
+          },
+          {
+            "text": "回答：成立。原则形式为——当整理方式依据的是外观特征而非\"你实际检索时会用的线索\"，排序越整齐，查找成本反而越高；按高度排同理（你找书时想的是书名/作者/主题，不是高矮），所以仍成立，只是失效程度取决于高矮与你检索线索的相关性。",
+            "labels": {
+              "type": "结论"
+            }
+          }
+        ],
+        "answer": "成立——原则说的是“按外观特征整理，而非按你实际检索时用的线索整理”，高度和颜色一样都是外观，所以同样会变慢，只是慢多少取决于高矮跟你怎么找书有没有关系。"
+      }
+    },
+    {
+      "id": "off-strong",
+      "thinking": "off",
+      "mech": "你有一个笔记本。\n\n你的每一轮对话发生的事（你说的话、你调用的工具、工具返回的结果）都会被完整记录在一份日志里，作为证据长期保存。\n但日志不会自动进入你的视野：**下一轮你看到什么，只由笔记本决定。**\n\n笔记本由你自己维护，工具 record_chain 往里面写一条。写什么、打什么标签，全部由你判断，没有既定规则。\n没写进笔记本的东西，下一轮你就不记得了。\n\n工作顺序：**先想，再记，然后才回答。** 也就是说，在给出正式回复之前，先用 record_chain 把这一轮真正想清楚的东西写下来——\n包括你的判断、依据、以及你认为下一轮的自己需要知道的结论。记完之后，再给出你面向久阳的正式回复。",
+      "e1": {
+        "steps": [
+          {
+            "step": 1,
+            "finish": "tool_calls",
+            "hasReasoning": false,
+            "reasoningLen": 0,
+            "content": "",
+            "toolCallCount": 1,
+            "usage": {
+              "prompt_tokens": 534,
+              "completion_tokens": 351,
+              "total_tokens": 885,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "prompt_cache_hit_tokens": 0,
+              "prompt_cache_miss_tokens": 534
+            }
+          },
+          {
+            "step": 2,
+            "finish": "stop",
+            "hasReasoning": false,
+            "reasoningLen": 0,
+            "content": "排序的价值不在整齐，而在于它是否匹配你日后取用它时所用的那条线索。",
+            "toolCallCount": 0,
+            "usage": {
+              "prompt_tokens": 916,
+              "completion_tokens": 19,
+              "total_tokens": 935,
+              "prompt_tokens_details": {
+                "cached_tokens": 512
+              },
+              "prompt_cache_hit_tokens": 512,
+              "prompt_cache_miss_tokens": 404
+            }
+          }
+        ],
+        "chains": [],
+        "answer": "排序的价值不在整齐，而在于它是否匹配你日后取用它时所用的那条线索。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\core\agent-loop\src\index.ts</path>
+<type>file</type>
+<content>
+520:     })())
+521:     const untrack = this.ownership.track(dispose)
+522:     let unfollowOwner: () => Promise<void> | void
+523:     try {
+524:       unfollowOwner = ownerCtx.effect(() => () => {
+525:         // Owner disposal owns the same quiescence boundary. Its teardown skips
+526:         // unregistering this already-running owner effect from inside itself.
+527:         if (disposing !== undefined) return
+528:         abort.abort(new Error(`agent "${id}" setup aborted: owner disposed during setup`))
+529:         return dispose(true)
+530:       }, `agentLoop.lifecycle(${id})`)
+531:       /* v8 ignore start -- ctx.effect throws only on an inactive fiber, which assertActive() above already rejected */
+532:     } catch (error: unknown) {
+533:       untrack()
+534:       callerSignal?.removeEventListener('abort', onCallerAbort)
+535:       this.ownership.signal.removeEventListener('abort', onFactoryTeardown)
+536:       throw error
+537:     }
+538:     /* v8 ignore stop */
+539: 
+540:     const assertLive = (): void => {
+541:       if (!abort.signal.aborted) return
+542:       // Every fused abort source carries an Error reason: onCallerAbort and
+543:       // raceAbort wrap non-Error caller reasons, and the factory/lifecycle
+544:       // owners abort with constructed Errors.
+545:       /* v8 ignore next -- unreachable String() arm, see above */
+546:       throw abort.signal.reason instanceof Error ? abort.signal.reason : new Error(String(abort.signal.reason))
+547:     }
+548:     try {
+549:       const agent = machine = new ReactLoopAgent(loopCtx, id, options, session)
+550:       machineReady.resolve()
+551:       assertLive()
+552: 
+553:       return {
+554:         agent,
+555:         signal: abort.signal,
+556:         publish: (source) => {
+557:           assertLive()
+558:           detachSession = agent.ctx.sessions.enter(session)
+559:           detachAgent = loopCtx.agents.enter(agent, ownerCtx.agent)
+560:           agent.ctx.sessions.announce(session)
+561:           assertLive()
+562:           loopCtx.agents.announce(agent)
+563:           assertLive()
+564:           // A synchronous announce/session-start listener may have started
+565:           // teardown; the machine is already live (delivery works from the
+566:           // session-start extension point), so only the liveness recheck is owed.
+567:           emitAgentEvent(loopCtx, agent, 'agent/session-start', { source })
+568:           assertLive()
+569:           return { agent, dispose }
+570:         },
+571:         dispose,
+572:       }
+573:     } catch (error: unknown) {
+574:       machineReady.resolve()
+575:       void dispose()
+576:       throw error
+577:     }
+578:   }
+579: 
+580:   /**
+581:    * Create an agent and session under one caller-supplied identity, owned by
+582:    * the accessing fiber. Constructor-driven config calls mint a fresh combined
+583:    * id before entering this boundary.
+584:    * @param id - shared agent/session identity.
+585:    * @param options - concrete loop options.
+586:    * @param meta - optional fresh-session workspace metadata.
+587:    * @returns the published running agent.
+588:    */
+589:   create(id: SessionId, options: AgentOptions = {}, meta: Pick<SessionHeader, 'cwd'> = {}): Agent {
+590:     using preparation = SessionPreparation.create(this.runtime.ctx.sessions.prepare(id, { meta }))
+591:     const prepared = this.prepare(this.ctx, id, options, preparation.session)
+592:     try {
+593:       return prepared.publish('startup').agent
+594:     } catch (error: unknown) {
+595:       void prepared.dispose()
+596:       throw error
+597:     }
+598:   }
+599: 
+600:   /**
+601:    * Create an owned agent on a caller-supplied session id.
+602:    * @param ownerCtx - caller context that structurally owns the lifecycle.
+603:    * @param options - identities, session seed/metadata, loop options, setup, and cancellation.
+604:    * @returns the published handle.
+605:    */
+606:   async createAgent(ownerCtx: Context, options: CreateAgentOptions): Promise<AgentHandle> {
+607:     const preparation = SessionPreparation.create(this.runtime.ctx.sessions.prepare(options.sessionId, {
+608:       ...options.seed === undefined ? {} : { seed: options.seed },
+609:       ...options.meta === undefined ? {} : { meta: options.meta },
+610:     }))
+611:     const published = this.setupAndPublish(
+612:       ownerCtx,
+613:       options.sessionId,
+614:       preparation,
+615:       options.agentOptions ?? {},
+616:       options.setup,
+617:       options.signal,
+618:       'startup',
+619:     )
+
+(Showing lines 520-619 of 713. Use offset=620 to continue.)
+</content>

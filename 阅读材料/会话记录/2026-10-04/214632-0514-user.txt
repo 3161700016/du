@@ -1,0 +1,913 @@
+[du-archive] 2026-10-04T214632+08:00 | role=user | blocks=text,text
+────────────
+Agent a48664fd-85d1-4d11-9bb9-d09c23398902 sent a message: 
+# DSH 只读侦察结果（Q8/Q9/Q10 优先，随后 Q1–Q7 + 与既有报告差异）
+
+仓库：`D:\DeepSeekHarness`（只读，未修改任何文件）。所有路径相对该仓库根。行号以本次读取为准。
+
+---
+
+# Q8 —— `ctx.sessions.prepare()` 的返回对象能否被子类实例取代
+
+## 结论
+**不可替换（as-is）**。`SessionStore.prepare()` 在函数体内硬编码 `Session.create(...)` / `Session.fromRestore(...)` 并直接 `return` 一个 `Session`；`Session` 的构造函数是 `private`，只有两个静态工厂调用它；`prepare()` 返回的就是 session 本体（没有 `.session` 之类的可覆盖槽）；`ctx.sessions` 只能由**一个 fiber** 提供，第二个 `SessionStore` 语义相同但不同 fiber 会 throw。**官方没有任何"注册自定义 session 类"的钩子。**
+
+## 证据
+
+### ① `prepare()` 在最后一步 `new Session`（硬编码具体类），返回裸 `Session`
+`packages/core/session/src/index.ts:863-889`：
+```ts
+863:  prepare(id?: SessionId, options?: PrepareSessionOptions): Session {
+...
+871:    if (this.store.has(sessionId)) throw new Error(`session "${sessionId}" already exists`)
+872:    if (options?.seedSource === 'persistence') {
+873:      return Session.fromRestore(sessionId, options.seed, options.meta)
+874:    }
+...
+888:    return Session.create(sessionId, seed, header)
+889:  }
+```
+- 返回类型就是 `Session`（`:863`），**没有** `{ session }` 包装层。你线索里的 `.session` 其实是 `SessionPreparation.session`，它由**调用方**（AgentLoop）自己包出来。
+- `SessionPreparation` 只是个持有者：`packages/core/session/src/preparation.ts:20-41`
+```ts
+24:  readonly session: Session
+39:  static create(session: Session, options?: SessionPreparationOptions): SessionPreparation {
+40:    return new SessionPreparation(session, options ?? {})
+```
+
+### ② `Session` 的 constructor 是 `private`，只有两个静态入口能构造它
+`packages/core/session/src/index.ts:482-503`：
+```ts
+482:  static create(id: SessionId, seed?: readonly SessionEvent[], header?: SessionHeader): Session {
+483:    return new Session(id, seed, header)
+484:  }
+495:  static fromRestore(id: SessionId, seed: readonly SessionEvent[], header: SessionHeader): Session {
+496:    return new Session(id, seed, header, 'restore')
+497:  }
+499:  private constructor(
+```
+⇒ 外部插件无法 `new Session(...)`，也无法用 `super()` 写子类（TS 层面直接编译失败）；而 `create()`/`fromRestore()` 返回的是基类实例，不是你的子类。**没有任何"注入 session 构造器/类"的参数**（`PrepareSessionOptions` 只有 `seed`/`meta`/`seedSource`，见 `packages/core/session/src/types.ts:106-140`）。
+
+### ③ `prepare()` 返回对象的形状 = `Session` 本身，无覆盖点
+`SessionStore` 是 `Service`，服务名 `'sessions'`：`packages/core/session/src/index.ts:792-797`
+```ts
+792: export class SessionStore extends Service {
+793:   private store = new Map<SessionId, SessionEntry>()
+796:   constructor(ctx: Context) {
+797:     super(ctx, 'sessions')
+```
+`store` 是 **private**（`:793`），`SessionEntry` 只存在于 private Map 里；公开入口是 `get/list/create/prepare/enter/announce/fork`。`SessionStore` **没有** `static inject`，也没有任何"session 类工厂"配置项。
+
+### ④ `sessionPersistence.prepare` 也走同一个 `sessions.prepare`（不是绕过点）
+`packages/session/session-persistence/src/index.ts:155-163`：
+```ts
+155:  async prepare(id: SessionId, signal?: AbortSignal): Promise<SessionPreparation> {
+163:    return SessionPreparation.create(sessions.prepare(id, {
+```
+coordinator 内部同样如此：`packages/session/session-persistence/src/coordinator.ts:905`
+```ts
+905:      const session = this.ctx.sessions.prepare(id, {
+```
+⇒ resume 路径（`agent-loop/src/index.ts:684-689` `persistence.prepare(id, fused)` → `:695-703` `setupAndPublish(..., preparation, ...)` → `:636` `this.prepare(ownerCtx, id, agentOptions, session, signal)`）拿到的也是 `sessions.prepare` 造的基类 `Session`。
+
+### ⑤ 唯一"理论上"能塞入自定义 session 对象的口子：`enter()` + `announce()`（public，接受任意 `Session`）
+`packages/core/session/src/index.ts:913-947` / `:968-996`：
+```ts
+913:  enter(session: Session): () => void {
+915:    const carrier = scopeTarget(session, scopeOf(this.ctx))
+918:    if (this.store.has(id)) throw new Error(`session "${id}" already exists`)
+919:    if (attachments.has(session)) throw new Error(`session "${id}" is already attached to a store`)
+...
+931:    this.store.set(id, entry)
+932:    attachments.set(session, entry)
+```
+`attachments` 是模块私有 `WeakMap<Session, SessionEntry>`（`:415`），按对象 key，所以子类实例作为 key 是可行的 —— **但 AgentLoop 永远不会用你的对象调用它**：`packages/core/agent-loop/src/index.ts:549,556-560`
+```ts
+549:      const agent = machine = new ReactLoopAgent(loopCtx, id, options, session)
+...
+558:          detachSession = agent.ctx.sessions.enter(session)
+```
+这里的 `session` 就是 `:590`/`:607` 由 `this.runtime.ctx.sessions.prepare(...)` 造出来的那个。
+
+### ⑥ "换掉整个 SessionStore"也拦住了：同 realm 第二个 provider 直接 throw
+`packages/core/session/src/index.ts:797` `super(ctx, 'sessions')` → `vendor/cordis/src/service.ts:57`
+```ts
+57:    self.ctx.reflect.provide(name, self, this[symbols.check])
+```
+→ `vendor/cordis/src/reflect.ts:289-291`
+```ts
+289:      if (this.store[key]) {
+290:        throw new Error(`service "${name}" has been registered at <${this.store[key].fiber.name}>`)
+291:      }
+```
+且 `reflect.set` 只允许**原 fiber** 覆写：`vendor/cordis/src/reflect.ts:254-262`
+```ts
+260:    if (impl.fiber !== this.ctx.fiber) {
+261:      throw new Error(`cannot set property "${name}" in multiple fibers`)
+```
+⇒ 只有把 composition 里的 `session` 行（`packages/bundle/base/cordis.patch.yml:27-28`）disable 掉，才轮得到你自己的 `SessionStore` 子类去 provide `'sessions'`；即便这样，`prepare` 仍要自己重写才能返回子类实例（并且子类 `Session` 造不出来，见 ②）。
+
+### ⑦ `CreateAgentOptions` 没有"传入 session 对象"的字段
+`packages/core/agent/src/index.ts:100-133` 的字段只有 `sessionId / meta / seed / agentOptions / signal / setup`（`:109,:111,:113,:132`）——**不存在** `session` 参数。
+
+**总判断**：拦在 `SessionStore.prepare()` 的 `return Session.create(...)`（`packages/core/session/src/index.ts:888`）和 `Session` 的 `private constructor`（`:499`）。
+
+---
+
+# Q9 —— `ReactLoopAgent` 写会话的路径是否全部经由 `session.append(...)`
+
+## 结论
+**全部经由 `Session.append(...)`。** `packages/core/agent-loop/src/` 下**没有任何** `session.events.push` / 直接改 `session.log` / `Object.assign(session, …)` / `session.surface = …` 的写入；`events` 是只读冻结快照 getter，`surface` 是只读 getter。唯一一条不在 `agent.ts`/`tool-calls.ts` 里的写入是 agent 自己构造的 `Inbox` 内部那一次 `append`。
+
+## 证据（全部写调用点）
+
+`packages/core/agent-loop/src/agent.ts`：
+| 行 | 代码 |
+|---|---|
+| 255 | `this.session.append('turn/start', { turn })` |
+| 279 | `this.session.append('step/start', { turn, step })` |
+| 283 | `this.session.append('user/message', message, { surfaceOp: 'append' })` |
+| 292 | `this.session.append('step/end', { turn, step })` |
+| 319 | `this.session.append('turn/end', { turn, reason: turnEnds! })` |
+| 350 | `chunkSeqs.push(this.session.append('assistant/chunk', { turn, step, chunk }).seq)` |
+| 358 | `this.session.append('assistant/message', { … }, { surfaceOp: 'append', sourceEventSeqs: chunkSeqs })` |
+| 400 | `this.session.append(` … `'assistant/message',` … `{ surfaceOp: 'append', sourceEventSeqs: chunkSeqs },`（`:400-409`） |
+| 485 | `this.session.append('request/header', { header, reason: baseline === undefined ? 'initial' : 'resume' })` |
+| 488 | `this.session.append('request/header', { header, reason: 'change' })` |
+| 501 | `session.append('request/context', requestContext)` |
+
+`packages/core/agent-loop/src/tool-calls.ts`：
+| 行 | 代码 |
+|---|---|
+| 263 | `const event = session.append('tool/call', { turn, step, callId: block.id, name: block.name, arguments: block.arguments })` |
+| 281 | `session.append('tool/result', { … }, { surfaceOp: 'append', sourceEventSeqs: [callSeq] })`（`:281-288`） |
+
+另有两处**间接**写入，仍走 `append`：
+- `packages/core/agent/src/inbox.ts:186`（由 `ReactLoopAgent` 构造函数 `new Inbox(session, …)` 创建，`agent-loop/src/agent.ts:87`）
+```ts
+186:    const event = this.session.append('agent/inbox/spliced', splice)
+```
+- `packages/core/session/src/index.ts:546`（Session 构造期自身）
+```ts
+546:      this.append('session/end-seed', {})
+```
+
+## 只读面（证明没有旁路写）
+`packages/core/session/src/index.ts:550-562`：
+```ts
+551:  private eventsSnapshot: readonly SessionEvent[] | undefined
+559:  get events(): readonly SessionEvent[] {
+560:    this.eventsSnapshot ??= Object.freeze([...this.log])
+561:    return this.eventsSnapshot
+562:  }
+```
+`packages/core/session/src/index.ts:426-433`：
+```ts
+426:  private log: SessionEvent[] = []
+428:  private readonly surfaceManager = new SurfaceManager(this.log)
+431:  get surface(): SessionSurface {
+432:    return this.surfaceManager
+```
+反向 grep 证据：在 `packages/core/agent-loop/src` 内搜 `\.events\.push|\.log\.push|session as |\.surface\s*=|Object\.assign\(session` → **No matches found**。
+
+**对"换掉 session 对象"的含义**：只要替换掉的对象实现了同一套 `Session` 公开面（`append/events/surface/deriveMessages/requestHeader/requestContext/header/id/seq/firstLiveSeq`），driver 侧不需要改动 —— 写入是纯 `append`，读取是纯 getter。**但 Q8 已说明你拿不到这个替换时机**（session 在 `AgentLoop` 内部被造出来）。
+
+---
+
+# Q10 —— 包装工厂（自己实现 `AgentFactory`，内部委托 `AgentLoop`，只换 session）是否成立
+
+## 结论
+**按"内部 `new AgentLoop(...)` 委托、只把 session 换成子类"这个设计——不成立**，因为被委托的 `AgentLoop.createAgent()` 自己造 session（`index.ts:607`），没有传入点（Q8①⑦），`prepare/setupAndPublish` 又是 private（见 ③）。可行的替代是 (a) 完全不委托、自己用公开原语组装（官方测试里有先例），或 (b) 换掉 `sessions` 服务本身（需 disable `session` 行 + `SessionStore` 子类）。
+
+## ① `AgentLoop` 构造签名与运行时依赖
+`packages/core/agent-loop/src/index.ts:296-320, 346-353`：
+```ts
+296: export class AgentLoop extends Service implements AgentFactory {
+297:   static inject = ['agents', 'sessions', 'llm', 'tools', 'systemPrompt']
+...
+319:   constructor(ctx: Context, config: Config) {
+320:     super(ctx, 'agentLoop')
+...
+348:     this.runtime = { ctx }
+349:     ctx.effect(() => () => this.ownership.dispose(), 'agentLoop.transactions()')
+350:     ctx.effect(() => ctx.agents.setFactory(this), 'agentLoop.setFactory()')
+351:     ctx.systemPrompt.variable('provider', context => context.agent?.options.provider)
+352:     ctx.systemPrompt.variable('model', context => context.agent?.options.model)
+353:     ctx.systemPrompt.variable('cwd', context => context.agent?.session.header.cwd)
+```
+- `Config` 必填 `agents`（`:262-271`；`ResolvedConfig = Config & { maxParallelToolCalls: number }`，`:275`）。官方 composition 传 `{ agents: [] }`（`packages/bundle/base/cordis.patch.yml:436-439`）。
+- `loopCtx` **不是**调用方的 ctx，而是**构造这个 AgentLoop 时传入的 ctx**：
+```ts
+472:    const loopCtx = this.runtime.ctx
+549:      const agent = machine = new ReactLoopAgent(loopCtx, id, options, session)
+```
+- 依赖集合的官方权威清单 = `packages/test-support/agent-loop-testkit/src/index.ts:37-45`：
+```ts
+41:   await ctx.plugin(LlmRuntime)
+42:   await ctx.plugin(SessionStore)
+43:   await ctx.plugin(SystemPrompt, options.systemPrompt ?? {})
+44:   await ctx.plugin(ToolRuntime, options.tools ?? {})
+45:   await ctx.plugin(AgentRegistry)
+```
+（恰好对应 `static inject` 的 5 个服务名。）
+
+## ② 同一进程能否存在两个 `AgentLoop` 实例
+**不能（同一 isolate realm 内）**。构造即 provide `'agentLoop'`（`:320`），第二个 provider 抛错（`vendor/cordis/src/reflect.ts:289-291`）。
+- disable 掉默认行后**可行**：`packages/bundle/base/cordis.patch.yml:436-439` 是 `agent-loop` 行；disable 后 `'agentLoop'` 与工厂槽都释放（槽的释放靠 `packages/core/agent/src/index.ts:380` `return () => { this.factory = undefined }`），此时自己 `ctx.plugin(AgentLoop, { agents: [] })` 或 `new AgentLoop(ctx, cfg)` 都会在构造函数里自注册工厂（`:350`）。
+- **顺序陷阱**：若别的插件先占了工厂槽，`agent-loop` 自己的 `:350` 会在 effect body 内同步抛 `an agent factory is already registered`（`packages/core/agent/src/index.ts:374`），该 effect body 抛错会从 `ctx.effect` 传出（`vendor/cordis/src/fiber.ts:366` `const effect: Effect = runner.execute.call(this)`），从而**让 agent-loop 这一行加载失败**。
+- 官方文字佐证：`apps/cli/config/agent-presets/cordis/skills/editing-cordis-compositions/SKILL.md:165`
+> ``agent-loop` registers the one agent factory and throws on a second.`
+
+## ③ `SessionPreparation` / `prepare` / `publish` 这条链在包装里能否复用
+| 成员 | 可见性 | 证据 |
+|---|---|---|
+| `SessionPreparation`（class + `static create` + `.session`） | **public**，从 `@deepseek-ai/dsh-session` 导出 | `packages/core/session/src/preparation.ts:20,24,39`；`packages/core/session/src/index.ts:24` `export { SessionPreparation } from './preparation.ts'` |
+| `SessionStore.prepare / enter / announce / create / fork / list / flush / get` | **public** | `packages/core/session/src/index.ts:830,863,913,968,1081` |
+| `AgentRegistry.enter(agent, owner)` / `announce(agent)` / `get` / `list` | **public** | `packages/core/agent/src/index.ts:474,549,583,603` |
+| `AgentLoop.prepare(ownerCtx, id, options, session, callerSignal?)` | **private** | `packages/core/agent-loop/src/index.ts:459` |
+| `AgentLoop.setupAndPublish(...)` / `resumeWith(...)` | **private** | `:625` / `:662` |
+| `PreparedAgent.publish(source)`（返回 `AgentHandle` 的那一步） | **private 链上的类型**（`prepare()` 的返回值） | `:150-158`（`interface PreparedAgent { … publish(source): AgentHandle … }`）、`:553-572` |
+
+⇒ 包装工厂**只能**调 public 的 `create`/`createAgent`/`resume`（`:589,:606,:653`）；这三个都会自己造 session。想自己控制 session，就必须自己重写 `prepare`+`publish` 的整段编排（顺序：`sessions.enter` → `agents.enter` → `sessions.announce` → `agents.announce` → `emitAgentEvent('agent/session-start')`，见 `:558-567`），并自己维护回滚/取消/ownership。
+
+## ④ 官方示例/测试是否做过"自定义 AgentFactory 但复用 ReactLoopAgent"
+**没有。** 官方只有两类先例，都不是这个组合：
+1. **完全自定义工厂、不用 AgentLoop**：`packages/bundle/headless/tests/headless.spec.ts:50-91`
+```ts
+59:   ctx.agents.setFactory({
+60:     async createAgent(ownerCtx: Context, options: CreateAgentOptions): Promise<AgentHandle> {
+61:       const session = ctx.sessions.create(options.sessionId, { … })
+...
+85:       await options.setup?.(agentCtx)
+87:       ctx.agents.register(agent)
+88:       return { agent, dispose: () => Promise.resolve() }
+```
+2. **直接 `new ReactLoopAgent(...)`，但不注册、不经工厂**：`packages/core/agent-loop/tests/contract-regressions.spec.ts:515-549`
+```ts
+526:    await ctx2.plugin(LlmRuntime)
+527:    await ctx2.plugin(SessionStore)
+528:    await ctx2.plugin(SystemPrompt)
+529:    await ctx2.plugin(ToolRuntime)
+530:    await ctx2.plugin(AgentRegistry)
+531:    await ctx2.plugin(AgentLoop, { agents: [] })
+...
+534:    const seeded = ctx2.sessions.create(SessionId('forked'), { seed: [...agent.session.events] })
+535:    const forked = new ReactLoopAgent(
+536:      ctx2, SessionId('forked-agent'), { provider: 'mock', model: 'mock' }, seeded,
+537:    )
+```
+（注意它自己造 session 也是 `ctx2.sessions.create(...)`，仍然是基类 `Session`。）
+3. 纯 stub 工厂（与 ReactLoopAgent 无关）：`packages/host/apiproxy/tests/api-proxy-rename.spec.ts:41`、`api-proxy-fork.spec.ts:32`、`api-proxy-workspace.spec.ts:101`、`api-proxy-agent-preset.spec.ts:137`。
+
+## ⑤ 若要走到"换 session 子类"，还剩下的唯一路径（供你决策）
+- **(a) 放弃委托**：自己实现 `AgentFactory.createAgent/resume`，用 `ctx.sessions.prepare/enter/announce` + `ctx.agents.enter/announce` + `new ReactLoopAgent(ctx, id, options, mySession)` 组装。**但 `mySession` 仍造不出来**（Q8②：`Session` private constructor + `create()` 返回基类）——除非用 JS 层面绕过 TS（`class X extends Session { constructor(){ super(...) } }` 配合 `Session.create` 拿不到 `super` 目标），或 monkey-patch `ctx.sessions.prepare`。**都不是官方支持的钩子。**
+- **(b) 替换 `sessions` 服务**：disable `packages/bundle/base/cordis.patch.yml:27-28` 的 `session` 行，挂 `class MyStore extends SessionStore { prepare(...) { /* 返回你的实例 */ } }`。此时 AgentLoop（以及 session-persistence）拿到的都是你的实例。**但仍然是 monkey-level 扩展**：`prepare` 的返回类型是 `Session`，你要返回一个 `Session` 的子类实例，而构造它需要复用基类逻辑。
+
+---
+
+# Q1 —— agent 工厂是否可替换（setFactory）
+
+## 结论
+可替换，但**单槽**：`ctx.agents.setFactory(factory)`（`AgentFactory` 接口两方法），第二个注册 throw；默认实现 `@deepseek-ai/dsh-agent-loop` 在自己的**构造函数 effect** 里注册自己。
+
+## 证据
+① 名字与签名 —— `packages/core/agent/src/index.ts:183-214`：
+```ts
+183: export interface AgentFactory {
+202:   createAgent(ownerCtx: Context, options: CreateAgentOptions): Promise<AgentHandle>
+213:   resume(ownerCtx: Context, options: ResumeAgentOptions): Promise<AgentHandle>
+```
+```ts
+372:   setFactory(factory: AgentFactory): () => void {
+373:     const dispose = this.ctx.effect(() => {
+374:       if (this.factory !== undefined) throw new Error('an agent factory is already registered')
+378:       const target = (factory as AgentFactory & { [symbols.original]?: AgentFactory })[symbols.original] ?? factory
+379:       this.factory = { target }
+380:       return () => { this.factory = undefined }
+381:     }, 'agents.setFactory()')
+```
+私有槽：`packages/core/agent/src/index.ts:258` `private factory: FactorySlot | undefined`；调用侧 `:405-414`/`:424-429` 用 `Reflect.apply(target.createAgent, receiver, [ownerCtx, options])` 委托。
+
+② **单槽**：`packages/core/agent/src/index.ts:374`（原文见上）。官方测试断言：`packages/core/agent/tests/agent.spec.ts:394-404`
+```ts
+398:       inner.agents.setFactory(stubFactory().factory)
+399:       expect(() => inner.agents.setFactory(stubFactory().factory)).toThrow(/already registered/)
+...
+402:     await owner.dispose()
+403:     await expect(ctx.agents.create({ sessionId: SessionId('after-s') })).rejects.toThrow(/no agent factory/)
+```
+（⇒ dispose 会清槽，可用于 HMR 替换。）
+
+③ 默认实现在哪注册 —— `packages/core/agent-loop/src/index.ts:296-297, 320, 350`：
+```ts
+296: export class AgentLoop extends Service implements AgentFactory {
+297:   static inject = ['agents', 'sessions', 'llm', 'tools', 'systemPrompt']
+320:     super(ctx, 'agentLoop')
+350:     ctx.effect(() => ctx.agents.setFactory(this), 'agentLoop.setFactory()')
+```
+（由 composition 行 `packages/bundle/base/cordis.patch.yml:436-439` 挂载。）
+
+④ 运行期替换需要 inject 什么 —— **`agents`**。`setFactory` 是 `AgentRegistry`（`ctx.agents`）的方法，不需要别的服务；官方测试的 inject 写法：
+```ts
+// packages/core/agent/tests/agent.spec.ts:397-400
+397:     const owner = await ctx.plugin(Object.assign((inner: Context) => {
+398:       inner.agents.setFactory(stubFactory().factory)
+...
+400:     }, { inject: ['agents'] }))
+```
+若包装工厂要**委托**真 AgentLoop，则还需要 AgentLoop 那一侧存在（见 Q10②），以及 agent-loop 的 `static inject` 5 个服务；若自己动手组装，则需 `['agents','sessions','llm','tools','systemPrompt']`。
+
+⑤ 官方测试/demo 演示过替换工厂 —— **有**：
+- `packages/core/agent/tests/agent.spec.ts:377-392`（委托 + ownerCtx 归属）、`:394-404`（单槽 + 释放）、`:406-437`（Service 工厂 canonicalize）
+- `packages/bundle/headless/tests/headless.spec.ts:50-91`（**真实 Registry + 真实 SessionStore + 自定义脚本化工厂**，不使用 AgentLoop）
+- `packages/host/apiproxy/tests/api-proxy-rename.spec.ts:41`、`api-proxy-fork.spec.ts:32`、`api-proxy-workspace.spec.ts:101`、`api-proxy-agent-preset.spec.ts:137`
+- 文档：`packages/extensions/tool-cordis/src/api-catalog.ts:246` `signature: 'setFactory(factory: AgentFactory): () => void'`
+
+---
+
+# Q2 —— 默认循环往 surface 追加消息的确切位置
+
+## 结论
+`packages/core/agent-loop/src/` 下共 **13 处** `append`（agent.ts 11 + tool-calls.ts 2），其中**只有 4 处**携带 `surfaceOp`：`user/message`（1 处）、`assistant/message`（2 处）、`tool/result`（1 处）。①`assistant/message` 在**正常完成路径无条件**以 `{surfaceOp:'append'}` 落盘（且空 content 也落，只是不派生消息）；②`tool/result` 在当前实现里对每个已提交调用**无条件** append；③pre-step claim 到的 user 消息**逐条无条件** append。
+
+## 证据（逐条）
+| # | 位置 | 事件 | surfaceOp | 触发条件 |
+|---|---|---|---|---|
+|1|`agent.ts:255`|`turn/start`|无（非 surface 类型）|`turn()` 每次开新 turn，第一条 |
+|2|`agent.ts:279`|`step/start`|无|decision 非 reject 且（非首个空批次）后，step 主体之前 |
+|3|`agent.ts:283`|`user/message`|`'append'`|`for (const message of decision.messages)` 逐条；**无任何过滤** |
+|4|`agent.ts:292`|`step/end`|无|step 的 `finally`，必然 |
+|5|`agent.ts:319`|`turn/end`|无|turn 的 `finally`，必然 |
+|6|`agent.ts:350`|`assistant/chunk`|无|流式每收一个 chunk |
+|7|`agent.ts:358`|`assistant/message`|`'append'` + `sourceEventSeqs: chunkSeqs`|**仅** catch 分支：`signal.aborted` 且 `assembler.interruptedBlocks().length > 0`（`:355-368`）|
+|8|`agent.ts:400`|`assistant/message`|`'append'` + `sourceEventSeqs: chunkSeqs`|**正常完成路径无条件**（`:373-390` 的 error/abort 分支要么 `continue` 重试要么 throw；走到 `:400` 必落盘）|
+|9|`agent.ts:485`|`request/header`|无|本实例首个请求（`reason: 'initial'|'resume'`）|
+|10|`agent.ts:488`|`request/header`|无|后续 header 与折叠基线不等（`!headerEquals`）|
+|11|`agent.ts:501`|`request/context`|无|provider/model/contextWindow 与上一 context 不同|
+|12|`tool-calls.ts:263`|`tool/call`|无|`appendToolCall`：每个实际 start 的调用（`:167`）+ 中止补配对的调用（`:250`）|
+|13|`tool-calls.ts:281`|`tool/result`|`'append'` + `sourceEventSeqs:[callSeq]`|`appendToolResult`：`commitReady` 提交每个已开始调用（`:155`）+ `appendSkippedToolCall` 为中止未开始调用补配对结果（`:240,251`）|
+
+### ① `assistant/message` 是否无条件以 `surfaceOp:'append'` 落盘
+**正常路径：是，无条件。** `packages/core/agent-loop/src/agent.ts:400-409`：
+```ts
+400:      this.session.append(
+401:        'assistant/message',
+402:        {
+403:          turn,
+404:          step,
+405:          message,
+406:          ...assembler.usage === undefined ? {} : { usage: assembler.usage },
+407:        },
+408:        { surfaceOp: 'append', sourceEventSeqs: chunkSeqs },
+409:      )
+```
+- 落盘**不以内容非空为条件**：空 content 的 `assistant/message` 也会成为 surface 节点（只为承载 usage），只是 `deriveEventMessage` 对它返回 null：
+  `packages/core/session/src/surface.ts:99-105`
+```ts
+99:    case 'assistant/message': {
+103:      if (event.data.message.content.length === 0) return null
+```
+  ⇒ **「落 surface」≠「派生消息」**，这点对"节点数/replace 区间"推理很关键。
+- 唯一"不落 `:400`"的情形是流在 `finish.kind === 'error'|'aborted'`（`:373-390`）：要么 listener 返回 `{kind:'retry'}` 后 `continue`，要么 throw；以及中断分支只落 `interrupted: true` 的前缀（`:358`，且要求 `content.length > 0`）。
+
+### ② `tool/result` 是否无条件 append
+**是（在当前代码路径上）。** `packages/core/agent-loop/src/tool-calls.ts:267-289`：
+```ts
+281:  session.append('tool/result', {
+282:    turn, step,
+283:    message,
+284:    ...result.error?.info ? { error: result.error.info } : {},
+287:    ...result.meta !== undefined ? { meta: result.meta } : {},
+288:  }, { surfaceOp: 'append', sourceEventSeqs: [callSeq] })
+```
+两个入口覆盖全部模型调用：`commitReady`（`:146-160`，`:155`）与 `appendSkippedToolCall`（`:249-259`，为中止且未 start 的调用补 `tool/call`+`tool/result`；另有 `:96` 对 `planned.slice(next)` 同样处理）。唯一不 append 的异常是调度器失败路径（`:231-235` 抛 `schedulerFailure.error`），代码注释明确标注不可达：`tool-calls.ts:243-244` "unreachable: a non-aborted group commits every started call"。
+
+### ③ pre-step claim 到的 user 消息是否无条件 append
+**是，逐条无条件。** `packages/core/agent-loop/src/agent.ts:279-284`：
+```ts
+279:        this.session.append('step/start', { turn, step })
+280:        phase.step = step
+281:        try {
+282:          for (const message of decision.messages) {
+283:            this.session.append('user/message', message, { surfaceOp: 'append' })
+284:          }
+```
+- 前置：`claim` 在 waterfall **之前**（`:229` `const claimed = this.inbox.claim(target, position.turn)`）。
+- 走不到 `:283` 的两种情形在更早处 `return`：`decision.kind === 'reject'`（`:267-270`）与「首个 step 且 `decision.messages.length === 0`」（`:274-277`）——即决定权完全在 waterfall 的返回值，`append` 本身不做消息级过滤。
+
+---
+
+# Q3 —— 请求重构不变式插件
+
+## 结论
+它是**独立 companion 插件**（模块名 `agent-loop-invariant`，包导出子路径 `@deepseek-ai/dsh-agent-loop/invariant`），**不在** `agent-loop/src/index.ts` 内硬编码；触发点是 `llm/stream` 上的 global+prepend 监听；**确实**同时校验 `request/header`（system/tools/model/temperature/maxTokens/stop）与 `deriveMessages()` 一致。
+
+## 证据
+① 注册处 —— 它自己就是插件：`packages/core/agent-loop/src/invariant.ts:11-16, 19-21, 62-63`
+```ts
+11: const PACKAGE_NAME = '@deepseek-ai/dsh-agent-loop'
+14: export const name = 'agent-loop-invariant'
+16: export const inject = ['invariants']
+...
+62: export const apply = (ctx: Context): Promise<() => void> =>
+63:   Promise.resolve(ctx.invariants.register(PACKAGE_NAME, install))
+```
+包导出与路径映射：`packages/core/agent-loop/package.json:21-24`
+```json
+21:     "./invariant": {
+22:       "types": "./lib/types/invariant.d.ts",
+23:       "default": "./lib/invariant.js"
+```
+`tsconfig.base.json:104`：`"@deepseek-ai/dsh-agent-loop/invariant": ["./packages/core/agent-loop/src/invariant.ts"]`。
+反证「未被 index.ts 引入」：`packages/core/agent-loop/src/index.ts:29` 只 import `./agent.ts`；全仓 `agent-loop-invariant` 字面量只有 `invariant.ts:14` 一处命中。
+
+② 触发点/时机 —— `packages/core/agent-loop/src/invariant.ts:19-23, 54`
+```ts
+19: const install: InvariantInstaller = Object.assign((ctx: Context, fail: InvariantFailure) => {
+21:   ctx.on('llm/stream', (options: GenerateOptions, next) => {
+22:     if (!isAgentLoopRequest(options)) return next()
+23:     if (!Object.isFrozen(options)) fail('a loop-built request must be frozen')
+...
+54:   }, { global: true, prepend: true })
+```
+即：**每个 loop 构造的 LLM 流请求派发前**（`prepend` 是为了防止 replay 监听器短路掉检查，见 `:20` 注释）。
+
+③ 是否可单独 disable —— **它是可独立挂载/卸载的 loader 行候选，但本 checkout 里根本没有这一行**：
+- 结构上完全符合独立 companion 约定（`name`/`inject`/`apply`），与 `packages/core/session/src/invariant.ts:18,20,249-250` 同构。
+- `packages/bundle/base/cordis.patch.yml`（host composition，`:15` 一个 `insert:` 列表，451 行）中**没有**任何 invariant 行：对该文件搜 `invariant` 只命中 `session`(:28)/`agent-loop`(:437) 等无关词。
+- 官方只在测试侧挂载：`packages/workflow/workflow-worker-thread/tests/integration.spec.ts:18-23`
+```ts
+18: async function mountInvariants(ctx: Context): Promise<void> {
+19:   await ctx.plugin(InvariantRegistry)
+20:   await ctx.plugin(SessionInvariant)
+21:   await ctx.plugin(AgentInvariant)
+22:   await ctx.plugin(AgentLoopInvariant)
+```
+以及 vitest 全局宿主 `scripts/test-invariants.ts:46`（glob `../packages/*/*/src/invariant.ts`）。
+⇒ 生产 composition 里它**没有被加载**，所以"patch 里 `disabled: true`"在当前仓库是空操作；要"禁用"只需不挂载它。**它不是硬编码在 agent-loop 插件内部的。**
+
+④ 是否还校验 `request/header` 与 system/tools 一致 —— **是**，`packages/core/agent-loop/src/invariant.ts:35-52`：
+```ts
+35:     const header = foldRequestHeader(events)
+36:     if (header === undefined) {
+37:       return fail('a loop-built request with no request/header event in its session log')
+38:     }
+39:     const expected = session.deriveMessages()
+40:     if (JSON.stringify(options.messages) !== JSON.stringify(expected)) {
+41:       fail(`llm request for session "${String(session.id)}" diverges from the dispatch-time durable derivation (log-reconstruction desync)`)
+42:     }
+44:     const headerMatches = options.model === header.config.model
+45:       && options.system === header.system
+46:       && options.temperature === header.config.temperature
+47:       && options.maxTokens === header.config.maxTokens
+48:       && JSON.stringify(options.stop) === JSON.stringify(header.config.stop)
+49:       && JSON.stringify(options.tools ?? []) === JSON.stringify(header.tools ?? [])
+50:     if (!headerMatches) {
+51:       fail(`llm request for session "${String(session.id)}" diverges from the folded request header`)
+```
+另外前置条件：`:31-34` 要求 session 日志里存在 `step/start`；`:25-26` 要求 `ctx.sessions.get(options.sessionId)` 是活会话。
+
+---
+
+# Q4 —— surface replace 的约束
+
+## 结论
+replace 的区间**必须是当前 surface 中真实存在、连续的一段**（两端都要在 surface 里，start 索引 ≤ end 索引），且 `sourceEventSeqs` **必须完整覆盖所有被遮蔽的 surface 节点**；`tool/result` 的 replace 另有"恰好一个当前节点 + 只能改 content"的专规则。**没有** tool-pairing 配平校验（那在 compaction 侧）。被遮蔽节点从 `deriveMessages()` 彻底消失。任意插件在任何时刻（不要求 idle、不要求在 step 之间）都可以 append 带 replace 的事件 —— 唯一硬约束是 surface 契约本身、append 不可重入，以及（若挂了 `session-invariant`）turn/step 关系。
+
+## 证据
+① 区间/覆盖规则 —— `packages/core/session/src/surface.ts`
+
+a) 形状必须恰好 `{op,start,end}`：`:172-182`
+```ts
+173: function isReplaceOp(value: object): value is Extract<SurfaceOp, { op: 'replace' }> {
+175:   return Object.keys(op).length === 3
+176:     && Object.hasOwn(op, 'op')
+179:     && op['op'] === 'replace'
+180:     && isEventSeq(op['start'])
+181:     && isEventSeq(op['end'])
+```
+b) **两端必须是"当前存活的 surface 节点"**：`:245-266`
+```ts
+250:   const startIdx = state.nodes.indexOf(op.start)
+251:   if (startIdx === -1) {
+252:     throw new Error(`surface replace: start seq ${op.start} not found in surface`)
+253:   }
+254:   const endIdx = state.nodes.indexOf(op.end)
+255:   if (endIdx === -1) {
+256:     throw new Error(`surface replace: end seq ${op.end} not found in surface`)
+257:   }
+258:   if (startIdx > endIdx) {
+259:     throw new Error(`surface replace: start seq ${op.start} (index ${startIdx}) is after end seq ${op.end} (index ${endIdx})`)
+261:   return {
+262:     startIdx,
+263:     endIdx,
+264:     shadowedSeqs: state.nodes.slice(startIdx, endIdx + 1),
+```
+（⇒ 区间语义 = **连续一段当前 surface 节点**，不是"任意 log seq 区间"。）
+c) **sourceEventSeqs 必须完整覆盖被遮蔽节点**（"complete shadowed-node coverage"）：`:239-242`
+```ts
+239:   const missing = shadowedSeqs.filter(seq => !sources.has(seq))
+240:   if (missing.length > 0) {
+241:     throw new Error(`surface replace: sourceEventSeqs must include every shadowed surface node; missing ${missing.join(', ')}`)
+```
+d) sourceEventSeqs 其余规则：`:217-237`（必须是数组；除 `assistant/message` 外不得空 `:221-223`；必须是更早的 seq `:230,:235-237`；不得重复 `:232-234`）。
+e) `tool/result` 专用限制：`:286-318`
+```ts
+293:   if (event.type !== 'tool/result') return
+294:   if (shadowedSeqs.length !== 1) {
+295:     throw new Error('tool/result surface replacement must rewrite exactly one current node')
+299:     if (original?.type !== 'tool/result') {
+300:       throw new Error('tool/result surface replacement must target a current tool/result')
+314:     if (!isDeepEqualJson(originalRest, replacementRest)) {
+315:       throw new Error('tool/result surface replacement may change only content')
+```
+f) 非 surface 类型不许带 surfaceOp：`:185-199`
+```ts
+187:   if (!isSurfaceEligibleType(event.type)) {
+188:     if (raw.surfaceOp !== undefined) {
+189:       throw new Error(`session event "${event.type}" is not surface-eligible and cannot carry surfaceOp`)
+194:     return
+197:   if (op === undefined) {
+198:     throw new Error(`session event "${event.type}" is surface-eligible and requires a surfaceOp marker`)
+```
+g) 类型层文档也写明"必须存在为当前 surface 节点 + sourceEventSeqs 必须包含每个被遮蔽节点"：`packages/core/session/src/types.ts:369-374`
+```ts
+369:  * - `{ op: 'replace', start, end }`: replaces surface nodes from `start`
+370:  *   (inclusive) through `end` (inclusive) with this node. Both must exist as
+371:  *   surface nodes in the current surface. `start === end` replaces a single
+372:  *   node. The node's {@link SessionEvent.sourceEventSeqs} must include every
+373:  *   shadowed surface node. Used by compaction; any surface-replacing producer
+374:  *   may use it.
+```
+**tool-pairing 配平：`surface.ts` 里完全没有 `callId`/配平概念**（全文无相关符号）；配平是 compaction 自己的约束（既有报告 §D.1 引用 `compaction/src/tool-pairing.ts`）。surface 层唯一近似的是对 `tool/result` 单节点 + 仅 content 的限制。
+
+② 被 replace 遮蔽的节点是否彻底不参与 `deriveMessages()` —— **是**，双保险：
+- 折叠时直接从节点数组里 splice 掉：`surface.ts:368-371`
+```ts
+368:   } else if (plan?.kind === 'replace') {
+369:     state.nodes.splice(plan.startIdx, plan.endIdx - plan.startIdx + 1, plan.seq)
+370:     state.replaceGeneration += 1
+```
+- `deriveMessages()` 只遍历 `surface.nodes`：`packages/core/session/src/index.ts:726-739`
+```ts
+726:  deriveMessages(): Message[] {
+727:    const surface = this.surface
+728:    const nodes = surface.nodes
+729:    const generation = surface.replaceGeneration
+730:    if (generation !== this.derivedGeneration) {
+731:      this.derived = []
+732:      this.derivedNodes = 0
+733:      this.derivedGeneration = generation
+735:    for (const seq of nodes.slice(this.derivedNodes)) {
+739:      const msg = this.deriveEventMessage(this.log[seq]!)
+```
+（⇒ 遮蔽节点仍在 **log** 里（`events` 看得到、persistence 也存），只是不在 surface，因而不进 messages。）
+
+③ 任意插件、任意时刻调用带 replace 的 append 是否合法 —— **合法，`append` 本身没有任何 agent 阶段/时刻检查。**
+`packages/core/session/src/index.ts:604-655` 的 `append` 全文只做：JSON 快照校验 `:614-622`、**重入保护** `:623-626`、构造冻结信封 `:627-633`、surface 校验 `:634`、写 log + 通知 `:641-648`：
+```ts
+623:    const entry = attachments.get(this)
+624:    if (entry?.appending) {
+625:      throw new Error('session append cannot reenter while another append is being published')
+```
+⇒ **唯一硬前置条件**：
+1. 持有活 `Session` 引用（不必 idle；未 enter 的 detached session 也能 append，只是不对外发布事件）；
+2. 不与其他 append 重入（不能在 `session/event` 监听器里同步 append 同一个 session）；
+3. 满足 ① 的 surface 契约；
+4. **（仅当挂了 `session-invariant` companion）**turn/step 关系检查：`packages/core/session/src/invariant.ts:118-135`
+```ts
+118:    case 'assistant/message': {
+119:      requireOpenStep(trace, 'assistant/message', event.data.turn, event.data.step, fail)
+127:    case 'tool/result': {
+130:      if (event.surfaceOp !== 'append') {
+131:        if (trace.openTurn === null) {
+132:          fail('tool/result surface replacement appended outside any open turn')
+134:        break
+```
+⚠️ **重要细节**：`tool/result` 的 replace 被显式豁免了 `requireOpenStep`（只要有一个 open turn），但 **`assistant/message` 没有豁免** —— 以 `assistant/message` 作 replace 载体时仍会走 `requireOpenStep`，即必须指名**当前正开着的那个 step**（这解释了为什么 compaction 用 `user/message` 做 checkpoint；`user/message` 是 `:145-146` 无任何约束的一支）。
+
+---
+
+# Q5 —— `agent/pre-step` waterfall 的能力边界
+
+## 结论
+返回值形状是 `{kind:'reject'} | {kind:'enter', messages: UserMessage[]}`（**只有两个字段**）；**能完全替换即将进入的消息列表**（不是只能拒绝整步）；此时可以读 session 日志、也可以 append 自定义 log-only 事件；hook 本身无额外限制，限制来自 `append` 的 surface 资格规则与（可选）`session-invariant` 的 turn/step 关系；**不能**在此替换 `PromptAssembly`（system/tools 在 waterfall 之前就已装配并冻结）。
+
+## 证据
+① 返回值形状 —— `packages/core/agent/src/runtime-types.ts:52-55`
+```ts
+52: /** Whether and with which messages the loop enters a proposed step. */
+53: export type PreStepDecision =
+54:   | { kind: 'reject' }
+55:   | { kind: 'enter'; messages: UserMessage[] }
+```
+事件契约（waterfall + 作用域过滤）—— `packages/core/agent/src/runtime-types.ts:220-231`
+```ts
+221:     * Reject a proposed step or replace the messages that enter it. Calling
+222:     * `next()` preserves the current messages.
+...
+231:     'agent/pre-step'(this: Scoped<Agent>, payload: { agent: Agent; messages: UserMessage[]; turn: number; step: number; signal: AbortSignal }, next: () => Promise<PreStepDecision>): Promise<PreStepDecision>
+```
+调用点 —— `packages/core/agent-loop/src/agent.ts:225-243`
+```ts
+229:    const claimed = this.inbox.claim(target, position.turn)
+230:    const assembly = await this.loopCtx.systemPrompt.assemble(assembleContextFor(this, signal))
+231:    signal.throwIfAborted()
+232:    const sections = renderContextSections(assembly)
+233:    const context = this.runtimeContext.project(joinContextSections(sections), sections)
+234:    const decision = await this.dispatch.waterfall(
+235:      'agent/pre-step', { messages: claimed, ...position, signal },
+236:      (): Promise<PreStepDecision> => Promise.resolve<PreStepDecision>({
+237:        kind: 'enter',
+238:        messages: context === undefined ? claimed : [...claimed, context],
+239:      }),
+240:    )
+241:    signal.throwIfAborted()
+242:    return decision.kind === 'reject' ? decision : { ...decision, assembly }
+```
+② **能替换，不只是拒绝**：默认实现返回 `{kind:'enter', messages: <数组>}`（`:236-239`），listener 直接返回自己的 `{kind:'enter', messages: [...]}` 即整体替换（`agent-instructions`、`time-context`、`session-reference` 都是这么做的，见既有报告 §E.3）。替换结果逐条落盘于 `agent.ts:282-284`。
+**但不能替换 assembly/system**：`assembly` 在 waterfall **之前**由 `systemPrompt.assemble()` 得到（`:230`），返回时才拼回去（`:242`）——listener 无字段可改它。想改 system/tools 只能走 `system-prompt/assemble`（Q7②）。
+③ 能读日志、能写自定义 log-only 事件 —— **能**。payload 带 `agent`（`:231`），故 `payload.agent.session`：`events` 是只读快照（`session/index.ts:559-562`），`deriveMessages()` 是 public（`:726`）；自定义事件按 Q6 的方式 `session.append('my/type', data)`（无 opts）即可。
+**时机**：pre-step 发生在 `turn/start`（`agent.ts:255`）**之后**、`step/start`（`:279`）**之前** —— 即"turn 已开、step 未开"。
+④ 条件限制：
+- 来自 `Session.append`：非 surface 类型**禁止**携带 `surfaceOp`/`sourceEventSeqs`（`surface.ts:187-193`）；surface 类型**必须**携带（`:197-199`）。TS 签名也把 opts 收窄为条件参数元组：`session/index.ts:604-608`
+```ts
+604:  append<T extends SessionEventType>(
+605:    type: T,
+606:    data: SessionEventMap[T],
+607:    ...opts: T extends SurfaceEventType ? [opts: SurfaceIntent] : []
+608:  ): SessionEvent<T> {
+```
+- 来自 `session-invariant`（若挂载）：`todo/write`/`request/header`/`request/context` 要求有 open turn（`session/invariant.ts:150-157`，pre-step 满足）；`assistant/message` **要求 open step**（`:118-121`）——pre-step 时无 open step，故此处 append `assistant/message` 会 fail；`tool/result` 的 append 要求 open step + 有 pending `tool/call`（`:136-141`）；`user/message`（`:145-146`）与**自定义插件事件**（`:158-160` `default: break`）不受约束。
+⇒ 实际约束：**pre-step 里安全的自定义事件与 `user/message` 可以随便写；`assistant/message`/`tool/result` 会被 session-invariant 拒。**
+
+---
+
+# Q6 —— 自定义 log-only 事件
+
+## 结论
+插件**可以**定义自己的事件 type 并 `append`（`SessionEventMap` 是可声明合并的扩展面）；append 侧**没有**白名单/注册表；但持久化**读取**侧有一张**生成的**白名单 `KNOWN_SESSION_EVENT_TYPES`，不在其中且未标 `ignorable` 的事件会让 `load/resume` 直接失败，而 `Session.append` **无法**写 `ignorable`。"log-only 事件不派生消息"由 `deriveMessages()` 只走 surface 节点 + `deriveEventMessage` 的 `default: null` 双重保证。`sessionProjections` 的 fold unit 要求**全同步、纯函数、state 为 plain JSON**。
+
+## 证据
+① 能否自定义并 append —— **能**。`packages/core/session/src/types.ts:230-236, 339-340`
+```ts
+231:  * The merge-extensible, append-only source of truth for an agent interaction.
+236: export interface SessionEventMap {
+...
+339: /** The appendable event-type keys of {@link SessionEventMap}, plugin-merged extensions included. */
+340: export type SessionEventType = keyof SessionEventMap
+```
+运行时 `append` 只在"非 surface 类型不得带 opts"这一点上区分（`surface.ts:185-208`），不查任何 type 登记表。
+
+② 是否需要在某处注册该 type —— **append 时不需要；持久化读取时需要"在生成的白名单里"，或者事件带 `ignorable: true`。**
+`packages/core/session/src/known-event-types.ts:1-19, 19`
+```ts
+1: /**
+2:  * GENERATED by `scripts/gen-persistence-catalog.ts` — do not edit by hand; run
+3:  * `pnpm run gen-persistence-catalog` to regenerate (verified fresh by
+4:  * `pnpm run verify-persistence-catalog`, part of `doc-sync`).
+...
+12:  * carries the envelope's `ignorable` marker (see `SessionEvent.ignorable`
+13:  * in `./types.ts`): such a log was likely written by a newer harness, and
+...
+15:  * Downstream (out-of-repo) plugin events are outside this list by
+16:  * construction; a registration surface for them is deferred until such a
+17:  * consumer exists.
+19: export const KNOWN_SESSION_EVENT_TYPES: ReadonlySet<string> = new Set([
+```
+消费点只有读取路径：`packages/session/session-persistence/src/coordinator.ts:1061-1065`
+```ts
+1061:  private assertEventsSupported(meta: SessionHeader, events: readonly SessionEvent[]): void {
+1062:    for (const event of events) {
+1063:      if (KNOWN_SESSION_EVENT_TYPES.has(event.type) || event.ignorable === true) continue
+1064:      throw this.unsupported(meta, `session "${meta.id}" contains event type "${event.type}" (seq ${event.seq}) unknown to this harness and not marked ignorable; refusing to interpret the log — it was likely written by a newer harness`)
+```
+而 `Session.append` **不写 `ignorable`**（信封只有 type/seq/time/data/±surfaceOp/±sourceEventSeqs）：`packages/core/session/src/index.ts:627-633`
+```ts
+627:    const event = deepFreeze({
+628:      type,
+629:      seq: this.log.length,
+630:      time: Date.now(),
+631:      data: dataSnapshot,
+632:      ...(surfaceMetadataSnapshot as { surfaceOp?: unknown; sourceEventSeqs?: unknown }),
+633:    } as unknown as SessionEvent<T>)
+```
+（`ignorable` 只在校验**已有**事件时被接受：`index.ts:213-250` 的 `assertSessionEventEnvelope`，`:226` `case 'ignorable':`，`:239` `event['ignorable'] !== undefined && event['ignorable'] !== true`。）
+⇒ **实操结论**：本 checkout 里写一个自定义 log-only 事件类型，必须**在仓内 `SessionEventMap` 里声明**并重跑 `pnpm run gen-persistence-catalog`，否则该 session 之后 resume 会抛 `SessionFormatUnsupportedError`。这是"插件自定义事件"最硬的一道墙。
+
+③ "log-only 事件不派生消息"的保证 —— 两段代码：
+- surface 节点只收带 `surfaceOp` 的 surface-eligible 事件：`surface.ts:331-336`
+```ts
+331:   const surfaceOp = surfaceOpOf(event)
+332:   if (surfaceOp === undefined) return
+333:   if (surfaceOp === 'append') {
+334:     assertProvenance(event, [])
+335:     return { kind: 'append', seq: event.seq }
+```
+（`planSurfaceEvent` 对非 surface 类型返回 `undefined`，`:350-358` 的 `applySurfacePlan` 于是不 push 节点。）
+- 派生只遍历 surface 节点：`session/index.ts:726-739`（原文见 Q4②）；且投影函数对未知类型返回 null：`surface.ts:109-113`
+```ts
+109:    default:
+110:      // A non-surface event (boundary, chunk, log-only record) projects to
+111:      // no message. Merge-extensible union: no assertNever here.
+112:      return null
+```
+④ `sessionProjections` fold unit 的要求 —— 包 `@deepseek-ai/dsh-session-projection`，服务名 `sessionProjections`，类 `SessionProjectionRegistry extends Service`（`packages/session/session-projection/src/index.ts:180-193`）。
+签名（三重重载，host-only / wire 两种）—— `index.ts:203-225`
+```ts
+203:  register<
+204:    K extends keyof SessionProjectionMap,
+205:    S extends SessionProjectionStateMap[K],
+206:  >(
+207:    definition: Omit<ProjectionDefinition<K, S>, 'wire'> & {
+208:      wire: NonNullable<ProjectionDefinition<K, S>['wire']>
+209:    },
+210:  ): () => void
+...
+217:  register<
+218:    K extends Exclude<keyof SessionProjectionStateMap, keyof SessionProjectionMap>,
+...
+221:    definition: Omit<ProjectionDefinition<K, S>, 'wire'>,
+222:  ): () => void
+223:  register<K extends keyof SessionProjectionStateMap, S extends SessionProjectionStateMap[K]>(
+224:    definition: ProjectionDefinition<K, S>,
+225:  ): () => void {
+```
+definition 契约 —— `index.ts:36-82`
+```ts
+38:  * subscriptions and owns only the computation. All functions MUST be
+39:  * synchronous (an async unit would tear the carriers' consistency cut), and
+40:  * `state` MUST be plain JSON (the persisted-cache precondition).
+...
+47:   key: K
+49:   stateSchema: ZodType<S>
+54:   init(): NoInfer<S>
+...
+56:    * Pure transition: previous state + one committed event → next state. A
+57:    * unit uninterested in an event MUST return the same state reference — an
+58:    * unchanged reference (`Object.is`) produces zero downstream work.
+63:   apply(state: NoInfer<S>, event: SessionEvent): NoInfer<S>
+81:   stateVersion: number
+```
+- **同步**：是（`:38-40`）。
+- **纯函数**：是（`:56-63`，未命中必须返回同一引用）。
+- `stateVersion` 必须非负整数，否则 throw：`:240-242`
+```ts
+240:    if (!Number.isSafeInteger(definition.stateVersion) || definition.stateVersion < 0) {
+241:      throw new Error(`session projection ${JSON.stringify(definition.key)} stateVersion must be a non-negative integer, got ${String(definition.stateVersion)}`)
+```
+- 按 key 共享 + 引用计数，重复注册不报错但 stateVersion 必须一致：`:245-253`
+```ts
+249:        if (existing.def.stateVersion !== erased.stateVersion) {
+250:          throw new Error(`session projection key ${JSON.stringify(key)} is already registered at stateVersion …`)
+252:        existing.refs += 1
+```
+- 注册即 effect（随 fiber 卸载消失）：`:243,261-262`；典型注册姿势是 `ctx.inject(['sessionProjections'], (projectionCtx) => projectionCtx.sessionProjections.register(...))`，例如 `packages/todo/tool-todo/src/index.ts:135-136`、`packages/llm/token-meter/src/index.ts:87-91`。
+
+---
+
+# Q7 —— tokenMeter 与 system-prompt 的可用面
+
+## 结论
+`ctx.tokenMeter.measure(session, requestHeader?)` 返回深冻结的 `TokenMeasurement`，**插件可读**（服务声明在 token-meter 包内，已是 `Context` 合并成员）。`systemPrompt` 提供 `section/context/tools/variable/assemble`；`system-prompt/assemble` waterfall **可以被插件用来整体改写或清空 system prompt**（返回 `transformed` 即权威），**除非**注册了 `complete: true` 的 section（那时 sections 会被强制还原成那一个）。只 disable `agent-instructions` 与 `persona`、保留 `system-prompt` 服务**可行**，不会让别的插件报错（两者都不提供任何服务，也没人 inject 它们）。
+
+## 证据
+① `ctx.tokenMeter.measure(...)` 签名与返回值，可读性
+服务声明与类：`packages/llm/token-meter/src/index.ts:67-82`
+```ts
+67: declare module '@deepseek-ai/cordis' {
+68:   interface Context {
+69:     tokenMeter: TokenMeter
+74: export class TokenMeter extends Service {
+82:     super(ctx, 'tokenMeter')
+```
+签名与返回：`packages/llm/token-meter/src/index.ts:116-147`
+```ts
+116:  measure(session: Session, requestHeader?: EpochHeader): TokenMeasurement {
+...
+139:    return deepFreeze(structuredClone({
+140:      logRevision: state.consumedEvents,
+141:      baseline,
+142:      surfaceDeltaTokens,
+143:      totalTokens: Math.max(0, baseline.tokens + surfaceDeltaTokens),
+144:      surfaceTokens: state.surfaceTokens,
+145:      nodes: state.surface,
+146:    }))
+```
+另有 `estimateMessage(message: Message): number`（`:155-157`）。
+**插件可读**：官方消费者即插件——`packages/compaction/compaction-basic/src/index.ts:104` `static inject = ['llm', 'tokenMeter', 'sessions']`、`:381` `this.ctx.tokenMeter.measure(agent.session)`；`packages/compaction/compaction-tool-result-pruner/src/index.ts:47` `static inject = ['tokenMeter']`、`:165` `this.ctx.tokenMeter.estimateMessage(event.data.message)`。
+
+② `systemPrompt` 各 API 签名 + `system-prompt/assemble` 能否整体改写/清空
+`packages/core/system-prompt/src/index.ts`
+```ts
+381:  section(section: PromptSection): () => void {
+398:  context(context: PromptContext): () => void {
+415:  suppressRuntimeContext(): () => void {
+430:  tools(provider: (context: AssembleContext) => ToolProviderResult): () => void {
+446:  variable(name: string, provider: (context: AssembleContext) => string | undefined): () => void {
+467:  async assemble(context: AssembleContext = {}): Promise<PromptAssembly> {
+```
+waterfall 声明与派发 —— `:18-31` / `:532-535`
+```ts
+31:     'system-prompt/assemble'(this: Scoped<SystemPrompt>, assembly: PromptAssembly, context: AssembleContext, next: () => Promise<PromptAssembly>): Promise<PromptAssembly>
+...
+532:    const transformed = await this.ctx.waterfall(
+533:      scopeTarget(this, scope), 'system-prompt/assemble', assembly, context,
+534:      () => Promise.resolve(assembly),
+535:    )
+```
+权威性 + 唯一例外 —— `:536-541`
+```ts
+536:    if (completeSection === undefined && !runtimeContextSuppressed) return transformed
+537:    return {
+538:      ...transformed,
+539:      sections: completeSection === undefined ? transformed.sections : [completeSection],
+540:      contexts: runtimeContextSuppressed ? [] : transformed.contexts,
+541:    }
+```
+⇒ **能整体改写/清空**：无 `complete` section 且未 suppress 时，`:536` 原样返回 listener 的 `transformed`；listener 返回 `sections: []` 即可清空（`renderPrompt` 会得到 `''`，`:212-217`：`filter(text => text.length > 0).join('\n\n')`）。**例外**：若某 section 带 `complete: true`，`:539` 会把它还原为唯一 section（`:505-508` 还规定多于一个 complete section 直接 throw）；若 `suppressRuntimeContext()` 生效，contexts 被强制 `[]`（`:540`）。`PromptSection.complete` 的契约见 `:68-74`。
+配套：`PromptAssembly` 形状 `:115-120`（`sections/contexts/tools/variables`），`AssembleContext` `:42-50`。
+
+③ 只 disable `agent-instructions` 与 `persona`、保留 `system-prompt` 是否可行
+**可行，且没有插件会因此报错**，理由：
+- `agent-instructions` **既不提供任何服务、也不声明 inject**。`packages/context/agent-instructions/src/index.ts:80` 是 `export function apply(ctx: Context, config: Config): void {`，文件内无 `export const inject`；官方测试显式断言这一点：`packages/context/agent-instructions/tests/agent-instructions.spec.ts:1001`
+```ts
+1001:     expect('inject' in workspaceContext).toBe(false)
+```
+- `persona` 只 `inject: ['systemPrompt']`，**不提供**任何服务：`packages/preset/persona/src/index.ts:28-31, 60-67`
+```ts
+28: export const name = 'persona'
+31: export const inject = ['systemPrompt']
+...
+61:   ctx.effect(() => ctx.systemPrompt.section({
+62:     name: PERSONA_SECTION,
+63:     order: PERSONA_ORDER,
+64:     text: config.text,
+65:     ...(config.complete ? { complete: true } : {}),
+66:   }), 'persona.section()')
+```
+- 全仓无任何 `inject: ['agent-instructions']` / `inject: ['persona']` 的消费者（grep `@deepseek-ai/dsh-agent-instructions` / `@deepseek-ai/dsh-persona` 只命中 examples/tests/demo 的**静态挂载**，没有服务依赖）。
+需要 disable 的**行**（两处都要，注意 agent-instructions 在 host 与 preset 里都有一份）：
+- host：`packages/bundle/base/cordis.patch.yml:232-235`
+```yaml
+232:     - id: agent-instructions
+233:       name: '@deepseek-ai/dsh-agent-instructions'
+234:       config:
+235:         maxBytes: 65536
+```
+- preset：`apps/cli/config/agent-presets/standard/agent.cordis.yml:24-33`（`persona` @24-28、`agent-instructions` @30-33）；`code/agent.cordis.yml:31-38`、`cordis/agent.cordis.yml:17-32`、`minimal/agent.cordis.yml:9-10`（minimal **只有 persona**，且用它当完整 system prompt：文件头注释 `:3` "The persona is the complete system prompt"）。
+- `system-prompt` 服务本身来自另一行：`packages/bundle/base/cordis.patch.yml:429-432`，与两者无关，不受影响。
+副作用提示（不是报错）：
+- 关掉 `persona` 后，`deployment:persona` 退回 `system-prompt` 自己的 config 值（默认 `persona: ''`，`:364-369` + `base/cordis.patch.yml:431-432`）→ system prompt 只剩 `harness:identity` 等。
+- `minimal` preset 依赖 persona 的 `complete: true` 来独占整段 system prompt（`persona/src/index.ts:41-42,65`），关掉会改变该 preset 的整段提示词。
+- 子 agent 的 per-child persona **不依赖** `persona` 插件（它由 subagent 自己在子作用域注册）：`packages/subagent/subagent/src/child-agent.ts:171-173`
+```ts
+171:   if (composition.persona !== undefined) {
+172:     childCtx.systemPrompt.section({ name: 'deployment:persona', order: 0, text: composition.persona })
+173:   }
+```
+只是它的能力由 provider 的 `persona` capability 把关（`packages/subagent/tool-subagent/src/index.ts:53-57`）。
+- 注意 preset 文件自己的规则："A service row here MUST sit inside a group carrying an `isolate` realm"（`standard/agent.cordis.yml:11-18`）——`persona`/`agent-instructions` 都不是 service row，故无需 realm，disable 也不触发该校验。
+
+---
+
+# 与既有侦察报告的差异
+
+对照：`C:\Users\31617\Desktop\渡\项目\5080-agent-system\dsh侦察-20260930\context-assembly.md`（下称"旧报告"）。
+
+## 冲突
+1. **旧报告 §A.2/§A.3 把事件类型分成 "`user/message`、`assistant/message`、`tool/call`、`tool/result` 等"（:41）**，措辞容易被读成 `tool/call` 也是消息型。实际 `SurfaceEventType` 是**封闭的三元组**，`tool/call` 不在内：`packages/core/session/src/types.ts:347-350`
+```ts
+347: export type SurfaceEventType =
+348:   | 'user/message'
+349:   | 'assistant/message'
+350:   | 'tool/result'
+```
+且 `tool/call` **不允许**携带 `surfaceOp`（`surface.ts:187-193`），`agent-loop` 的 `tool/call` append 也确实不带 opts（`tool-calls.ts:263`）。旧报告 :41 的后半句"`tool/call` 是 log-only"是对的，前半句的枚举是多余的。
+
+2. **旧报告 §E.7（:190）"任何插件可 `session.append(..., {surfaceOp:{op:'replace',start,end}})` 重写历史区间"** 少了最关键的两条硬约束，读者会以为区间可以任意指定：
+   - `start`/`end` **必须是当前 surface 中存在的 seq**（`surface.ts:250-257`），即"当前存活节点"，不是任意 log seq；
+   - `sourceEventSeqs` **必须完整覆盖被遮蔽的全部 surface 节点**（`surface.ts:239-242`）。
+   补充：`assistant/message` 作为 replace 载体时，`session-invariant` 仍会要求它指名**当前打开的 step**（`packages/core/session/src/invariant.ts:118-121` 未对 replace 豁免），而 `tool/result` 的 replace 被豁免（`:130-135`）——这解释了 compaction 为何用 `user/message` 当 checkpoint。
+
+3. **旧报告 §D.4（:172）"surface 层对 tool/result replace 有严格限制：只能改内容、恰好覆盖一个当前节点（`surface.ts:295-315`）"** 正确但不完整：`surface.ts` 全文**没有 tool-call/result 配平概念**（无 `callId`），配平完全在 compaction 侧。任何非 compaction 插件做 replace 时，**surface 层不会替你检查是否拆散了 call/result 对**，但 `session-invariant`（若挂载）只在 `tool/result` 的 **append** 分支查 `pendingCalls`（`:136-142`），replace 分支不查。
+
+4. **旧报告 §B.1（:76）"`system-prompt/assemble` waterfall（`:532-535`，可整体改写/短路）"** 正确，但遗漏了唯一例外：注册了 `complete: true` section 时 sections 会被**强制还原**（`system-prompt/src/index.ts:536-541`），且 `suppressRuntimeContext()` 会强制清空 contexts。即"waterfall 是权威"**有前提**。
+
+## 补充（旧报告未覆盖）
+5. **`ctx.agents.setFactory` 的可替换性与单槽**（旧报告 §E.10 :193 只提到 `maxParallelToolCalls` 与 AgentOptions 等配置面，完全没提工厂可替换）。详见本报告 Q1，含 `ctx.effect` 顺序陷阱（后注册者会让 agent-loop 行加载失败）。
+
+6. **`Session` 类不可替换**（旧报告未涉及）。`SessionStore.prepare` 硬编码 `Session.create/fromRestore`，`Session` 构造函数 private，`ctx.sessions` 单 provider。详见 Q8。
+
+7. **自定义 log-only 事件的持久化陷阱**（旧报告 §F.2 :211 说"invariant 侧天然兼容（只要落日志即可）"，这**过于乐观**）：
+   - append 侧兼容没错（`session/invariant.ts:158-160` default 不约束）；
+   - 但**读取侧**有生成白名单 `KNOWN_SESSION_EVENT_TYPES`（`known-event-types.ts:19`），未列入且未标 `ignorable` 的事件会让 `load/resume` 抛 `SessionFormatUnsupportedError`（`coordinator.ts:1061-1065`），而 `Session.append` **无法**写 `ignorable`（`session/src/index.ts:627-633`）。旧报告 :211 的"天然兼容"只对**仓内声明并重跑生成器**的类型成立。
+
+8. **`agent/pre-step` 的能力边界**（旧报告 §E.3 :186 说"可 reject 整步、可替换进入本步的 user 消息批"，正确）补充两点：`PreStepDecision` **只有 `kind`/`messages` 两个字段**（`runtime-types.ts:53-55`），**不能**在此改 assembly/system（`assembly` 在 waterfall 前已冻结，`agent.ts:230,242`）；且此时位于 `turn/start` 之后、`step/start` 之前（`agent.ts:255` vs `:279`），故 `assistant/message`/`tool/result` 类事件在此处 append 会被 `session-invariant` 拒（无 open step）。
+
+9. **`agent-loop-invariant` / `session-invariant` 在本 checkout 的生产 composition 中根本没被加载**（旧报告 §A.1 :35-36、§E :180 多处把它们当作生效的"铁律"引用）。事实：`packages/bundle/base/cordis.patch.yml` 451 行内**没有任何 invariant 行**；它们只出现在测试宿主（`scripts/test-invariants.ts:46`、`packages/workflow/workflow-worker-thread/tests/integration.spec.ts:18-23`）。旧报告的结论（"请求 messages ≡ deriveMessages"）作为**架构不变量**依然成立（因为唯一写入口是 surface），但作为**运行时强制**只在挂了 companion 时才成立。
+
+10. **tokenMeter 的精确签名**（旧报告 §F.2 :213 只提"宿主侧"）：`measure(session: Session, requestHeader?: EpochHeader): TokenMeasurement`，返回深冻结对象，字段 `logRevision/baseline/surfaceDeltaTokens/totalTokens/surfaceTokens/nodes`（`token-meter/src/index.ts:116-147`）；另有 `estimateMessage(message)`（`:155-157`）。插件可读（`static inject = ['tokenMeter']` 的官方消费者见 Q7①）。
+
+11. **`sessionProjections` fold unit 的硬要求**（旧报告未涉及）：全同步、纯函数、state 必须 plain JSON、`stateVersion` 非负整数、按 key 引用计数共享（`packages/session/session-projection/src/index.ts:36-82, 203-263`）。
+

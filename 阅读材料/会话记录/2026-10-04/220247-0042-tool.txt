@@ -1,0 +1,26 @@
+[du-archive] 2026-10-04T220247+08:00 | role=tool | blocks=text
+────────────
+-
+
+Done in 521ms using pnpm v11.23.0
+exit=0
+=== profile 依赖现状 ===
+{
+  "name": "dsh-profile-desktop",
+  "private": true,
+  "dependencies": {
+    "du-base": "file:../../../Desktop/娓?椤圭洰/娓＄殑澶ц剳/du-base鎻掍欢"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app"
+      ]
+    }
+  }
+}
+
+=== du-notebook 是否还在 profile node_modules ===
+False
+

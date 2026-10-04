@@ -1,0 +1,28 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\阅读材料\会话记录\2026-09-30\143649-4370-user.txt</path>
+<type>file</type>
+<content>
+1: [du-archive] 2026-09-30T143649+08:00 | role=user | blocks=text,text,reasoning,text,text
+2: ────────────
+3: Background subagent 5e0cb2ea-836c-4abe-ad8d-6982ff49e146 finished and will do no further work unless you send it more.
+4: Its closing message:
+5: 报告已写入 `C:\Users\31617\Desktop\New folder\_dsh_recon\plugin-deps.md`（4 节 + 附录 A/B，含 224 条实质插件总表、140 行 bundle 组合表），可复现产物 `extract.json`、`extract.ps1`、`format.ps1` 同目录保存。仓库本体零改动。
+6: 
+7: ## 摘要（<1000 字）
+8: 
+9: **规模**：227 包、451 条插件记录 = 224 条实质插件（functional 82 / service-class 72 / 其他 70）+ 227 条每包固定的 companion 插件 `<pkg>-invariant`（统一 `inject = ['invariants']`，注册到 `runtime-diagnostics/invariants`）。
+10: 
+11: **骨架 TOP10**（被 inject 次数，companion 专用的 `invariants` 227 次不计）：`tools` 36、`sessions` 36、`slots` 34、`locale` 27、`systemPrompt` 25、`remote` 22、`connection` 18、`agents` 18、`subagents` 14、`sessionProjections` 11。前五强分工：`sessions` 是事件溯源数据中枢，`tools` 是工具注册入口，`systemPrompt` 是模型可见面汇点，`slots`/`locale` 是 UI 公共座；第二梯队 `llm`/`sessionPersistence` 9、`subprocess`/`settingsScope` 8。
+12: 
+13: **core 依赖链**：`agent-loop` 是汇点——`static inject = ['agents','sessions','llm','tools','systemPrompt']`，运行期再 `ctx.inject(['sessionPersistence'])`；`tools`(ToolRuntime) 静态注入 `systemPrompt`（把工具 schema 喂进系统提示词）；`agents`、`sessions` 各只有运行期 `typert` 依赖；`systemPrompt`、`agent-default-model` 零依赖。业务方向恒为 agent-loop → {agents, sessions, llm, tools} → systemPrompt，无反向静态边。
+14: 
+15: **tool-\* 与 tools**：25 个 tool-\* 的 `export const inject` 全部含 `tools`（`core/tools` 是唯一注册/执行入口，apply 时 `ctx.tools.register()`），多数再注入 `systemPrompt` 发布 schema，第三个成员是领域服务（fs/shell/web/jobs/subagents/workflowEngine/skills/goals…）。tool-\* 之间**零横向依赖**，星型挂在 tools 上——增删工具插件不牵动骨架。
+16: 
+17: **ui-\* 共同依赖**：42 条 ui 记录的 inject 交集为空，但高度趋同：`slots` 30、`locale` 25、`sessions` 18、`remote` 17、`connection` 14，其后 `settingsScope` 7、`workspaces` 6、`inputTriggers`/`conversationEvents` 5。UI 插件只依赖"槽位 + 文案 + 会话镜像 + RPC"四类公共座，其余通过 `slots` 动态插槽（`surface.*`）互不感知。
+18: 
+19: **循环/孤儿**：包级 DFS 报出 4 条回边（均经 `host\apiproxy` ↔ `client\runtime`），逐条核实是 host/client **同名服务键双端镜像**（如 `sessions` 由 `core/session` 与 `client/runtime` 浏览器镜像各提供一次）造成的假环，按运行时剖分后两剖面都是无环 DAG；唯一语义弱环是 `tools` ↔ `systemPrompt`（反向经 `ctx.systemPrompt.tools()` 运行期调用）。孤儿插件 12 个，全是自含入口型（app-boot、agent-instructions、fs-observation-policy、repeat-tool-reminder 等），删之不影响他人；examples/experimental/各类备选实现（storage-json、e2b、subagent-codex 等）未进 shipped 组合。
+20: [时间锚点] 当前本地时间：2026-09-30 14:36:49 (+08:00 星期三)
+
+(End of file - total 20 lines)
+</content>

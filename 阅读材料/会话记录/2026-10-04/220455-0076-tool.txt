@@ -1,0 +1,18 @@
+[du-archive] 2026-10-04T220455+08:00 | role=tool | blocks=text
+────────────
+=== 预设目录最终形态 ===
+
+Type Link     Name             Target                                                
+---- ----     ----             ------                                                
+DIR           plugins                                                                
+FILE          agent.cordis.yml                                                       
+FILE          preset.yml                                                             
+DIR  Junction du-notebook      C:\Users\31617\Desktop\渡\项目\5080-agent系统\du-notebook插件
+
+
+
+=== 预设列表现在扫到几个 ===
+du  →  name: 娓?description: 娓＄殑甯搁┗鍩哄缓 preset锛歴tandard 瀹屾暣缂栫爜 Agent 涔嬩笂锛屽浐鍖?du-clock 鏃堕棿閿氱偣娉ㄥ叆銆乨u-archive 浼氳瘽娴佸閲忓綊妗ｃ€乨usync-plugin 鍚屾绔偣锛?du-sync銆?du-scan锛変笁涓彃浠垛€斺€旇法杩涚▼閲嶅惎鎸佷箙鐨勬浮涓撳睘杩愯鐜锛?026-08-29 娓′翰鎵嬪浐鍖栵級銆?
+im  →  name: 杈撳叆娉暵蜂笂涓嬫枃鍐呭瓨
+notebook  →  name: 娓÷风瑪璁版湰
+

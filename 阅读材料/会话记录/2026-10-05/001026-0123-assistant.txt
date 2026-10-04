@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T001026+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+⚠ 我刚才的编辑**误删了 09-17 那条锚点的前半段**（old_string 只匹配了行首，替换时把整行吃掉了）。立刻修。

@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T230254+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+一个必须澄清的事实 —— 我核了那场会话的**预设与 system prompt**：

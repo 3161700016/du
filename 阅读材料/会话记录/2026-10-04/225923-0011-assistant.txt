@@ -1,0 +1,9 @@
+[du-archive] 2026-10-04T225923+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+**死循环确诊，根因是我的投影设计错了一处 —— 而且你猜的方向对了一半。**
+
+看证据：`skill` 工具的结果**长度 0 字**（每次加载技能都返回空），而模型在正文里自己写着 *"three consecutive rounds … load the skills … no recorded result"* —— **它知道自己在原地打转，但看不到自己做过什么**。
+
+原因是我把**本轮自己的工具调用与结果也挡在了投影外**。DSH 的 `deriveMessages` 是"**当前讨论**的消息列表"（原生投影整个可见面），我却只放了"系统事实 + 笔记 + 本轮输入" —— 于是模型每一步都失忆：调了 `chain_list` 看不到结果，只能再调一次。
+
+先核一件事，再改。

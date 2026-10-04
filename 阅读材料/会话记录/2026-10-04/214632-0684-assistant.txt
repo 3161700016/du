@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T214632+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+语法通过、DSH 包解析成功（`Session` 类拿到，`deriveMessages` 在原型上）。装进 profile 前先做一次**不依赖 DSH 的逻辑单测** —— 别拿真实会话试错。

@@ -1,0 +1,21 @@
+[du-archive] 2026-10-04T230258+08:00 | role=tool | blocks=text
+────────────
+=== request/header 事件数 ===
+   2
+
+=== 第一条 request/header（seq=11）===
+  system 长度 = 4191
+  含【你每一轮看到什么】 = False
+  含【边界在哪】        = False
+  含 chain_write       = True
+  含 notebook          = True
+  --- system 前 1200 字 ---
+You are an AI agent powered by DeepSeek Harness.
+
+The DeepSeek Harness implementation checkout is at D:\DeepSeekHarness\. The checkout location and current working directory are separate values and may differ; never infer the working directory from this path. Use pwd to determine the current working directory. Use this checkout only to inspect or extend DSH itself.
+
+You are interacting with the user through the DeepSeek Harness Web GUI at http://127.0.0.1:3080. When the user refers to "this page", "this GUI", or "this app" without naming another target, they mean this GUI. The browser provides no implicit DOM, route, or screenshot context. The client-plugin HMR receiver is active, but client-plugin changes reload without a refresh only while `pnpm run dev:web` is also running from this same checkout to rebuild their bundles; verify that watcher before promising automatic updates. Every other change — the apps/web shell and plain packages — requires rebuilding the affected Web artifacts and verifying this existing URL after a page refresh. Starting another server does not update this GUI. The apps/web Vite entry builds the shell but is not a standalone application because only dsh w
+
+=== tools（13）===
+  ask_user_question, chain_drop, chain_list, chain_write, edit, glob, grep, pwsh, read, read_image, skill, web_search, write
+

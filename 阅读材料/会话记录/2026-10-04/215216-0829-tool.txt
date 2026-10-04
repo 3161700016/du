@@ -1,0 +1,28 @@
+[du-archive] 2026-10-04T215216+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+236:     const shouldClaim = (session) => {
+237:       const evs = session.events
+238:       if (!evs || !evs.length) return false
+239:       for (let i = evs.length - 1; i >= 0; i--) if (evs[i]?.type === 'user/message') return true
+240:       return false
+241:     }
+242: 
+243:     proto.deriveMessages = function patched() {
+244:       if (process.env.DU_NOTEBOOK_DEBUG) console.error(`[du-notebook][diag] patched 被调用 id=${String(this?.id)} mode=${mode}`)
+245:       try {
+246:         if (mode === 'direct') return original.call(this)
+247:         const sid = String(this.id)
+248:         if (!claimed.has(sid)) {
+249:           if (!shouldClaim(this)) return original.call(this)
+250:           claimed.add(sid)
+251:           ctx.logger?.info?.(`[du-notebook] 会话 ${sid} 已认领 ⇒ 投影接管（此前历史不再自动进入视野）`)
+252:         }
+253:         const projected = project(this)
+254:         if (process.env.DU_NOTEBOOK_DEBUG) {
+255:           console.error(`[du-notebook][diag] sid=${sid} project ⇒ ${Array.isArray(projected) ? projected.length : typeof projected} 条`)
+
+(Showing lines 236-255 of 430. Use offset=256 to continue.)
+</content>

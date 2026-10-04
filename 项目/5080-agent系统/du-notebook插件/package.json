@@ -1,0 +1,11 @@
+{
+  "name": "du-notebook",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./package.json": "./package.json"
+  },
+  "description": "渡的笔记本（P0 骨架）：侧车链条存储 + 覆写 Session.prototype.deriveMessages 的投影 + chain_write/chain_drop/chain_list 三个工具 + 机制说明 section。依据 = 项目/5080-agent系统/5080-agent系统-方案v0.8-定稿-20261004.md（L1–L13）。导出契约 = 命名导出（name/inject/apply），与 du-base 同构。"
+}

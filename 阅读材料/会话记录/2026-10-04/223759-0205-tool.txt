@@ -1,0 +1,36 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== 拷贝完成，清单 ===
+      13.8 KB  .\5080-agent系统-方案v0.6-20260919.md
+      13.0 KB  .\agent_v2\5080环境·渡的运行说明.txt
+      54.5 KB  .\agent_v2\app.py
+      81.6 KB  .\agent_v2\config.json
+       8.2 KB  .\agent_v2\du_v2.py
+       8.4 KB  .\agent_v2\viewer.py
+      26.5 KB  .\dsh侦察-20260930\context-assembly.md
+     912.0 KB  .\dsh侦察-20260930\extract.json
+       9.3 KB  .\dsh侦察-20260930\extract.ps1
+      25.0 KB  .\dsh侦察-20260930\format.ps1
+     110.9 KB  .\dsh侦察-20260930\plugin-deps.md
+       2.7 KB  .\渡-窗口上下文\_introspect_report.txt
+       9.8 KB  .\渡-窗口上下文\_skill_ts.md
+       4.2 KB  .\渡-窗口上下文\cycle.py
+      12.0 KB  .\渡-窗口上下文\DSH重构调研-一切皆思维链.md
+      11.7 KB  .\渡-窗口上下文\du_mem.py
+       3.7 KB  .\渡-窗口上下文\log.py
+       3.7 KB  .\渡-窗口上下文\README.txt
+       2.0 KB  .\渡-窗口上下文\trim.py
+       4.5 KB  .\渡-窗口上下文\插件清单-20260930.txt
+       8.1 KB  .\渡-窗口上下文\渡-当前锚点.md
+      26.1 KB  .\渡-窗口上下文\上下文.txt
+      47.2 KB  .\渡-窗口上下文\思维链.txt
+      18.4 KB  .\历史方案\5080-agent系统-方案v0.3-20260919.md
+      17.9 KB  .\历史方案\5080-agent系统-方案v0.4-20260919.md
+      10.7 KB  .\历史方案\5080-agent系统-方案v0.5-20260919.md
+     732.0 KB  .\数据库日志\du_mem.db
+     660.0 KB  .\数据库日志\du_mem.db.bak-before-handoff
+     300.0 KB  .\数据库日志\du_v2.db
+      48.0 KB  .\数据库日志\du_v2.db.bak-20260919
+     288.0 KB  .\数据库日志\du_v2.db.bak-previewfix
+   6,445.9 KB  .\数据库日志\session.v4-nonDu-agent.jsonl
+

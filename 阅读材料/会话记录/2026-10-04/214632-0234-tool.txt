@@ -1,0 +1,35 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+3080 -
+3081 -
+3082 -
+3090 -
+--- proc ---
+
+   Id ProcessName       StartTime         
+   -- -----------       ---------         
+16036 node              2026/10/4 13:01:37
+ 7796 PgyVisitorEntSafe                   
+ 5536 PgyVisitorEntSvr                    
+
+
+--- dsh-health ---
+{
+  "at": "2026-09-30 13:44:31 (+08:00 鏄熸湡涓?",
+  "plugin": "du-base v1.0.2",
+  "inject": "timer,fs,webServer",
+  "fs": "ok",
+  "webServer": "ok",
+  "parts": {
+    "clock": true,
+    "quiet": true,
+    "archive": true,
+    "trace": true,
+    "dusync": true,
+    "duwebp": true
+  },
+  "verdict": "OK"
+}
+--- du-sync probe ---
+ERR: Unable to connect to the remote server
+

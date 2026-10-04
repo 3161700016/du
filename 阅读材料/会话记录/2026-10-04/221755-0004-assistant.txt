@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T221755+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+桌面 App 就是本会话的宿主（PID 17404 = `DeepSeek Harness.exe`，19387）。但你说桌面端只有四个系统预设、网页版有笔记本模式 —— 这需要看记录定位。先解 session.jsonl。

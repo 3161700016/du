@@ -1,0 +1,19 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+Found 14 matches
+
+D:\DeepSeekHarness\packages\preset\agent-presets\src\index.ts
+Line 31: import { dshHomePath } from '@deepseek-ai/dsh-home-paths'
+Line 32: import { discoverPresets, USER_PRESET_DIR } from './discovery.ts'
+Line 92:     includeUserRoot: z.boolean().default(true),
+Line 97:    * order, then the harness-home user root unless `includeUserRoot` is false.
+Line 105:   private readonly resolvedRoots: readonly PresetRoot[]
+Line 133:     this.resolvedRoots = config.includeUserRoot
+Line 134:       ? [...config.roots, { path: dshHomePath(USER_PRESET_DIR), trust: 'user' }]
+Line 167:       if (this.resolvedRoots.length === 0) return
+Line 200:     return await discoverPresets(this.resolvedRoots)
+Line 343:    * `includeUserRoot` is false. Read this — not the config field — to answer
+Line 347:     return this.resolvedRoots
+Line 352:     return this.resolvedRoots.some(root => root.trust === 'user')
+Line 388:     await copyComposition(this.resolvedRoots, source, id, name)
+Line 401:     await deleteComposition(this.resolvedRoots, await this.resolve(id))

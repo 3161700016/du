@@ -1,0 +1,30 @@
+[du-archive] 2026-10-04T214817+08:00 | role=tool | blocks=text
+────────────
+  ✓ chain_list 看到 2 条
+  ✓ chain_drop 撤出 1 条、剩 1 条
+  ✓ 侧车 JSONL 真的落盘了
+  ✓ JSONL 三行（2 add + 1 remove）
+     首行 = {"kind":"add","id":"c-0001","seq":0,"text":"自测第一条：任务描述","labels":{"type":"任务"},"edges":{},"auto":{"at":"2026-10-04 21:48
+
+[2c] 投影：已认领的会话走笔记本
+     [diag] s3.id = "session-selftest-1" | events = session/end-seed,user/message | 原型已换 = true | warnings = []
+  ✓ ③ 已认领会话：deriveMessages 不抛
+  ✗ ③ 投影返回 系统事实 + 笔记块 + 本轮输入 len=1
+  ✓ ③ 第 1 条是 user + content blocks（surface 合约）
+  ✗ ③ 第 1 条 = 系统事实 
+[stderr]
+node : file:///C:/Users/31617/Desktop/%E6%B8%A1/%E9%A1%B9%E7%9B%AE/5080-agent%E7%B3%BB%E7%BB%9F/p0/test-notebook-load.m
+js:132
+At line:1 char:348
++ ... orAction SilentlyContinue; node "test-notebook-load.mjs" 2>&1 | Selec ...
++                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (file:///C:/User...ok-load.mjs:132:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  ok(String(msgs[1].content[0].text).includes('笔记本'), '③ 第 2 条 = 笔记本块')
+                    ^
+TypeError: Cannot read properties of undefined (reading 'content')
+    at file:///C:/Users/31617/Desktop/%E6%B8%A1/%E9%A1%B9%E7%9B%AE/5080-agent%E7%B3%BB%E7%BB%9F/p0/test-notebook-load.m
+js:132:21
+Node.js v24.18.0
+[exit code: 1]

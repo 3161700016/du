@@ -1,0 +1,40 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== 桌面 App 的 DSH_HOME（环境变量 / 用户环境）===
+(空 = 用默认 ~/.dsh)
+
+=== 默认 ~/.dsh 下的预设 ===
+
+Name              
+----              
+du                
+im                
+notebook          
+
+=== 是否存在第二个 DSH_HOME ===
+--- C:\Users\31617\Desktop\new-plugin-test\.dsh-dev ---
+profiles          
+registry-mode     
+storages          
+.anonymous-user-id
+.credentials.yaml 
+--- C:\Users\31617\Desktop\new-plugin-test\.dsh-registry-mode ---
+profiles          
+storages          
+.anonymous-user-id
+.credentials.yaml 
+
+=== 桌面 App 的 user-data-dir 里有没有配置 ===
+blob_storage      
+Cache             
+Code Cache        
+DawnGraphiteCache 
+DawnWebGPUCache   
+GPUCache          
+Local Storage     
+logs              
+Network           
+Partitions        
+
+
+

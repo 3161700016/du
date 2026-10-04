@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T221916+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+`app.asar` 是归档，普通 node 读不了（要 Electron 的 `ELECTRON_RUN_AS_NODE`）。改用最直接的办法：**读桌面会话自己的日志尾部** —— 里面记着它的 GUI 端点与预设实际行为。

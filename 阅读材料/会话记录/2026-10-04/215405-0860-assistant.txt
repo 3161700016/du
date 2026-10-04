@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T215405+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+核心断言暴露的是**测试的 mock 不真实**（假会话没有 `deriveMessages`），不是插件缺陷。修测试。

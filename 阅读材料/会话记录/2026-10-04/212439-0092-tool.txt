@@ -1,0 +1,63 @@
+[du-archive] 2026-10-04T212439+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\llm\llm-deepseek\src\serialize.ts</path>
+<type>file</type>
+<content>
+370:  * Build the full wire request. Always streaming (`stream: true`, usage
+371:  * reporting on); optional fields are omitted rather than sent as null, so
+372:  * provider defaults apply.
+373:  * @param options - the harness request (model, history, system, tools, sampling).
+374:  * @param defaults - adapter-level thinking defaults; undefined fields put nothing on the wire.
+375:  * @returns the chat-completions request body.
+376:  */
+377: export function serializeRequest(
+378:   options: GenerateOptions,
+379:   defaults: RequestDefaults = {},
+380: ): WireRequest {
+381:   const messages: WireMessage[] = []
+382:   if (options.system !== undefined) {
+383:     messages.push({ role: 'system', content: options.system })
+384:   }
+385:   messages.push(...serializeMessages(options.messages))
+386: 
+387:   return requestWithMessages(options, messages, defaults)
+388: }
+389: 
+390: /**
+391:  * Build one image-capable request while keeping durable bytes out of session
+392:  * messages. Oversized oldest images become deterministic text after their
+393:  * exact request-version byte lengths are known and before provider serialization.
+394:  * @param options - harness request containing image-capable user content.
+395:  * @param images - attachment resolver, request bound, and cancellation.
+396:  * @param defaults - adapter-level thinking defaults.
+397:  * @returns the fully materialized DeepSeek request body.
+398:  */
+399: export async function serializeRequestWithImages(
+400:   options: GenerateOptions,
+401:   images: ImageSerializationOptions,
+402:   defaults: RequestDefaults = {},
+403: ): Promise<WireRequest> {
+404:   assertSupportedImageRoles(options.messages)
+405:   const requestMessages = offloadRequestImagesWithPolicy(options.messages, {
+406:     representation: images.representation.kind === 'file' ? 'raw' : 'base64',
+407:     byteLength: (ref) => {
+408:       const version = images.requestImages.get(ref.attachmentId)
+409:       if (version === undefined) {
+410:         throw new LlmError(`DeepSeek request image ${ref.attachmentId} was not prepared.`, 'INVALID_REQUEST')
+411:       }
+412:       return version.bytes
+413:     },
+414:     maxBytes: images.maxRequestImageBytes,
+415:     ...images.maxImagesPerRequest === undefined ? {} : { maxImages: images.maxImagesPerRequest },
+416:     ...images.byteQuantum === undefined ? {} : { byteQuantum: images.byteQuantum },
+417:     ...images.countQuantum === undefined ? {} : { countQuantum: images.countQuantum },
+418:   })
+419:   const messages: WireMessage[] = []
+420:   if (options.system !== undefined) {
+421:     messages.push({ role: 'system', content: options.system })
+422:   }
+423:   messages.push(...await serializeMessagesWithImages(requestMessages, images))
+424:   return requestWithMessages(options, messages, defaults)
+
+(Showing lines 370-424 of 425. Use offset=425 to continue.)
+</content>

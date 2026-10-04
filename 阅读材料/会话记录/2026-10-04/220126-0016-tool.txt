@@ -1,0 +1,21 @@
+[du-archive] 2026-10-04T220126+08:00 | role=tool | blocks=text
+────────────
+=== du 预设的顶层行（id + name）===
+L24: - id: persona  →  '@deepseek-ai/dsh-persona'
+L30: - id: agent-instructions  →  '@deepseek-ai/dsh-agent-instructions'
+L44: - id: tool-bash  →  '@deepseek-ai/dsh-tool-bash'
+L48: - id: tool-pwsh  →  '@deepseek-ai/dsh-tool-pwsh'
+L56: - id: tool-fs  →  '@deepseek-ai/dsh-tool-fs'
+L59: - id: tool-fs-search  →  '@deepseek-ai/dsh-tool-fs-search'
+L73: - id: tool-jobs  →  '@deepseek-ai/dsh-tool-jobs'
+L83: - id: skill-filesystem  →  '@deepseek-ai/dsh-skill-filesystem'
+L86: - id: tool-skill  →  '@deepseek-ai/dsh-tool-skill'
+L97: - id: tool-goal  →  '@deepseek-ai/dsh-tool-goal'
+L104: - id: planning  →  cordis:group
+L137: - id: compaction  →  cordis:group
+L174: - id: delegation  →  cordis:group
+L238: - id: tool-ask-user  →  '@deepseek-ai/dsh-tool-ask-user'
+L241: - id: tool-todo  →  '@deepseek-ai/dsh-tool-todo'
+L248: - id: tool-web  →  '@deepseek-ai/dsh-tool-web'
+L261: - id: du-todo  →  ./plugins/du-todo.mjs
+

@@ -1,0 +1,11 @@
+[du-archive] 2026-10-04T215049+08:00 | role=tool | blocks=text
+────────────
+删除后存在 = False
+Progress: resolved 0, reused 1, downloaded 0, added 0
+Progress: resolved 0, reused 1, downloaded 0, added 1, done
+
+Done in 570ms using pnpm v11.23.0
+exit=0
+同步状态 = 已同步 | src 21142 dst 21142
+dst 含最新 diag 代码 = true
+

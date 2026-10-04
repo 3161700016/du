@@ -1,0 +1,38 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+syntax=0
+
+Done in 574ms using pnpm v11.23.0
+profile 副本已同步 = true
+
+[1] apply 不抛 + 注册面完整（装载时无活会话 ⇒ 等 session-start）
+  ✓ apply 未抛异常
+  ✓ name 导出正确
+  ✓ inject 含 tools/systemPrompt（并发启动下必须写全）
+  ✓ 注册了 3 个工具
+  ✓ 每个工具都有 output.render（register 硬要求）
+  ✓ 机制说明 section（order=5，含实验一关键句）
+  ✓ 监听了 agent/session-start
+
+[2] 投影安装：从运行时活会话的原型上装
+  ✗ session-start 之后原型被替换（装的是运行时那一份） 
+
+[3] 投影形状与顺序（未认领 ⇒ 走原生；认领后 ⇒ 走笔记本）
+  ✓ 认领前走原生（历史照旧）
+
+[3b] 工具真跑（写入 2 条 → 列表 → 撤出 1 条）
+  ✓ chain_write 写入 2 条
+  ✓ chain_list 看到 2 条
+  ✓ chain_drop 撤出 1 条、剩 1 条
+  ✓ 侧车 JSONL 落盘
+  ✓ JSONL 三行（2 add + 1 remove）
+
+[4] 认领后投影：系统事实 + 笔记块 + 本轮输入，且撤出的那条不在
+  ✗ 投影 ≥3 条 len=1
+
+[5] mode=direct 基准：逐字等于原生
+  ✗ direct 模式下逐字等于原生（A/B 对照基准成立） [{"role":"user","content":[{"type":"text","text":"【系统事实 · 每轮自动】\n时间：2026-10-04 21:53:58（本进程启动于 2026-
+
+结果：13 通过 / 3 失败
+警告： [du-notebook] ⚠ 拿不到运行时 Session 原型，投影未安装（本会话 = 默认 DSH 行为）
+[exit code: 1]

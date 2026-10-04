@@ -1,0 +1,13 @@
+[du-archive] 2026-10-04T221930+08:00 | role=tool | blocks=text
+────────────
+=== discoverPresets 的健康判定（什么算 broken / 会被跳过）===
+[stderr]
+Exception calling "ReadAllLines" with "2" argument(s): "Could not find a part of the path 'C:\Users\31617\Desktop\渡\pac
+kages\preset\agent-presets\src\discovery.ts'."
+At line:1 char:307
++ ... covery.ts"; $l=[IO.File]::ReadAllLines($f,[Text.Encoding]::UTF8); $l  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DirectoryNotFoundException
+ 
+

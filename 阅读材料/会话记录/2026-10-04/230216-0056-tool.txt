@@ -1,0 +1,20 @@
+[du-archive] 2026-10-04T230216+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\p0\开工记录-20261004夜.md</path>
+<type>file</type>
+<content>
+78: 
+79: ---
+80: 
+81: ## 三、投影长什么样（实测输出）
+82: 
+83: ```
+84: [0] user  【系统事实 · 每轮自动】
+85:           时间：2026-10-04 21:56:11（本进程启动于 …）
+86:           模型：deepseek-official/deepseek-v4-flash
+87:           笔记本：1 条在用（累计写入 2 条）
+88: [1] user  【笔记本 · 你自己写下的条目，共 1 条】
+89:           [c-0002 · t1] type:结论 ←c-0001 自测第二条：结论（比第一条高）
+
+(Showing lines 78-89 of 156. Use offset=90 to continue.)
+</content>

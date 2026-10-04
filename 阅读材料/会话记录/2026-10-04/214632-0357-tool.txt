@@ -1,0 +1,861 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+总计 = 3,296,927.4 MB / 258 项
+=== 前 10 大 ===
+
+
+MB   : 2883052.83
+path : "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/2026-09-22/20
+       3248-0020-assistant.txt"
+
+MB   : 303287.51
+path : "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/2026-09-19/13
+       1203-0306-user.txt"
+
+MB   : 72989.46
+path : "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/2026-09-18/22
+       3900-0208-user.txt"
+
+MB   : 29955.86
+path : "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/2026-09-19/13
+       2501-1075-user.txt"
+
+MB   : 3410.53
+path : "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/2026-09-19/13
+       1251-0643-assistant.txt"
+
+MB   : 2169.99
+path : "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/2026-09-30/14
+       3416-4222-assistant.txt"
+
+MB   : 565.58
+path : "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/2026-09-19/13
+       1304-0752-user.txt"
+
+MB   : 521.54
+path : "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/2026-09-19/13
+       1123-0231-assistant.txt"
+
+MB   : 12.81
+path : "\351\241\271\347\233\256/\347\254\224\351\273\230/\351\253\230\344\272\256\351\230\205\350\257\273\345\274\225\
+       345\257\274/InfoLens/client/src/shared/core/clientId.ts"
+
+MB   : 9.45
+path : "\351\241\271\347\233\256/\347\254\224\351\273\230/\351\253\230\344\272\256\351\230\205\350\257\273\345\274\225\
+       345\257\274/InfoLens/client/src/shared/lang/translations.ts"
+
+
+
+[stderr]
+~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "4f3baf8" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "84245a1" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "9613f10" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "978ee50" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "a2b2ddf" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "955fc2d" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "a4129a1" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "a65efc5" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "75cb582" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "5375a73" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "97b8406" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "c6bc403" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "98f44c6" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "bbec986" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "e835f93" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "22de7ef" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "f41df3c" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "79dc7fd" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "51bdb6b" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "def7d2f" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "3eb6a0a" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "cf7996d" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "8b68989" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "5ffc086" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "dd88dbe" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "3d0ec5d" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "25dc6ef" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "f5ded0b" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "03f2150" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "a93b597" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "0be9256" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "6dc1517" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "4d96c06" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "2cebbe4" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "598b6fe" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "32595d4" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "950eb2f" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "b0bb544" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "58e6451" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "014956a" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "897f38c" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "d4a25f6" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "a940561" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "447f41b" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "f8a5ea8" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "fe2e3cf" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "61eb057" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "3ea154d" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "a9f6044" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "be21882" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "9f09696" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "85f7882" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "d5f169a" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "69fffbc" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "8cff204" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromSt
+
+[...]
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "2ca07b1" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "5c74cce" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "564240d" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "7c040ea" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "229d220" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "f6155ea" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "02c779d" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "f92314f" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "f938af4" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "32c1682" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "d33c05e" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "54c96fb" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "e77fa83" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "c6398d0" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "cf9834f" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "65c5caf" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "c4a686f" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "0e750c6" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "1f5c4bf" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "dd5ef0a" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "1c02a29" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "cd56770" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "51cac96" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "a38f923" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "ca8e58b" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "b1dd980" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "f433b1a" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "512540d" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "2fbde42" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "7f52316" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "30cf3c5" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "35ea292" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "23576c7" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "9a23241" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "4febb2c" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "40b23f7" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "9ce1ca0" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "ced21af" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "25c441f" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "44f204c" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "9c6150e" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "2fff363" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "7b3a20a" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "feed1f6" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "3ade77f" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "3a9ef67" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "d867847" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "e1cb1dd" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "71410ac" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "1748fe8" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "350d486" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "f52ed68" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "c48871e" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "cac2120" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "f96a264" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "b39ac11" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "e656d5d" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "789998d" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+Cannot convert value "b34c612" to type "System.Int64". Error: "Input string was not in a correct format."
+At line:1 char:316
++ ... lit '\s+'); [pscustomobject]@{ size=[int64]$h[3]; path=$p[1] } }; "总计 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastFromStringToInteger
+ 
+
+[output truncated; full output: C:\Users\31617\AppData\Local\Temp\dsh-subprocess-W91NlY\dsh-subprocess-17416-3-614632f9b3aa-stderr.log]
+
+(Omitted 15806 bytes. Full formatted result stored at: C:\Users\31617\AppData\Local\Temp\dsh-spill-V3VsQ4\session-0839c3dd0488\941492f981e7-pwsh.txt. Use read with offset/limit, or grep this path to search within it.)

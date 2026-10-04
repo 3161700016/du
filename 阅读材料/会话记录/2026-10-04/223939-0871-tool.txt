@@ -1,0 +1,22 @@
+[du-archive] 2026-10-04T223939+08:00 | role=tool | blocks=text
+────────────
+
+[①] persona 行（原报错：$.text missing required value）
+  ✓ 预设内没有 persona 行 ⇒ 不会触发 text 必填校验（该行留空即挂载失败）
+
+[②] tool-fs-search（原报错：$.sampleOverCapGlobResults missing required value）
+  ✓ tool-fs-search 行还在（我们要这个工具）
+  ✓ sampleOverCapGlobResults=false（与基础 bundle 一致）
+  ✓ 该插件只有 sampleOverCapGlobResults 一个必填项（其余都有 default）
+
+[③] du-notebook 入口（原报错：Cannot find module … index.json）
+  ✓ name 指到具体 .mjs 文件
+  ✓ 按“相对组合文件目录”解析后是个真实**文件**（ESM 只接受文件，不接受目录）
+  ✓ 该文件经 junction 落回工作区源码（单一源码）
+  ✓ 用的是相对说明符（Include 按组合目录解析，正是我们要的语义）
+
+[④] plugins/ 下不应有孤儿目录（早先"转发文件"方案遗留）
+  · 发现孤儿文件：du-notebook（建议删除：转发方案遗留，会让人误以为有两份代码）
+
+结果：8 通过 / 0 失败
+

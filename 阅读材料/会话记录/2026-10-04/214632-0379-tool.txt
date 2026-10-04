@@ -1,0 +1,10 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+端口 5040 → ERR Exception calling "Read" with "3" argume
+端口 1484 → ERR Exception calling "Read" with "3" argume
+端口 2343 → 
+端口 2179 → ERR Exception calling "Read" with "3" argume
+端口 19531 → 
+端口 3580 → 
+端口 3582 → 
+

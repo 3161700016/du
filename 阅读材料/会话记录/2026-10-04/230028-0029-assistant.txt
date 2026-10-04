@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T230028+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+单份定义了，语法通过。现在改**机制说明**（把它讲清楚，这是你说的第二件事）+ 卸掉 skill 相关插件（第三件事）。

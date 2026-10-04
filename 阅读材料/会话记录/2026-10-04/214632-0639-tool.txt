@@ -1,0 +1,78 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\todo\tool-todo\src\index.ts</path>
+<type>file</type>
+<content>
+130:   // The unit child activates only when a projection registry is composed
+131:   // (headless assemblies without the seam stay unaffected). Standing-plan fold:
+132:   // latest whole todo/write list, cleared by the next turn/start (turn/end keeps
+133:   // the finished checklist visible); null before the first write or after a
+134:   // later turn begins; every other event returns the same state reference.
+135:   ctx.inject(['sessionProjections'], (projectionCtx) => {
+136:     projectionCtx.sessionProjections.register<'todos', TodoItem[] | null>({
+137:       key: 'todos',
+138:       stateSchema: todosProjectionSchema,
+139:       init: () => null,
+140:       apply: (state, event) => {
+141:         if (event.type === 'todo/write') return event.data.todos
+142:         if (event.type === 'turn/start') return null
+143:         return state
+144:       },
+145:       wire: { viewSchema: todosProjectionSchema, view: state => state },
+146:       stateVersion: 2,
+147:     })
+148:   })
+149:   ctx.tools.register(defineTool({
+150:     name: 'todo_write',
+151:     description: describe(allowParallel),
+152:     parameters: {
+153:       todos: {
+154:         type: 'array',
+155:         required: true,
+156:         description: 'The COMPLETE task list, replacing any previous list.',
+157:         items: {
+158:           type: 'object',
+159:           additionalProperties: false,
+160:           properties: {
+161:             content: { type: 'string', required: true, description: 'What the task is — a short imperative line.' },
+162:             status: {
+163:               type: 'string',
+164:               required: true,
+165:               enum: [...STATUSES],
+166:               description: 'pending (not started) | in_progress (now) | completed (done).',
+167:             },
+168:           },
+169:         },
+170:       },
+171:     },
+172:     output: {
+173:       schema: {
+174:         type: 'object',
+175:         additionalProperties: false,
+176:         properties: {
+177:           todos: {
+178:             type: 'array',
+179:             required: true,
+180:             items: {
+181:               type: 'object',
+182:               additionalProperties: false,
+183:               properties: {
+184:                 content: { type: 'string', required: true },
+185:                 status: { type: 'string', required: true, enum: [...STATUSES] },
+186:               },
+187:             },
+188:           },
+189:           counts: {
+190:             type: 'object',
+191:             additionalProperties: false,
+192:             required: true,
+193:             properties: {
+194:               pending: { type: 'integer', required: true },
+195:               inProgress: { type: 'integer', required: true },
+196:               completed: { type: 'integer', required: true },
+197:             },
+198:           },
+199:         },
+
+(Showing lines 130-199 of 226. Use offset=200 to continue.)
+</content>

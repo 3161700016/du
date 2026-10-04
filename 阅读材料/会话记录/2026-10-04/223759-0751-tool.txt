@@ -1,0 +1,53 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\preset\agent-presets\src\index.ts</path>
+<type>file</type>
+<content>
+88:     roots: z.array(z.object({
+89:       path: z.string().required(),
+90:       trust: z.union(['system', 'user'] as const).default('user'),
+91:     })).default([]),
+92:     includeUserRoot: z.boolean().default(true),
+93:   }) as z<Config>
+94: 
+95:   /**
+96:    * The roots discovery and authoring actually scan: every configured root in
+97:    * order, then the harness-home user root unless `includeUserRoot` is false.
+98:    *
+99:    * Derived once, because a root set that changed between `list()` and the
+100:    * `copy()` acting on its answer would author into a directory the caller
+101:    * never saw. Appending rather than prepending keeps an earlier configured
+102:    * root winning a duplicate id, so a shipped preset still shadows a
+103:    * locally authored directory that claimed its name.
+104:    */
+105:   private readonly resolvedRoots: readonly PresetRoot[]
+106: 
+107:   /**
+108:    * The user layer over `config.default`, present only while a settings
+109:    * provider is composed. Held rather than snapshotted so a hot-reloaded
+110:    * document takes effect without a restart.
+111:    */
+112:   private settings: SettingsScope<AgentPresetSettings> | undefined
+113: 
+114:   /**
+115:    * The settings service behind {@link settings}, held for the one write this
+116:    * service makes: clearing a user default it has just deleted.
+117:    */
+118:   private settingsService: SettingsService | undefined
+119: 
+120:   /**
+121:    * The service's own untraced context. Methods invoked through the traceable
+122:    * proxy see `this.ctx` rebound to the CALLER's context, which carries a
+123:    * shadow; a subtree minted from it resolves every service through that
+124:    * shadow's fiber instead of each entry's own inject store, so preset rows
+125:    * would fail on the very services they declare. Standing mounts must hang
+126:    * off the untraced original (the `jobs-local` selfCtx precedent).
+127:    */
+128:   private readonly selfCtx: Context
+129: 
+130:   constructor(ctx: Context, public config: Config) {
+131:     super(ctx, 'agentPresets')
+132:     this.selfCtx = ctx
+
+(Showing lines 88-132 of 572. Use offset=133 to continue.)
+</content>

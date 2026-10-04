@@ -1,0 +1,12 @@
+[du-archive] 2026-10-04T230017+08:00 | role=tool | blocks=text
+────────────
+syntax=0
+=== 重复定义检查 ===
+function project( → 1
+function currentInputs( → 1
+function currentTurnWindow( → 1
+function systemFacts( → 1
+function renderChain( → 1
+function installOn( → 1
+第二件： → 2
+

@@ -1,0 +1,9 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+syntax exit=0
+
+=== 解析 DSH 包的可行性自测（纯 node，模拟插件里的 resolveDsh）===
+@deepseek-ai/dsh-session → OK @ D:\DeepSeekHarness\apps\cli\node_modules\@deepseek-ai\dsh-session  keys=KNOWN_SESSION_EVENT_TYPES,SESSION_FORMAT_VERSION,Session,SessionForkError,SessionId,SessionPreparation
+@deepseek-ai/dsh-tools → OK @ D:\DeepSeekHarness\apps\cli\node_modules\@deepseek-ai\dsh-tools  keys=CodeRunFailedError,JsonSchemaError,RUN_CODE_NAME,TOOL_ABORTED,TOOL_ABORTED_BEFORE_DISPATCH,TOOL_RUNTIME_SCHEDULER
+Session 类 = function | prototype.deriveMessages = function
+

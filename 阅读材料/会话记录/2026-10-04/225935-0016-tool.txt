@@ -1,0 +1,30 @@
+[du-archive] 2026-10-04T225935+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+172:       })
+173:     } else {
+174:       out.push({
+175:         role: 'user',
+176:         content: [{ type: 'text', text: '【笔记本 · 空的】你还没有往笔记本里写过任何东西。本轮之后你将看不到任何历史，除非你把它写进笔记本。' }],
+177:       })
+178:     }
+179: 
+180:     out.push(...currentInputs(session))
+181:     return out
+182:   }
+183: 
+184:   // ════════════════════════════════════════════════════════════════
+185:   // 第二件：投影 —— 覆写 Session.prototype.deriveMessages
+186:   // ════════════════════════════════════════════════════════════════
+187:   //
+188:   // 走过的两条弯路（都记下来，免得下次再撞）：
+189:   //   ① llm/stream 改写请求体 ⇒ 不通。waterfall 只替换**返回值**，不改下游入参
+190:   //      （llm/src/index.ts:995 把 options 作为闭包传给 adapterStream），所以拿不到"改参数重发"的口子。
+191:   //   ② 从别处解析 @deepseek-ai/dsh-session 再覆写它的 Session.prototype ⇒ 不可靠。
+192:   //      DSH 仓里有十几份 dsh-session 链接，解析出来的类未必是运行时那一个；
+193:   //      本插件真踩过：patch 装上了，但 patched() 从未被调用（而 /native code/ 自检还是假阳性）。
+
+(Showing lines 172-193 of 431. Use offset=194 to continue.)
+</content>

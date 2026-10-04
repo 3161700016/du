@@ -1,0 +1,21 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+=== llm 包位置 ===
+
+llm
+=== GenerateOptions 定义 ===
+D:\DeepSeekHarness\packages\llm\llm\lib\types\api-key.d.ts
+D:\DeepSeekHarness\packages\llm\llm\lib\types\index.d.ts
+D:\DeepSeekHarness\packages\llm\llm\lib\types\types.d.ts
+D:\DeepSeekHarness\packages\llm\llm\src\api-key.ts
+D:\DeepSeekHarness\packages\llm\llm\src\index.ts
+D:\DeepSeekHarness\packages\llm\llm\src\types.ts
+D:\DeepSeekHarness\packages\llm\llm\tests\api-key.spec.ts
+D:\DeepSeekHarness\packages\llm\llm-deepseek\lib\types\files-api.d.ts
+D:\DeepSeekHarness\packages\llm\llm-deepseek\lib\types\index.d.ts
+D:\DeepSeekHarness\packages\llm\llm-deepseek\lib\types\types.d.ts
+D:\DeepSeekHarness\packages\llm\llm-deepseek\lib\types\upload-index.d.ts
+D:\DeepSeekHarness\packages\llm\llm-deepseek\src\files-api.ts
+
+
+

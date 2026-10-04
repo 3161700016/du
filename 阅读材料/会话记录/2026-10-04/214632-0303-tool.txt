@@ -1,0 +1,38 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+=== du-base 源 ===
+
+LastWriteTime      Length FullName                                               
+-------------      ------ --------                                               
+2026/9/14 14:42:37  16492 C:\Users\31617\Desktop\渡\项目\渡的大脑\du-base插件\index.js    
+2026/9/14 14:42:37    506 C:\Users\31617\Desktop\渡\项目\渡的大脑\du-base插件\package.json
+
+
+=== web patch package.json ===
+{
+  "name": "dsh-profile-web",
+  "private": true,
+  "dependencies": {
+    "dsh-synapse": "^0.4.1",
+    "dshmarket": "^1.26.0",
+    "dsh-mobile-remote": "file:C:\\Users\\31617\\Desktop\\娓\椤圭洰\\dsh-mobile-remote",
+    "du-base": "file:C:\\Users\\31617\\Desktop\\娓\椤圭洰\\娓＄殑澶ц剳\\du-base鎻掍欢"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "dshmarket",
+        "dsh-synapse"
+      ]
+    }
+  }
+}
+=== web patch 全文（找 file: 依赖写法）===
+# 2026-09-04 久阳批复：渡的常驻基建六件固化（du-base v1.0.0）——五件套（clock/quiet/archive/dusync/trace）
+# 每次启动自动加载，与「渡」preset 是否挂载无关（根除四证据裸跑问题）。源码=工作区 项目/渡的大脑/du-base插件/（git 管理）。
+# 回滚=删除本块+package.json du-base 依赖行+pnpm install+重启。
+    - id: du-base
+      name: du-base
+

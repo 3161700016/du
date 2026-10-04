@@ -1,0 +1,13 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+[master cb69289] 日志2026-10-04 收束 + 十七日欠账清理（09-18/09-19/09-22 三日日志与产出补账）·du-base 装进 desktop profile·09-30 DSH 源码侦察考古·1.3GB 模型权重入 .gitignore
+ Date: Sun Oct 4 16:50:22 2026 +0800
+=== 终态 ===
+cb69289 日志2026-10-04 收束 + 十七日欠账清理（09-18/09-19/09-22 三日日志与产出补账）·du-base 装进 desktop profile·09-30 DSH 源码侦察考古·1.3GB 模型权重入 .gitignore
+status=0  待推=1
+=== 抽验日志哈希自洽 ===
+- **已 commit：`796f9d3`**（收束时 amend 前的短哈希为 d85d136——末段日志入库后 amend 使哈希变更，**以 796f9
+- 按 dsh.txt §六-e：「push 失败不阻塞收束，[工作区] 标注原因，**下次启动自查补推**」→ **记账：待补推 `796f9d3`**
+[stderr]
+warning: in the working copy of '对话进程日志/日志2026-10-04.txt', LF will be replaced by CRLF the next time Git touches it
+

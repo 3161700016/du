@@ -1,0 +1,8 @@
+[du-archive] 2026-10-04T220133+08:00 | role=tool | blocks=text
+────────────
+预设目录已建：C:\Users\31617\.dsh\.agent-presets\notebook
+
+=== discovery 是否支持热发现（改了要不要重启）===
+L17: import { readdir, readFile, stat } from 'node:fs/promises'
+L143: children = await readdir(dir, { withFileTypes: true })
+

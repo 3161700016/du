@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T001021+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+锚点段读到了（格式：`- ✅ YYYY-MM-DD 收束锚点：…`）。追加今日一条 —— 这是今天唯一动 Soul 的地方，且只动锚点。

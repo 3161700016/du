@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T223759+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+重启生效了（du-base 回执 OK @ 21:59:15）。看预设的结构与注册方式 —— 我要照它的规矩建一个新预设。

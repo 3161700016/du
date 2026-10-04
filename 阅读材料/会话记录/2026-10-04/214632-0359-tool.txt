@@ -1,0 +1,16 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+已暂存文件数=7949  实存文件合计=45.9 MB
+=== >1MB (11) ===
+    4.72 MB  项目/笔默/高亮阅读引导/InfoLens/data/demo/public/CN/官方通稿/领导 以中国式现代化全面推进强国建设、民族复兴伟业_qwen3-14b.json
+    4.62 MB  项目/笔默/高亮阅读引导/InfoLens/data/demo/public/CN/公众号 CEO来信 寒武纪创始人陈天石_qwen3-14b.json
+    4.31 MB  项目/笔默/高亮阅读引导/InfoLens/data/demo/public/CN/公众号 CEO来信 京东创始人刘强东_qwen3-14b.json
+    3.70 MB  项目/笔默/高亮阅读引导/InfoLens/data/demo/public/CN/小西 你的人生里，千万别有“流浪地球”式的大计划_qwen3.0-14b.json
+    2.01 MB  项目/笔默/高亮阅读引导/InfoLens/extension/shared/vendor/pdfjs/pdf.worker.js
+    1.87 MB  项目/笔默/高亮阅读引导/InfoLens/data/demo/public/CN/官方通稿/领导 在纪念胡耀邦同志诞辰110周年座谈会上的讲话_qwen3-14b.json
+    1.69 MB  项目/笔默/高亮阅读引导/InfoLens/data/demo/public/CN/官方通稿/领导 健全全面从严治党体系※_qwen3-14b.json
+    1.69 MB  项目/笔默/高亮阅读引导/InfoLens/data/demo/public/CN/小说 西游记.json
+    1.67 MB  项目/笔默/高亮阅读引导/InfoLens/data/demo/public/CN/请辩 普通人怎么赚到1000万_qwen3.0-14b.json
+    1.32 MB  项目/笔默/高亮阅读引导/InfoLens/data/demo/public/CN/官方通稿/领导 发挥亚太引领作用 共促世界发展繁荣_qwen3-14b.json
+    1.03 MB  项目/笔默/高亮阅读引导/InfoLens/data/demo/public/CN/突围先生 未来只会有越来越多的人不上班.json
+

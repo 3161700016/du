@@ -1,0 +1,18 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== github.com:443 ===
+False
+=== api.github.com ===
+200
+=== codeload ===
+ERR The operation has timed out.
+=== git ls-remote ===
+[stderr]
+git : fatal: unable to access 'https://github.com/3161700016/du.git/': Recv failure: Connection was reset
+At line:1 char:776
++ ... PROMPT="0"; git -C "C:\Users\31617\Desktop\渡" ls-remote --heads origi ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: unable t...ction was reset:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[exit code: 1]

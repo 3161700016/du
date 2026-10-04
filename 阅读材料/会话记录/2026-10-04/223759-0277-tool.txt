@@ -1,0 +1,68 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\core\session\src\index.ts</path>
+<type>file</type>
+<content>
+700: 
+701:   /** The derived-message cache: frozen projections, extended per unseen node. */
+702:   private derived: Message[] = []
+703:   /** Surface position (nodes projected) the cache has reached. */
+704:   private derivedNodes = 0
+705:   /** {@link SurfaceManager.replaceGeneration} the cache was built under. */
+706:   private derivedGeneration = 0
+707: 
+708:   /**
+709:    * Derive the LLM message history by walking the ordered sequences of
+710:    * message-producing events maintained by `surfaceOp` markers. The
+711:    * surface is the single source of derived history: every message-producing
+712:    * append records its `surfaceOp`, so a raw event with no marker (a chunk, a
+713:    * turn boundary) is correctly absent, and a compaction `replace` deletes the
+714:    * shadowed nodes from the derivation. The projection rules are
+715:    * {@link deriveEventMessage}, folded per node.
+716:    *
+717:    * CACHED: each surface node is projected exactly once, when first seen — a
+718:    * call costs O(new nodes), and a surface rewrite (a `replace`;
+719:    * {@link SessionSurface.replaceGeneration}) rebuilds. The returned array is
+720:    * a fresh snapshot per call (later appends never grow an array a caller
+721:    * already holds); the `Message` objects in it are SHARED and **deep-frozen**.
+722:    * Their content reuses the already frozen durable event data, so the cache
+723:    * needs no second deep clone and consumers still cannot mutate the log.
+724:    * @returns a fresh array of the shared, frozen derived history.
+725:    */
+726:   deriveMessages(): Message[] {
+727:     const surface = this.surface
+728:     const nodes = surface.nodes
+729:     const generation = surface.replaceGeneration
+730:     if (generation !== this.derivedGeneration) {
+731:       this.derived = []
+732:       this.derivedNodes = 0
+733:       this.derivedGeneration = generation
+734:     }
+735:     for (const seq of nodes.slice(this.derivedNodes)) {
+736:       // Surface sequences are built from this.log — seq is always a valid
+737:       // index by construction. The non-null assertion expresses that invariant.
+738:       // oxlint-disable-next-line typescript/no-non-null-assertion
+739:       const msg = this.deriveEventMessage(this.log[seq]!)
+740:       // A surface node is one of the five message-producing types, but an
+741:       // empty-content assistant/message (a max-tokens step that hosts only
+742:       // usage) derives to null and must not enter the transcript.
+743:       if (msg) this.derived.push(msg)
+744:     }
+745:     this.derivedNodes = nodes.length
+746:     return [...this.derived]
+747:   }
+748: 
+749:   /**
+750:    * Instance face of the pure per-node `deriveEventMessage` export from
+751:    * `surface.ts`.
+752:    * @param event - the event to project.
+753:    * @returns the derived message, or null when the event produces none.
+754:    */
+755:   deriveEventMessage(event: SessionEvent): Message | null {
+756:     return deriveEventMessage(event)
+757:   }
+758: }
+759: 
+
+(Showing lines 700-759 of 1157. Use offset=760 to continue.)
+</content>

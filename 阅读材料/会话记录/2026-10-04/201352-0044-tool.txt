@@ -1,0 +1,38 @@
+[du-archive] 2026-10-04T201352+08:00 | role=tool | blocks=text
+────────────
+=== 搜 respond ===
+packages\client\connection\lib\types\client\fixture.d.ts:41: * overrides the protocol-level virtuals (callUnary/openMux/openHost/respond) to dispatch
+packages\client\connection\lib\types\client\fixture.d.ts:66: respond(message: ClientResponse): Promise<RpcReceipt>;
+packages\client\connection\lib\types\client\web-api-client.d.ts:4: /** Browser platform subclass: unary/respond use fetch; mux/host use downlink-only WebSockets. */
+packages\client\connection\src\client\fixture.ts:3: // (the fixture IS the fake server, so it mints frame rpcIds); root respond takes ClientResponse
+packages\client\connection\src\client\fixture.ts:1620: /** Cleared once answered through respond; replay stops and approval/resolved is broadcast. */
+packages\client\connection\src\client\fixture.ts:3059: respond(message: ClientResponse): Promise<RpcReceipt> {
+packages\client\connection\src\client\fixture.ts:3132: * overrides the protocol-level virtuals (callUnary/openMux/openHost/respond) to dispatch
+packages\client\connection\src\client\fixture.ts:3269: override async respond(message: ClientResponse): Promise<RpcReceipt> {
+packages\client\connection\src\client\fixture.ts:3271: return this.api.respond(message)
+packages\client\connection\src\client\web-api-client.ts:12: /** Browser platform subclass: unary/respond use fetch; mux/host use downlink-only WebSockets. */
+
+=== 搜 completion / chat-completions / messages模式 ===
+packages\host\apiproxy\tests\api-proxy-config.spec.ts:724: api: 'openai-completions',
+packages\host\apiproxy\tests\api-proxy-config.spec.ts:734: api: 'openai-completions',
+packages\host\apiproxy\tests\client-handler.spec.ts:784: api: 'openai-completions',
+packages\host\apiproxy\tests\client-handler.spec.ts:803: api: 'openai-completions',
+packages\llm\llm-deepseek\lib\types\adapter.d.ts:3: * chat-completions endpoint, emitting harness StreamChunks. The adapter is
+packages\llm\llm-deepseek\lib\types\serialize.d.ts:70: * @returns the chat-completions request body.
+packages\llm\llm-deepseek\lib\types\types.d.ts:2: * DeepSeek chat-completions wire format (OpenAI-compatible). Types only.
+packages\llm\llm-deepseek\src\adapter.ts:3: * chat-completions endpoint, emitting harness StreamChunks. The adapter is
+packages\llm\llm-deepseek\src\serialize.ts:110: throw new LlmError('The DeepSeek chat-completions adapter does not support image content.', 'UNSUPPORTED_CONTENT')
+packages\llm\llm-deepseek\src\serialize.ts:119: `The DeepSeek chat-completions adapter cannot represent image content in a ${message.role} message.`,
+
+=== llm 适配器有哪些 api 形态 ===
+L3: * session log, and plugins. Adapters alone translate provider wire messages;
+L117: 'stop': { kind: 'stop' }
+L118: 'tool-calls': { kind: 'tool-calls' }
+L119: 'max-tokens': { kind: 'max-tokens' }
+L120: 'aborted': { kind: 'aborted'; failure: LlmFailure }
+L121: 'error': { kind: 'error'; failure: LlmFailure }
+L124: /** Any known finish reason, derived from {@link FinishReasonMap}; switch on `kind` and fall through unknowns (merge-extensible). */
+L208: /** Wire protocol the endpoint speaks, when the draft names one. */
+L209: api?: string
+L211: apiKey?: string
+

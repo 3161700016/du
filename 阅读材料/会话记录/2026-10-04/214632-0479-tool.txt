@@ -1,0 +1,15 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+Found 10 matches
+
+D:\DeepSeekHarness\packages\core\agent-loop\src\index.ts
+Line 14:   AgentFactory,
+Line 296: export class AgentLoop extends Service implements AgentFactory {
+Line 297:   static inject = ['agents', 'sessions', 'llm', 'tools', 'systemPrompt']
+Line 350:     ctx.effect(() => ctx.agents.setFactory(this), 'agentLoop.setFactory()')
+Line 361:           this.create(configuredId, options, meta)
+Line 427:     this.create(sessionId, agentOptions, meta)
+Line 549:       const agent = machine = new ReactLoopAgent(loopCtx, id, options, session)
+Line 589:   create(id: SessionId, options: AgentOptions = {}, meta: Pick<SessionHeader, 'cwd'> = {}): Agent {
+Line 590:     using preparation = SessionPreparation.create(this.runtime.ctx.sessions.prepare(id, { meta }))
+Line 607:     const preparation = SessionPreparation.create(this.runtime.ctx.sessions.prepare(options.sessionId, {

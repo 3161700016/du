@@ -1,0 +1,13 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+1: /**
+2:  * du-notebook · 渡的笔记本（P0 骨架）
+3:  * 建立：2026-10-04 · 渡（DSH 本体端 desktop @19387）
+4:  *
+5:  * 一句话：把「系统自动念整卷录音带」换成「只念渡自己的笔记本」。
+
+(Showing lines 1-5 of 428. Use offset=6 to continue.)
+</content>

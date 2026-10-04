@@ -1,0 +1,78 @@
+[du-archive] 2026-10-04T220103+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\preset\agent-presets\src\metadata.ts</path>
+<type>file</type>
+<content>
+18:  */
+19: 
+20: import { readFile } from 'node:fs/promises'
+21: import { join } from 'node:path'
+22: import yaml from 'js-yaml'
+23: 
+24: /** The optional display-metadata file beside a preset's composition. */
+25: export const METADATA_FILE = 'preset.yml'
+26: 
+27: /** Display text a preset may publish about itself. */
+28: export interface PresetMetadata {
+29:   /** Human-facing name; falls back to the preset id when absent. */
+30:   readonly name?: string
+31:   /** One sentence on what this preset is for. */
+32:   readonly description?: string
+33:   /**
+34:    * Position within its group; lower comes first. A preset that declares
+35:    * none sorts after every preset that does, then by id — so the shipped set
+36:    * can read in capability order while authored ones stay alphabetical.
+37:    */
+38:   readonly order?: number
+39: }
+40: 
+41: /** A non-empty trimmed string, or undefined for anything else. */
+42: function text(value: unknown): string | undefined {
+43:   if (typeof value !== 'string') return undefined
+44:   const trimmed = value.trim()
+45:   return trimmed === '' ? undefined : trimmed
+46: }
+47: 
+48: /**
+49:  * Read one preset directory's display metadata.
+50:  *
+51:  * Absent, unparsable, and wrongly-shaped files are all the same answer —
+52:  * empty metadata — because the caller renders a picker, not a diagnostic.
+53:  * @param directory - the preset directory.
+54:  * @returns the display text the preset published, possibly empty.
+55:  */
+56: export async function readPresetMetadata(directory: string): Promise<PresetMetadata> {
+57:   let raw: string
+58:   try {
+59:     raw = await readFile(join(directory, METADATA_FILE), 'utf8')
+60:   } catch {
+61:     // Absent is the common case: metadata is optional and most presets,
+62:     // including every one authored by duplicating another, carry none.
+63:     return {}
+64:   }
+65:   let parsed: unknown
+66:   try {
+67:     parsed = yaml.load(raw)
+68:   } catch {
+69:     // Malformed display text is not worth failing discovery over; the picker
+70:     // falls back to the id, and the composition still mounts.
+71:     return {}
+72:   }
+73:   if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return {}
+74:   const record = parsed as Record<string, unknown>
+75:   const name = text(record.name)
+76:   const description = text(record.description)
+77:   const order = typeof record.order === 'number' && Number.isFinite(record.order)
+78:     ? record.order
+79:     : undefined
+80:   return {
+81:     ...name === undefined ? {} : { name },
+82:     ...description === undefined ? {} : { description },
+83:     ...order === undefined ? {} : { order },
+84:   }
+85: }
+86: 
+87: /**
+
+(Showing lines 18-87 of 105. Use offset=88 to continue.)
+</content>

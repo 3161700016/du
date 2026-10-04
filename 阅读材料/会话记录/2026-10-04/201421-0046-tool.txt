@@ -1,0 +1,53 @@
+[du-archive] 2026-10-04T201421+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\core\agent-loop\src\tool-calls.ts</path>
+<type>file</type>
+<content>
+130:   const { session } = ctx.agents.requireInitiator()
+131:   const { maxParallelToolCalls } = ctx.agentLoop.config
+132:   const slots: (Slot | undefined)[] = group.map(() => undefined)
+133:   // Started slots retain their `tool/call` seq so the result can cite it.
+134:   const callSeqs: number[] = group.map(() => -1)
+135:   let nextToStart = 0
+136:   let committed = 0
+137:   let started = 0
+138:   let aborted: boolean = signal.aborted
+139:   let concluded = false
+140:   let schedulerFailure: { error: unknown } | undefined
+141:   const throwSchedulerFailure = (): void => {
+142:     if (schedulerFailure !== undefined) throw schedulerFailure.error
+143:   }
+144: 
+145:   // `committed` advances only across contiguous model-order slots.
+146:   const commitReady = async (): Promise<void> => {
+147:     while (committed < group.length) {
+148:       const slot = slots[committed]
+149:       if (slot === undefined) break
+150:       const call = group[committed]
+151:       const result = slot.needsPost
+152:         ? await ctx.tools[TOOL_RUNTIME_SCHEDULER].finalize(slot.exec, slot.result)
+153:         : ctx.tools[TOOL_RUNTIME_SCHEDULER].finish(slot.exec, slot.result)
+154:       // oxlint-disable-next-line typescript/no-non-null-assertion -- bounded index
+155:       appendToolResult(session, turn, step, call!.block, result, callSeqs[committed]!)
+156:       for (const context of result.additionalContexts ?? []) acceptContext(context)
+157:       concluded ||= result.concludesTurn === true
+158:       committed++
+159:     }
+160:   }
+161: 
+162:   const inFlight = new Map<number, Promise<number>>()
+163: 
+164:   const startCall = async (index: number): Promise<void> => {
+165:     // oxlint-disable-next-line typescript/no-non-null-assertion -- bounded index
+166:     const call = group[index]!
+167:     callSeqs[index] = appendToolCall(session, turn, step, call.block)
+168:     started++
+169:     const prepared = await ctx.tools[TOOL_RUNTIME_SCHEDULER].prepare(call.exec)
+170:     throwSchedulerFailure()
+171:     switch (prepared.kind) {
+172:       case 'dispatch': {
+173:         const promise = ctx.tools[TOOL_RUNTIME_SCHEDULER].dispatch(prepared.exec).then(
+174:           (outcome) => {
+
+(Showing lines 130-174 of 289. Use offset=175 to continue.)
+</content>

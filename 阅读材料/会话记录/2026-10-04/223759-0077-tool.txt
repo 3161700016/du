@@ -1,0 +1,6 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+total=223
+L24:   > **10-04 口径过期提示**：`Desktop\new-plugin-test\` 出现同一文件名序列 **v0.3（10-03 19:57）→ v0.4（20:33）
+L122:   > **10-04 载体事实（待久阳裁定）**：本日 DSH 跑在 **`desktop` profile @ http://127.0.0.1:19387**（`DSH_PR
+

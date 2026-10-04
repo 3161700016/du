@@ -1,0 +1,13 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+lines=145
+{"ts":"2026-09-30T13:48:03+08:00","name":"pwsh","key":"sh:R1a read recent think and context entries","session":"session-fc694697-f4b0-4af3-9e58-a63d207f93f5"}
+{"ts":"2026-09-30T13:48:03+08:00","name":"glob","key":"glob:*","session":"session-fc694697-f4b0-4af3-9e58-a63d207f93f5"}
+{"ts":"2026-09-30T13:49:32+08:00","name":"pwsh","key":"sh:Check latest context timestamps","session":"session-fc694697-f4b0-4af3-9e58-a63d207f93f5"}
+...
+{"ts":"2026-09-30T14:38:08+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\New folder\\_frag\\d64.jsonl","session":"session-24328bd4-a777-4997-9f36-13761177bb58"}
+{"ts":"2026-09-30T14:38:23+08:00","name":"pwsh","key":"sh:Write turn 64 entries and verify","session":"session-24328bd4-a777-4997-9f36-13761177bb58"}
+{"ts":"2026-09-30T14:38:46+08:00","name":"pwsh","key":"sh:Locate invalid escape in fragment","session":"session-24328bd4-a777-4997-9f36-13761177bb58"}
+{"ts":"2026-09-30T14:39:12+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\New folder\\_frag\\d64b.jsonl","session":"session-24328bd4-a777-4997-9f36-13761177bb58"}
+{"ts":"2026-09-30T14:39:23+08:00","name":"pwsh","key":"sh:Rewrite D-0064 and verify count","session":"session-24328bd4-a777-4997-9f36-13761177bb58"}
+

@@ -1,0 +1,17 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+src ino= 16888498603137488 size= 21223
+dst ino= 16888498603137488 size= 21223
+→ 同一文件（硬链接/符号链接）：改工作区源码即生效
+=== 语法检查 ===
+exit=1
+[stderr]
+C:\Users\31617\Desktop\渡\项目\5080-agent系统\du-notebook插件\index.mjs:40
+function resolveDsh(name: string): any | null {
+                        ^
+
+SyntaxError: Unexpected token ':'
+    at checkSyntax (node:internal/main/check_syntax:72:5)
+
+Node.js v24.18.0
+

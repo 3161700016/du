@@ -1,0 +1,23 @@
+[du-archive] 2026-10-04T223759+08:00 | role=tool | blocks=text
+────────────
+=== 触迹 09-30 keys (uniq names) ===
+
+Count Name 
+----- ---- 
+   51 pwsh 
+   11 glob 
+   19 write
+   37 grep 
+   27 read 
+
+
+=== New~0020folder top ===
+=== registry-mode probe ===
+registry-mode-probe: {
+  "self": "file:///C:/Users/31617/Desktop/new-plugin-test/registry-mode/src/probe.js",
+  "@deepseek-ai/dsh-agent": "FAIL:ERR_MODULE_NOT_FOUND",
+  "@deepseek-ai/dsh-session": "FAIL:ERR_MODULE_NOT_FOUND",
+  "@deepseek-ai/dsh-llm": "FAIL:ERR_MODULE_NOT_FOUND",
+  "@deepseek-ai/dsh-system-prompt": "FAIL:ERR_MODULE_NOT_FOUND"
+}
+

@@ -1,0 +1,19 @@
+[du-archive] 2026-10-04T230315+08:00 | role=tool | blocks=text
+────────────
+permission/preset        seq=0     {"preset": "workspace-write"}
+sandbox/mode             seq=1     {"mode": "workspace-write"}
+agent-preset/selected    seq=3     {"agentPreset": "notebook"}
+session/end-seed         seq=9277  {}
+
+request/header #1 seq=11 | system=4191 字 | 含机制说明=False | reason=initial
+
+request/header #2 seq=9283 | system=4191 字 | 含机制说明=False | reason=resume
+
+=== 那场会话时，插件源码里机制说明是第几件/什么内容（按 mtime 判断版本）===
+
+LastWriteTime      Length
+-------------      ------
+2026/10/4 23:00:28  25554
+
+
+

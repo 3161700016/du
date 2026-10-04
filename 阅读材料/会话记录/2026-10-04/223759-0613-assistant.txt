@@ -1,0 +1,5 @@
+[du-archive] 2026-10-04T223759+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+**找到真因了**：`patched` 从来没被调用过 —— 说明那次 `ctx.effect` 里的原型覆写**实际没装上**（`/native code/` 那个判断被我自己的 `console.log` 探针污染了，是个**假阳性**）。这正说明我不该依赖"从别处解析 Session 类"这条路。
+
+换一条**只用官方事件**的路：`llm/stream`。先核它的形参是否可变、能否拿到 session。

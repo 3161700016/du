@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T223759+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+app.asar 是归档（Get-ChildItem 进不去，得用 Electron 的 `original-fs`）。换个更直接的路子：**问两个宿主自己的预设 API**，比对它们各自返回什么。

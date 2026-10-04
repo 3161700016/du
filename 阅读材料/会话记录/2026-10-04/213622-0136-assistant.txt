@@ -1,0 +1,3 @@
+[du-archive] 2026-10-04T213622+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+`@deepseek-ai/dsh-tools` 在 DSH 仓里可得（`D:\DeepSeekHarness\node_modules\@deepseek-ai`）。用 `createRequire` 显式解析 + 多候选回退，不碰 loader 的解析规则。

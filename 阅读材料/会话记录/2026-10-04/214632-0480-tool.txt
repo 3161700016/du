@@ -1,0 +1,20 @@
+[du-archive] 2026-10-04T214632+08:00 | role=tool | blocks=text
+────────────
+Found 15 matches
+
+D:\DeepSeekHarness\packages\core\agent\src\index.ts
+Line 38:     agents: AgentRegistry
+Line 44:      * than the scope resolver. {@link AgentRegistry} registers a root accessor
+Line 75:  * ({@link AgentRegistry.create}). The caller supplies the single live
+Line 137:  * ({@link AgentRegistry.resume}).
+Line 159:  * An owned agent plus its disposer, returned by {@link AgentRegistry.create} /
+Line 160:  * {@link AgentRegistry.resume}. The disposer is a CAPABILITY: among consumers,
+Line 179:  * via {@link AgentRegistry.setFactory}. Kept on the `dsh-agent` interface so
+Line 183: export interface AgentFactory {
+Line 248:  * (`@deepseek-ai/dsh-agent-loop`), registered via {@link setFactory}.
+Line 256: export class AgentRegistry extends Service {
+Line 294:     ctx.effect(function* (this: AgentRegistry) {
+Line 372:   setFactory(factory: AgentFactory): () => void {
+Line 381:     }, 'agents.setFactory()')
+Line 451:     const dispose = this.ctx.effect(function* (this: AgentRegistry) {
+Line 706: export default AgentRegistry
