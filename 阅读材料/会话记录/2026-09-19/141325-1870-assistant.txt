@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T141325+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+Cleaned — 9 nodes + 9 context rows. Note this also **resolves the earlier mystery**: `default`'s "#5~#9 孤立节点" I reported two days ago were all preview artifacts. Verifying state and restarting:

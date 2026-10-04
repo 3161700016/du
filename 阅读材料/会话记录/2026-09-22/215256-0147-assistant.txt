@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T215256+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+补两处细节：本地模式下 dtype 只下了 q4f16，选别的要明确报错而不是哑失败；提示语指向 http 入口。然后重新校验语法＋看下载进度。

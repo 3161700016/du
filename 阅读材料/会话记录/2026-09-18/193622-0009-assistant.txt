@@ -1,0 +1,3 @@
+[du-archive] 2026-09-18T193622+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call,tool-call
+────────────
+协议 v1.0 已载入。执行 §三 启动自查（纯自启动，完整执行）：0 时间校准 / 0.5 灯光 / 0.7 三件默认拉起 / 1 目录 / 2 总账与日志复盘，并按 §九 先读 du-base 装配回执。并行取证：

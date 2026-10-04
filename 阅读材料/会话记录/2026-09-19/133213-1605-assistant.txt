@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T133213+08:00 | role=assistant | blocks=text,tool-call
+────────────
+The probe worked — the fresh instance understood the guide correctly (console shows mojibake due to cp936, but the content is right). Let me read it cleanly:

@@ -1,0 +1,3 @@
+[du-archive] 2026-09-18T204948+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+Special:FilePath 通（200，203KB）——但它带重定向，取最终直链更稳；另外提纲编辑被拒（文件自我写入后有变化——可能你动过？重读再改）：

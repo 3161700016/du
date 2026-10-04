@@ -1,0 +1,31 @@
+[du-archive] 2026-09-30T143100+08:00 | role=assistant | blocks=reasoning,text
+────────────
+调研完了。主报告落盘 `DSH重构调研-一切皆思维链.md`；两个侦察 subagent（全量插件依赖清单 / 装配路径行号级深读）还在跑，报告将落在 `_dsh_recon/`，下轮并入细节。本轮结论全部基于我亲自核过的一手证据：docs/architecture.md、docs/module-graph.md（227 行依赖表）、agent-loop 与 system-prompt 的 README、compaction 子系统文档。覆盖方式先说明白：按域覆盖了全部 50 组、227 个包（含官方与 test/examples），你那份 170 项 runtime 清单全文转录进 `插件清单-20260930.txt`（里面有重复项与状态矛盾——那是多预设层叠加的痕迹，不是笔误）；逐插件的一句话功能表在 subagent 报告里，本轮不空等它。
+
+**主线一句话：会话事件日志就是思维链本体；插件是思维动词的执行器；agent-loop 是动词调度器。**
+仓库自己已经写了前半句——architecture.md 的铁律「Model-visible means logged」：凡进入模型请求的东西必须能从日志重建，且有运行时不变式断言。这与 du_mem 的「context 表=证据」是同一条纪律。你的「一切皆思维链」补上后半句：**日志不只是证据，也是操作对象**——听、忆、思、损、观五类动作，全是对同一份日志/清单的读写动词。
+
+**五个动词 × 插件家族**（这是穿起 170+ 插件的主线）：
+· **听 user** ← agent inbox（followup/steer/inject）、user-questions、attachment、message-feedback：入料动词，claim/splice 语义现成，几乎不动。
+· **忆过去** ← session-persistence、session-query、session-reference、session-projection：检索动词，log 是唯一可信源。
+· **框架思考** ← agent-instructions、skill、persona、agent-presets、goal、plan-mode、commands：约束动词，框架=注入清单的强约束段。
+· **损（清无用、留摘要/分支史）** ← compaction 全家、token-meter、sessions.fork：淘汰动词，surfaceOp shadowing 已是半成品。
+· **观仓库** ← tool-fs/fs-search、fs-observation-policy、lsp、tool-web、code-runtime：感官动词，工具管线不动。
+其余全部归入这五类的支撑层（ui-* 40 个是显示层、llm/storage/sandbox/shell 等是执行层）。
+
+**重构分级——比你预想的还要少动核心。**
+要动核心的只有 3.5 个：
+1. **agent-loop**——不是重写循环，是把「装配」升格。关键发现：**「agent 自拼请求」的挂载点今天就存在**——`system-prompt/assemble` waterfall 可整单替换装配；`agent.inject()` 就是模型给自己写未来上下文的现成入口（工具 handler 里调它）；`agent/pre-step` 决定模型看到什么。真正缺的只有两件：**装配产物事件化**（PromptAssembly 从瀑布里的隐藏产物升格为模型可寻址、编辑留痕的清单对象）和 **turn 预算**（README 明说无内置预算，自持循环必须有成本阀）。
+2. **system-prompt**——三注册表（section/context/variable）补一个「模型可调用的注册入口」，agent.ctx 的 scope 影子机制现成，缺的只是从工具调用进来的门。
+3. **compaction 全家**——从压力触发改为动词触发（工具化），保留摘要、保留分支历史；命令触发与压力触发降级为该动词的两个调用方。文档明说 compaction「不在 agent-loop 脊柱上」，是独立 capability seam，改造不牵连 loop。
+4. （半个）**session**——清单编辑的事件记账。优先复用 compaction 的 surfaceOp 模式（user/message+replace，天然满足重建不变式），不扩词汇表。
+微调即插：**tools**（你猜对了）——加「认知工具位」：write_think/recall/prune/manifest-edit，副作用不是改变世界而是改变清单，guard/approval/result 管线原样复用。5080 的 write_think 工具就是原型。同类：tool-session-query、token-meter（从「看」升为「阀」）、skill/goal/plan-mode（注入标注为思维链条目）。
+原样不动的约 140 个：llm 与全部 adapter、sandbox、shell、subprocess、jobs、workflow、subagent、fs、storage、credentials、settings、typert、spill、web/api/ui 全家、以及 du-base/du-todo/mobile-remote/synapse/dshmarket。判据一句话：**不碰清单装配、不碰思维动词的都不用动**——这些是器官，这次改的是神经系统。
+
+**依赖关系——这就是「重构几个核心插件就行」成立的原因。** hub 榜（227 行统计）：invariants 226 / llm 86 / session 85 / agent 64 / tools 48 / system-prompt 31。脊柱改造只贴着枢纽走、不改枢纽接口，失败不传染。两个风险要盯：① **KV cache**——清单每编辑一次，缓存从首个变更 token 失效，清单编辑必须追加友好，否则每次思考都付全价；② **唯一高危面是 session 事件词汇表**——扩它要重验依赖 session 的 85 个包，所以宁可复用 surfaceOp 不扩词汇。
+
+**与你已有实验的接线**：du_mem 的 R1-R3/fork 树/think-context 分表 = 新架构的**行为规范**；5080 的 write_think+五层拼装 = **最小原型**；Jev 的 Noul 闸门→Score 排序→注入三道串联 = 「忆」动词的**筛选器**（挂 tools 缝后面）。GPT 材料第三处裂缝（说明书≠操作）在这里闭合——DSH 有执行器，这次重构是给执行器装动词表。
+
+**动刀顺序**（按 H-05 最小闭环，别一次到位）：① 认知工具位（tools 微调+两个工具，零核心改动先验证「模型自管上下文」的手感）→ ② compaction 动词化 → ③ agent-loop 清单事件化+turn 预算（这时才碰核心，前两步已是行为参照）。若 subagent 报告与本轮结论冲突，以证据为准推翻我。
+
+R1 执行完毕，停止。

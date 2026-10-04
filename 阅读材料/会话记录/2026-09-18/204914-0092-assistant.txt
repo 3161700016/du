@@ -1,0 +1,3 @@
+[du-archive] 2026-09-18T204914+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call,tool-call,tool-call,tool-call,tool-call,tool-call
+────────────
+Lundens 缩略图 400（换 Special:FilePath 参数法再试）。同步处理不依赖图的部分：Rebel Heart 补 W3 标签（两处）＋三项制度落文（每周常例进项目摘要、统一语料标注进两份选题文档）：

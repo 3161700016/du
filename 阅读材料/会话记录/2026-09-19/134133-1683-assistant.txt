@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T134133+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+General internet works (`baidu` 200) but `api.deepseek.com` is being **forcibly closed** — and it worked minutes ago. Let me add retry logic (transient resets are real) and re-test:

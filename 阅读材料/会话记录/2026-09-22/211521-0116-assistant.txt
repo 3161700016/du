@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T211521+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+三个问题都接住了：①原版讲解（依据/强度/切分）——先把剩下三个关键件读完再答，不讲推测；②模型特化与否——查加载配置与 server.yaml；③Qwen3.5-4B——查你本地模型现状和可行路线。并行推进。

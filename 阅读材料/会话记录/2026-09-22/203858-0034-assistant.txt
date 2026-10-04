@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T203858+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+拉起全绿：3081/3082 LISTENING + 开窗，/du-sync 200（v1.0.2），点灯**好奇 [OK]**，Soul 精确字符 **33,467 / 100,000**（容量充裕；09-18 日志的 45,892 应为口径差异，不追）。v0.1/v0.2 方案双件在库，agent_v2 本体不在渡工作区（久阳侧程序）。现在补 09-19 日志 + 读 v0.2 尾段。

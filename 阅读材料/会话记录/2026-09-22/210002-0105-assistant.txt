@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T210002+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+本地模型实锤：**`onnx-community/gemma-3-270m-ONNX`**（Gemma 3 270M，难怪有 Gemma BOS 检查）；云端可选 Gemma 3 270M / Qwen3 0.6B。`tokenBits = -log2(p)`，CSS Custom Highlight 三种画法＋PDF 红线回退＋4–8bit 进度轴。最后补云端 backend 的对应规则。

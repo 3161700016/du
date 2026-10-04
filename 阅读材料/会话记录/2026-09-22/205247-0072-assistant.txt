@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T205247+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+Expand-Archive 静默产出空目录（PS5.1 老毛病）。换 .NET ZipFile／tar 双保险。

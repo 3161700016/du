@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T202914+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+记忆、协议、目录三锚点已读完。当前环境判定：**DSH Web GUI**（本体端），本轮引擎按实测为准。开始执行 §三 启动自查（自启动完整版）。

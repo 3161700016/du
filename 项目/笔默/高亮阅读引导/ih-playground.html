@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Info Highlight Playground · surprisal 热力图实测（渡移植版）</title>
+<style>
+  :root { --ih-rgb: 255, 71, 64; }
+  * { box-sizing: border-box; }
+  body { font-family: "Microsoft YaHei", system-ui, sans-serif; margin: 0; background: #faf7f2; color: #26221c; }
+  header { padding: 14px 20px; border-bottom: 1px solid #e5ddcf; background: #fff; }
+  header h1 { font-size: 17px; margin: 0 0 4px; }
+  header p { font-size: 12px; color: #7a7264; margin: 0; }
+  main { display: grid; grid-template-columns: 380px 1fr 300px; gap: 0; min-height: calc(100vh - 62px); }
+  .pane { padding: 14px 16px; overflow-y: auto; }
+  .pane.left { border-right: 1px solid #e5ddcf; }
+  .pane.right { border-left: 1px solid #e5ddcf; background: #fffdf9; }
+  fieldset { border: 1px solid #ddd3c2; border-radius: 8px; margin: 0 0 12px; padding: 10px 12px; }
+  legend { font-size: 12px; font-weight: 600; color: #8a6d3b; padding: 0 6px; }
+  label { font-size: 12px; display: block; margin: 8px 0 3px; color: #57503f; }
+  select, input[type=range] { width: 100%; }
+  textarea { width: 100%; height: 180px; font-size: 13px; line-height: 1.7; padding: 8px; border: 1px solid #d8cfbe; border-radius: 6px; resize: vertical; }
+  button { background: #b3552e; border: none; color: #fff; padding: 7px 14px; border-radius: 6px; font-size: 13px; cursor: pointer; margin: 4px 6px 4px 0; }
+  button:disabled { background: #c9bfae; cursor: not-allowed; }
+  button.ghost { background: #fff; color: #8a6d3b; border: 1px solid #d8cfbe; }
+  #progress { font-size: 12px; color: #57503f; white-space: pre-wrap; }
+  .status { font-size: 12px; padding: 6px 8px; border-radius: 6px; margin: 6px 0; }
+  .status.ok { background: #e8f2e4; color: #3c6e2f; }
+  .status.err { background: #f9e3e0; color: #a33; }
+  .seg-row { font-size: 12px; padding: 4px 6px; border-bottom: 1px dashed #e5ddcf; display: flex; justify-content: space-between; cursor: pointer; }
+  .seg-row:hover { background: #f3ead9; }
+  .tok-item { font-size: 12px; padding: 6px 8px; border-bottom: 1px dashed #e5ddcf; cursor: pointer; }
+  .tok-item:hover { background: #f3ead9; }
+  .tok-raw { font-weight: 600; }
+  .pred { color: #7a7264; }
+  #article { white-space: pre-wrap; font-family: Georgia, "Songti SC", "SimSun", serif; font-size: 17px; line-height: 2; padding: 24px 28px; color: #26221c; }
+  .hint { font-size: 11px; color: #9a917f; margin-top: 4px; }
+  .drop { outline: 2px dashed #b3552e; outline-offset: -6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Info Highlight Playground · surprisal 热力图实测</h1>
+  <p>机制与 dqy08/InfoLens 原版逐函数一致（对齐器/打分器/切分器/色阶移植自扩展源码）· 模型 Gemma-3-270M ONNX @WebGPU · 模型源=本地 models/（localhost 模式）或 ModelScope（file:// 模式）· 正文不出本机</p>
+</header>
+<main>
+  <div class="pane left">
+    <fieldset>
+      <legend>① 引擎</legend>
+      <label>模型精度（首载需下载并缓存）</label>
+      <select id="dtype">
+        <option value="q4" selected>q4 · 840MB（原版扩展默认，无 fp16 节点，稳）</option>
+        <option value="q4f16">q4f16 · 488MB（需显卡 shader-f16；Cast 类型错就换回 q4）</option>
+        <option value="int8">int8 · 437MB（本地未备，选了会明确报错）</option>
+        <option value="fp16">fp16 · 873MB（本地未备，选了会明确报错）</option>
+      </select>
+      <button id="btnInit">加载模型</button>
+      <div id="engineStatus" class="status">未加载</div>
+      <div id="progress"></div>
+      <div class="hint">首次加载后浏览器缓存；WebGPU 不可见时请用 Chrome/Edge 较新版本。</div>
+    </fieldset>
+    <fieldset>
+      <legend>③ 高亮参数（与原版同名同值）</legend>
+      <label>画法</label>
+      <select id="paintStyle">
+        <option value="block">底色热力图（原版默认）</option>
+        <option value="text">字色加深</option>
+        <option value="fade">淡去不重要的（略读模式）</option>
+        <option value="underline">下划线</option>
+      </select>
+      <label>强度 <span id="depthV">100%</span>（100%=底色 α0.5 上限）</label>
+      <input type="range" id="depth" min="5" max="150" value="100">
+      <label>两档模式（超过阈值全部最红，其余不画）</label>
+      <input type="checkbox" id="twoTier"> <span style="font-size:12px">阈值 <span id="thV">25%</span>（= 4.5 bit）</span>
+      <input type="range" id="threshold" min="0" max="100" value="25">
+      <label>淡去下限 <span id="fadeV">25%</span>（仅淡去模式）</label>
+      <input type="range" id="fadeMin" min="0" max="50" value="25">
+      <div class="hint">满量程 MAX_SURPRISAL_BITS=18 · 16 档 · bits&lt;1.125（非淡去）不画——均为原版常量。</div>
+    </fieldset>
+  </div>
+  <div class="pane">
+    <fieldset>
+      <legend>② 文章</legend>
+      <textarea id="text" placeholder="粘贴本地文章，或把 .txt/.md 拖进来，或点下方按钮选文件"></textarea>
+      <button id="btnFile" class="ghost">选文件</button><input type="file" id="file" accept=".txt,.md,.markdown,text/plain" style="display:none">
+      <button id="btnRender">渲染</button>
+      <button id="btnRun">计算惊讶度并上色</button>
+      <button id="btnClear" class="ghost">清除高亮</button>
+      <div id="renderStatus" class="hint">渲染状态会显示在这里。</div>
+      <div class="hint">分段策略与原版一致：正文按 UTF-8 字节预算 ~1600B/段，段界优先 段落→行→句读（。！？…；，→.!?→;,→空格）；打分窗口=前一段+本段连续切片（不拼段，防 BPE 假边界），只给本段上色。</div>
+    </fieldset>
+    <div id="article"></div>
+  </div>
+  <div class="pane right">
+    <fieldset>
+      <legend>④ 段信息量（平均 bits/段，点击跳转）</legend>
+      <div id="segList"><div class="hint">尚未计算。</div></div>
+    </fieldset>
+    <fieldset>
+      <legend>⑤ 检查器（点击正文任意字看「为什么」）</legend>
+      <div id="inspect"><div class="hint">上色后点击正文中任意位置：显示该 token 的 surprisal bits、模型给它的概率、以及模型当时认为最该出现的 top-10。</div></div>
+      <div style="text-align:right"><button id="btnTop" class="ghost">全篇最惊讶 Top 20</button></div>
+      <div id="topList"></div>
+    </fieldset>
+  </div>
+</main>
+<input type="file" id="filePick" style="display:none">
+<script type="module">
+/* ============================================================
+ * 渡移植自 dqy08/InfoLens（Apache-2.0）：
+ *  - scoring    ← extension/info-highlight/local/scoring.js（逐函数）
+ *  - chunking   ← extension/shared/page/splitTextToChunks.js（逐函数）
+ *  - 引擎流程   ← extension/info-highlight/local/offscreen.js（KV cache 跨块携带）
+ *  - 色阶       ← extension/info-highlight/highlightStyle.js（常量与映射）
+ * 改动仅限：渲染面（单文本节点 pre-wrap + CSS Custom Highlight API）、
+ * hf-mirror 模型源、检查器侧栏。打分数学与原版同构。
+ * ============================================================ */
+import { AutoTokenizer, AutoModelForCausalLM, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
+
+const MODEL_ID = 'onnx-community/gemma-3-270m-ONNX';
+const DEVICE = 'webgpu';
+const MAX_LENGTH = 2000;
+const CHUNK_SIZE = 128;
+const VERIFY = 'The cat sat.';
+
+/* ---------- 常量（highlightStyle.js） ---------- */
+const TOKEN_LEVELS = 16;
+const MAX_SURPRISAL_BITS = 18;
+const PAINT_CAP = { block: 0.5, underline: 1, text: 1, fade: 1 };
+
+/* ---------- 打分核心（scoring.js 移植） ---------- */
+const META = '\u2581';
+const BYTE_PIECE = /^<0x([0-9A-Fa-f]{2})>$/;
+const utf8dec = new TextDecoder('utf-8', { fatal: true });
+const SIG_FIGS = 7;
+function roundSigFigs(x, n = SIG_FIGS) {
+  if (x === 0 || !Number.isFinite(x)) return x;
+  return Number(Number(x).toPrecision(n));
+}
+function scoringPayloadOffsets(tokenOffsets) { // SYNC: backend/core/language_checker.py
+  let start = 0;
+  while (start < tokenOffsets.length && tokenOffsets[start][0] >= tokenOffsets[start][1]) start += 1;
+  let end = tokenOffsets.length;
+  while (end > start && tokenOffsets[end - 1][0] >= tokenOffsets[end - 1][1]) end -= 1;
+  return { offsets: tokenOffsets.slice(start, end), insertFirst: start === 0 };
+}
+function utf16ToCpIndex(text) {
+  const s = text || '';
+  const supp = [];
+  let cpLength = 0;
+  for (let i = 0; i < s.length; ) {
+    const w = s.codePointAt(i) > 0xffff ? 2 : 1;
+    if (w === 2) supp.push(cpLength);
+    i += w; cpLength += 1;
+  }
+  return {
+    utf16ToCp(u16) {
+      const u = u16 < 0 ? 0 : u16 > s.length ? s.length : u16;
+      let lo = 0, hi = supp.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (supp[mid] + mid + 1 < u) lo = mid + 1; else hi = mid;
+      }
+      return u - lo;
+    },
+  };
+}
+function utf16ToCpOffsets(text, offsets) {
+  const idx = utf16ToCpIndex(text);
+  return offsets.map(([s, e]) => [idx.utf16ToCp(s), idx.utf16ToCp(e)]);
+}
+function alignUtf16Offsets(text, ids, tokenStr, specialIds) {
+  const offsets = [];
+  let cursor = 0;
+  const bytes = [], byteIds = [];
+  function fail(id) { throw new Error(`token offset align failed at ${cursor} for id=${id}`); }
+  function spanFor(piece, id) {
+    if (piece == null) fail(id);
+    if (piece === '') return [cursor, cursor];
+    if (text.startsWith(piece, cursor)) return [cursor, cursor + piece.length];
+    if (piece.startsWith(' ') && text.startsWith(piece.slice(1), cursor)) return [cursor, cursor + piece.length - 1];
+    fail(id);
+  }
+  function emitUtf8() {
+    if (!bytes.length) return;
+    const need = utf8SeqLen(bytes[0]);
+    if (bytes.length !== need) fail(byteIds[0]);
+    let piece;
+    try { piece = utf8dec.decode(new Uint8Array(bytes)); } catch { fail(byteIds[0]); }
+    const span = spanFor(piece, byteIds[0]);
+    for (let i = 0; i < byteIds.length; i++) offsets.push(span);
+    cursor = span[1];
+    bytes.length = 0; byteIds.length = 0;
+  }
+  for (const rawId of ids) {
+    const id = Number(rawId);
+    if (specialIds.has(id)) { emitUtf8(); offsets.push([cursor, cursor]); continue; }
+    const raw = tokenStr(id);
+    if (raw == null) fail(id);
+    const byte = BYTE_PIECE.exec(raw);
+    if (byte) {
+      const b = Number.parseInt(byte[1], 16);
+      if (!bytes.length) { try { utf8SeqLen(b); } catch { fail(id); } }
+      bytes.push(b); byteIds.push(id);
+      if (bytes.length === utf8SeqLen(bytes[0])) emitUtf8();
+      continue;
+    }
+    emitUtf8();
+    const span = spanFor(raw.replaceAll(META, ' '), id);
+    offsets.push(span); cursor = span[1];
+  }
+  emitUtf8();
+  return offsets;
+  function utf8SeqLen(b) {
+    if (b < 0x80) return 1;
+    if (b < 0xc0) throw new Error(`utf-8 continuation ${b}`);
+    if (b < 0xe0) return 2;
+    if (b < 0xf0) return 3;
+    if (b < 0xf8) return 4;
+    throw new Error(`utf-8 start ${b}`);
+  }
+}
+function insertTop(topVals, topIds, p, v) {
+  const last = topVals.length - 1;
+  if (p <= topVals[last]) return;
+  let k = last;
+  while (k > 0 && p > topVals[k - 1]) { topVals[k] = topVals[k - 1]; topIds[k] = topIds[k - 1]; k -= 1; }
+  topVals[k] = p; topIds[k] = v;
+}
+function scoreRow(logits, base, vocab, target, topk) {
+  if (target < 0 || target >= vocab) throw new Error(`target id ${target} out of vocab ${vocab}`);
+  let maxv = -Infinity;
+  for (let v = 0; v < vocab; v++) {
+    const x = Number(logits[base + v]);
+    if (!Number.isFinite(x)) throw new Error('non-finite logit');
+    if (x > maxv) maxv = x;
+  }
+  const topVals = new Float64Array(topk), topIds = new Int32Array(topk);
+  topVals.fill(-Infinity);
+  let sum = 0, goldUnnorm = 0;
+  for (let v = 0; v < vocab; v++) {
+    const e = Math.exp(Number(logits[base + v]) - maxv);
+    sum += e;
+    if (v === target) goldUnnorm = e;
+    insertTop(topVals, topIds, e, v);
+  }
+  if (!(sum > 0) || !Number.isFinite(sum)) throw new Error('softmax sum not finite');
+  const p = goldUnnorm / sum;
+  if (!Number.isFinite(p) || p < 0) throw new Error('token probability not finite');
+  const pred = [];
+  for (let k = 0; k < topk; k++) {
+    if (!Number.isFinite(topVals[k])) break;
+    pred.push([topIds[k], roundSigFigs(topVals[k] / sum)]);
+  }
+  return { p: roundSigFigs(p), pred };
+}
+function scoreChunk(logits, vocab, ids, start, end, topk = 10) {
+  const targetEnd = Math.min(end + 1, ids.length);
+  const validLen = targetEnd - (start + 1);
+  if (validLen <= 0) return [];
+  const rows = [];
+  for (let j = 0; j < validLen; j++) rows.push(scoreRow(logits, j * vocab, vocab, ids[start + 1 + j], topk));
+  return rows;
+}
+function sliceByCp(text, cp0, cp1) {
+  if (cp1 <= cp0) return '';
+  return Array.from(text).slice(cp0, cp1).join('');
+}
+function bpeFromRows({ rows, ids, offsets, text, decodeId }) {
+  const { offsets: payload, insertFirst } = scoringPayloadOffsets(offsets);
+  if (insertFirst) throw new Error('Gemma scoring requires a leading empty BOS span');
+  const scored = Math.max(0, ids.length - 1);
+  if (payload.length > scored) throw new Error(`payload ${payload.length} longer than scored positions ${scored}`);
+  if (payload.length > rows.length) throw new Error(`payload ${payload.length} longer than rows ${rows.length}`);
+  const bpe = [];
+  for (let i = 0; i < payload.length; i++) {
+    const row = rows[i];
+    const [start, end] = payload[i];
+    bpe.push({
+      offset: [start, end],
+      raw: sliceByCp(text, start, end),
+      real_topk: [0, row.p],
+      pred_topk: row.pred.map(([id, p]) => [decodeId(id), p]),
+    });
+  }
+  return { bpe_strings: bpe };
+}
+
+/* ---------- 切分（splitTextToChunks.js 移植，bytesPerChunk=800×2） ---------- */
+const _encoder = new TextEncoder();
+function getUtf8ByteLength(text, buf) {
+  const { read, written } = _encoder.encodeInto(text, buf);
+  return read < text.length ? buf.length : written;
+}
+function nextParagraphEnd(text, start) {
+  const nl = text.indexOf('\n\n', start);
+  if (nl === -1) return text.length;
+  let end = nl + 2;
+  while (end < text.length && text[end] === '\n') end++;
+  return end;
+}
+function nextLineEnd(text, start) {
+  const nl = text.indexOf('\n', start);
+  if (nl === -1) return text.length;
+  let end = nl + 1;
+  while (end < text.length && text[end] === '\n') end++;
+  return end;
+}
+function charIndexForByteLimit(text, start, byteLimit) {
+  const buf = new Uint8Array(4);
+  let bytes = 0, i = start;
+  while (i < text.length) {
+    const cp = text.codePointAt(i);
+    const charLen = cp > 0xffff ? 2 : 1;
+    const byteLen = _encoder.encodeInto(text.slice(i, i + charLen), buf).written;
+    if (bytes + byteLen > byteLimit) break;
+    bytes += byteLen; i += charLen;
+  }
+  return i;
+}
+const SEPARATOR_GROUPS = [
+  ['。', '！', '？', '…'],
+  ['；', '，'],
+  ['.', '!', '?'],
+  [';', ','],
+  [' ', '\t'],
+];
+function findSplitPoint(text, start, maxEnd) {
+  const window = text.slice(start, maxEnd);
+  for (const group of SEPARATOR_GROUPS) {
+    let bestEnd = -1;
+    for (const sep of group) {
+      const i = window.lastIndexOf(sep);
+      if (i !== -1 && i + sep.length > bestEnd) bestEnd = i + sep.length;
+    }
+    if (bestEnd !== -1) return start + bestEnd;
+  }
+  return maxEnd;
+}
+function takeChunkEnd(text, pos, bytesPerChunk, encodeBuf) {
+  let chunkEnd = pos, chunkBytes = 0;
+  outer: while (chunkEnd < text.length) {
+    const paragEnd = nextParagraphEnd(text, chunkEnd);
+    const paragBytes = getUtf8ByteLength(text.slice(chunkEnd, paragEnd), encodeBuf);
+    if (chunkBytes > 0 && chunkBytes + paragBytes > bytesPerChunk) break;
+    if (chunkBytes === 0 && paragBytes > bytesPerChunk) {
+      while (chunkEnd < paragEnd) {
+        const lineEnd = nextLineEnd(text, chunkEnd);
+        const lineBytes = getUtf8ByteLength(text.slice(chunkEnd, lineEnd), encodeBuf);
+        if (lineBytes > bytesPerChunk) {
+          const maxEnd = charIndexForByteLimit(text, chunkEnd, bytesPerChunk - chunkBytes);
+          chunkEnd = findSplitPoint(text, chunkEnd, maxEnd);
+          break outer;
+        }
+        if (chunkBytes > 0 && chunkBytes + lineBytes > bytesPerChunk) break outer;
+        chunkBytes += lineBytes; chunkEnd = lineEnd;
+      }
+      continue outer;
+    }
+    chunkBytes += paragBytes; chunkEnd = paragEnd;
+  }
+  if (chunkEnd <= pos) throw new Error('bytesPerChunk=' + bytesPerChunk + ' cannot hold the character at ' + pos);
+  return chunkEnd;
+}
+function splitTextToChunks(text, bytesPerChunk) {
+  if (text.includes('\r')) throw new Error('Text contains \\r; only \\n is supported.');
+  const chunks = [];
+  let pos = 0;
+  const encodeBuf = new Uint8Array(bytesPerChunk + 1);
+  while (pos < text.length) {
+    const chunkEnd = takeChunkEnd(text, pos, bytesPerChunk, encodeBuf);
+    chunks.push({ text: text.slice(pos, chunkEnd), startOffset: pos });
+    pos = chunkEnd;
+  }
+  return chunks;
+}
+
+/* ---------- 引擎（offscreen.js 流程移植） ---------- */
+let tokenizer = null, model = null, bosId = null;
+let specialIds = new Set();
+let queue = Promise.resolve();
+function enqueue(fn) { const run = queue.then(fn, fn); queue = run.then(() => {}, () => {}); return run; }
+function specialSet(tok) {
+  const out = new Set();
+  const add = (v) => { if (v != null) out.add(Number(v)); };
+  if (tok.all_special_ids && typeof tok.all_special_ids[Symbol.iterator] === 'function') for (const id of tok.all_special_ids) add(id);
+  add(tok.bos_token_id); add(tok.eos_token_id); add(tok.pad_token_id); add(tok.unk_token_id);
+  return out;
+}
+function decodeOne(id) {
+  return tokenizer.decode([id], { skip_special_tokens: false, clean_up_tokenization_spaces: false });
+}
+function tokenStr(id) {
+  const t = tokenizer.model.convert_ids_to_tokens([id]);
+  if (!Array.isArray(t) || t.length !== 1 || t[0] == null) throw new Error(`convert_ids_to_tokens ${id}`);
+  return t[0];
+}
+function disposeTensors(obj) { if (!obj) return; for (const t of Object.values(obj)) t.dispose?.(); }
+async function analyzeText(text, onChunk) {
+  if (!model || !tokenizer) throw new Error('模型未加载');
+  const inputs = await tokenizer(text, {
+    return_tensors: 'pt', truncation: true, max_length: MAX_LENGTH, add_special_tokens: true,
+  });
+  let past = null;
+  try {
+    const ids = Array.from(inputs.input_ids.data).map(Number);
+    if (bosId != null && ids[0] !== bosId) throw new Error('Gemma encoding missing BOS');
+    const utf16 = alignUtf16Offsets(text, ids, tokenStr, specialIds);
+    const offsets = utf16ToCpOffsets(text, utf16);
+    const aligned = { ids, offsets }; // 本页文本恒带 BOS 且非空，payload 永不 insertFirst（同原版 ensureGemmaBos 通过路径）
+    const rows = [];
+    const seq = aligned.ids.length;
+    for (let start = 0; start < seq; start += CHUNK_SIZE) {
+      const end = Math.min(start + CHUNK_SIZE, seq);
+      const input_ids = inputs.input_ids.slice(null, [start, end]);
+      const attention_mask = inputs.attention_mask.slice(null, [0, end]);
+      let outputs;
+      try { outputs = await model({ input_ids, attention_mask, past_key_values: past }); }
+      finally { input_ids.dispose?.(); attention_mask.dispose?.(); }
+      try {
+        const logits = outputs.logits;
+        const dims = (logits.dims || []).map(Number);
+        if (!dims || dims.length < 3) throw new Error(`bad logits dims: ${JSON.stringify(dims)}`);
+        if (dims[1] !== end - start) throw new Error(`logits seq ${dims[1]} != chunk ${end - start}`);
+        rows.push(...scoreChunk(logits.data, dims[2], aligned.ids, start, end));
+        onChunk?.(end, seq);
+      } finally {
+        past = model.getPastKeyValues(outputs, past);
+        outputs.logits.dispose?.();
+      }
+    }
+    return bpeFromRows({ rows, ids: aligned.ids, offsets: aligned.offsets, text, decodeId: decodeOne });
+  } finally {
+    disposeTensors(past);
+    inputs.input_ids?.dispose?.();
+  }
+}
+
+/* ---------- 色阶与绘制（highlightStyle.js + page-map.js 移植） ---------- */
+let tokens = [];          // 全篇 token（offset 为全文码点）
+let articleText = '';     // 全文
+let renderedText = null;  // 当前已渲染进 DOM 的文本（幂等渲染判据）
+let cpIdx = null;         // utf16<->cp
+let articleNode = null;   // 单一文本节点
+const prefs = { paintStyle: 'block', depth: 100, twoTier: false, thresholdPct: 25, fadeMinPct: 25 };
+function thresholdBits(pct) { return (pct / 100) * MAX_SURPRISAL_BITS; }
+function tokenBits(tok) {
+  const p = Number.isFinite(tok?.p) ? tok.p : tok?.real_topk?.[1];
+  if (!Number.isFinite(p)) return null;
+  return -Math.log2(Math.max(p, Number.EPSILON));
+}
+function tokenLevelFromBits(bits) {
+  if (!Number.isFinite(bits)) return -1;
+  if (prefs.twoTier) return bits >= thresholdBits(prefs.thresholdPct) ? TOKEN_LEVELS - 1 : -1;
+  const t = Math.max(0, Math.min(1, bits / MAX_SURPRISAL_BITS));
+  const level = Math.min(TOKEN_LEVELS - 1, Math.floor(t * TOKEN_LEVELS));
+  return level < 1 ? -1 : level;
+}
+function tokenLevelForFade(bits) {
+  if (!Number.isFinite(bits)) return -1;
+  const t = Math.max(0, Math.min(1, bits / MAX_SURPRISAL_BITS));
+  return Math.min(TOKEN_LEVELS - 1, Math.floor(t * TOKEN_LEVELS));
+}
+function fadeOpacityForLevel(level, fadeMinPct) {
+  const m = fadeMinPct / 100;
+  const t = Math.max(0, Math.min(1, level / (TOKEN_LEVELS - 1)));
+  return m + (1 - m) * t;
+}
+function maxAlpha() { return Math.min(1, (prefs.depth / 100) * PAINT_CAP[prefs.paintStyle]); }
+function alphaForLevel(level) {
+  if (prefs.twoTier && prefs.paintStyle !== 'fade') return level === TOKEN_LEVELS - 1 ? maxAlpha() : 0;
+  return (level / TOKEN_LEVELS) * maxAlpha();
+}
+let sheet = null;
+function ensureSheet() {
+  if (sheet) return sheet;
+  sheet = document.createElement('style');
+  document.head.appendChild(sheet);
+  return sheet;
+}
+function applyCssVars() {
+  const el = document.documentElement;
+  const style = prefs.paintStyle;
+  const maxA = maxAlpha();
+  el.style.setProperty('--ih-rgb', '255, 71, 64');
+  for (let i = 0; i < TOKEN_LEVELS; i++) {
+    const a = alphaForLevel(i);
+    el.style.setProperty(`--ih-token-${i}`, `rgba(255, 71, 64, ${a})`);
+    el.style.setProperty(`--ih-token-pct-${i}`, `${a * 100}%`);
+    el.style.setProperty(`--ih-fade-pct-${i}`, `${fadeOpacityForLevel(i, prefs.fadeMinPct) * 100}%`);
+  }
+}
+function rebuildSheet() {
+  const s = ensureSheet();
+  const origin = '#26221c';
+  const rgb = 'var(--ih-rgb)';
+  while (s.sheet.cssRules.length) s.sheet.deleteRule(0);
+  for (let i = 0; i < TOKEN_LEVELS; i++) {
+    const a = alphaForLevel(i);
+    const fadePct = fadeOpacityForLevel(i, prefs.fadeMinPct) * 100;
+    let rule = '';
+    if (prefs.paintStyle === 'block') {
+      rule = `::highlight(ih-${i}){background-color:rgba(${rgb},${a});color:inherit}`;
+    } else if (prefs.paintStyle === 'underline') {
+      rule = `::highlight(ih-${i}){background-color:transparent;color:inherit;text-decoration:underline;text-decoration-color:rgba(${rgb},${a});text-decoration-thickness:0.125em;text-underline-offset:0.1875em}`;
+    } else if (prefs.paintStyle === 'text') {
+      rule = `::highlight(ih-${i}){background-color:transparent;color:color-mix(in srgb-linear,rgb(${rgb}) ${a * 100}%,${origin})}`;
+    } else {
+      rule = `::highlight(ih-${i}){background-color:transparent;color:color-mix(in srgb,${origin} ${fadePct}%,transparent)}`;
+    }
+    s.sheet.insertRule(rule, s.sheet.cssRules.length);
+  }
+}
+function clearHighlights() {
+  if (!CSS.highlights) return;
+  for (const name of [...CSS.highlights.keys()]) if (String(name).startsWith('ih-')) CSS.highlights.delete(name);
+}
+function rangesFor(u0, u1) {
+  if (!articleNode || u1 <= u0 || u0 < 0 || u1 > articleText.length) return [];
+  const r = document.createRange();
+  r.setStart(articleNode, u0);
+  r.setEnd(articleNode, u1);
+  return r.collapsed ? [] : [r];
+}
+function paintTokens(allTokens) {
+  clearHighlights();
+  if (!CSS.highlights || typeof Highlight !== 'function') {
+    alert('此浏览器不支持 CSS Custom Highlight API，请换较新 Chrome/Edge。');
+    return;
+  }
+  const hs = [];
+  for (let i = 0; i < TOKEN_LEVELS; i++) hs.push(new Highlight());
+  const fade = prefs.paintStyle === 'fade';
+  let painted = 0, skipped = 0;
+  for (const tok of allTokens) {
+    const bits = tokenBits(tok);
+    const level = fade ? tokenLevelForFade(bits) : tokenLevelFromBits(bits);
+    if (level < 0 || (fade ? false : level < 1)) { skipped++; continue; }
+    const [cp0, cp1] = tok.offset;
+    const u0 = cpIdx.utf16FromCp(cp0), u1 = cpIdx.utf16FromCp(cp1);
+    for (const r of rangesFor(u0, u1)) {
+      if (!/\S/.test(r.toString())) continue;
+      hs[level].add(r);
+      painted++;
+    }
+  }
+  // 原版 ensureHighlightRegistry 同款：无条件注册全部档位（空 Highlight 注册无害）
+  for (let i = 0; i < TOKEN_LEVELS; i++) CSS.highlights.set(`ih-${i}`, hs[i]);
+  const st = $('renderStatus');
+  if (st) st.textContent = `已上色 ${painted} 处（跳过 ${skipped} 个低档/空白 token）· 画法=${prefs.paintStyle} · 两档=${prefs.twoTier ? '开' : '关'}`;
+  return { painted, skipped };
+}
+function repaint() { applyCssVars(); rebuildSheet(); if (tokens.length) paintTokens(tokens); }
+
+/* ---------- cp ↔ utf16 双向（page 侧需要 utf16FromCp） ---------- */
+function makeCpIndex(text) {
+  const fwd = utf16ToCpIndex(text);
+  // 逆映射：码点→utf16。supp 表同源构造。
+  const arr = new Uint32Array(Array.from(text).length + 1);
+  let cp = 0, u = 0;
+  for (; u < text.length; ) {
+    arr[cp] = u;
+    const w = text.codePointAt(u) > 0xffff ? 2 : 1;
+    u += w; cp += 1;
+  }
+  arr[cp] = u;
+  return { utf16ToCp: fwd.utf16ToCp, utf16FromCp: (c) => arr[Math.min(c, arr.length - 1)] };
+}
+
+/* ---------- UI ---------- */
+const $ = (id) => document.getElementById(id);
+window.addEventListener('error', (e) => {
+  const el = document.getElementById('renderStatus');
+  if (el) el.textContent = '⚠ 页面脚本错误: ' + e.message + '（把此行贴给渡）';
+});
+function setStatus(kind, msg) { const el = $('engineStatus'); el.className = 'status ' + kind; el.textContent = msg; }
+function prog(msg) { $('progress').textContent += msg + '\n'; }
+
+$('btnInit').addEventListener('click', () => {
+  $('progress').textContent = '';
+  const dtype = $('dtype').value;
+  setStatus('', '加载中…');
+  enqueue(async () => {
+    try {
+      const SERVED = location.protocol === 'http:' || location.protocol === 'https:';
+      if (SERVED && !['q4', 'q4f16'].includes(dtype)) {
+        throw new Error('本地 models/ 目录目前只备了 q4 与 q4f16 两档；其它精度请让渡补下载对应 onnx 文件');
+      }
+      // WebGPU 显式探测（file:// 与 localhost 均为安全上下文）
+      if (!navigator.gpu) throw new Error('此浏览器没有 navigator.gpu——请用较新 Chrome/Edge 打开（不要用 IE 模式）');
+      const adapter = await navigator.gpu.requestAdapter();
+      if (!adapter) throw new Error('WebGPU 适配器获取失败——检查显卡驱动/浏览器硬件加速设置');
+      prog('WebGPU 适配器: ' + (adapter.info?.vendor || '?') + ' / ' + (adapter.info?.architecture || '?'));
+      env.useBrowserCache = true;
+      let revision = 'main';
+      if (SERVED) {
+        // localhost/服务模式：模型文件同源加载（models/ 目录），零 CORS
+        env.allowLocalModels = true;
+        env.localModelPath = 'models';
+        env.allowRemoteModels = false;
+        prog('模型源: 本地 models/ 目录（' + location.origin + '）');
+      } else {
+        // file:// 直开：走 ModelScope（CORS: *，浏览器可直取；注意其分支=master）
+        env.allowRemoteModels = true;
+        env.allowLocalModels = false;
+        env.remoteHost = 'https://www.modelscope.cn/models/';
+        revision = 'master';
+        prog('⚠ file:// 模式：远程源 ModelScope；推荐用 http://127.0.0.1:8093/ih-playground.html（本地模型，零网络）');
+      }
+      const progCb = (info) => {
+        if (info?.status === 'progress' && info.file) {
+          const pct = info.progress != null ? ` ${info.progress.toFixed(0)}%` : '';
+          prog(`下载 ${info.file}${pct}`);
+        } else if (info?.status) prog(info.status + (info.file ? ' ' + info.file : ''));
+      };
+      tokenizer = await AutoTokenizer.from_pretrained(MODEL_ID, { progress_callback: progCb, revision });
+      prog('tokenizer 就绪');
+      let engineUsed = 'webgpu';
+      try {
+        model = await AutoModelForCausalLM.from_pretrained(MODEL_ID, {
+          device: DEVICE, dtype, progress_callback: progCb, revision,
+        });
+      } catch (err) {
+        if (dtype === 'q4') {
+          prog('WebGPU 会话创建失败（' + String(err?.message || err).slice(0, 120) + '）→ 回退 WASM(CPU) 重试，速度会慢但可用');
+          engineUsed = 'wasm';
+          model = await AutoModelForCausalLM.from_pretrained(MODEL_ID, {
+            device: 'wasm', dtype, progress_callback: progCb, revision,
+          });
+        } else { throw err; }
+      }
+      bosId = tokenizer.bos_token_id == null ? null : Number(tokenizer.bos_token_id);
+      specialIds = specialSet(tokenizer);
+      const check = await analyzeText(VERIFY);
+      for (const t of check.bpe_strings) {
+        const p = t.real_topk?.[1];
+        if (!Number.isFinite(p) || p <= 0) throw new Error('verify produced non-finite probability');
+      }
+      setStatus('ok', `就绪 · Gemma-3-270M [${dtype}] @${engineUsed}`);
+    } catch (err) {
+      setStatus('err', '失败: ' + (err?.message || err));
+      prog('【错误详情】' + (err?.stack || String(err)));
+      model = null; tokenizer = null;
+    }
+  });
+});
+
+$('btnFile').addEventListener('click', () => $('filePick').click());
+$('filePick').addEventListener('change', async (e) => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  const text = await f.text();
+  $('text').value = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  renderArticle();
+});
+document.addEventListener('dragover', (e) => { e.preventDefault(); document.body.classList.add('drop'); });
+document.addEventListener('dragleave', () => document.body.classList.remove('drop'));
+document.addEventListener('drop', async (e) => {
+  e.preventDefault(); document.body.classList.remove('drop');
+  const f = e.dataTransfer?.files?.[0];
+  if (!f) return;
+  const text = await f.text();
+  $('text').value = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  renderArticle();
+});
+
+function renderArticle() {
+  const text = $('text').value;
+  const st = $('renderStatus');
+  // 幂等：文本没变就不重建，保住已算好的 tokens 与高亮
+  if (articleNode && text === renderedText) {
+    st.textContent = text.trim()
+      ? `✓ 文本未变，未重建——已保留 ${tokens.length} 个 token 的高亮与段列表（重算请点「计算惊讶度并上色」）`
+      : '⚠ 文本为空——请先粘贴文章或点「选文件」';
+    return;
+  }
+  articleText = text;
+  renderedText = text;
+  const art = $('article');
+  art.textContent = '';
+  articleNode = document.createTextNode(articleText);
+  art.appendChild(articleNode);
+  cpIdx = makeCpIndex(articleText);
+  tokens = [];
+  clearHighlights();
+  $('segList').innerHTML = '<div class="hint">尚未计算。</div>';
+  $('topList').innerHTML = '';
+  st.textContent = text.trim()
+    ? `✓ 已重建文章（${Array.from(text).length} 字符）——下一步点「计算惊讶度并上色」`
+    : '⚠ 文本为空——请先粘贴文章或点「选文件」';
+}
+$('btnRender').addEventListener('click', renderArticle);
+$('btnClear').addEventListener('click', () => { tokens = []; clearHighlights(); $('topList').innerHTML = ''; });
+
+$('btnRun').addEventListener('click', () => {
+  if (!model || !tokenizer) { setStatus('err', '请先加载模型'); return; }
+  renderArticle();
+  if (!articleText.trim()) { alert('请先粘贴或载入文章'); return; }
+  const btn = $('btnRun');
+  btn.disabled = true;
+  const segList = $('segList');
+  segList.innerHTML = '';
+  enqueue(async () => {
+    try {
+      const UNIT = 800 * 2; // page-map.js: 语义 800 字节 × 2
+      const segs = splitTextToChunks(articleText, UNIT).map((raw) => ({
+        start: raw.startOffset, end: raw.startOffset + raw.text.length, text: raw.text,
+      }));
+      const full = makeCpIndex(articleText);
+      let allTokens = [];
+      for (let i = 0; i < segs.length; i++) {
+        btn.textContent = `分析中 ${i + 1}/${segs.length}`;
+        const ctxFrom = Math.max(0, i - 1); // CONTEXT_UNITS = 1
+        const utf16Start = segs[ctxFrom].start;
+        const requestText = articleText.slice(utf16Start, segs[i].end);
+        const originCp = full.utf16ToCp(utf16Start);
+        const segStartCp = full.utf16ToCp(segs[i].start);
+        const segEndCp = full.utf16ToCp(segs[i].end);
+        const result = await analyzeText(requestText, (done, total) => {
+          btn.textContent = `分析中 ${i + 1}/${segs.length}（${done}/${total} tok）`;
+        });
+        // 坐标平移回全文码点，只保留与本段相交部分（page-map.js tokensInSegment）
+        const inSeg = [];
+        for (const tok of result.bpe_strings) {
+          const s = tok.offset[0] + originCp, e2 = tok.offset[1] + originCp;
+          const c0 = Math.max(s, segStartCp), c1 = Math.min(e2, segEndCp);
+          if (c1 <= c0) continue;
+          inSeg.push({ ...tok, offset: [c0, c1] });
+        }
+        allTokens = allTokens.concat(inSeg);
+        // 段平均 bits
+        let sum = 0, n = 0;
+        for (const tok of inSeg) { const b = tokenBits(tok); if (b != null) { sum += b; n++; } }
+        const avg = n ? sum / n : null;
+        const row = document.createElement('div');
+        row.className = 'seg-row';
+        const label = (segs[i].text.slice(0, 22) || '(空)').replace(/\n/g, ' ');
+        row.innerHTML = `<span>段 ${i + 1} · ${label}…</span><b>${avg == null ? '-' : avg.toFixed(2) + ' bits'}</b>`;
+        row.addEventListener('click', () => {
+          const u0 = full.utf16FromCp(segs[i].start);
+          articleNode.parentElement.scrollIntoView({ block: 'start' });
+          window.scrollBy(0, -60);
+          const r = document.createRange();
+          r.setStart(articleNode, u0); r.setEnd(articleNode, Math.min(u0 + 2, articleText.length));
+          const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        });
+        segList.appendChild(row);
+        tokens = allTokens;
+        repaint();
+        await new Promise((r2) => setTimeout(r2, 0)); // 让 UI 喘一帧（原版：段间让一帧）
+      }
+      btn.textContent = '计算惊讶度并上色';
+      const totalBits = allTokens.map(tokenBits).filter((b) => b != null);
+      setStatus('ok', `完成 · ${segs.length} 段 · ${allTokens.length} token · 平均 ${(totalBits.reduce((a, b) => a + b, 0) / Math.max(1, totalBits.length)).toFixed(2)} bits`);
+    } catch (err) {
+      setStatus('err', '分析失败: ' + (err?.message || err));
+      btn.textContent = '计算惊讶度并上色';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+});
+
+/* ---------- 检查器 ---------- */
+function tokenAtCp(cp) {
+  let lo = 0, hi = tokens.length - 1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    const [s, e] = tokens[mid].offset;
+    if (cp < s) hi = mid - 1;
+    else if (cp >= e) lo = mid + 1;
+    else return tokens[mid];
+  }
+  return null;
+}
+function renderInspect(tok) {
+  const bits = tokenBits(tok);
+  const preds = (tok.pred_topk || []).slice(0, 10)
+    .map(([t, p]) => `<span class="pred">${escapeHtml(t.replaceAll(META, '␣'))} <i>${(p * 100).toFixed(1)}%</i></span>`)
+    .join(' · ');
+  $('inspect').innerHTML =
+    `<div class="tok-item"><span class="tok-raw">「${escapeHtml(tok.raw)}」</span>　` +
+    `<b>${bits == null ? '-' : bits.toFixed(2)} bits</b>　模型给的概率 <b>${((tok.real_topk?.[1] ?? 0) * 100).toFixed(2)}%</b><br>` +
+    `<span class="pred">模型当时最想写：${preds}</span></div>`;
+}
+function escapeHtml(s) {
+  return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+$('article').addEventListener('click', (e) => {
+  if (!tokens.length) return;
+  const r = document.caretRangeFromPoint(e.clientX, e.clientY);
+  if (!r || r.startContainer !== articleNode) return;
+  const cp = cpIdx.utf16ToCp(r.startOffset);
+  const tok = tokenAtCp(cp);
+  if (tok) renderInspect(tok);
+});
+$('btnTop').addEventListener('click', () => {
+  if (!tokens.length) { $('topList').innerHTML = '<div class="hint">先计算。</div>'; return; }
+  const sorted = [...tokens].filter((t) => tokenBits(t) != null).sort((a, b) => tokenBits(b) - tokenBits(a)).slice(0, 20);
+  $('topList').innerHTML = sorted.map((t) =>
+    `<div class="tok-item" data-cp="${t.offset[0]}"><span class="tok-raw">「${escapeHtml(t.raw)}」</span> ${tokenBits(t).toFixed(2)} bits</div>`
+  ).join('');
+  $('topList').querySelectorAll('.tok-item').forEach((el) => {
+    el.addEventListener('click', () => {
+      const cp = Number(el.dataset.cp);
+      const u = cpIdx.utf16FromCp(cp);
+      const r = document.createRange();
+      r.setStart(articleNode, u); r.setEnd(articleNode, Math.min(u + 2, articleText.length));
+      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      articleNode.parentElement.scrollIntoView({ block: 'center' });
+    });
+  });
+});
+
+/* ---------- 参数联动 ---------- */
+$('paintStyle').addEventListener('change', (e) => { prefs.paintStyle = e.target.value; repaint(); });
+$('depth').addEventListener('input', (e) => { prefs.depth = Number(e.target.value); $('depthV').textContent = prefs.depth + '%'; repaint(); });
+$('twoTier').addEventListener('change', (e) => { prefs.twoTier = e.target.checked; repaint(); });
+$('threshold').addEventListener('input', (e) => { prefs.thresholdPct = Number(e.target.value); $('thV').textContent = prefs.thresholdPct + '%（= ' + (prefs.thresholdPct / 100 * 18).toFixed(1) + ' bit）'; repaint(); });
+$('fadeMin').addEventListener('input', (e) => { prefs.fadeMinPct = Number(e.target.value); $('fadeV').textContent = prefs.fadeMinPct + '%'; repaint(); });
+
+/* ---------- 示例文本 ---------- */
+$('text').value = `打开门看见了一只飞碟。
+
+打开门看见了一只猫。
+
+把一段本地文章粘贴到这里，点「渲染」再点「计算惊讶度并上色」。颜色越深，代表模型（读过上文之后）越猜不到这个 token——也就是它携带的新信息越多。颜色浅或不上色的地方，是模型早就能从上文推出来的部分，眼睛可以放心扫过。
+
+惊讶度（surprisal）=-log2(P(这个token|上文))，单位 bit。原版把这个值除以 18 bit 满量程、切成 16 档、低于 1 档（1.125 bit）不上色。全部公式与常量都与 Info Highlight 原版一致。`;
+
+applyCssVars();
+rebuildSheet();
+</script>
+</body>
+</html>

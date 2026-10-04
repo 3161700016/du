@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T153628+08:00 | role=assistant | blocks=text,tool-call
+────────────
+Now recording this turn's context — the user message and my reply:

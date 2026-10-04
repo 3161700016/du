@@ -1,0 +1,3 @@
+[du-archive] 2026-09-30T143611+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+报告已完成。最终检查通过，交付如下：

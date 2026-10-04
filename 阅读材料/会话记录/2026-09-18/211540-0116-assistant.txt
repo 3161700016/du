@@ -1,0 +1,3 @@
+[du-archive] 2026-09-18T211540+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+三条规矩收到：①稿件落 MD＋文末封面生图提示词（禁直接产 HTML）；②期末尾彩蛋废止；③配色换紫系五色＋我的审美扩展，橘色清零。落夜巡 D₀ 稿（内容不变，彩蛋已除，Banning Cock 观察折进经典一句的注；板式规格随文——MD 从此就是设计图纸），旧夜巡 HTML 移入存档，配色库注册紫系：

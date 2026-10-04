@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <meta name="description"
+        content="Info Lens is a toolbox for exploring the informational nature of LLMs and language. LLM Causal Flow - explore the context-attribution DAG, Info Highlight - highlight the 'informative' parts, Semantic Highlight - search and highlight words by meaning">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="home.css">
+</head>
+
+<body class="nav-landing-page">
+
+    <div class="nav-landing-settings settings-menu-wrapper">
+        <!-- INCLUDE partials/settings-toolbar-controls.html -->
+        <div id="settings_menu" class="settings-menu" style="display: none;">
+            <!-- INCLUDE partials/settings-menu-common-mid.html -->
+            <!-- INCLUDE partials/settings-menu-trailing-admin.html -->
+            <!-- INCLUDE partials/settings-menu-build-info.html -->
+        </div>
+    </div>
+
+    <main class="nav-landing-main">
+        <header class="nav-landing-hero">
+            <h1 class="nav-landing-title" data-page-title data-i18n></h1>
+            <p class="nav-landing-subtitle" data-page-subtitle data-i18n></p>
+        </header>
+        <nav class="nav-landing-grid" aria-label="App pages">
+            <div class="nav-landing-card nav-landing-card--featured" data-nav-page="causalFlow" data-i18n="title"></div>
+            <a class="nav-landing-card nav-landing-card--compact" href="analysis.html" target="_blank" rel="noopener" data-nav-page="infoHighlight" data-i18n="title"></a>
+            <a class="nav-landing-card nav-landing-card--compact" href="https://chromewebstore.google.com/detail/semantic-highlight/jnjglfjkbopeiodpcgmlhkfhldjfcdda" target="_blank" rel="noopener" data-nav-page="semanticHighlight" data-i18n="title"></a>
+            <p class="nav-landing-more">
+                <a class="home-link" href="attribution.html" target="_blank" rel="noopener" data-i18n>Context Attribution</a>
+                <a class="home-link" href="chat.html" target="_blank" rel="noopener" data-i18n>LLM Raw Chat</a>
+            </p>
+        </nav>
+        <p class="nav-landing-hint" data-page-formula data-i18n></p>
+        <p class="nav-landing-heartline">
+            <span data-page-heartline data-i18n></span>
+            <span class="nav-landing-social">
+                <a class="nav-landing-social-link nav-landing-social-link--github" href="https://github.com/dqy08/InfoLens" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"></a>
+                <a class="nav-landing-social-link nav-landing-social-link--huggingface" href="https://huggingface.co/spaces/dqy08/InfoLens" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face" title="Hugging Face"></a>
+                <a class="nav-landing-social-link nav-landing-social-link--xiaohongshu" href="https://www.xiaohongshu.com/user/profile/5ecc73c5000000000101c8b0" target="_blank" rel="noopener noreferrer" aria-label="小红书" title="小红书"></a>
+                <a class="nav-landing-social-link nav-landing-social-link--home" href="https://info-lens.app/" target="_blank" rel="noopener noreferrer" aria-label="Home" title="Home"></a>
+            </span>
+        </p>
+    </main>
+
+    <script src="vendor.js"></script>
+    <script src="home.js"></script>
+</body>
+
+</html>

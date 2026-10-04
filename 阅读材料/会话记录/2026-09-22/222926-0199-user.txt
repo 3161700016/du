@@ -1,0 +1,30 @@
+[du-archive] 2026-09-22T222926+08:00 | role=user | blocks=text,text
+────────────
+失败: decodeId is not defined；WebGPU 适配器: nvidia / ampere
+模型源: 本地 models/ 目录（http://127.0.0.1:8093）
+initiate tokenizer.json
+initiate tokenizer_config.json
+download tokenizer.json
+download tokenizer_config.json
+下载 tokenizer.json 0%
+下载 tokenizer.json 1%
+下载 tokenizer.json 1%
+下载 tokenizer.json 1%
+下载 tokenizer.json 2%
+下载 tokenizer.json 2%
+下载 tokenizer.json 3%
+下载 tokenizer.json 3%
+下载 tokenizer.json 3%......下载 onnx/model_q4.onnx 99%
+下载 onnx/model_q4.onnx 99%
+下载 onnx/model_q4.onnx 100%
+下载 onnx/model_q4.onnx 100%
+下载 onnx/model_q4.onnx 100%
+下载 onnx/model_q4.onnx 100%
+下载 onnx/model_q4.onnx 100%
+下载 generation_config.json 100%
+done onnx/model_q4.onnx
+done generation_config.json
+【错误详情】ReferenceError: decodeId is not defined
+    at analyzeText (http://127.0.0.1:8093/ih-playground.html:431:82)
+    at async http://127.0.0.1:8093/ih-playground.html:625:21
+[时间锚点] 当前本地时间：2026-09-22 22:29:26 (+08:00 星期二)

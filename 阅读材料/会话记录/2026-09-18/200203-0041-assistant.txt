@@ -1,0 +1,3 @@
+[du-archive] 2026-09-18T200203+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call,tool-call
+────────────
+两表落盘。回写总账与今日日志：

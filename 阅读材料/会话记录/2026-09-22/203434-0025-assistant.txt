@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T203434+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call,tool-call
+────────────
+108 字节「重复消息」验尸完毕——是 **du-archive 把 tool-result 块记作 role=user** 的正常现象，不是消息风暴（毋意排除）。真正要补的连续性缺口：**09-19 有两个会话段（00:50 写盘 + 13:25–16:02）但无日志**，且出现新词「jev / 5080-agent系统」。先读 09-19 的关键锚件。

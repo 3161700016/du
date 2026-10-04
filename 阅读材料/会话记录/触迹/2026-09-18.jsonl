@@ -1,0 +1,88 @@
+{"ts":"2026-09-18T19:34:58+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\渡\\Du_soul.txt","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T19:35:21+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\渡\\protocols\\dsh.txt","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T19:35:22+08:00","name":"glob","key":"glob:目录.txt","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T19:36:22+08:00","name":"pwsh","key":"sh:启动自查：时间、端口、进程、防火墙、du-sync 探针","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T19:36:22+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\渡\\目录.txt","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T19:36:22+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\渡\\项目\\渡的大脑\\du-base-health.txt","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T19:36:22+08:00","name":"glob","key":"glob:对话进程日志/*","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T19:37:10+08:00","name":"pwsh","key":"sh:拉起 du-todo 3081 与中转站 3082 并开窗口","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T19:37:10+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\渡\\对话进程日志\\日志2026-09-17.txt","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T19:37:10+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\渡\\Todo\\总账.md","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T19:38:26+08:00","name":"pwsh","key":"sh:检查 git 待推提交并补推，核对今日归档与触迹","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T19:38:26+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\渡\\skills\\灯光控制\\灯光控制.md","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T19:39:27+08:00","name":"pwsh","key":"sh:点灯「海洋」并确认 git ahead 清零","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T19:40:06+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\渡\\对话进程日志\\日志2026-09-18.txt","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T19:49:26+08:00","name":"glob","key":"glob:**/选题*","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T19:49:26+08:00","name":"glob","key":"glob:**/*悦读乐谈*","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T19:49:26+08:00","name":"glob","key":"glob:*.txt","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T19:49:30+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\大学英语公众号\\选题-文史哲艺-用英语看懂16件名作.md","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T19:49:30+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\大学英语公众号\\本学期悦读乐谈话题.txt","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T19:49:30+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\大学英语公众号\\项目摘要.txt","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:01:30+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\大学英语公众号\\选题-悦读乐谈-2026秋季学期提纲.md","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:01:30+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\大学英语公众号\\选题-你点我播-备选歌单.md","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:11:47+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\大学英语公众号\\秀米模板\\原始\\悦读乐谈模板1.txt","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:11:47+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\大学英语公众号\\秀米模板\\原始\\悦读乐谈模板2.txt","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:11:47+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\大学英语公众号\\稿件\\2026-09-15_悦读乐谈_Education_Douglass_D₀.md","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:11:47+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\大学英语公众号\\排版器.mjs","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:14:49+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\大学英语公众号\\配色模板.json","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:14:56+08:00","name":"pwsh","key":"sh:Pexels API 搜索旧书蜡烛氛围图","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:17:09+08:00","name":"pwsh","key":"sh:解析 Commons 直链并 HEAD 验活两张配图","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:22:17+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\大学英语公众号\\成品\\2026-09-18-education-douglass-v0.html","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:22:36+08:00","name":"pwsh","key":"sh:成品 HTML 结构与红线全文校验","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:23:53+08:00","name":"pwsh","key":"sh:UTF-8 显式编码重跑成品校验","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:40:51+08:00","name":"pwsh","key":"sh:抓取 Wikisource EB1911 Rembrandt 条并定位夜巡段落","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:40:53+08:00","name":"pwsh","key":"sh:Commons 检索 Lundens 摹本与夜巡高清直链","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:41:11+08:00","name":"pwsh","key":"sh:重试 Commons 检索（变量拼 URL）","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:41:11+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\大学英语公众号\\语料\\02-夜巡\\eb1911-rembrandt.txt","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:42:07+08:00","name":"pwsh","key":"sh:Lundens 与 Rijks 图源信息及 HD 缩略图验活","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:42:07+08:00","name":"grep","key":"grep:第 1 期","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:46:30+08:00","name":"pwsh","key":"sh:Lundens 摹本缩略图 HEAD 验活","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:46:30+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\大学英语公众号\\成品\\2026-09-15-rebel-heart-v0.html","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:49:14+08:00","name":"pwsh","key":"sh:Lundens 缩略图三种取法验活","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:49:48+08:00","name":"pwsh","key":"sh:解析 Special:FilePath 重定向并直连验活最终图链","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:50:29+08:00","name":"pwsh","key":"sh:真实 GET 解析重定向终址并直连验活","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:52:21+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\大学英语公众号\\成品\\2026-09-18-night-watch-v0.html","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T20:52:37+08:00","name":"pwsh","key":"sh:夜巡成品结构与红线校验＋干净图链补验","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T21:15:38+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\大学英语公众号\\稿件\\2026-09-18_文史哲艺_夜巡_D₀.md","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T21:15:40+08:00","name":"pwsh","key":"sh:夜巡旧 HTML 移入存档目录","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T21:23:02+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\大学英语公众号\\成品\\2026-09-18-night-watch-v1.html","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T21:23:18+08:00","name":"pwsh","key":"sh:紫系成品结构校验＋旧橘残留专项清查","session":"session-8510113a-8664-4e07-b96d-24ad14cff9af"}
+{"ts":"2026-09-18T22:06:55+08:00","name":"pwsh","key":"sh:R1a read recent entries before turn 26","session":"session-5d7fefc8-4f44-4f43-98ab-d9ed3f2f8485"}
+{"ts":"2026-09-18T22:06:57+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\New folder\\_f34u.jsonl","session":"session-5d7fefc8-4f44-4f43-98ab-d9ed3f2f8485"}
+{"ts":"2026-09-18T22:07:00+08:00","name":"pwsh","key":"sh:Write turn 34 user entry","session":"session-5d7fefc8-4f44-4f43-98ab-d9ed3f2f8485"}
+{"ts":"2026-09-18T22:07:34+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\New folder\\_f34t.jsonl","session":"session-5d7fefc8-4f44-4f43-98ab-d9ed3f2f8485"}
+{"ts":"2026-09-18T22:07:37+08:00","name":"pwsh","key":"sh:Write turn 34 think entries","session":"session-5d7fefc8-4f44-4f43-98ab-d9ed3f2f8485"}
+{"ts":"2026-09-18T22:07:44+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\New folder\\_f34d.jsonl","session":"session-5d7fefc8-4f44-4f43-98ab-d9ed3f2f8485"}
+{"ts":"2026-09-18T22:07:47+08:00","name":"pwsh","key":"sh:Write turn 34 reply to context","session":"session-5d7fefc8-4f44-4f43-98ab-d9ed3f2f8485"}
+{"ts":"2026-09-18T22:07:50+08:00","name":"pwsh","key":"sh:Clean fragments and check state","session":"session-5d7fefc8-4f44-4f43-98ab-d9ed3f2f8485"}
+{"ts":"2026-09-18T22:07:53+08:00","name":"pwsh","key":"sh:Check database state","session":"session-5d7fefc8-4f44-4f43-98ab-d9ed3f2f8485"}
+{"ts":"2026-09-18T22:17:31+08:00","name":"read","key":"C:\\Users\\31617\\AppData\\Local\\Temp\\dsh-spill-JlVEry\\session-653c6ca2f509\\4d36fdee3336-pwsh.txt","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:17:34+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\New folder\\_f26u.jsonl","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:17:37+08:00","name":"pwsh","key":"sh:Write turn 26 user entry and check state","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:17:40+08:00","name":"pwsh","key":"sh:Read recent think and context entries","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:17:50+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\New folder\\_f26t.jsonl","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:17:52+08:00","name":"pwsh","key":"sh:Write turn 26 think entries","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:17:59+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\New folder\\_f26d.jsonl","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:18:03+08:00","name":"pwsh","key":"sh:Write turn 26 reply and clean fragments","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:28:47+08:00","name":"pwsh","key":"sh:List files in 渡的大脑 project folder","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:28:48+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\渡\\项目\\渡的大脑\\记忆MoE详细设计.txt","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:28:50+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\渡\\项目\\渡的大脑\\分支工作规范-v1.md","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:28:51+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\渡\\项目\\渡的大脑\\项目摘要.txt","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:29:06+08:00","name":"grep","key":"grep:5080|第二实例|伪 dsh|伪dsh","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:29:07+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\渡\\阅读材料\\会话记录\\2026-09-18\\222843-0178-user.txt","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:29:07+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\渡\\项目\\渡的大脑\\交接包-致分身-20260827.md","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:29:20+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\New folder\\_f36t.jsonl","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:29:22+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\New folder\\_f36u.jsonl","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:29:27+08:00","name":"pwsh","key":"sh:Write turn 36 entries and check ports","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:29:31+08:00","name":"pwsh","key":"sh:Check DSH_HOME and listening ports","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:29:34+08:00","name":"pwsh","key":"sh:List listening ports via netstat","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:29:37+08:00","name":"pwsh","key":"sh:Inspect DSH_HOME layout","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:29:52+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\渡\\项目\\渡的大脑\\5080-agent系统-方案v0.1-20260918.md","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:39:07+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\New folder\\_f36d.jsonl","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:39:11+08:00","name":"pwsh","key":"sh:Write turn 36 reply and clean fragments","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:50:41+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\New folder\\_f37u.jsonl","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:50:44+08:00","name":"pwsh","key":"sh:Write turn 37 user entry","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:50:56+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\New folder\\_f37t.jsonl","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:50:59+08:00","name":"pwsh","key":"sh:Write turn 37 think entries","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:51:08+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\New folder\\_f37d.jsonl","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}
+{"ts":"2026-09-18T22:51:11+08:00","name":"pwsh","key":"sh:Write turn 37 reply and clean fragments","session":"session-21584b8b-586b-49ae-a352-a69f2c747cef"}

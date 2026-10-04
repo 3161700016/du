@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T204040+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+按「落盘读回验」教训，回读验证三处编辑。

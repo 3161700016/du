@@ -1,0 +1,3 @@
+[du-archive] 2026-09-18T202217+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+收到——弃排版器，手动排，板式为内容服务。这篇文章的骨架我按叙事重排：中文章题做主视觉（而不是通用英文大字）、引语升为头版刻字块、两处"……"删节做成橙色节拍符（删节本身可视化）、加一枚「面包 → 知识」母题行。全部微信安全子集（section/p/span/img/strong/em/br + 内联样式，无 flex/position/class）：

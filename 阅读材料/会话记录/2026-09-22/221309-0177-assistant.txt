@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T221309+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+六件全齐，字节精确匹配。终验服务与页面语法，然后开浏览器。

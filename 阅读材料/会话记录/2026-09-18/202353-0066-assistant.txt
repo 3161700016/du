@@ -1,0 +1,3 @@
+[du-archive] 2026-09-18T202353+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+异常集中指向读取编码（PS5.1 无 BOM 默认按 ANSI 解码，UTF-8 中文被拆字节——与 09-17 的 BOM 教训同族）。文件本身应是好的，换 `-Encoding UTF8` 重验：

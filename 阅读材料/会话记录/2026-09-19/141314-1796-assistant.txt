@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T141314+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+Full blast radius confirmed — **9 nodes across 3 instances**, all from preview calls. But I also spotted a second anomaly: nodes #31/#32/#33 all have `parent=28`. Reading the current code to fix both precisely:

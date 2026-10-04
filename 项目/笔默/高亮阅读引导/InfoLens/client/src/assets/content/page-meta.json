@@ -1,0 +1,37 @@
+{
+  "navPageKeys": ["causalFlow", "infoHighlight", "semanticHighlight"],
+  "pages": {
+    "home": {
+      "title": "Info Lens",
+      "subtitle": "A toolbox for exploring the informational nature of LLMs and language",
+      "heartline": "A ❤️ would mean a lot!",
+      "formula": "LLM × Linguistics × Information Theory"
+    },
+    "infoHighlight": {
+      "title": "Info Highlight",
+      "subtitle": "- highlight the 'informative' parts",
+      "href": "analysis.html"
+    },
+    "semanticHighlight": {
+      "title": "Semantic Highlight",
+      "titleNote": "(Chrome extension)",
+      "subtitle": "- search and highlight words by meaning",
+      "href": "https://chromewebstore.google.com/detail/semantic-highlight/jnjglfjkbopeiodpcgmlhkfhldjfcdda"
+    },
+    "chat": {
+      "title": "LLM Raw Chat",
+      "subtitle": "- chat with explicit raw prompts",
+      "href": "chat.html"
+    },
+    "attribution": {
+      "title": "Context Attribution",
+      "subtitle": "- attribute a predicted token to its context",
+      "href": "attribution.html"
+    },
+    "causalFlow": {
+      "title": "LLM Causal Flow",
+      "subtitle": "- explore the context-attribution DAG",
+      "href": "causal_flow.html"
+    }
+  }
+}

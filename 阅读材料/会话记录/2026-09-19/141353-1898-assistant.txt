@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T141353+08:00 | role=assistant | blocks=text,tool-call
+────────────
+Clean. Now backing up, then cleaning the 9 polluted rows:

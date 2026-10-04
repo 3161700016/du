@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T221026+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+curl 在沙箱 PATH 里不存在，但发现旧任务的 hf-mirror 下载流可能还活着（onnx 已 203MB）。先判它是否还在长，再决定接管方式。

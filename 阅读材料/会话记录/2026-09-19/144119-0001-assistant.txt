@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T144119+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+Resuming. Let me verify the restarted server and clean up my test instance:

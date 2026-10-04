@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T205001+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+锁定正主：**`dqy08/InfoLens`**（官网 info-lens.app 直接指向，标题「A toolbox for exploring the informational nature of LLMs and language」完全对上）。拉进 `项目/笔默/高亮阅读引导/`（与 Multi-Highlight 同列——这条线你的组织意图已明）。

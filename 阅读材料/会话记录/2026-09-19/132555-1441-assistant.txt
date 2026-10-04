@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T132555+08:00 | role=assistant | blocks=text,tool-call
+────────────
+Isolation works — `default` now shows only its own data (previously it showed all). But wait — the counts dropped, meaning some old rows lacked instance backfill. Let me verify:

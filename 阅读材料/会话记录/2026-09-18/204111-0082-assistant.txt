@@ -1,0 +1,3 @@
+[du-archive] 2026-09-18T204111+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+EB1911 到手，夜巡段落在 L749–764（"now more correctly as the Sortie of the Banning Cock Company... a day watch"——正是本题眼）。Commons 调用是字符串拼接语法错（`+` 悬空），改用变量拼 URL 重试，并读段落全文：

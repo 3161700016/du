@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T221639+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+错误定位：这是 **q4f16（fp16 系）在 WebGPU 适配器上初始化失败的典型形态**——Cast 节点输出 float16 与会话期望的 float 不匹配，多半是你的显卡适配器缺 `shader-f16` 特性，ORT 回退 wasm 后炸出类型错。而**原版扩展默认用 q4（fp32 基座量化，无 fp16 节点）正是为绕开这个**。改用 q4——原版同款，下载落地中。

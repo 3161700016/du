@@ -1,0 +1,30 @@
+[du-archive] 2026-09-19T133115+08:00 | role=assistant | blocks=text
+────────────
+改完了，**而且我找到了「消息混着」的真正根因——比你描述的更具体**。
+
+**根因**：查库发现 `node` 表里**确实有 4 个实例**（default、dfbsdghweg、duagent、inst-759003）——说明实例创建**一直是工作的**。但 `context` 表 17 条**全部挂在 default**。真因是：旧代码写 `context` 和 `think` 时**根本没写 instance 列**（那两张表当时也没有这一列）。所以现象是「树按实例分、对话和思维链不分」——你看到的混着，就是这个。
+
+**三层修复**：
+1. **schema**：`think`/`layer2`/`context` 三表加 `instance` 列；新建 **`instance` 表**（name / ts / soul / note）。
+2. **精确回填**：没有偷懒全填 default，而是按 `context.seq` 里的 node id **反查 node.instance** 逐条回填。结果：default 5 / dfbsdghweg 6 / duagent 4 / inst-759003 2——与 node 分布完全吻合。
+3. **查询层**：`state` / `build_context` / `instance_list` 全部加 `WHERE instance=?`。**这一层才是隔离真正生效的地方**——只改写入不改查询等于没改。
+
+**Soul 架构升级**：按你的要求，`+ 新 agent 实例` 按钮现在会**弹出粘贴窗口**（实例名 + Soul 全文框）。这意味着 Soul 从**全局配置**变成**实例级资产**：新增 `instance.soul` 字段，`build_context` 从实例表读而不从 config 读，配置对话框里的 Soul 字段已移除。这终于和 v0.2 第 0 层的定义一致了——「指定它以创建 agent 实例」。
+
+**左侧栏**：聊天页改成左右布局，左栏 230px——顶部固定 `+ 新 agent 实例`，下面列实例（显示各自 链数 / 节点数 / Soul 长度），点即切换，鼠标悬停时出现 `Soul` 可点进去编辑。
+
+**实测（含真实 API，这是最硬的一条）**：我建了 `test-iso`（Soul=测试内容），发了一条真实消息，拿到**非 mock 的真实回复**：「收到。测试消息已确认。当前状态：新 agent 实例 test-iso 已就绪，等待进一步指令。」隔离同时验证：default 保持 think=10/ctx=5/nodes=5 不变，test-iso 独立为 think=2/ctx=2/nodes=1。测完已彻底清理。→ **真实 API 通了，隔离生效了。**
+
+---
+
+**三件必须告知的事**
+
+**① 残片已按你的授权删除**，但我是先核对再删的：`_f30d.jsonl` 对应 `D-0030`（含 session.jsonl.zstd 分帧解压那个重要发现）、`_f45u.jsonl` 对应 `U-0045`，查 context 表**两条都在**，才删的。
+
+**② 你库里有三个你不一定记得的实例**：`dfbsdghweg`、`duagent`、`inst-759003`。那是你之前几次「新建实例」留下的。我给它们补了 instance 记录，但**它们的 Soul 是空的**——旧代码没把 Soul 存到实例级。所以在那些实例里发消息会提示「本实例未载入 Soul」。你选：进去重新粘 Soul，还是删掉它们？
+
+**③ 改动前已备份**：`du_v2.db.bak-20260919`（49152 字节）。ALTER TABLE 本身不丢数据，但回填是改数据，所以备份是必要的。
+
+刷新页面即可看到左侧实例栏。
+
+R1 执行完毕，停止。

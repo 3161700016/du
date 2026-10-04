@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T141359+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+Now I have definitive diagnosis. Let me fix the root cause — preview shares the write path:

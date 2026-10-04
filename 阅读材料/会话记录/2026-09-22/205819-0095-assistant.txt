@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T205819+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+本地引擎=**Qwen3-0.6B-Base**（WebGPU），后端=**Qwen2.5-0.5B Base**，尺度统一为 **surprisal bits**。现在读调度核心 background.js（1093行，分两段）＋分析驱动 analyzeRun.js。

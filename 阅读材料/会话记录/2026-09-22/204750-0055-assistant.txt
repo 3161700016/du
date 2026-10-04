@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T204750+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+Pin 取到了（API 通、页面 403，不碍事）。内容解码：**「Info Highlight」插件——用 LLM 逐词计算文本惊讶度（Surprisal），以热力图高亮标注网页，眼睛该停的地方颜色深、能猜到的地方快速扫过**；本地 WebGPU 分析（正文不上传）＋可选云端；支持 PDF；代码开源。这和今早出现的 `Multi-Highlight`（你手放进 `项目/笔默/高亮阅读引导/` 的）显然是同一条线——笔默的高亮阅读引导参照系。现在找仓库。

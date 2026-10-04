@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T221052+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+旧流健在（~1.4MB/s，还剩 ~165MB，约 2 分钟收尾）——让它跑完。我这边并行把 tokenizer.json 从 ModelScope 用 .NET 流下载（33MB）。

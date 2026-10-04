@@ -1,0 +1,3 @@
+[du-archive] 2026-09-18T202236+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+落盘读回验（第 N+1 次，不可省）：

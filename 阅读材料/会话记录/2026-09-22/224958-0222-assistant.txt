@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T224958+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+检查器活着＋文章区全素颜——症状精确指向 **CSS Custom Highlight 注册环节**。找到了，是我的移植 bug：`Highlight` 继承自 Set，判空要用 `.size`，我写了 `.length`——**永远是 undefined，`CSS.highlights.set` 从未执行**，所以色域注册表始终是空的。检查器不走这条路，所以它能显示。一行修复＋加 painted 计数回显。

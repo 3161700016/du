@@ -1,0 +1,5 @@
+[du-archive] 2026-09-18T204053+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+收到，制度建立：每周三篇（文史哲艺×1＋你点我播×1＋悦读乐谈×1），渡全链产出、你目检发布、修改意见你主动给——不再逐期提醒。期数口径已记：第 2 期＝W3 内容（W1 未发），Rebel Heart 同为 W3。语料标注统一「约 X WORDS · 阅读需要 X 分钟」。
+
+本周三篇盘点：悦读乐谈 ✓（Education，你已手改）、你点我播 ✓（Rebel Heart 库存，我补 W3 标签）、**文史哲艺②《夜巡》现在产**。先取语料（EB1911 Rembrandt 条，Wikisource 公版）并核实两张图源直链（现况图＋Lundens 旧摹本，裁切故事的关键证据）：

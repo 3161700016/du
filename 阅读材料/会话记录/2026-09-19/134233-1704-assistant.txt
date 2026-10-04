@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T134233+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+**The raw `http.client` request works** — HTTP 200 in 0.62s. So the API is fine and the issue is specific to `urllib`. Testing both back-to-back:

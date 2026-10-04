@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Info Highlight</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --fg: #1f1f1f;
+      --muted: #5e5e5e;
+      --bg: #fff;
+      --line: #e1e3e1;
+      --btn-border: #747775;
+      --group: #f3f4f3;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fg: #e3e3e3;
+        --muted: #c4c7c5;
+        --bg: #1f1f1f;
+        --line: #444746;
+        --btn-border: #8e918f;
+        --group: #2a2b2a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font: 16px/1.45 system-ui, sans-serif;
+      color: var(--fg);
+      background: var(--bg);
+    }
+    .top {
+      border-bottom: 1px solid var(--line);
+    }
+    .top-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 24px;
+    }
+    .top-icon { flex-shrink: 0; width: 40px; height: 40px; border-radius: 8px; }
+    .top-name { font-size: 22px; font-weight: 600; }
+    main { max-width: 680px; margin: 0 auto; padding: 16px 24px 40px; }
+    .page-demo {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin: 0 0 22px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    section { margin: 0 0 22px; }
+    section:last-child { margin-bottom: 0; }
+    h2 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin: 0 0 0.25rem;
+    }
+    .group {
+      background: var(--group);
+      border-radius: 12px;
+      padding: 2px 14px;
+    }
+    .group > .row:last-of-type,
+    .sites .row:last-child { border-bottom: none; }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 40px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    label.row { cursor: pointer; }
+    .row-text { flex: 1; min-width: 0; }
+    .row-title { font-size: 16px; }
+    .experimental {
+      display: inline-block;
+      margin-left: 0.4em;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+      vertical-align: 0.1em;
+    }
+    .row-desc { margin: 1px 0 0; color: var(--muted); font-size: 14px; line-height: 1.35; }
+    input[type="checkbox"] {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      cursor: pointer;
+    }
+    button {
+      flex-shrink: 0;
+      font: inherit;
+      font-weight: 500;
+      height: 36px;
+      padding: 0 16px;
+      border: 1px solid var(--btn-border);
+      border-radius: 16px;
+      background: transparent;
+      color: var(--fg);
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) { filter: brightness(1.08); }
+    button:disabled { opacity: 0.45; cursor: default; }
+    .row-btns { display: flex; flex-shrink: 0; gap: 8px; }
+    select {
+      flex-shrink: 0;
+      font: inherit;
+      height: 36px;
+      padding: 0 8px;
+      border: 1px solid var(--btn-border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--fg);
+    }
+    input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      font: inherit;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--btn-border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--fg);
+    }
+    .row-slider {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+    }
+    .row-slider-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .row-slider-value {
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    input[type="range"] {
+      width: 100%;
+      margin: 0;
+      accent-color: rgb(var(--ih-highlight-rgb, 255, 71, 64));
+      cursor: pointer;
+    }
+    /* 强度滑条自绘：避免 accent-color 的悬停变色，以及浅色 accent 把右侧轨道衬白 */
+    input[type="range"].ih-intensity {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 16px;
+      background: transparent;
+    }
+    input[type="range"].ih-intensity:focus {
+      outline: none;
+    }
+    input[type="range"].ih-intensity::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 2px;
+      background: linear-gradient(
+        to right,
+        var(--ih-intensity-accent, #ff4740) 0 var(--ih-intensity-pct, 100%),
+        var(--line) var(--ih-intensity-pct, 100%) 100%
+      );
+    }
+    input[type="range"].ih-intensity::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      margin-top: -6px;
+      border: none;
+      border-radius: 50%;
+      background: var(--ih-intensity-accent, #ff4740);
+      box-shadow: none;
+    }
+    input[type="range"].ih-intensity::-moz-range-track {
+      height: 4px;
+      border: none;
+      border-radius: 2px;
+      background: var(--line);
+    }
+    input[type="range"].ih-intensity::-moz-range-progress {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--ih-intensity-accent, #ff4740);
+    }
+    input[type="range"].ih-intensity::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border: none;
+      border-radius: 50%;
+      background: var(--ih-intensity-accent, #ff4740);
+      box-shadow: none;
+    }
+    /* 淡去滑条：黑白灰，不跟高亮色走 */
+    input[type="range"].ih-intensity.ih-fade::-webkit-slider-runnable-track {
+      background: linear-gradient(
+        to right,
+        var(--muted) 0 var(--ih-intensity-pct, 100%),
+        var(--line) var(--ih-intensity-pct, 100%) 100%
+      );
+    }
+    input[type="range"].ih-intensity.ih-fade::-webkit-slider-thumb {
+      background: var(--muted);
+    }
+    input[type="range"].ih-intensity.ih-fade::-moz-range-progress {
+      background: var(--muted);
+    }
+    input[type="range"].ih-intensity.ih-fade::-moz-range-thumb {
+      background: var(--muted);
+    }
+    .row-nested {
+      padding-left: 12px;
+      border-left: 2px solid var(--line);
+      margin-left: 4px;
+    }
+    .row[hidden] { display: none; }
+    .row-paint {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+    .ih-paint-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+    button.ih-paint-card {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      height: auto;
+      padding: 12px 14px;
+      border-color: transparent;
+      border-radius: 12px;
+      white-space: normal;
+    }
+    button.ih-paint-card:hover:not(:disabled) {
+      filter: none;
+      background: color-mix(in srgb, var(--fg) 6%, transparent);
+    }
+    button.ih-paint-card[aria-checked="true"] {
+      border-color: var(--btn-border);
+    }
+    .ih-paint-demo {
+      width: 100%;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.5;
+      text-align: left;
+      white-space: pre-wrap;
+    }
+    .ih-paint-card[data-style="block"] .ih-paint-demo span {
+      border-radius: 2px;
+      background-color: rgba(var(--ih-mark-rgb, 255, 71, 64), calc(var(--ih-p) * var(--ih-block-max, 0.5)));
+    }
+    .ih-paint-card[data-style="underline"] .ih-paint-demo span {
+      text-decoration-line: underline;
+      text-decoration-style: solid;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(var(--ih-mark-rgb, 255, 71, 64), calc(var(--ih-p) * var(--ih-line-max, 1)));
+    }
+    .ih-paint-card[data-style="text"] .ih-paint-demo span {
+      color: color-mix(in srgb-linear, rgb(var(--ih-ink-rgb, 234, 0, 33)) calc(var(--ih-p) * var(--ih-ink-max, 1) * 100%), currentColor);
+    }
+    .ih-paint-card[data-style="fade"] .ih-paint-demo span {
+      color: color-mix(in srgb, currentColor calc(var(--ih-p, 1) * 100%), transparent);
+    }
+    input[type="range"].ih-hue {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 16px;
+      background: transparent;
+    }
+    input[type="range"].ih-hue:focus { outline: none; }
+    input[type="range"].ih-hue::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--ih-hue-track);
+    }
+    input[type="range"].ih-hue::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      margin-top: -4px;
+      border: none;
+      border-radius: 50%;
+      background: rgb(var(--ih-highlight-rgb, 255, 71, 64));
+      box-shadow: 0 0 0 1px var(--btn-border);
+    }
+    input[type="range"].ih-hue::-moz-range-track {
+      height: 8px;
+      border: none;
+      border-radius: 4px;
+      background: var(--ih-hue-track);
+    }
+    input[type="range"].ih-hue::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border: none;
+      border-radius: 50%;
+      background: rgb(var(--ih-highlight-rgb, 255, 71, 64));
+      box-shadow: 0 0 0 1px var(--btn-border);
+    }
+    .ih-color-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    button.ih-color-swatch {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: 2px solid var(--bg);
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px var(--btn-border);
+      background: rgb(var(--ih-swatch-rgb));
+    }
+    button.ih-color-swatch-ink {
+      background: linear-gradient(to right, #000 50%, #fff 50%);
+    }
+    button.ih-color-swatch[aria-checked="true"] {
+      box-shadow: 0 0 0 2px var(--fg);
+    }
+    ul.sites { margin: 0; padding: 0; list-style: none; }
+    ul.sites:empty { display: none; }
+    ul.sites .row {
+      min-height: 0;
+      padding: 3px 0;
+      gap: 8px;
+    }
+    ul.sites .row-title {
+      font-size: 13px;
+      word-break: break-all;
+    }
+    ul.sites button {
+      height: 24px;
+      padding: 0 10px;
+      font-size: 13px;
+      border-radius: 12px;
+    }
+  </style>
+  <link rel="stylesheet" href="options-new-dots.css" />
+  <link rel="stylesheet" href="content.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <img id="brand_icon" class="top-icon" width="40" height="40" alt="">
+      <span id="brand_name" class="top-name"></span>
+    </div>
+  </header>
+  <main>
+    <label class="page-demo">
+      <input type="checkbox" id="ih_highlight_options_page">
+      Highlight this page to preview
+    </label>
+    <section>
+    <h2>Highlight</h2>
+    <div class="group">
+    <div class="row row-paint" data-option-id="ih_paint_style">
+      <div class="row-text">
+        <div class="row-title">Highlight style</div>
+        <p class="row-desc">PDFs fall back to underline.</p>
+      </div>
+      <div class="ih-paint-cards" id="ih_paint_style" role="radiogroup" aria-label="Highlight style"></div>
+    </div>
+    <div class="row row-slider" data-option-id="ih_highlight_color">
+      <div class="row-text">
+        <div class="row-title">Highlight color</div>
+      </div>
+      <div class="ih-color-swatches" id="ih_highlight_swatches" role="radiogroup" aria-label="Highlight color presets"></div>
+      <input type="range" class="ih-hue" id="ih_highlight_color" min="0" max="359" step="1" aria-label="Highlight color">
+    </div>
+    <div class="row" hidden>
+      <div class="row-text">
+        <div class="row-title">Text color</div>
+      </div>
+      <div class="ih-color-swatches" id="ih_text_swatches" role="radiogroup" aria-label="Text color"></div>
+    </div>
+    <div class="row row-slider" data-option-id="ih_max_highlight_alpha">
+      <div class="row-slider-top">
+        <div class="row-text">
+          <div class="row-title">Highlight intensity</div>
+        </div>
+        <span class="row-slider-value" id="ih_depth_value"></span>
+      </div>
+      <input type="range" class="ih-intensity" id="ih_max_highlight_alpha" min="5" max="150" step="1" aria-label="Highlight intensity">
+    </div>
+    <div class="row row-slider" data-option-id="ih_fade_min_pct" hidden>
+      <div class="row-slider-top">
+        <div class="row-text">
+          <div class="row-title">Fade floor</div>
+        </div>
+        <span class="row-slider-value" id="ih_fade_value"></span>
+      </div>
+      <input type="range" class="ih-intensity ih-fade" id="ih_fade_min_pct" min="0" max="50" step="1" aria-label="Fade floor">
+    </div>
+    <label class="row" data-option-id="ih_two_tier">
+      <div class="row-text">
+        <div class="row-title">One-tone highlight <span class="experimental">Experimental</span></div>
+        <p class="row-desc">Not recommended. Threshold does not generalize across models.</p>
+      </div>
+      <input type="checkbox" id="ih_two_tier">
+    </label>
+    <div class="row row-slider row-nested" id="ih_threshold_row" hidden>
+      <div class="row-slider-top">
+        <div class="row-text">
+          <div class="row-title">Highlight threshold</div>
+        </div>
+        <span class="row-slider-value" id="ih_threshold_value"></span>
+      </div>
+      <input type="range" id="ih_highlight_threshold_pct" min="0" max="100" step="1" aria-label="Highlight threshold">
+    </div>
+    </div>
+    </section>
+    <section>
+    <h2>Display</h2>
+    <div class="group">
+    <label class="row" data-option-id="show_token_tip">
+      <div class="row-text">
+        <div class="row-title">Hover for details</div>
+        <p class="row-desc">Hidden if you analyze the page again.</p>
+      </div>
+      <input type="checkbox" id="show_token_tip" checked>
+    </label>
+    <label class="row" data-option-id="show_progress">
+      <div class="row-text">
+        <div class="row-title">Progress chart <span class="experimental">Experimental</span></div>
+      </div>
+      <input type="checkbox" id="show_progress">
+    </label>
+    <label class="row" data-option-id="ih_word_merge">
+      <div class="row-text">
+        <div class="row-title">Merge subwords <span class="experimental">Experimental</span></div>
+        <p class="row-desc">Not recommended. Hover still shows tokens.</p>
+      </div>
+      <input type="checkbox" id="ih_word_merge">
+    </label>
+    </div>
+    </section>
+    <section>
+    <h2>Content</h2>
+    <div class="group">
+    <label class="row" data-option-id="ih_article_only">
+      <div class="row-text">
+        <div class="row-title">Main article only</div>
+        <p class="row-desc">Turn off to include other visible text.</p>
+      </div>
+      <input type="checkbox" id="ih_article_only" checked>
+    </label>
+    </div>
+    </section>
+    <section>
+    <h2>Analysis</h2>
+    <div class="group">
+    <div class="row" data-option-id="analyze_pref">
+      <div class="row-text">
+        <div class="row-title">Where to analyze</div>
+        <p class="row-desc">On-device only never uploads, and never uses the cloud.</p>
+      </div>
+      <select id="analyze_pref" aria-label="Where to analyze">
+        <option value="auto">Auto</option>
+        <option value="local">On this device only</option>
+        <option value="cloud">Cloud only</option>
+      </select>
+    </div>
+    <div class="row" data-option-id="ih_cloud_model">
+      <div class="row-text">
+        <div class="row-title">Cloud model</div>
+      </div>
+      <select id="ih_cloud_model" aria-label="Cloud model"></select>
+    </div>
+    <div class="row">
+      <div class="row-text">
+        <div class="row-title">On-device WebGPU</div>
+        <p id="webgpu_desc" class="row-desc">Checking…</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="row-text">
+        <div class="row-title">On-device model</div>
+        <p id="model_desc" class="row-desc">Reading…</p>
+      </div>
+      <div class="row-btns">
+        <button type="button" id="local_init">Prepare</button>
+        <button type="button" id="model_clear" disabled>Clear</button>
+      </div>
+    </div>
+    </div>
+    </section>
+    <section>
+    <h2>Auto analyze</h2>
+    <div class="group">
+    <div class="row" data-option-id="ih_auto_sites">
+      <div class="row-text">
+        <div class="row-title">Sites</div>
+        <p class="row-desc">When a matching tab comes to the front. <code>*.example.com</code> or <code>*</code>.</p>
+      </div>
+    </div>
+    <div class="row">
+      <input type="text" id="auto_site_input" placeholder="example.com" aria-label="Site to add" autocomplete="off" spellcheck="false">
+      <button type="button" id="auto_site_add">Add</button>
+    </div>
+    <p id="auto_site_error" class="row-desc" hidden></p>
+    <ul id="auto_sites" class="sites"></ul>
+    </div>
+    </section>
+    <section>
+    <h2>Storage</h2>
+    <div class="group">
+    <div class="row">
+      <div class="row-text">
+        <div class="row-title">Analysis cache</div>
+        <p id="cache_desc" class="row-desc"></p>
+      </div>
+      <button type="button" id="cache_clear">Clear</button>
+    </div>
+    </div>
+    </section>
+  </main>
+  <script src="cache/ring-store.js"></script>
+  <script src="analyzeCache.js"></script>
+  <script src="local/state.js"></script>
+  <script src="auto-sites.js"></script>
+  <script src="highlightStyle.js"></script>
+  <script src="sw/action-dot.js"></script>
+  <script src="options-attention.js"></script>
+  <script src="options-catalog.js"></script>
+  <script src="options-new-dots.js"></script>
+  <script src="options.js"></script>
+  <!-- SYNC: background.js CONTENT_JS，无 drop-stale / tokenTip / 第二份 highlightStyle -->
+  <script src="vendor/Readability.js"></script>
+  <script src="extractRootPatches.js"></script>
+  <script src="articleRoot.js"></script>
+  <script src="textMapConfig.js"></script>
+  <script src="collectTextMap.js"></script>
+  <script src="splitTextToChunks.js"></script>
+  <script src="textIndex.js"></script>
+  <script src="scrollGeometry.js"></script>
+  <script src="progressAxis.js"></script>
+  <script src="overlay.js"></script>
+  <script src="options-page-flags.js"></script>
+  <script src="wordMerge.js"></script>
+  <script src="page-map.js"></script>
+  <script src="analyzeRun.js"></script>
+  <script src="content.js"></script>
+  <script src="options-highlight.js"></script>
+</body>
+</html>

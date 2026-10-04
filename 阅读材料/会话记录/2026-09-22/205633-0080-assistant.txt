@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T205633+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+三次下载字节级完全一致——不是随机损伤，是该响应的真实形态。EOCD 可能带着非标准注释或结构异常。写一个 python 三级恢复脚本：先试 zipfile → 手工扫中央目录恢复 → 仍不行转 api tarball。

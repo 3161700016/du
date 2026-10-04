@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T131225+08:00 | role=assistant | blocks=text,tool-call
+────────────
+`model=deepseek-chat` — the old config.json still has the previous model. Let me update it via the API (which is also a live test of the config endpoint):

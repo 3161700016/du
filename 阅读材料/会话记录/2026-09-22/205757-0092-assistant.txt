@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T205757+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+插件骨架清楚了（MV3、点图标→热力图、本地 WebGPU 用 `@huggingface/transformers`、云端走 api.info-lens.app、分段推进＋后台标签让帧）。现在直插原理核心：全文定位 surprisal 的计算与渲染链路。

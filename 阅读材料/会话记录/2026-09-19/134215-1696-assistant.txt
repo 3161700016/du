@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T134215+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+Retries don't help — it's a persistent block, not transient. Let me pin down whether it's TCP-level or TLS-level:

@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T211733+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+三个关键件到手，答案基本齐了（18bit 满量程/16 档/低于 1.125bit 不画；切分=段落→行→句读优先级的字节预算策略，无模型参与；你的 Qwen3.5-4B GGUF 在 `D:\llm\models\`，CDN 与 hf-mirror 都通）。最后读 offscreen.js 确认模型加载配置（回答「特化/配置」并照抄进实测件）。

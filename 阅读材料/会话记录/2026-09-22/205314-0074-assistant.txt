@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T205314+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+`Illegal characters in path`——zip 里有非法文件名条目（这也解释了 Expand-Archive 的静默空产物）。改用 ZipArchive 手工解压＋非法字符净化。

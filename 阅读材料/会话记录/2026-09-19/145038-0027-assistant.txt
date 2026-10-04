@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T145038+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+Before changing anything, I need to verify the fork-independence claim empirically rather than assert it. Dumping the actual assembled request for `test`:

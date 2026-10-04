@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T152725+08:00 | role=assistant | blocks=text,tool-call
+────────────
+The D-0056 line hit the same JSONL quoting bug — the markdown table's `|` and quotes broke it. Rewriting without the table:

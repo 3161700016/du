@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T152706+08:00 | role=assistant | blocks=text,tool-call
+────────────
+Correct behavior confirmed across all four branch selections — user messages always global (5/5), assistant replies only from the selected branch. Recording:

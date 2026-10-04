@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T132542+08:00 | role=assistant | blocks=text,tool-call
+────────────
+Now the API handlers, and the left-sidebar UI:

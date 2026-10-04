@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T210203+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+后端也闭环了（QwenLM 类跑 Gemma3-270M/Qwen3-0.6B，按平台 chunk_size 右补分块，privacy_mode 不落 text/明文 IP）。原理链完整。现在沉淀：原理速览落盘＋账本回写。

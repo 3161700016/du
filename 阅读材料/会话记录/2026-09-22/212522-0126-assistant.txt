@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T212522+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+两处小修（--ih-origin 用字面色更稳、删无用占位），然后语法验校＋开浏览器。

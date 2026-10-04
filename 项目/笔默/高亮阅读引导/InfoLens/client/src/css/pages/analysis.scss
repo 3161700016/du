@@ -1,0 +1,327 @@
+// Analysis 页专有样式（intro / 统计图 / 分析进度）
+@use 'app-pages';
+@use '../base/breakpoints' as *;
+@use '../base/narrow-ios-form-font-tail' as ios-form-font;
+
+@media (min-width: $breakpoint-tablet) {
+  html:not([data-force-narrow]) {
+    .right_panel {
+      overflow: hidden;
+    }
+
+    .right_panel > #results {
+      flex: 1 1 auto;
+      min-height: 0;
+      height: 100%;
+      max-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+  }
+}
+
+.right_panel.gen-attr-surface-chrome {
+  background: var(--text-area-bg);
+}
+
+.right_panel.gen-attr-surface-chrome:fullscreen,
+.right_panel.gen-attr-surface-chrome.css-pseudo-fullscreen-target {
+  width: 100vw;
+  height: 100vh;
+  max-height: none;
+  background: var(--text-area-bg);
+  overflow: auto;
+  box-sizing: border-box;
+}
+
+.right_panel.gen-attr-surface-chrome.css-pseudo-fullscreen-target {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+}
+
+// 整块阅读区下移一行（含绝对定位的 token 层）；底色仍是 --text-area-bg
+.right_panel.gen-attr-surface-chrome > #results {
+  padding-top: 18pt;
+  background: var(--text-area-bg);
+}
+
+#info_density_token_stage_open_btn {
+  font-family: var(--font-icon);
+  font-size: var(--font-icon-size);
+  line-height: 1;
+}
+
+.info-density-token-stage-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+
+  &[hidden] {
+    display: none !important;
+  }
+}
+
+.info-density-token-stage {
+  position: relative;
+  box-sizing: border-box;
+  width: min(22rem, 90vw);
+  height: min(14rem, 46vh);
+  overflow: hidden;
+  background: var(--bg-color);
+  color: var(--text-color);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+
+  &:fullscreen,
+  &:-webkit-full-screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+}
+
+.info-density-token-stage-token {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 2.5rem 1.25rem 1.25rem;
+  font-size: 1.75rem;
+  line-height: 1.25;
+  pointer-events: none;
+}
+
+.info-density-token-stage-cur,
+.info-density-token-stage-side {
+  min-width: 0;
+  white-space: pre;
+}
+
+.info-density-token-stage-side {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: color-mix(in srgb, var(--text-color) 32%, transparent);
+
+  &[data-stage-tok="prev"] {
+    justify-self: end;
+    text-align: right;
+  }
+
+  &[data-stage-tok="next"] {
+    justify-self: start;
+    text-align: left;
+  }
+}
+
+.info-density-token-stage-cur {
+  justify-self: center;
+  text-align: center;
+}
+
+.info-density-token-stage:fullscreen .info-density-token-stage-token,
+.info-density-token-stage:-webkit-full-screen .info-density-token-stage-token {
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  padding: 4rem 2rem 2rem;
+}
+
+// 介绍区域样式
+.intro-section {
+  margin-bottom: 15px;
+  
+  p {
+    margin: 8px 0;
+  }
+}
+
+.intro-brief {
+  font-size: 11pt;  // 比 body 的 10pt 大一号
+}
+
+.intro-brief .intro-token {
+  background-color: rgba(var(--intro-rgb), var(--a, 0));
+  border-radius: 6px;
+}
+
+// 首页“了解更多”折叠区：将 <summary> 做成明显的 CTA（避免像普通链接/原文样式）
+.intro-more {
+  margin-top: 10px;
+}
+
+// 未展开：更小更窄、弱提示，贴右侧
+.intro-section .intro-more:not([open]) {
+  display: block;
+  width: fit-content;
+}
+
+// 展开：恢复为完整信息块容器，占整行
+.intro-more[open] {
+  display: block;
+  margin-left: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--panel-bg);
+  overflow: hidden;
+}
+
+.intro-more > summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  font-weight: 500;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::marker {
+    content: "";
+  }
+
+  &::after {
+    content: "›";
+    font-size: 18px;
+    line-height: 1;
+    opacity: 0.45;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  &:hover {
+    background-color: var(--hover-bg-color);
+    color: var(--text-color);
+  }
+}
+
+.intro-more:not([open]) > summary {
+  display: inline-flex;
+  width: fit-content;
+  padding: 4px 10px;
+  gap: 6px;
+  font-size: 9pt;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+
+  &::after {
+    font-size: 16px;
+  }
+}
+
+.intro-more[open] > summary {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  background: var(--button-bg);
+  color: var(--text-color);
+
+  &::after {
+    transform: rotate(90deg);
+    opacity: 0.85;
+  }
+}
+
+// 首页“了解更多”折叠按钮文案：展开状态与折叠状态切换
+.intro-more > summary .intro-summary-when-open {
+  display: none;
+}
+
+.intro-more[open] > summary .intro-summary-when-closed {
+  display: none;
+}
+
+.intro-more[open] > summary .intro-summary-when-open {
+  display: inline;
+  font-size: 90%;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.intro-more .intro-block {
+  padding: 10px 12px;
+
+  h4 {
+    margin: 0 0 6px 0;
+    font-size: 11pt;
+  }
+
+  pre {
+    white-space: pre-wrap;       // 保留空白，但允许换行
+    word-wrap: break-word;       // 长单词换行
+    overflow-wrap: break-word;   // 溢出时换行
+    overflow-x: auto;            // 如果仍然溢出，显示横向滚动条
+    max-width: 100%;             // 不超过容器宽度
+    margin: 8px 0;               // 适当的上下间距
+  }
+}
+
+.intro-more .intro-block + .intro-block {
+  border-top: 1px dashed var(--border-color);
+}
+// 分析进度显示样式
+.analyze-progress {
+  display: none;  // 默认隐藏
+  font-size: 9pt;
+  color: var(--text-muted, #666);
+  white-space: nowrap;
+  line-height: 1.2;
+  position: absolute;  // 绝对定位，不占用正常布局空间
+  left: 100%;  // 定位在 button-left-primary（Analyze 行）的右侧
+  margin-left: 30px;  // loader宽度(10px) + loader的margin(10px) + 额外间距(10px)
+  z-index: 10;  // 确保在上层显示
+  
+  // 夜间模式下的颜色
+  :root[data-theme="dark"] & {
+    color: var(--text-muted, #999);
+  }
+}
+// 统计图容器
+.stats-container {
+  text-align: center;
+}
+
+// 直方图项目
+.histogram-item {
+  display: block;
+  text-align: center;
+  margin-bottom: 20px;
+}
+#all_result{
+  display: flex;
+  flex-flow: column;
+  width: 100%;  // 确保宽度为100%，自适应父容器
+  max-width: 100%;  // 确保不超过父容器宽度
+  box-sizing: border-box;  // 确保宽度计算正确
+  opacity: 0;
+  transition-duration: 0.5s;
+  margin-top: 20px;
+}
+
+// 统计图容器样式（桌面端和移动端通用）
+#stats {
+  width: 100%;  // 确保宽度为100%，自适应父容器
+  max-width: 100%;  // 确保不超过父容器宽度
+  box-sizing: border-box;  // 确保宽度计算正确
+  padding: 0;  // 移除默认padding，由内部元素控制间距
+  
+  svg {
+    max-width: 100%;  // SVG最大宽度不超过容器
+    box-sizing: border-box;  // 确保宽度计算正确
+  }
+}
+
+// 保持在本文件末尾；说明见 responsive.narrow-ios-form-font
+@include ios-form-font.apply;

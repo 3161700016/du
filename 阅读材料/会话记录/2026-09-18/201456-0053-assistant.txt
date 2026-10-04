@@ -1,0 +1,3 @@
+[du-archive] 2026-09-18T201456+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+D₀ 已读，排版器机制清楚（文章规格内嵌 A 对象 + 配色模板.json + `node 排版器.mjs <键>`）。 Education 入排前并行取证：配色库、Douglass 肖像的 Commons 真实直链、Pexels 氛围图：

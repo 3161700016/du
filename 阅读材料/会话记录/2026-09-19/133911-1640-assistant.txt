@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T133911+08:00 | role=assistant | blocks=text,tool-call
+────────────
+Now rewriting `call_llm` to support tools and the tool loop:

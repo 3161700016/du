@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T221220+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+tokenizer 一次到位。等 onnx 主文件收尾并验字节。

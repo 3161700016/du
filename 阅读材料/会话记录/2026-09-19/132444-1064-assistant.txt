@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T132444+08:00 | role=assistant | blocks=text,tool-call
+────────────
+Both are confirmed in the DB. Deleting the residue, then backing up before schema changes:

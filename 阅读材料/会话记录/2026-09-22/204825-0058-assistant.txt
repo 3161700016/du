@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T204825+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+搜索结果有噪音，但有一个高相关旁证（`AwesomeDog/skimgram`——surprisal 驱动的略读扩展，无模型离线版）。正主线索：Chrome 商店页 ID `gemajnklkebeikmfphiddpjfimahacdk`。顺商店页找开发者主页/GitHub 链接。

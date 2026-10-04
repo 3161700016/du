@@ -1,0 +1,3 @@
+[du-archive] 2026-09-18T201709+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+继续。先解析 Douglass 肖像的 Commons 直链并对两张最终图 URL 做 HEAD 验活：

@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T133901+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+T-0340 got dropped — I used raw `"` inside the JSON string. Fixing it (this is exactly the failure mode I documented):

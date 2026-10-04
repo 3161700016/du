@@ -1,0 +1,17 @@
+[du-archive] 2026-09-30T142900+08:00 | role=user | blocks=text,text,text
+────────────
+Background subagent c381ae27-e298-4fd9-b8c7-a8a73cc05818 reported:
+侦察完成，报告已写入 `C:\Users\31617\Desktop\New folder\_dsh_recon\context-assembly.md`（含全部 file:line 证据，只读仓库未修改）。摘要：
+
+A. 请求 messages 是 session 事件日志的纯派生：`agent.ts:341` 直接用 `session.deriveMessages()`，由 surface（append/replace）折叠 `deriveEventMessage`（`surface.ts:83-113`）得到，且 `invariant.ts:39-42` 强制请求≡日志派生。`projection.project(current, sections)`（`runtime-context.ts:64-75`）= 把下一拍动态上下文投影为一条 user 角色快照消息，仅内容变化或快照被 compaction 遮蔽时才产生，追加到该步消息尾部。
+
+B. `section()` 进 system 提示正文（按 order 拼接+变量插值，支持 complete 独占）；`context()` 是动态运行时上下文，以 user 角色快照进历史不进 system（`system-prompt\src\index.ts`）。注册者：section 约 25 个插件（各 tool-* 的使用指导、persona、plan:policy、harness:identity 等）；context 仅 sandbox-policy(110)、user-approval(115)、subagent:delegation(120)；context 包四插件改走 pre-step。
+
+C. `agent.inject()` = `send(msg,'next-step',false)`：user-role、source.plugin 归因、不开 turn 只暂存，被最近 pre-step claim 后落 `user/message` 进请求；工具执行中的注入延迟到 tool/result 之后（不拆散 tool-call 对）；内容须 lossless JSON；错过已 claim 批次即失效。
+
+D. compaction 用 surface `replace` 把选中区间替换为一条摘要 user 消息（`region.ts:462-463`），deriveMessages 自动短历史。触发：compaction-basic 在每步 pre-step 按 token 压力（thresholdRatio×contextWindow）、在 request-error 的 CONTEXT_WINDOW_EXCEEDED 时恢复重试、`/compact` 命令手动（idle）、代码可调 compactRegion；tool-result-pruner 先做无模型预剪。
+
+E. 骨架（turn/step/buildRequest）硬拼，但全链路可编程：systemPrompt 注册表（section/context/variable/tools/suppress+scoped shadow）、system-prompt/assemble 与 agent/pre-step/request/request-error/turn-stopping 五个 waterfall（pre-step 最强）、inject/steer、工具结果 additionalContexts/concludesTurn、tools 执行管线、surface replace、CompactionEngine 子类、tools.register/restrict。铁律：一切须落为 session 事件。
+
+F. 最接近"模型自管上下文"的是工具结果 `additionalContexts`（模型经工具间接"增"下一轮上下文）与 compaction 已验证的 surface replace（"删改"）。缺：模型可调用的上下文编辑工具面（底层 append/replace/compactRegion 均已存在）、model 来源的 source/审计语义、配平约束（tool-call/result 对、tool-result 仅改内容）的 API 化、tokenMeter 预算反馈、与 compaction 事务锁/RuntimeContextProjection 快照的协同规则。
+[时间锚点] 当前本地时间：2026-09-30 14:27:45 (+08:00 星期三)

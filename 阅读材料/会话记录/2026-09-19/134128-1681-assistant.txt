@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T134128+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+All three fail — including a plain request — so it's **not** my tool code. Checking whether it's the network or the API:

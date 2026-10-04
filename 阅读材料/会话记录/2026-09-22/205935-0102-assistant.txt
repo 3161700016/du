@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T205935+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+打分核心拿到：**gold 概率 = softmax(logits)[真token]，附带 top-10 预测**；`bpe_strings` 每项 = {code-point offset, 原文片段, real_topk[真token概率], pred_topk}；tokenizer 逐 token 对回 UTF-16/码点偏移（对不上即抛）。还差三件：本地 MODEL_ID、page-map 的 bits 换算与渲染映射、云端 backend 的对应实现。

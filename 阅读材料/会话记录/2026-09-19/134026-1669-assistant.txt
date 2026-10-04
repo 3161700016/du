@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T134026+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+Confirmed it's the old version (13:31) — the staleness check was a false positive from my PowerShell read. Now writing the updated guide:

@@ -1,0 +1,3 @@
+[du-archive] 2026-09-18T205221+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+终址真相：Commons 缩略图走 `thumb.wikimedia.org`（难怪 upload 直链 400）。直链已验活 200。写《夜巡》成品：

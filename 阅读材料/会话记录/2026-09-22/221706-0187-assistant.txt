@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T221706+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+趁下载空档，加一层自动回退保险：WebGPU 会话创建失败时，q4 自动降级 WASM(CPU) 重试（慢但能用），并在状态栏注明实际引擎。

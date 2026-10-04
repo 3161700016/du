@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T132637+08:00 | role=assistant | blocks=text,tool-call
+────────────
+**Real API call works** — isolation verified. Cleaning the test instance and reporting:

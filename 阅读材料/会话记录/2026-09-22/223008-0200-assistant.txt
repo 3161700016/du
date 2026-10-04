@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T223008+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+好消息：模型本体加载成功了（nvidia ampere @WebGPU，q4 100%）——这次炸的是我移植时的一个变量名笔误：原版把 `decodeOne` 以 `decodeId` 名传参，我传了 shorthand `decodeId` 却没定义。一处修复。

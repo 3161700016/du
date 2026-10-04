@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T133926+08:00 | role=assistant | blocks=text,tool-call
+────────────
+Now add the tool instruction to the system prompt so the model actually uses it:

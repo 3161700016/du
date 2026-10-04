@@ -1,0 +1,17 @@
+[du-archive] 2026-09-30T143611+08:00 | role=user | blocks=text,text,text
+────────────
+Background subagent 5e0cb2ea-836c-4abe-ad8d-6982ff49e146 reported:
+任务完成。报告已写入 `C:\Users\31617\Desktop\New folder\_dsh_recon\plugin-deps.md`（约 1150 行，4 节 + 2 附录）。同目录另存可复现产物：`extract.ps1`/`format.ps1`（提取脚本）、`extract.json`（451 条插件记录原始数据）。仓库 D:\DeepSeekHarness 未做任何修改。
+
+**规模**：227 个包、451 条插件记录 = 224 条实质插件（functional 82 / service-class 72 / other 70）+ 227 条每包固定的 companion 插件 `<pkg>-invariant`（inject 均为 ['invariants']）。提取口径覆盖 `static inject`、`export const name/inject`、对象字面量 `inject:`、`ctx.inject([...])`、`super(ctx,'key')`、`provide('k')`，并解析 5 个 cordis.patch.yml（140 行 id→npm 组合表）。
+
+**骨架 TOP10**（被 inject 次数，不含 companion 专用 invariants 227 次）：tools 36、sessions 36、slots 34、locale 27、systemPrompt 25、remote 22、connection 18、agents 18、subagents 14、sessionProjections 11；第二梯队 llm 9、sessionPersistence 9、subprocess 8、settingsScope 8。
+
+**core 依赖链**：agent-loop 是核心汇点（static inject agents/sessions/llm/tools/systemPrompt + 运行期 sessionPersistence）；tools→systemPrompt（ToolRuntime 注入 systemPrompt 把工具 schema 喂进系统提示词）；agents/sessions 仅运行期依赖 typert；systemPrompt、agent-default-model 零依赖。方向恒为 agent-loop → {agents,sessions,llm,tools} → systemPrompt。
+
+**tool-* vs tools**：25 个 tool-* 全部 inject 'tools'（ToolRuntime 唯一注册/执行入口），多数再 inject 'systemPrompt' 发布 schema，其余为各自领域服务（fs/shell/web/jobs/subagents/workflowEngine/skills/goals）；tool-* 之间零横向依赖，星型挂 tools，增删工具不牵动骨架。
+
+**ui-* 共同依赖**：42 个 ui-* 记录 inject 交集为空但高度趋同：slots 30、locale 25、sessions 18、remote 17、connection 14，其次 settingsScope 7、workspaces 6、inputTriggers/conversationEvents 5；其余走 slots 动态插槽（surface.*），ui-* 间几乎零横向依赖。
+
+**循环/孤儿**：包级 DFS 报 4 条回边，逐条核实均为 host/client 同名服务键双端镜像（如 sessions 由 core/session 与 client/runtime 各提供一次）造成的假环，按运行时剖分后两剖面均无环；唯一语义弱环是 tools↔systemPrompt（第二跳走 ctx.systemPrompt.tools() 运行期调用）。孤儿插件 12 个，皆为自含入口型（app-boot、agent-instructions、fs-observation-policy、repeat-tool-reminder、sandbox seam 等）；另有 examples/experimental/备选实现未进 shipped 组合。
+[时间锚点] 当前本地时间：2026-09-30 14:36:11 (+08:00 星期三)

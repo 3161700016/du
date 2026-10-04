@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T134015+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+The tool loop works — the model called `write_think` and wrote **6 real think entries**. Now updating the guide:

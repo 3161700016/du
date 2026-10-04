@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T215231+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+下载已在后台跑（约 520MB）。现在改 playground 的加载逻辑：localhost 服务时走**本地模型文件**（同源、零 CORS）、file:// 时给出明确指引；加载前显式探测 WebGPU；错误详情全量显示。

@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T152635+08:00 | role=assistant | blocks=text,tool-call
+────────────
+Now updating the two `build_context` call sites to pass the current node:

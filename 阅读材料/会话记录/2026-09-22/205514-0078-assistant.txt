@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T205514+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+文件头是合法 zip（PK\x03\x04）但**尾部不是 EOCD 记录而是 22 字节 ASCII hex**——下载被截断/污染。重试一次下载并验尾；不行就转 python+tarball 路线。

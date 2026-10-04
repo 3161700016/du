@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T145110+08:00 | role=assistant | blocks=text,tool-call
+────────────
+Now reorder `chat()` so context is built *before* this turn's row is inserted (avoiding a duplicate):

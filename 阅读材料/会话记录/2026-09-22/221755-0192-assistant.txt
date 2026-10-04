@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T221755+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+语法 ✓，q4 已过半（445/840MB，ModelScope 速度不错）。等收尾。

@@ -1,0 +1,20 @@
+[du-archive] 2026-09-30T143024+08:00 | role=user | blocks=text,text,reasoning,text,text
+────────────
+Background subagent c381ae27-e298-4fd9-b8c7-a8a73cc05818 finished and will do no further work unless you send it more.
+Its closing message:
+侦察完成。报告已保存到 `C:\Users\31617\Desktop\New folder\_dsh_recon\context-assembly.md`（含 A–F 全部论证与 file:line 证据、关键文件索引；仓库只读未改动）。
+
+**摘要（A–F）：**
+
+**A.** 请求 messages 是 session 事件日志的纯派生：`agent.ts:341` 发请求时直接取 `session.deriveMessages()`，由 surface（`surfaceOp` append/replace）折叠逐节点投影 `deriveEventMessage`（`surface.ts:83-113`）得到；`invariant.ts:39-42` 强制 `request.messages ≡ 日志派生`。`projection.project(current, sections)`（`runtime-context.ts:64-75`）语义 = 把下一拍动态上下文投影成一条 user 角色快照消息，仅内容变化（或快照被 compaction 的 replace 遮蔽）时才产生候选，追加进本步消息尾部。
+
+**B.** `section()` 进 system 提示正文（按 order 拼接、`{{var}}` 插值、可 `complete` 独占）；`context()` 是动态运行时上下文，以 user 角色快照进历史、不进 system。注册者：section 约 25 个插件（各 tool-* 使用指导 100–199、persona、plan:policy、harness:identity 等）；context 仅 sandbox-policy(110)、user-approval(115)、subagent:delegation(120)——context 包的四个插件反而是走 `agent/pre-step`。
+
+**C.** `agent.inject()` = `send(msg, 'next-step', false)`：user-role（`source.kind:'plugin'` 原样透传）、不开 turn 只暂存，被最近一次 pre-step claim 后落 `user/message` 进请求；工具执行中的注入延迟到 `tool/result` 之后（不得拆散 tool-call 对）；内容须 lossless JSON；错过已 claim 的批次即失效。
+
+**D.** compaction 把选中 surface 区间以一条摘要 user 消息 `surfaceOp:'replace'` 覆盖（`region.ts:462-463`），派生历史自动缩短。触发者：compaction-basic 每步 pre-step 按 token 压力、request-error 遇 CONTEXT_WINDOW_EXCEEDED 时压缩后 retry、`/compact` 命令（idle）、代码可调 `compactRegion`；tool-result-pruner 先做无模型预剪。
+
+**E.** 骨架硬拼但每个拼接点可编程：systemPrompt 五种注册（含 scoped shadow）、`system-prompt/assemble` 与 `agent/pre-step`/`request`/`request-error`/`turn-stopping` 五个 waterfall（pre-step 最强）、inject/steer、工具结果 `additionalContexts`/`concludesTurn`、tools 执行管线、surface replace、CompactionEngine 子类化。铁律：一切改动必须落为 session 事件。
+
+**F.** 最接近"模型自管上下文"的是工具结果 `additionalContexts`（模型经工具间接"增"）与 compaction 已验证的 surface replace（"删改"）。缺的是：模型可调用的上下文编辑工具面、model 来源/审计语义、配平约束的 API 化、tokenMeter 预算反馈、与 compaction 事务锁和 RuntimeContextProjection 快照的协同规则。
+[时间锚点] 当前本地时间：2026-09-30 14:28:21 (+08:00 星期三)

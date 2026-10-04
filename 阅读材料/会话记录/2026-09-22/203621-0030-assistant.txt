@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T203621+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+09-19 全貌已重建：**「5080 端 Agent 系统」线**——渡 00:49 落盘五层上下文方案 v0.2（Jev 三段注入/fork tree 底层化/带配额优先队列），白天会话配合久阳的 agent_v2 实机（context/think/archive 三表）做思维链清理，15:35 久阳拿到 **jev 公测 key**、fork 回 09-17 分支玩 jev——该会话未写日志、未提交 git。现在执行 0.7 默认拉起 + 点灯 + 容量精测。

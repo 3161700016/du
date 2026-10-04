@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T134404+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+The full loop works — and notably, the new 渡 **caught a real gap in my guide**: it flagged that `level` has no documented type while the schema says integer. Fixing that:

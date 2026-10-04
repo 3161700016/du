@@ -29,3 +29,9 @@ node_modules/
 *.log
 .env
 草稿纸.txt
+
+# 本地模型权重与第三方扩展大件（2026-10-04 加入，久阳批复收束时）
+# 模型共 1.3GB 二进制，可复现（ModelScope onnx-community/gemma-3-270m-ONNX，下载路径与 CORS 教训见
+# 项目/笔默/高亮阅读引导/InfoLens-原理速览.md）；源码/笔记/playground 正常入库
+项目/笔默/高亮阅读引导/models/
+项目/笔默/高亮阅读引导/**/*.onnx

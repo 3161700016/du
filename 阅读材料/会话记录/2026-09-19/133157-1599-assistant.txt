@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T133157+08:00 | role=assistant | blocks=text,tool-call
+────────────
+Now let me actually verify it works — create a fresh instance with only this guide, and see whether the new 渡 behaves correctly:

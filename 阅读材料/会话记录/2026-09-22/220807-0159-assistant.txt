@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T220807+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+tokenizer.json 超时了（hf-mirror 对这个文件不稳）。看主文件是否在走，同时试 ModelScope 侧路（扩展里本来就内置了 modelscope 源，说明仓库在那有镜像）。

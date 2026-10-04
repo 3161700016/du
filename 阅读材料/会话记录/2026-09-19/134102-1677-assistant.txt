@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T134102+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+Two findings: the tool loop **worked** (5 think entries written, and round 2 proves injection works — `第3层 思维链: 5 条`), but the follow-up API call hit a **connection reset**. Let me check if it's transient:

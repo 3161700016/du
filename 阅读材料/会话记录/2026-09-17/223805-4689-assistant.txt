@@ -1,0 +1,5 @@
+[du-archive] 2026-09-17T223805+08:00 | role=assistant | blocks=text,tool-call
+────────────
+解压后只有 276 字节——但磁盘文件是 424093 字节。**这不是 bug，是 zstd 多帧格式**：文件由多个独立 zstd 帧顺序拼接（每次 append 写一帧），`zstdDecompressSync` 只解第一帧。
+
+我需要逐帧解压。检查 Node 是否有流式 API。

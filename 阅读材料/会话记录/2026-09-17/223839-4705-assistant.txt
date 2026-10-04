@@ -1,0 +1,3 @@
+[du-archive] 2026-09-17T223839+08:00 | role=assistant | blocks=text,tool-call
+────────────
+探针能力已经打通。现在做最后一次核对——把系统 fork 树与我库里的 turn 对齐，特别是我当前所在的 session。

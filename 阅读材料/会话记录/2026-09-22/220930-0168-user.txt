@@ -1,0 +1,24 @@
+[du-archive] 2026-09-22T220930+08:00 | role=user | blocks=text,text
+────────────
+background job pwsh-3 (pwsh: $root = "C:\Users\31617\Desktop\渡\项目\笔默\高亮阅读引导\models\onnx-community\gemma-3-270m-ONNX"
+Remove-Item "$root\tokenizer.json" -Force -ErrorAction SilentlyContinue
+Remove-Item "$root\onnx\model_q4f16.onnx" -Force -ErrorAction SilentlyContinue
+$base = "https://www.modelscope.cn/models/onnx-community/gemma-3-270m-ONNX/resolve/master"
+$dl = @(
+  @{ u = "$base/tokenizer.json"; o = "$root\tokenizer.json" },
+  @{ u = "$base/onnx/model_q4f16.onnx"; o = "$root\onnx\model_q4f16.onnx" }
+)
+foreach ($f in $dl) {
+  $name = Split-Path $f.o -Leaf
+  "下载 $name ..."
+  & curl.exe -L --retry 5 --retry-delay 2 -C - -s -S -o $f.o $f.u
+  if ($LASTEXITCODE -eq 0) { "{0,14:N0} B  {1}  ✓" -f (Get-Item $f.o).Length, $name } else { "✗ $name exit=$LASTEXITCODE" }
+}
+"== 全量校验 =="
+$expect = @{ "tokenizer.json" = 33384568; "model_q4f16.onnx" = 487719659; "config.json" = 1340; "tokenizer_config.json" = 1155373; "special_tokens_map.json" = 662; "generation_config.json" = 128 }
+Get-ChildItem $root -Recurse -File | ForEach-Object {
+  $n = $_.Name; $e = $expect[$n]
+  $mark = if ($null -ne $e) { if ($_.Length -eq $e) { "✓ 字节精确匹配" } else { "✗ 期望 $e" } } else { "(未校验)" }
+  "{0,14:N0} B  {1}  {2}" -f $_.Length, $n, $mark
+}) finished [status: completed, exit code: 0]. Read its output with job_output.
+[时间锚点] 当前本地时间：2026-09-22 22:09:30 (+08:00 星期二)

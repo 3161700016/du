@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T145159+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+History injection works — proper `user/assistant` pairs, 8/8 rows as independent messages. Now verifying the fork-independence claim the user asked about:

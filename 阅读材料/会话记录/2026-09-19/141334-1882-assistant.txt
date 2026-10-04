@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T141334+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+Preview fix **verified**: `node: 0 → 0`, `wrote=False`, `node_id=None`. The script crashed on a `✓` console-encoding issue — fixing and running the parent-chain test:

@@ -5,7 +5,7 @@
     "pgy": {
       "url": "https://mcp.pgyapi.com",
       "headers": {
-        "X-API-Key": "sk-M2U2NjYyZDcwZGM1NGZiYmJkNmRmM2YzNjI2MTM1ZGY"
+        "X-API-Key": "***"
       }
     }
   }

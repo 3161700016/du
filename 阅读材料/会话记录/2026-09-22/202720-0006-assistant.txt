@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T202720+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+记忆已加载完毕（533行，全部读完）。按 §4.11 启动协议执行：检测环境 → DSH Web GUI，工作区 `C:\Users\31617\Desktop\渡`。先读取协议与目录索引。

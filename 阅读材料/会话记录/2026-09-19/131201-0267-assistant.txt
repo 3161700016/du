@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T131201+08:00 | role=assistant | blocks=text,tool-call
+────────────
+I have the exact wire format. Now rewriting `app.py` with all four changes:

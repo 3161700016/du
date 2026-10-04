@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T125225+08:00 | role=assistant | blocks=text,tool-call
+────────────
+Now the app owns 5082. Testing the full loop in mock mode:

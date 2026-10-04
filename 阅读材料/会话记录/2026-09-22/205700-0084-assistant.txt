@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T205700+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+Python zipfile 一把过（727 条目）——PS 5.1 的 Expand-Archive/ZipArchive 都被这个 zip 硌着了，python 不挑。归位到正式路径并展开结构。

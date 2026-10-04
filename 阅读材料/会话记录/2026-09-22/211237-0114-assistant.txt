@@ -1,0 +1,23 @@
+[du-archive] 2026-09-22T211237+08:00 | role=assistant | blocks=reasoning,text
+────────────
+收束。本轮成果与原理如下。
+
+---
+
+**[工作区] InfoLens 调研完毕（20:46–21:1x）**
+
+**仓库定位链**：[知乎 pin](https://www.zhihu.com/pin/2083665132048143239)（API 通）→ Info Highlight 插件 → 开发者官网 info-lens.app → **[github.com/dqy08/InfoLens](https://github.com/dqy08/InfoLens)**（★20，Apache-2.0）。git 直连被断、codeload zip 尾部非标，**python zipfile 一把过**（621 文件），已入库 `项目/笔默/高亮阅读引导/InfoLens/`——和今早你放的 Multi-Highlight 并排。
+
+**原理（五层链，已逐件读码验证）**
+
+1. **打分**：surprisal = −log₂P(token|前文)。本地引擎=**Gemma 3 270M**（onnx-community ONNX，transformers.js 3.8.1，跑在 MV3 offscreen 文档的 WebGPU 里）；云端=Gemma3-270M/Qwen3-0.6B（PyTorch，按平台 chunk_size 右补定形分块，MPS topk bug 有专门阈值约束）。每 token 输出 gold 概率＋top-10 预测。
+2. **统一契约**：本地/云端都返回同形的 `bpe_strings`——每项 `{码点offset, 原文片段, real_topk:[gold概率], pred_topk}`，前端无感切换引擎。
+3. **对齐**（硬功夫）：Gemma 词表片 ▁→空格、`<0xXX>` 字节片重组 UTF-8、BOS=前导空 span；tokenizer 逐 token **cursor 顺序对齐**回原文，贴不上就抛错——绝不静默错位。这套规则扩展端与后端各写一份、注释互标 SYNC。
+4. **分段**：Readability 取正文 → ~1600 字节/段（≈400 token），请求=原文**连续切片**（前段+本段 1:1，不拼段——避免制造新 BPE 边界），只画本段；后台标签 rAF 停帧自动暂停，本地模型闲置 10 秒卸载。
+5. **渲染**：CSS Custom Highlight API（零 DOM 侵入）离散档位热力图，三种画法（底色/字色线性光混/淡去）；PDF 因 canvas 字形无法改色，回退成 overlay 红线；另有 4–8bit 的**文档信息密度进度轴**，可点击跳段。隐私宣称有代码实证：`privacy_mode` 下后端日志不落 text 与明文 IP（access_log.py），本地模式正文完全不出机。
+
+**与笔默的接口观察**（详见落盘的速览文档）：这是「AI 走在前一步、人决定这一步」的阅读版——模型不替读，只标注注意力落点；惊讶度高=上下文预测不到=新信息（「飞碟」vs「猫」），与笔默「预测—修正」的底层信念直接同构；其 token→Range 映射管线、PDF 回退方案、防 BPE 边界的切片技巧都是现成可借鉴件。
+
+**落盘**：`InfoLens-原理速览.md`（新建，完整原理＋笔默接口点）、`目录.txt`（＋高亮阅读引导两件索引）、`Todo/总账.md`（贝壳英语状态注：渡产线挂起，保留改稿角色）、`日志2026-09-22.txt §五`。
+
+**下一步候选**：①装进浏览器实测（load unpacked 需先 `npm install`＋`dev-env.sh`，本地 WebGPU 走 ModelScope 源可绕网络）②速览里四条可借鉴件若要用于笔默原型，随时开工。

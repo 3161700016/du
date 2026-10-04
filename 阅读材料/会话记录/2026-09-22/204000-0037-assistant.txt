@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T204000+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+v0.2 尾段读完（杂念通道 wander_rate／命名分工 dig／fork 节点=观察分支生命周期／P0-P5 顺序／验收=「动词跑得顺不顺」）。09-19 补录已落盘。现在写今日日志并回写目录与总账。

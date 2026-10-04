@@ -1,0 +1,3 @@
+[du-archive] 2026-09-22T205907+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+调度链全通：`ih-analyze` → 本地 offscreen 引擎（transformers.js 3.8.1，MODEL_ID 在 state.js）或云端 `POST /api/analyze{model,text,privacy_mode}`，两侧统一返回 `result.bpe_strings`。现在读最后两块核心：**本地打分 scoring.js** 与 **token→DOM 映射 page-map.js**。

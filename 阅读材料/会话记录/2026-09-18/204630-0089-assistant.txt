@@ -1,0 +1,3 @@
+[du-archive] 2026-09-18T204630+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+史实与图源全落实（[Rijksmuseum 新闻稿](https://www.rijksmuseum.nl/en/press/press-releases/for-the-first-time-in-300-years-the-night-watch-is-complete-again)、[BBC](https://www.bbc.co.uk/news/technology-57588270)、[NYT](https://www.nytimes.com/2021/06/23/arts/design/rembrandt-night-watch-artificial-intelligence.html) 互证：1715 搬市政厅被裁、Lundens 摹本存原貌、2021 AI 复原"300 年来第一次完整"）。验 Lundens 缩略图＋读 Rebel Heart 标签区：

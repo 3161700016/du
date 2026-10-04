@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T132602+08:00 | role=assistant | blocks=text,tool-call
+────────────
+Found the real bug you reported. The instance names **already exist** in `node` (`dfbsdghweg`, `duagent`, `inst-759003`) — your "new instance" attempts did work at the node level. But `context` has **all 17 rows on `default`** — because the old `chat()` never wrote `instance` into `context`/`think`. That's exactly the "messages mixed together" symptom. Let me backfill correctly:

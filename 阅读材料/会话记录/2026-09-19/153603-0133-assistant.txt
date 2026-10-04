@@ -1,0 +1,3 @@
+[du-archive] 2026-09-19T153603+08:00 | role=assistant | blocks=text,tool-call
+────────────
+Now the cleanup itself — archive the old entries first (never delete), then write the handoff:

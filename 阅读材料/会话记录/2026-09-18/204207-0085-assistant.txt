@@ -1,0 +1,3 @@
+[du-archive] 2026-09-18T204207+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+EB1911 段落自足（~175 词，公版，题眼句现成："not a 'night watch,' except in name, but a day watch"）。两条高清图源已定位（HD 原图 57813px，必须走缩略图）。补裁切史实的可核查性验证＋Lundens 直链＋Rebel Heart 标签定位：
