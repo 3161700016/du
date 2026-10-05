@@ -1,0 +1,10 @@
+{
+  "sinkAt": 30,
+  "cap": 50,
+  "note": "这份文件在实例工作目录的 self-loop/layers.json。改它就改排序，下一轮投影生效。数组里靠前的层优先；同一类型只命中第一次。未点名的类型落到带 * 的那一层。sink: always 始终沉底，over 是条数超过 sinkAt 才沉底，never 按编号滚动。自动压缩只动 never 那一层。任何条目都可以 chain_drop，包括元规则、历史摘要和本轮系统条。",
+  "layers": [
+    { "id": "L1", "sink": "always", "types": ["历史摘要"] },
+    { "id": "L2", "sink": "over", "types": ["元规则"] },
+    { "id": "L3", "sink": "never", "types": ["*"] }
+  ]
+}

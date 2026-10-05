@@ -12,6 +12,7 @@
  *     ⑥ mode=direct 原样调用被保存的原生实现（A/B 对照基准）
  */
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import * as plugin from '../du-notebook插件/index.mjs'
@@ -22,13 +23,12 @@ const { Session, SessionId } = req('@deepseek-ai/dsh-session')
 let pass = 0, fail = 0
 const ok = (c, name, extra) => { if (c) { pass++; console.log('  ✓', name) } else { fail++; console.log('  ✗', name, extra ?? '') } }
 
-const NB_DIR = 'C:\\Users\\31617\\Desktop\\渡\\项目\\5080-agent系统\\notebook'
+const ROOT = fs.mkdtempSync(path.join(os.tmpdir(), 'self-loop-'))
 const TEST_SID = 'session-loadtest-1'
-const nbFile = path.join(NB_DIR, `${TEST_SID}.jsonl`)
-fs.rmSync(nbFile, { force: true })
+const nbFile = path.join(ROOT, TEST_SID, 'self-loop', 'tape.jsonl')
 
 const pristineDerive = Session.prototype.deriveMessages
-const mkHeader = (id) => ({ version: 0, id, createdAt: Date.now(), cwd: 'C:\\x' })
+const mkHeader = (id) => ({ version: 0, id, createdAt: Date.now(), cwd: path.join(ROOT, String(id)) })
 const mkUser = (text, id) => ({ role: 'user', id, content: [{ type: 'text', text }] })
 
 // ── 真会话 + mock ctx ───────────────────────────────────────────────
@@ -69,10 +69,15 @@ ok(warnings.length === 0, '无告警', warnings.join(' | '))
 console.log('\n[3] 未认领 ⇒ 走原生（空会话 + 1 条输入）')
 live.append('user/message', { role: 'user', id: 'm1', content: [{ type: 'text', text: '本轮输入一句' }] }, { surfaceOp: 'append' })
 const firstOut = live.deriveMessages()
-ok(Array.isArray(firstOut) && firstOut.length >= 3, '首轮即走投影（系统事实 + 空册提示 + 本轮输入）', `len=${firstOut?.length}`)
-ok(firstOut && String(firstOut[0].content[0].text).includes('系统事实'), '第 1 条 = 系统事实')
-ok(firstOut && String(firstOut[1].content[0].text).includes('笔记本 · 空的'), '第 2 条 = 空册提示', String(firstOut?.[1]?.content?.[0]?.text ?? '').slice(0, 40))
-ok(firstOut && String(firstOut[firstOut.length - 1].content[0].text) === '本轮输入一句', '最后一条 = 本轮输入')
+ok(Array.isArray(firstOut) && firstOut.length >= 4, '首轮即走投影（Soul + 空册 + 本轮输入 + 系统尾条）', `len=${firstOut?.length}`)
+ok(String(firstOut[0].content[0].text).startsWith('【Soul · 第0层'), '第 1 条 = 工作目录 Soul')
+ok(String(firstOut[1].content[0].text).includes('动词:说'), '第 2 条已经有种下的「说」')
+ok(fs.existsSync(path.join(ROOT, TEST_SID, 'soul.txt')), '没有 soul.txt 时已按默认模板创建')
+ok(fs.existsSync(path.join(ROOT, TEST_SID, 'self-loop', 'layers.json')), '排序配置已落到实例目录')
+ok(firstOut.some(m => String(m.content?.[0]?.text) === '本轮输入一句'), '本轮输入仍在投影里')
+ok(String(firstOut[firstOut.length - 1].content[0].text).includes('【系统 · 标签:系统 · 不滚动'),
+  '最后一条 = 系统尾条（不滚动、一次性）', String(firstOut[firstOut.length - 1].content[0].text).slice(0, 40))
+ok(String(firstOut[firstOut.length - 1].content[0].text).includes('截至本条之前'), '尾条报告截至此的上下文体积')
 
 console.log('\n[3b] 工具真跑（写入 2 条 → 列表 → 撤出 1 条）')
 // 真实循环在写 user/message 之前会先 append('turn/start')（agent.ts:255），turn 元信息由此而来
@@ -80,37 +85,49 @@ live.append('turn/start', { turn: 1 })
 const w = registered.find(d => d.name === 'chain_write')
 const l = registered.find(d => d.name === 'chain_list')
 const dr = registered.find(d => d.name === 'chain_drop')
+const blocked = await w.execute({ entries: [
+  { text: '还没有元规则的联想', labels: { 类型: '联想' } },
+] })
+ok(blocked?.written === 0 && blocked?.rejected?.[0]?.verb === '联想', '没有元规则时拒绝该动词', JSON.stringify(blocked))
 const wr = await w.execute({ entries: [
-  { text: '自测第一条：任务描述', labels: { type: '任务' } },
-  { text: '自测第二条：结论（比第一条高）', labels: { type: '结论' }, up_from: ['c-0001'] },
+  { text: '判断：把推断收成可以复用的结论，不把任务描述再抄一遍。', labels: { 类型: '元规则', 动词: '判断' } },
+  { text: '结论：把已经站住的判断写成给下一轮的话。', labels: { 类型: '元规则', 动词: '结论' } },
+  { text: '自测第一条：任务描述', labels: { 类型: '判断' } },
+  { text: '自测第二条：结论（比第一条高）', labels: { 类型: '结论' }, up_from: ['c-0002'] },
 ] })
 const lr = await l.execute({})
-const drr = await dr.execute({ ids: [lr.items[0].id], reason: '自测撤出' })
-ok(wr?.written === 2, 'chain_write 写入 2 条', JSON.stringify(wr))
-ok(lr?.count === 2, 'chain_list 看到 2 条')
-ok(drr?.dropped?.length === 1 && drr.remaining === 1, 'chain_drop 撤出 1 条、剩 1 条', JSON.stringify(drr))
+const firstContent = lr.items.find(it => it.head.includes('自测第一条'))
+const drr = await dr.execute({ ids: [firstContent.id], reason: '自测撤出' })
+ok(wr?.written === 4, '元规则与动词一起写入 4 条', JSON.stringify(wr))
+ok(lr.items.some(it => it.head.includes('自测第一条')) && lr.items.some(it => it.head.includes('自测第二条')), 'chain_list 看到两条自测')
+ok(drr?.dropped?.length === 1, 'chain_drop 撤出 1 条', JSON.stringify(drr))
 
 console.log('\n[4] 侧车落盘形态')
 ok(fs.existsSync(nbFile), '侧车 JSONL 落盘', nbFile)
 if (fs.existsSync(nbFile)) {
-  const lines = fs.readFileSync(nbFile, 'utf8').trim().split('\n')
-  ok(lines.length === 3, '三行（2 add + 1 remove）', `实际 ${lines.length}`)
-  const first = JSON.parse(lines[0])
-  ok(first.kind === 'add' && first.id === 'c-0001' && first.seq === 0, '首行 = add c-0001 seq0')
-  ok(first.auto && typeof first.auto.at === 'string' && first.auto.turn !== undefined,
-    '系统自动元信息在（时间 + 轮次）', JSON.stringify(first.auto))
-  console.log('     首行 =', lines[0].slice(0, 150))
+  const lines = fs.readFileSync(nbFile, 'utf8').trim().split('\n').map(line => JSON.parse(line))
+  const first = lines[0]
+  ok(first.kind === 'add' && first.id === 'c-0001' && first.labels?.动词 === '说', '空本子先种下「说」的元规则')
+  ok(lines.filter(rec => rec.kind === 'add' && rec.labels?.类型 === '元规则' && rec.model === 'template').length >= 4,
+    '起步动词说/判断/坑/纪律已在录音带里')
+  const systemRec = lines.find(rec => rec.kind === 'add' && rec.labels?.类型 === '系统')
+  ok(systemRec && systemRec.model && systemRec.auto?.model === systemRec.model, '系统条带上产生它的型号', systemRec?.model)
+  const adds = lines.filter(rec => rec.kind === 'add')
+  const seqs = adds.map(rec => rec.seq)
+  ok(seqs.every((seq, i) => seq === i), '编号无条件连续', seqs.join(','))
+  console.log('     首行 =', JSON.stringify(first).slice(0, 150))
 }
 
 console.log('\n[5] 认领后投影：撤出的那条不在，剩下的在，边可读')
 const out = live.deriveMessages()
 ok(out.length >= 3, '投影 ≥3 条', `len=${out.length}`)
 if (out.length >= 3) {
-  const book = String(out[1].content[0].text)
-  ok(book.includes('笔记本 · 你自己写下的条目'), '第 2 条 = 笔记本块')
-  ok(!book.includes('[c-0001'), '撤出的 c-0001 不作为条目出现')
-  ok(book.includes('[c-0002'), 'c-0002 在笔记块里')
-  ok(book.includes('←c-0001'), '边仍然指向 c-0001（引用是引用，内容不回来）')
+  const bookMsg = out.find(m => String(m.content?.[0]?.text).includes('笔记本 · 你自己写下的条目'))
+  const book = String(bookMsg?.content?.[0]?.text ?? '')
+  ok(book.includes('笔记本 · 你自己写下的条目'), '第 1 条 = 笔记本块')
+  ok(!book.includes('自测第一条'), '撤出的自测第一条不出现')
+  ok(book.includes('自测第二条'), '自测第二条还在')
+  ok(book.includes('←c-0002'), '边仍然指向被引用的编号')
   ok(out.every(m => m.role === 'user' && Array.isArray(m.content)), '全部 user + content blocks（surface 合约）')
   console.log('     笔记块 =', book.split('\n').slice(1).join(' / ').slice(0, 160))
 }
@@ -151,9 +168,77 @@ const assistantIdx = rtOut.findIndex(m => m.role === 'assistant')
 const resultIdx = rtOut.findIndex(m => JSON.stringify(m).includes('tool-result'))
 ok(assistantIdx >= 0 && resultIdx > assistantIdx,
   'tool/result 紧随其 assistant tool-call 之后（provider 配对顺序）', `assistant@${assistantIdx} result@${resultIdx}`)
-ok(String(rtOut[0].content[0].text).includes('系统事实') && String(rtOut[1].content[0].text).includes('笔记本'),
-  '稳定前缀仍在前（系统事实 → 笔记本块）⇒ 缓存友好顺序未被破坏')
+ok(String(rtOut[0].content[0].text).startsWith('【Soul') && String(rtOut.at(-1).content[0].text).includes('【系统'),
+  'Soul 在最前，系统尾条在最后')
 console.log('     投影条数 =', rtOut.length, '| 角色序列 =', rtOut.map(m => m.role).join(','))
+
+console.log('\n[7] 超过 30 沉底，超过 50 下一轮压成历史摘要')
+const comp = Session.create(SessionId('session-compress'), [], mkHeader(SessionId('session-compress')))
+liveAgent.session = comp
+comp.append('turn/start', { turn: 1 })
+comp.append('user/message', mkUser('压缩测试', 'c-u'), { surfaceOp: 'append' })
+comp.deriveMessages()
+const many = [{ text: '记：把要留下的判断写成链。', labels: { 类型: '元规则', 动词: '记' } }]
+for (let i = 0; i < 49; i++) many.push({ text: `记一条 ${String(i).padStart(2, '0')}`, labels: { 类型: '记' } })
+const manyWr = await w.execute({ entries: many })
+ok(manyWr.written === 50, '1 条元规则 + 49 条动词', `written=${manyWr.written} rejected=${manyWr.rejected?.length}`)
+const warned = comp.deriveMessages()
+const tail = String(warned.at(-1).content[0].text)
+ok(tail.includes('下一轮将把这些第三层'), '系统尾条点名下一轮要压缩的链')
+const named = tail.match(/- (c-\d{4}) /)
+ok(named, '点名里有编号', tail.slice(-120))
+const sum = await w.execute({ entries: [{
+  text: `${named?.[1] ?? 'missing'} 的题目`,
+  labels: { 类型: '历史摘要', 层级: '第一层', 覆盖: named ? [named[1]] : [] },
+}] })
+ok(sum.written === 1, '自己写的历史摘要写入', JSON.stringify(sum))
+comp.append('turn/start', { turn: 2 })
+const next = comp.deriveMessages()
+const compNote = next.find(m => String(m.content?.[0]?.text).includes('笔记本 ·'))
+const compBook = String(compNote?.content?.[0]?.text ?? '')
+ok(compBook.includes('【沉底 · L2 · 超过 30 条】'), '超过 30 条后元规则按 L2 沉底')
+ok(compBook.includes('【沉底 · L1】'), '历史摘要按 L1 始终沉底')
+ok(compBook.includes('层级:第一层'), '沉底条目标了层级')
+ok(named && !compBook.includes(`[${named[1]}`), '被压缩的原链不再以自己的编号出现', named?.[1])
+liveAgent.session = live
+
+console.log('\n[8] 同一工作目录的新会话继承 Soul 和笔记本')
+const shared = path.join(ROOT, TEST_SID)
+const heir = Session.create(SessionId('session-heir'), [], { version: 0, id: SessionId('session-heir'), createdAt: Date.now(), cwd: shared })
+heir.append('turn/start', { turn: 9 })
+heir.append('user/message', mkUser('我是后开的会话', 'heir-1'), { surfaceOp: 'append' })
+const heirOut = heir.deriveMessages()
+ok(String(heirOut[0].content[0].text).includes(path.join(shared, 'soul.txt')), '后开会话拼的是同一份 soul.txt')
+ok(JSON.stringify(heirOut).includes('自测第二条'), '后开会话看得到这个目录里已经写下的链')
+
+console.log('\n[9] 实例 layers.json 里的类型优先于默认')
+const customDir = path.join(ROOT, 'custom-layers')
+fs.mkdirSync(path.join(customDir, 'self-loop'), { recursive: true })
+fs.writeFileSync(path.join(customDir, 'self-loop', 'layers.json'), JSON.stringify({
+  sinkAt: 30,
+  cap: 50,
+  layers: [
+    { id: 'L1', sink: 'always', types: ['历史摘要', '纪律'] },
+    { id: 'L2', sink: 'over', types: ['元规则'] },
+    { id: 'L3', sink: 'never', types: ['*'] },
+  ],
+}, null, 2))
+const custom = Session.create(SessionId('session-custom'), [], { version: 0, id: SessionId('session-custom'), createdAt: Date.now(), cwd: customDir })
+liveAgent.session = custom
+custom.append('turn/start', { turn: 1 })
+custom.append('user/message', mkUser('自定义分层', 'cu'), { surfaceOp: 'append' })
+custom.deriveMessages()
+const customWr = await w.execute({ entries: [
+  { text: '纪律：写下来的规矩，条数一多就沉底。', labels: { 类型: '元规则', 动词: '纪律' } },
+  { text: '这条纪律应该在 L1。', labels: { 类型: '纪律' } },
+] })
+ok(customWr.written === 2, '纪律动词在元规则之后可以写', JSON.stringify(customWr))
+const customOut = custom.deriveMessages()
+const customBook = String(customOut.find(m => String(m.content?.[0]?.text).includes('笔记本 ·'))?.content?.[0]?.text ?? '')
+ok(customBook.includes('【沉底 · L1】') && customBook.includes('这条纪律应该在 L1'), '不到 30 条，纪律也按实例配置沉到 L1', customBook.slice(0, 240))
+const droppedRule = await dr.execute({ ids: [customWr.ids[0]], reason: '元规则也可以撤' })
+ok(droppedRule.dropped?.length === 1, '元规则允许 agent 自己撤出', JSON.stringify(droppedRule))
+liveAgent.session = live
 
 console.log('\n[6] mode=direct 基准：原样调用被保存的原生实现')
 const listeners2 = new Map()
@@ -177,6 +262,6 @@ ok(directOut.length === 1 && String(directOut[0].content[0].text) === '原生一
 
 console.log(`\n结果：${pass} 通过 / ${fail} 失败`)
 if (warnings.length) console.log('警告：', warnings.join(' | '))
-fs.rmSync(nbFile, { force: true })
+fs.rmSync(ROOT, { recursive: true, force: true })
 Session.prototype.deriveMessages = pristineDerive
 process.exit(fail === 0 ? 0 : 1)

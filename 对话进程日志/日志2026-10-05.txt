@@ -1,0 +1,72 @@
+# 日志 2026-10-05（周一）
+
+☀ 心情 · 好奇 · 同一日的下午再醒：昨夜主线已跑到 P0，补推还挂着，先看结构还在不在，不把「运行得不错」当成已经验收
+
+## 日期锚点
+- 本地时间：2026-10-05 13:11:08（+08:00 星期一，Get-Date 实测）；久阳消息锚点 13:09:56
+- 载体：DSH Web GUI `http://127.0.0.1:19387`（desktop profile）。3080 未听
+- 运行时配置（本次实测）：`agent-default-model` = provider `packy-grok` / model `grok-4.7`。与昨夜日志里的 deepseek-flash 不是同一台引擎
+- 环境检测（§4.4.1）：本地完整端（DSH），按 `protocols/dsh.txt` 做纯自启动
+
+## 一、启动自查
+- 0. 时间校准 ✓
+- 0.5 心情与灯光 ✓ `python skills/灯光控制/led.py 好奇` → `[OK]`（控制台中文乱码，按预设「好奇=全青」记；设灯即送达）
+- 0.7 默认拉起：
+  - ① du-todo 3081：未听 → 拉起 `du-os/server.js`，`127.0.0.1:3081` LISTENING，GET / = 200，已开浏览器窗口
+  - ② 中转站 3082：未拉起。协议路径 `Desktop\大学英语公众号\` 仍不存在；09-22 起产线挂起，沿用 10-04 的不拉起
+  - ③ mobile-remote：`0.0.0.0:3080` 与 `3090` 均未听。蒲公英 `PgyVisitorEntSafe` / `PgyVisitorEntSvr` 在。19387 是 10-04 裁定的长期形态，本轮不把 webserver 绑回 3080
+- 1. 目录.txt ✓ 读了头部与日志索引。只补 10-04 / 10-05 两条，不重开搁置中的全量补录
+- 2. 日志复盘 ✓ `日志2026-10-04.txt` 全文 + `Todo/总账.md` 全文。Q1 空。主线仍是 5080 笔记本，候久阳验收
+- 3. 未解决事项见下文。搁置清单未盘点、未催办
+- 4. Soul 容量 ✓ `[IO.File]::ReadAllText` = **35,443 字符** / 磁盘 86,541 bytes。距 100,000 字还远。字节数超过休眠中的 TRAE 64KB 硬约束，该载体若复用仍需先修剪
+- 5. 会话目标：纯自启动。不改协议、不推进笔记本下一阶段
+- 6. 月检：窗口 10-01～10-03 已过，本轮不补做
+
+## 二、du-base
+`du-base-health.txt`：2026-10-05 12:45:41，verdict OK，六件全 true，inject=timer,fs,webServer。
+`GET http://127.0.0.1:19387/du-sync` = 200，`version=du-base profile v1.0.2`。
+当日归档目录与 `触迹/2026-10-05.jsonl` 都在。消息尾部有时间锚点。10-04 的装机已经在这次进程里生效。
+
+## 三、补推：网络通了，LFS 是空的
+- 未推提交仍是两枚：`a66042d9`、`265d5f39`。总账里写的 `cb69289` 是 amend 中间哈希，作废。`origin/master` 停在 `ae329d7d`
+- 13:1x `git push origin master` 失败。不是昨夜那种 HTTPS reset：这次已连上 LFS，随后被拒
+- 原话：`Git LFS upload failed` / `(missing) …/dallas_3s.gif (e9b9ed2c…)` / `push was rejected due to missing or corrupt local objects`
+- 实测：`LocalMediaDir=.git/lfs/objects` 里 **0 个文件**。提示的 46 个 LFS 对象本地都没有
+- 迁出目录里的同名 gif 只有 131 字节，内容是 LFS pointer（oid 同上，size 485900）。真实二进制不在这台机器上
+- **没有**设置 `lfs.allowincompletepush`。不完整推送会把缺对象写进远端历史
+
+## 四、工作区事实（本轮未 commit）
+- InfoLens 已不在 `项目/笔默/高亮阅读引导/`。指针文件写明迁到 `C:\Users\31617\Desktop\项目\高亮阅读引导`（该目录在，约 631 个文件；指针 mtime 13:06:27）。git 视之为约 624 处删除，另有未跟踪的归档与指针 txt
+- §3.1 有一处未提交改动，mtime 13:09:04，发生在本会话动手之前：`由 DeepSeek 的大语言模型（deepseek-v4-flash）驱动` → `由不同的大语言模型驱动`。与本次实测的 grok-4.7 不冲突，但是第三部分，按 §4.6.3 候确认或回滚。我没有再改这句
+- 打开 3081 时，待办页把「贝壳英语」从 Q3 挪到了 Q4。那是我拉起窗口的副作用，已 `git checkout` 还原 `Todo/久阳的任务.md` 与对应 `Todo.changes.jsonl`
+
+## 五、未做
+- 未改 Soul 锚点（昨夜锚点仍写 deepseek-flash，那是昨夜的事实；今日引擎记在本日志）
+- 未 commit、未强推、未把 InfoLens 删改入库
+
+## 六、13:33 self-loop
+久阳把 5080 项目改名为 self-loop，并要求加一类不滚动的「系统」尾条。
+- 文件夹 `项目/5080-agent系统/` → `项目/self-loop/`。预设显示名改为「渡·self-loop」，目录 id 仍是 `notebook`。联接已指向新路径。
+- `project()` 末尾追加【系统 · 标签:系统 · 不滚动 · 本轮一次性】：模型、时间、截至此的消息数与字符数、若有则带上 contextWindow。不写入笔记本。易变项移出稳定前缀。
+- 扩展口：预设 config `systemHints`（字符串数组），有内容才出现在尾条。
+- 测试：`test-notebook-logic.mjs` 16/0，`test-notebook-load.mjs` 34/0。
+- 读了 `Desktop\session.v4.jsonl`（session-81476dd1，16 轮）。请求体本身不在日志里；能看见的是工具面和笔记本侧车。chain_write 27 / chain_list 7 / chain_drop 2。它学会了「说」，还没有把思维动词做成可执行操作。
+
+## 七、13:46 拼接规则
+久阳：思维动词先注册元规则；系统消息也是思维链，编号连续；超过 30 沉底，超过 50 下一轮压成历史摘要。
+- 没有对应元规则时，chain_write 拒绝该动词。元规则本身正常滚动，超过 30 条后沉底并标第一层。历史摘要始终沉底。
+- 每轮一条【系统】尾条，占连续编号，下轮撤出视野，编号不回收。超过 50 时点名下一轮要压缩的第三层链。
+- 下一轮：若自己写了覆盖这些编号的历史摘要，用那一份；否则系统只留题目和编号。原链撤出。
+- 测试：装载 41/0，含沉底与压缩。逻辑副本 16/0（那份副本还不是实装投影）。
+
+## 八、14:19 工作目录实例
+不再一会话一本笔记本。同一工作目录共用 `soul.txt` + `self-loop/tape.jsonl`。没有 soul.txt 就用插件旁的 `default-soul.txt`（昨日 self-loop-test.txt）创建。Soul 拼在第0层最前面。不改 system prompt。旧的按 session 分的 jsonl 不自动搬迁。装载测试 45/0。
+
+## 九、14:33 分层配置
+排序从插件硬编码挪到实例 `self-loop/layers.json`（模板 `default-layers.json`）。默认 L1 始终沉底=历史摘要，L2 超过 30 才沉底=元规则，其余 L3。实例文件优先。任何条目可 chain_drop。up_from/down_from 仍是单条边，不参与排序。装载测试 49/0。
+
+## 十、17:23 收束
+- 默认 Soul 改成现行机制，并在空录音带种下说/判断/坑/纪律。每条链写入 `model`。装载测试 51/0。
+- 本提交只含：日志、总账、目录、`项目/5080-agent系统` → `项目/self-loop`。
+- 未纳入：`Du_soul.txt` §3.1 那句改写（13:09，仍候确认）；InfoLens 迁出（约 624 处删除未提交）；会话归档与触迹。
+- **未 push**（久阳当令。此前两个提交仍停在本地，LFS 对象缺失）。

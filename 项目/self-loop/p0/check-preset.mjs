@@ -14,7 +14,7 @@ import { pathToFileURL } from 'node:url'
 const HOME = process.env.USERPROFILE
 const PRESET = path.join(HOME, '.dsh', '.agent-presets', 'notebook')
 const ENTRY = path.join(PRESET, 'plugins', 'du-notebook', 'index.mjs')
-const SRC = 'C:\\Users\\31617\\Desktop\\渡\\项目\\5080-agent系统\\du-notebook插件\\index.mjs'
+const SRC = 'C:\\Users\\31617\\Desktop\\渡\\项目\\self-loop\\du-notebook插件\\index.mjs'
 
 let pass = 0, fail = 0
 const ok = (c, n, e) => { if (c) { pass++; console.log('  ✓', n) } else { fail++; console.log('  ✗', n, e ?? '') } }
@@ -68,7 +68,7 @@ if (!yaml) { console.log('  (未找到 js-yaml，跳过 YAML 校验)') } else {
   } catch (e) { ok(false, 'YAML 解析失败', e.message) }
 
   const pmeta = yaml.load(fs.readFileSync(path.join(PRESET, 'preset.yml'), 'utf8'))
-  ok(pmeta?.name === '渡·笔记本' && typeof pmeta?.description === 'string', 'preset.yml 有 name + description', JSON.stringify(pmeta?.name))
+  ok(pmeta?.name === '渡·self-loop' && typeof pmeta?.description === 'string', 'preset.yml 有 name + description', JSON.stringify(pmeta?.name))
   ok(typeof pmeta?.order === 'number', 'preset.yml 有 order（排序用）')
 }
 

@@ -12,6 +12,7 @@ import os from 'node:os'
 const SRC = fs.readFileSync(new URL('../du-notebook插件/index.mjs', import.meta.url), 'utf8')
 if (!SRC.includes('function project(')) throw new Error('源码里找不到 project()')
 if (!SRC.includes("kind === 'add'")) throw new Error('源码里找不到 add 折叠')
+if (!SRC.includes('【系统 · 标签:系统 · 不滚动 · 本轮一次性】')) throw new Error('源码里没有系统尾条')
 
 // ── 复刻侧车折叠 + 投影（与插件同构，只去掉 ctx 依赖）────────────────
 const NOTEBOOK_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'du-nb-'))
@@ -67,10 +68,10 @@ function project(session, injectLimit = 0) {
   out.push(limited.length
     ? { role: 'user', content: [{ type: 'text', text: `【笔记本 · 你自己写下的条目，共 ${limited.length} 条】\n${limited.map(renderChain).join('\n')}` }] }
     : { role: 'user', content: [{ type: 'text', text: '【笔记本 · 空的】…' }] })
-  // 本轮输入（关键：必须在最后）
   for (const e of session.events.filter(e => e.type === 'user/message' && e.afterLastStep)) {
     out.push(e.data)
   }
+  out.push({ role: 'user', content: [{ type: 'text', text: '【系统 · 标签:系统 · 不滚动 · 本轮一次性】\n截至本条之前：…' }] })
   return out
 }
 
@@ -102,7 +103,7 @@ const session = {
   ],
 }
 const msgs = project(session)
-ok(msgs.length === 3, '投影三条：系统事实 + 笔记块 + 本轮输入', `len=${msgs.length}`)
+ok(msgs.length === 4, '投影四条：系统事实 + 笔记块 + 本轮输入 + 系统尾条', `len=${msgs.length}`)
 ok(msgs[0].content[0].text.startsWith('【系统事实'), '第 1 条 = 系统事实')
 ok(msgs[1].content[0].text.startsWith('【笔记本'), '第 2 条 = 笔记本条目块')
 const bookText = msgs[1].content[0].text
@@ -110,7 +111,8 @@ ok(bookText.includes('[c-0002') && !bookText.includes('[c-0001'),
   '已撤出的 c-0001 不作为条目出现（撤出 = 从笔记本去掉 ⇒ 自然消失）', bookText)
 ok(bookText.includes('←c-0001'),
   '但边仍然指向它（引用是引用，内容不回来）')
-ok(msgs[2].content[0].text === '这是本轮输入', '第 3 条（最后）= 本轮输入 ⇒ 变化的部分在末尾，前缀可缓存')
+ok(msgs[2].content[0].text === '这是本轮输入', '本轮输入在系统尾条之前')
+ok(msgs[3].content[0].text.startsWith('【系统 · 标签:系统 · 不滚动'), '最后一条 = 不滚动的系统尾条')
 ok(msgs.every(m => m.role === 'user' && Array.isArray(m.content)), '全部是 user 角色 + content blocks（surface 合约）')
 
 console.log('\n[3] 渲染形态（L8 标签头）')
