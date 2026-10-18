@@ -1,0 +1,48 @@
+[du-archive] 2026-10-05T174411+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+300:    *   · 工具结果必须紧随其 assistant tool-call（provider 的配对要求），所以**只能整 turn 取**——
+301:    *     若只取本 step，会把 tool-result 与它的 tool-call 拆散 ⇒ 请求直接非法。
+302:    * 长程记忆仍由笔记本负责：turn 之前的可见面一律不进（这正是本模式的意义）。
+303:    */
+304:   function currentTurnWindow(session) {
+305:     const evs = session.events ?? []
+306:     let lastTurn = -1
+307:     for (let i = evs.length - 1; i >= 0; i--) if (evs[i]?.type === 'turn/start') { lastTurn = i; break }
+308:     const from = lastTurn >= 0 ? lastTurn + 1 : 0
+309:     const out = []
+310:     for (let i = from; i < evs.length; i++) {
+311:       const e = evs[i]
+312:       if (!e) continue
+313:       // 只要"消息型"三类：user/message 原样、assistant/message 与 tool/result 走逐字透传
+314:       if (e.type === 'user/message') out.push(e.data)
+315:       else if (e.type === 'assistant/message') {
+316:         const m = e.data?.message
+317:         if (m && Array.isArray(m.content) && m.content.length) out.push(m)
+318:       } else if (e.type === 'tool/result') {
+319:         const m = e.data?.message
+320:         if (m) out.push(m)
+321:       }
+322:     }
+323:     return out
+324:   }
+325: 
+326:   /**
+327:    * 笔记本投影。
+328:    * 顺序（久阳批准的缓存友好形态 + 2026-10-04 的死循环修复）：
+329:    *   [第0层] 工作目录 soul.txt。同一目录的会话共用，不进编号。
+330:    *   [第三层] 普通思维链，按编号升序。超过 sinkAt 时，元规则从这里拿出去沉底。
+331:    *   [第一层 · 沉底] 历史摘要始终在底部；元规则在条数超过 sinkAt 后也沉底，并标层级。
+332:    *   [本轮工作现场] 本 turn 的 user/assistant/tool 交换（逐字）
+333:    *   [系统尾条] 一条真正的思维链：占连续编号，本轮更新正文，下轮撤出视野，编号不回收。
+334:    */
+335:   function project(session) {
+336:     settle(session)
+337:     const out = []
+338:     const soulText = readSoul(session).replace(/\s+$/, '')
+339:     out.push({
+
+(Showing lines 300-339 of 948. Use offset=340 to continue.)
+</content>

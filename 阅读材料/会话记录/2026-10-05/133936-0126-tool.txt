@@ -1,0 +1,8 @@
+[du-archive] 2026-10-05T133936+08:00 | role=tool | blocks=text
+────────────
+moved=True
+old_gone=True
+linktype=Junction
+target=C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件
+entry=True
+

@@ -1,0 +1,15 @@
+[du-archive] 2026-10-18T221844+08:00 | role=tool | blocks=text
+────────────
+saved (411, 1269)
+preview ok
+[stderr]
+python : C:\Users\31617\Desktop\��\.tmp_hole.py:42: DeprecationWarning: 'mode' parameter is deprecated and will be 
+removed in Pillow 13 (2026-10-15)
+At line:1 char:129
++ ... tem.Text.UTF8Encoding]::new($false); python .tmp_hole.py 2>&1; python ...
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\31617\...13 (2026-10-15):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  out = Image.fromarray(a.astype(np.uint8), "RGBA")
+

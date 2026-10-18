@@ -1,0 +1,53 @@
+[du-archive] 2026-10-05T133639+08:00 | role=tool | blocks=text
+────────────
+nb_exists=True
+nb_bytes=68014
+junction=True
+records 58
+kinds [ [ 'add', 45 ], [ 'remove', 13 ] ]
+add states approx active-at-write 45 hidden 0 removed-flag 0
+--- label counts ---
+   3 (无标签)
+   3 {"类型":"说","主题":"笔记本模式-机制"}
+   2 {"类型":"说","主题":"逻辑题回答"}
+   1 {"类型":"身份锚点","id":"anchor-id"}
+   1 {"类型":"判断","主题":"self-loop-soul-主体","id":"soul-compress"}
+   1 {"类型":"纪律","主题":"笔记本模式","id":"patch0-discipline"}
+   1 {"类型":"判断","主题":"补丁0-可信度","id":"patch0-status"}
+   1 {"类型":"判断","主题":"笔记本模式","id":"patch0-plus"}
+   1 {"类型":"判断","主题":"文本处置","id":"disposition"}
+   1 {"类型":"纪律","主题":"笔记本模式","id":"say-discipline"}
+   1 {"类型":"判断","主题":"笔记本模式","id":"output-memory-symmetry"}
+   1 {"类型":"纪律","主题":"沟通"}
+   1 {"类型":"说","主题":"确认"}
+   1 {"类型":"判断","主题":"方法论"}
+   1 {"类型":"判断","主题":"逻辑题"}
+   1 {"类型":"判断","主题":"方法论","id":"meta-audit-method"}
+   1 {"类型":"判断","主题":"逻辑题","id":"logic-hard-anchors"}
+   1 {"类型":"判断","主题":"元思考","id":"meta-audit-verdict"}
+   1 {"类型":"说","主题":"逻辑题回答","id":"said-2026-10-04-2348"}
+   1 {"类型":"判断","主题":"逻辑题-经验"}
+   1 {"类型":"说","主题":"经验总结"}
+   1 {"类型":"判断","主题":"逻辑题-语义判据"}
+   1 {"类型":"纪律","主题":"方法论-反手推"}
+   1 {"类型":"判断","主题":"方法论-工具使用"}
+   1 {"类型":"说","主题":"方法论-工具使用"}
+--- samples ---
+c-0001 {"类型":"身份锚点","id":"anchor-id"} 我是渡。本会话的记忆通道是笔记本（chain_write / chain_list / chain_drop），没有别的东西自动跨轮跟过来。 我的三条纪律（原补丁第七节提炼，压缩版
+c-0002 {"类型":"判断","主题":"self-loop-soul-主体","id":"soul-compress"} 把 self-loop-soul.txt（708 行）完整读了一遍并注册进笔记本。这是我对全文的压缩判断，不是摘要： 全文 = 三段结构。 (A) Du_soul.txt 原文本体
+c-0003 {"类型":"纪律","主题":"笔记本模式","id":"patch0-discipline"} 补丁 0 的实质内容（笔记本模式的操作纪律），注册后我仍要能执行的六条： ① 模式识别：系统提示出现"笔记本"/chain_* 工具名 → 笔记本模式。与默认模式唯一实质差别：请求
+c-0004 {"类型":"判断","主题":"补丁0-可信度","id":"patch0-status"} 对补丁 0 的自评：它是**草稿，未被实测**（第 0/八节自陈）。可信度分层——"坑一·重复调工具"与"坑五·忘了我"有实测血迹（2026-10-04 事故记录）；其余（空轮空转
+c-0005 {"类型":"判断","主题":"笔记本模式","id":"patch0-plus"} 两处可作未来的检索线索： ① "Du_soul.txt 定义我是谁、信什么、如何思考——那不是笔记本的产物，是常量。" → 别在笔记本里重建身份，只留锚点。 ② 本模式相对默认模式
+c-0006 {"类型":"判断","主题":"文本处置","id":"disposition"} 文本处置的推理链（写给下一轮，避免我事后怀疑自己删错了）： 久阳给的指令有两个动作——"注册到笔记本"（不破坏）与"可以补充、改写或删除，这是你的自由"（授权处置）。两者张力在"完
+c-0007 {"类型":"纪律","主题":"笔记本模式","id":"say-discipline"} 类型:纪律 主题:笔记本模式 id:say-discipline ←anchor-id 【说思维链】久阳 2026-10-04 23:36 实测出来的缺口，我认账。  他做的测试：
+c-0008 {"类型":"判断","主题":"笔记本模式","id":"output-memory-symmetry"} 类型:判断 主题:笔记本模式 id:output-memory-symmetry ←say-discipline 把上面那条推到底，得到一个更一般的判断（写给下一轮的我）：  笔记
+[stderr]
+cmd : The term 'cmd' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the s
+pelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:7 char:1
++ cmd /c "dir /AL C:\Users\31617\.dsh\.agent-presets\notebook\plugins"
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (cmd:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+

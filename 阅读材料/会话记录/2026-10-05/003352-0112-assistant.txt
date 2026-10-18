@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T003352+08:00 | role=assistant | blocks=text,tool-call,tool-call
+────────────
+Now I'll build the session archive — the missing piece that makes "recall details later" actually possible.

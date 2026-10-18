@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T131258+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call,tool-call
+────────────
+昨晚的补推还挂着，工作区也不干净。我先点灯、核对模型和索引，再决定拉起哪些服务。

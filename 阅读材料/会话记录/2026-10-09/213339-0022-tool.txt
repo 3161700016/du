@@ -1,0 +1,7 @@
+[du-archive] 2026-10-09T213339+08:00 | role=tool | blocks=text
+────────────
+deleted: _process_logo.py
+deleted: _check.py
+deleted: _check.json
+_tpl_notice.html exists: false
+{"attachmentId":"sha256:7db756c67d66bfe843f65a12040efaf0dd98e3d0abf4086af6fcd5ef6d3d1cbe","mediaType":"image/png","bytes":56910,"width":1713,"height":389,"name":"logo-透明底.png"}

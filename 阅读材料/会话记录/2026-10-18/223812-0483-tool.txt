@@ -1,0 +1,13 @@
+[du-archive] 2026-10-18T223812+08:00 | role=tool | blocks=text
+────────────
+rendered
+title    dx0=+2 dx1=+0 dy0=+0 dy1=-1
+credits  dx0=+0 dx1=+165 dy0=+1 dy1=+54
+gold     dx0=-73 dx1=+0 dy0=+0 dy1=+0
+text_color dRGB=[18, 17, 11]
+bg dRGB=[7, 4, 15]
+text_frac ratio=1.29  gold_frac ratio=0.57
+[stderr]
+[14796:15460:1018/103810.262:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
+1495727 bytes written to file C:\Users\31617\Desktop\渡\项目\版心\案例\01-黄金时代\复原.png
+

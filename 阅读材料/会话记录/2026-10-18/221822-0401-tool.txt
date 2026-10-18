@@ -1,0 +1,15 @@
+[du-archive] 2026-10-18T221822+08:00 | role=tool | blocks=text
+────────────
+nib  ((411, 1269), (np.int64(306), np.int64(139), np.int64(717), 1408))
+branch ((716, 739), (np.int64(308), np.int64(38), 1024, np.int64(777)))
+[stderr]
+python : C:\Users\31617\Desktop\��\.tmp_cut.py:12: DeprecationWarning: 'mode' parameter is deprecated and will be 
+removed in Pillow 13 (2026-10-15)
+At line:1 char:129
++ ... ng = [System.Text.UTF8Encoding]::new($false); python .tmp_cut.py 2>&1
++                                                   ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\31617\...13 (2026-10-15):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  out = Image.fromarray(rgba, "RGBA")
+[exit code: 1]

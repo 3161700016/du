@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T003357+08:00 | role=assistant | blocks=text,tool-call,tool-call
+────────────
+Archive infrastructure is in place. Now I'll write the remaining session files and record the outcome.

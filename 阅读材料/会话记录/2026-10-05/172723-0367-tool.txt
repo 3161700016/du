@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T172723+08:00 | role=tool | blocks=text
+────────────
+Error: grep search failed (exit 2): rg: D:\DeepSeekHarness\packages\agent: IO error for operation on D:\DeepSeekHarness\packages\agent: The system cannot find the file specified. (os error 2)

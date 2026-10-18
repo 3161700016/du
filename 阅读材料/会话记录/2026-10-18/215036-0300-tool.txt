@@ -1,0 +1,1381 @@
+[du-archive] 2026-10-18T215036+08:00 | role=tool | blocks=text
+────────────
+=== CUSTOM NODES ===
+__pycache__
+=== VENV PY ===
+3.11.4
+torch 2.11.0+cu128 cuda 12.8 True
+NVIDIA GeForce RTX 3070
+transformers 5.19.0
+=== TPL INDEX ===
+
+[stderr]
+ate images from text prompts with Qwen Image 2.1, the latest open-weight Qwen-Image 
+model, producing a single 1024×1024 image over 25 sampling steps. Generation and instruction-based editing share one 
+model with native 2K output, professional typography, and alpha-channel support. Ideal for poster and layout design, 
+transparent asset creation, and rapid concept visualization.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["Text to Image","Int8"],
+        "models": ["Qwen Image 2.1"],
+        "minComfyUIVersion": "0.37.2",
+        "date": "2026-09-20",
+        "openSource": true,
+        "size": 26736171418,
+        "usage": 5633,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "outputs": [
+            {
+              "nodeId": 461,
+              "nodeType": "SaveImageAdvanced",
+              "file": "image_qwen_image_2_1_t2i.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "thumbnail": ["output/image_qwen_image_2_1_t2i.png"]
+      },
+      {
+        "name": "image_krea2_turbo_t2i",
+        "title": "Krea-2: Text to Image",
+        "description": "Generate images from text prompts using Krea 2, a foundation model built for aesthetic quality 
+and creative control. It focuses on rendering expressive and artistic styles. Ideal for concept art exploration, 
+visual brainstorming, and creating stylized imagery for design projects.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["Text to Image"],
+        "models": ["Krea 2"],
+        "date": "2026-06-24",
+        "openSource": true,
+        "size": 19112604467,
+        "usage": 9687,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "thumbnail": ["output/image_krea2_turbo_t2i.png"],
+        "minComfyUIVersion": "0.24.1"
+      },
+      {
+        "name": "image_qwen_image_edit_2509",
+        "title": "Qwen Image Edit 2509",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "thumbnailVariant": "compareSlider",
+        "description": "Advanced image editing with multi-image support, improved consistency, and ControlNet 
+integration.",
+        "tutorialUrl": "https://docs.comfy.org/tutorials/image/qwen/qwen-image-edit",
+        "tags": ["ControlNet","Image Edit"],
+        "models": ["Qwen-Image"],
+        "date": "2025-09-25",
+        "size": 31782757990,
+        "usage": 4452,
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 78,
+              "nodeType": "LoadImage",
+              "file": "image_qwen_image_edit_2509_input_image.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "username": "ComfyUI",
+        "thumbnail": ["input/image_qwen_image_edit_2509_input_image.png","output/image_qwen_image_edit_2509.png"],
+        "openSource": true,
+        "searchRank": 0,
+        "minComfyUIVersion": "0.23.0"
+      },
+      {
+        "name": "image_qwen_image_2_1_turbo_image_edit",
+        "title": "Qwen Image 2.1 Turbo: Image edit",
+        "description": "Edit images with Qwen-Image-2.1 by feeding two reference images through a single checkpoint 
+that handles both generation and editing, then comparing the result against the original. Ideal for 
+character-consistent edits, product cutout compositing with real transparency, and style-transfer passes at native 2K",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "thumbnailVariant": "compareSlider",
+        "tags": ["Image Edit"],
+        "models": ["Qwen Image 2.1"],
+        "minComfyUIVersion": "0.39.0",
+        "date": "2026-10-13",
+        "openSource": true,
+        "size": 41016937677,
+        "usage": 0,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 470,
+              "nodeType": "LoadImage",
+              "file": "ballet_dancer_photography_minimalist_architecture.png",
+              "mediaType": "image"
+            }
+          ]
+        }
+      },
+      {
+        "name": "image_qwen_image_2_1_turbo_t2i",
+        "title": "Qwen Image 2.1 Turbo: Text to Image",
+        "description": "Generate images from text prompts with Qwen Image 2.1 Turbo, the 8-step accelerated 
+checkpoint, producing a single 1024×1024 image in 8 sampling steps. Same model family with native 2K output, 
+professional typography, and alpha-channel support, plus an optional Qwen 3.5 prompt enhancer. Ideal for poster and 
+layout design, transparent asset creation, and rapid concept visualization.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["Int8","Text to Image","Turbo"],
+        "models": ["Qwen Image 2.1"],
+        "minComfyUIVersion": "0.39.0",
+        "date": "2026-10-13",
+        "openSource": true,
+        "size": 40984448745,
+        "usage": 0,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "outputs": [
+            {
+              "nodeId": 461,
+              "nodeType": "SaveImageAdvanced",
+              "file": "image_qwen_image_2_1_turbo_t2i.png",
+              "mediaType": "image"
+            }
+          ]
+        }
+      },
+      {
+        "name": "api_google_nano_banana2_image_edit",
+        "title": "Nano Banana 2: Image Edit",
+        "description": "Upload an image and a text prompt to edit it. Generate a new image that modifies the original 
+based on your instructions, maintaining subject consistency and high visual fidelity.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["API","Image Edit"],
+        "models": ["Google","Nano Banana 2"],
+        "logos": [
+          {
+            "provider": "Google"
+          }
+        ],
+        "date": "2026-02-26",
+        "openSource": false,
+        "size": 0,
+        "usage": 3706,
+        "searchRank": 0,
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 16,
+              "nodeType": "LoadImage",
+              "file": "man_with_dog.png",
+              "mediaType": "image"
+            }
+          ],
+          "outputs": [
+            {
+              "nodeId": 9,
+              "nodeType": "SaveImage",
+              "file": "api_google_nano_banana2_image_edit.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "username": "ComfyUI",
+        "minComfyUIVersion": "0.20.3"
+      },
+      {
+        "name": "api_bfl_flux3_image_edit",
+        "title": "FLUX.3 Image: Image Edit",
+        "description": "Edit or combine up to ten reference images from a text instruction with FLUX 3 Image, 
+referring to them in the prompt as image 1, image 2, and so on. One image is output at any of sixteen aspect ratios 
+and up to 4K, with web and image search grounding on by default. Ideal for character-consistent edits, product and 
+object placement, and multi-reference scene compositing.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["Image Edit","API"],
+        "models": ["Flux.3 Image"],
+        "logos": [
+          {
+            "provider": "Black Forest Labs"
+          }
+        ],
+        "minComfyUIVersion": "0.38.2",
+        "date": "2026-10-01",
+        "openSource": false,
+        "size": 0,
+        "usage": 2121,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 4,
+              "nodeType": "LoadImage",
+              "file": "fashion_model_green_pilot_coat.png",
+              "mediaType": "image"
+            }
+          ]
+        }
+      },
+      {
+        "name": "api_bfl_flux3_t2i",
+        "title": "Flux 3 Image: Text to Image",
+        "description": "Generate an image from a text prompt with FLUX 3 Image, which interprets and expands the 
+prompt before generating it, at any of sixteen aspect ratios and up to 4K. Web and image search grounding is on by 
+default and no input files are required. One image is output. Ideal for typography-led posters, layout-driven design 
+work, and fast exploration of visual concepts.\n",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["Text to Image","API"],
+        "models": ["Flux.3 Image"],
+        "minComfyUIVersion": "0.38.2",
+        "date": "2026-10-01",
+        "openSource": false,
+        "size": 0,
+        "usage": 686,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "outputs": [
+            {
+              "nodeId": 2,
+              "nodeType": "SaveImageAdvanced",
+              "file": "api_bfl_flux3_t2i.png",
+              "mediaType": "image"
+            }
+          ]
+        }
+      },
+      {
+        "name": "api_nano_banana_2_1_image_edit",
+        "title": "Nano Banana 2.1: Image Edit",
+        "description": "Edit images with natural language and mask-based local edits powered by Nano Banana 2.1, 
+taking one input image and returning one edited result alongside a side-by-side comparison view. Ideal for brand 
+marketing posters, e-commerce product shots, and multi-round retouching where subjects and text must stay consistent.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["Image Edit","Image","API"],
+        "models": ["Nano Banana"],
+        "logos": [
+          {
+            "provider": "Google"
+          }
+        ],
+        "minComfyUIVersion": "0.39.1",
+        "date": "2026-10-06",
+        "openSource": false,
+        "size": 0,
+        "usage": 2039,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 6,
+              "nodeType": "LoadImage",
+              "file": "silver_frame_profile.png",
+              "mediaType": "image"
+            }
+          ]
+        }
+      },
+      {
+        "name": "api_nano_banana_pro",
+        "title": "Nano Banana Pro",
+        "description": "Nano-banana Pro (Gemini 3.0 Pro Image) - Studio-quality 4K image generation and editing with 
+enhanced text rendering and character consistency.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "thumbnailVariant": "hoverDissolve",
+        "tags": ["API","Image","Image Edit"],
+        "models": ["Gemini3 Pro Image Preview","Google","Nano Banana Pro"],
+        "date": "2025-11-21",
+        "openSource": false,
+        "size": 0,
+        "usage": 4287,
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 11,
+              "nodeType": "LoadImage",
+              "file": "api_nano_banana_pro_input_image_1.png",
+              "mediaType": "image"
+            },
+            {
+              "nodeId": 12,
+              "nodeType": "LoadImage",
+              "file": "api_nano_banana_pro_input_image_2.png",
+              "mediaType": "image"
+            }
+          ],
+          "outputs": [
+            {
+              "nodeId": 30,
+              "nodeType": "SaveImage",
+              "file": "api_nano_banana_pro.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "logos": [
+          {
+            "provider": "Google"
+          }
+        ],
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "thumbnail": ["output/api_nano_banana_pro.png"],
+        "minComfyUIVersion": "0.8.0"
+      },
+      {
+        "name": "api_bfl_flux3_image_bboxes",
+        "title": "Flux.3 Image: Bounding Box Edit",
+        "description": "Place objects and text where you want them with FLUX 3 Image by feeding boxes from the Create 
+Bounding Boxes node into the prompt, so each box carries its own description and copy into the render. Boxes are 
+relative to the canvas, so set the output to the same aspect ratio. One image is output, up to 4K. Ideal for poster 
+and layout composition, placing headlines and captions, and controlling where subjects sit in the frame.\n",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["Image Edit","API"],
+        "models": ["Flux.3 Image"],
+        "logos": [
+          {
+            "provider": "Black Forest Labs"
+          }
+        ],
+        "minComfyUIVersion": "0.38.2",
+        "date": "2026-10-01",
+        "openSource": false,
+        "size": 0,
+        "usage": 243,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 2,
+              "nodeType": "LoadImage",
+              "file": "giant_flamingo_balloon_ship_harbor.png",
+              "mediaType": "image"
+            }
+          ]
+        }
+      },
+      {
+        "name": "api_ideogram_v4_5_precise_image_edit",
+        "title": "Ideogram 4.5 Precise Edit",
+        "description": "Generate a precisely edited image from a text prompt and up to five input images using 
+Ideogram 4.5, where image 1 is the image to edit and images 2-5 are optional references. Only what the prompt asks for 
+changes, so untouched pixels stay identical and the output keeps the size of image 1, with a choice of quality tiers. 
+Ideal for product recolours and material swaps, replacing one element of a photo without disturbing its lighting, 
+background, or framing, and touch-ups that must leave the rest of the image alone.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["Image Edit","API"],
+        "models": ["Ideogram"],
+        "logos": [
+          {
+            "provider": "Ideogram"
+          }
+        ],
+        "minComfyUIVersion": "0.38.1",
+        "date": "2026-09-30",
+        "openSource": false,
+        "size": 107374182,
+        "usage": 402,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 2,
+              "nodeType": "LoadImage",
+              "file": "redhair_girl_portrait.png",
+              "mediaType": "image"
+            }
+          ]
+        }
+      },
+      {
+        "name": "api_ideogram_v4_5_image_edit",
+        "title": "Ideogram 4.5: Image Edit",
+        "description": "Generate edited or combined images from a text prompt and up to five input images using 
+Ideogram 4.5, where image 1 is the image to edit and images 2-5 are references for design, material, or colour. Canvas 
+size, quality level, and seed are adjustable, and one image is output. Ideal for product and outfit swaps, applying a 
+reference design or palette to an existing photo, and recomposing a shot into a different aspect ratio.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["API","Image Edit"],
+        "models": ["Ideogram"],
+        "logos": [
+          {
+            "provider": "Ideogram"
+          }
+        ],
+        "minComfyUIVersion": "0.38.1",
+        "date": "2026-09-30",
+        "openSource": false,
+        "size": 0,
+        "usage": 344,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 2,
+              "nodeType": "LoadImage",
+              "file": "interior_orange_sofa.png",
+              "mediaType": "image"
+            }
+          ]
+        }
+      },
+      {
+        "name": "api_ideogram_v4_5_t2i",
+        "title": "Ideogram 4.5: Text to Image",
+        "description": "Generate images from text prompts using Ideogram 4.5, with controls for canvas size, quality 
+level, automatic prompt rewriting, and seed. No file inputs are required and one image is output. Ideal for 
+typography-led posters, layout-driven design work, marketing visuals, and fast exploration of visual concepts.\n",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["Text to Image","API"],
+        "models": ["Ideogram"],
+        "logos": [
+          {
+            "provider": "Ideogram"
+          }
+        ],
+        "minComfyUIVersion": "0.38.1",
+        "date": "2026-09-30",
+        "openSource": false,
+        "size": 0,
+        "usage": 285,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "outputs": [
+            {
+              "nodeId": 5,
+              "nodeType": "SaveImageAdvanced",
+              "file": "api_ideogram_v4_5_t2i.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "thumbnail": ["output/api_ideogram_v4_5_t2i.png"]
+      },
+      {
+        "name": "api_grok_image_edit",
+        "title": "Grok: Image Edit",
+        "description": "Upload an image to edit with the Grok model. Generate a modified version with expressive, 
+cinematic visuals",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "thumbnailVariant": "compareSlider",
+        "tags": ["API","Image Edit"],
+        "models": ["Grok"],
+        "date": "2026-01-28",
+        "openSource": false,
+        "usage": 2764,
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 6,
+              "nodeType": "LoadImage",
+              "file": "cyberpunk_robot.png",
+              "mediaType": "image"
+            }
+          ],
+          "outputs": [
+            {
+              "nodeId": 3,
+              "nodeType": "SaveImage",
+              "file": "api_grok_image_edit.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "size": 0,
+        "searchRank": 0,
+        "logos": [
+          {
+            "provider": "Grok"
+          }
+        ],
+        "username": "ComfyUI",
+        "thumbnail": ["input/cyberpunk_robot.png","output/api_grok_image_edit.png"],
+        "minComfyUIVersion": "0.11.1"
+      },
+      {
+        "name": "api_bytedance_seedream_5_0_pro_image_edit",
+        "title": "Seedream 5.0 Pro: Image Edit",
+        "description": "Edit images with precision using Seedream 5.0 Pro, targeting specific regions while preserving 
+lighting, depth, and texture. The workflow takes 1 input image and produces 1 output image. Ideal for product 
+photography edits, portrait consistency adjustments, and creating structured layouts with multilingual text.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "thumbnailVariant": "compareSlider",
+        "tags": ["API","Image Edit"],
+        "models": ["Seedream 5.0 Pro"],
+        "logos": [
+          {
+            "provider": "ByteDance"
+          }
+        ],
+        "date": "2026-07-08",
+        "openSource": false,
+        "size": 0,
+        "usage": 4161,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 3,
+              "nodeType": "LoadImage",
+              "file": "interior_college.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "thumbnail": ["input/interior_college.png","output/Seedream5.0_Pro_image_edit.png"],
+        "minComfyUIVersion": "0.31.0"
+      },
+      {
+        "name": "api_bytedance_seedream_5_0_pro_t2i",
+        "title": "Seedream 5.0 Pro: Text to Image",
+        "description": "Generate images from text prompts using Seedream 5.0 Pro, producing one high-quality output. 
+Ideal for creative concept art, marketing visual mockups, and rapid ideation for design projects.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["API","Text to Image"],
+        "models": ["Seedream 5.0 Pro"],
+        "logos": [
+          {
+            "provider": "ByteDance"
+          }
+        ],
+        "date": "2026-07-08",
+        "openSource": false,
+        "size": 0,
+        "usage": 2204,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "outputs": [
+            {
+              "nodeId": 2,
+              "nodeType": "SaveImageAdvanced",
+              "file": "Seedream5.0_Pro_T2I.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "thumbnail": ["output/Seedream5.0_Pro_T2I.png"],
+        "minComfyUIVersion": "0.31.0"
+      },
+      {
+        "name": "image_flux2",
+        "tutorialUrl": "https://docs.comfy.org/tutorials/flux/flux-2-dev",
+        "title": "Flux.2 Dev",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "thumbnailVariant": "compareSlider",
+        "description": "Generate photorealistic images with multi-reference consistency and professional text 
+rendering.",
+        "tags": ["Image","Image Edit","Text to Image"],
+        "models": ["Flux","Flux.2 Dev"],
+        "date": "2025-11-26",
+        "size": 74088185856,
+        "usage": 2234,
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 46,
+              "nodeType": "LoadImage",
+              "file": "image_flux2_input_image.png",
+              "mediaType": "image"
+            }
+          ],
+          "outputs": [
+            {
+              "nodeId": 9,
+              "nodeType": "SaveImage",
+              "file": "image_flux2.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "username": "ComfyUI",
+        "openSource": true,
+        "searchRank": 0,
+        "thumbnail": ["input/image_flux2_input_image.png","output/image_flux2.png"],
+        "minComfyUIVersion": "0.4.0"
+      },
+      {
+        "name": "image_flux2_klein_image_edit_9b_base",
+        "title": "Flux.2 [Klein] 9B: Image Edit",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "description": "BFL undistilled foundation model. Maximum flexibility and control. Great for fine-tuning.",
+        "tags": ["Image","Text to Image"],
+        "models": ["Flux","Flux.2 Klein"],
+        "date": "2026-01-16",
+        "size": 19327352832,
+        "usage": 981,
+        "openSource": true,
+        "searchRank": 0,
+        "tutorialUrl": "https://docs.comfy.org/tutorials/flux/flux-2-klein",
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 76,
+              "nodeType": "LoadImage",
+              "file": "car_interior_white.jpeg",
+              "mediaType": "image"
+            },
+            {
+              "nodeId": 81,
+              "nodeType": "LoadImage",
+              "file": "comfy_logo_blue.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "username": "ComfyUI",
+        "thumbnail": ["thumbnail/image_flux2_klein_image_edit_9b_base.png"],
+        "minComfyUIVersion": "0.3.72"
+      },
+      {
+        "name": "api_openai_gpt_image_25_flare_t2i",
+        "title": "GPT Image 2.5 Flare: Text to Image",
+        "description": "GPT Image 2.5 Flare is a fast image generation and editing template optimized for rapid 
+prototyping and creative iteration. It delivers quick previews for concept exploration, mood boards, poster drafts, 
+character sketches and scene mockups. Balances solid visual quality with low latency, ideal for high-volume 
+trial-and-error creative workflows.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["API","Text to Image"],
+        "models": ["GPT Image 2.5"],
+        "logos": [
+          {
+            "provider": "OpenAI"
+          }
+        ],
+        "minComfyUIVersion": "0.35.0",
+        "date": "2026-09-09",
+        "openSource": false,
+        "size": 0,
+        "usage": 1410,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "outputs": [
+            {
+              "nodeId": 269,
+              "nodeType": "SaveImage",
+              "file": "api_openai_gpt_image_25_flare_t2i.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "thumbnail": ["output/api_openai_gpt_image_25_flare_t2i.png"]
+      },
+      {
+        "name": "image_qwen_image_edit_2511_int8",
+        "title": "Qwen Image Edit 2511 Int8: Image Edit",
+        "description": "Edit images with Qwen Image Edit 2511 Int8, using a quantized model for faster inference while 
+maintaining high quality. Input one image and receive one edited output. Ideal for character-consistent portrait 
+editing, multi-person group photo fusion, and industrial design modifications.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "thumbnailVariant": "c
+
+[...]
+
+ Image Edit",
+        "description": "Grok Imagine Image 2.0 performs precise image editing and text rendering using xAI's Aurora 
+engine, letting you modify specific elements, swap backgrounds, or restyle scenes through natural language with crisp 
+short-text output. It takes up to 3 reference images and generates at 1K or 2K resolution across 14 aspect ratios, 
+with strong character consistency across scenes. Ideal for poster and cover design, product and brand visuals, or 
+multi-scene character workflows.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["API","Image Edit"],
+        "models": ["Grok Imagine Image 2.0"],
+        "logos": [
+          {
+            "provider": "Grok"
+          }
+        ],
+        "date": "2026-08-13",
+        "openSource": false,
+        "size": 0,
+        "usage": 670,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 11,
+              "nodeType": "LoadImage",
+              "file": "model_blue_outfit.png",
+              "mediaType": "image"
+            },
+            {
+              "nodeId": 13,
+              "nodeType": "LoadImage",
+              "file": "pink_lipstick.png",
+              "mediaType": "image"
+            }
+          ],
+          "outputs": [
+            {
+              "nodeId": 12,
+              "nodeType": "SaveImage",
+              "file": "api_grok_imagine_image_2_image_edit.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "minComfyUIVersion": "0.32.0"
+      },
+      {
+        "name": "api_grok_imagine_image_2_t2i",
+        "title": "Grok Imagine Image 2.0: Text to Image",
+        "description": "Generate images from text prompts using Grok Imagine Image 2.0, an Aurora-engine model that 
+excels at crisp short-text rendering and 1K or 2K outputs across 14 aspect ratios. Enter one text prompt and receive 
+one generated image, with low or medium quality options to control cost. Ideal for poster and cover design, product 
+and brand visuals, and character-driven scenes where consistency matters.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["API","Text to Image"],
+        "models": ["Grok Imagine Image 2.0"],
+        "logos": [
+          {
+            "provider": "Grok"
+          }
+        ],
+        "date": "2026-08-13",
+        "openSource": false,
+        "size": 0,
+        "usage": 414,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "outputs": [
+            {
+              "nodeId": 2,
+              "nodeType": "SaveImageAdvanced",
+              "file": "api_grok_imagine_image_2_t2i.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "thumbnail": ["output/api_grok_imagine_image_2_t2i.png"],
+        "minComfyUIVersion": "0.32.0"
+      },
+      {
+        "name": "image_flux2_text_to_image",
+        "tutorialUrl": "https://docs.comfy.org/tutorials/flux/flux-2-dev",
+        "title": "Flux.2 Dev Text to Image",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "description": "Text-to-image with enhanced lighting, materials, and realistic details.",
+        "tags": ["Image","Text to Image"],
+        "models": ["Flux","Flux.2 Dev"],
+        "date": "2025-11-26",
+        "size": 71403831296,
+        "usage": 528,
+        "io": {
+          "outputs": [
+            {
+              "nodeId": 9,
+              "nodeType": "SaveImage",
+              "file": "image_flux2_text_to_image.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "openSource": true,
+        "searchRank": 0,
+        "thumbnail": ["output/image_flux2_text_to_image.png"],
+        "username": "ComfyUI",
+        "minComfyUIVersion": "0.4.0"
+      },
+      {
+        "name": "image_flux2_klein_image_edit_4b_base",
+        "title": "Flux.2 [Klein] 4B: Image Edit",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "description": "A smaller foundation model with exceptional quality-to-size ratio. Ideal for local deployment, 
+fine-tuning on limited hardware, and efficient generation and editing workflows.",
+        "tags": ["Image","Image Edit"],
+        "models": ["Flux","Flux.2 Klein"],
+        "date": "2026-01-16",
+        "size": 17072495002,
+        "usage": 608,
+        "tutorialUrl": "https://docs.comfy.org/tutorials/flux/flux-2-klein",
+        "searchRank": 0,
+        "openSource": true,
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 76,
+              "nodeType": "LoadImage",
+              "file": "robed_women.png",
+              "mediaType": "image"
+            },
+            {
+              "nodeId": 81,
+              "nodeType": "LoadImage",
+              "file": "pink_tone_chair.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "username": "ComfyUI",
+        "thumbnail": ["thumbnail/image_flux2_klein_image_edit_4b_base.png"],
+        "minComfyUIVersion": "0.3.72"
+      },
+      {
+        "name": "image_flux2_text_to_image_9b",
+        "tutorialUrl": "https://docs.comfy.org/tutorials/flux/flux-2-klein",
+        "title": "Flux.2 [Klein] 9B: Text to Image",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "description": "BFL distilled model. Outstanding quality at sub-second speed. Great for real-time generation 
+while retaining quality. Marketing launch will focus on this model.",
+        "tags": ["Image","Text to Image"],
+        "models": ["Flux","Flux.2 Klein"],
+        "date": "2026-01-16",
+        "size": 19219978650,
+        "usage": 434,
+        "openSource": true,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "thumbnail": ["output/image_flux2_text_to_image_9b.png"],
+        "minComfyUIVersion": "0.3.72"
+      },
+      {
+        "name": "image_flux2_klein_image_edit_4b_distilled",
+        "tutorialUrl": "https://docs.comfy.org/tutorials/flux/flux-2-klein",
+        "title": "Flux.2 [Klein] 4B Distilled: Image Edit",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "description": "The fastest variant in the Klein family. Built for interactive applications, real-time 
+previews, and latency-critical production use cases.",
+        "tags": ["Image","Image Edit"],
+        "models": ["Flux","Flux.2 Klein"],
+        "date": "2026-01-16",
+        "size": 12455405158,
+        "usage": 370,
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 76,
+              "nodeType": "LoadImage",
+              "file": "handbag_white.png",
+              "mediaType": "image"
+            },
+            {
+              "nodeId": 81,
+              "nodeType": "LoadImage",
+              "file": "comfy_logo_blue.png",
+              "mediaType": "image"
+            }
+          ],
+          "outputs": [
+            {
+              "nodeId": 94,
+              "nodeType": "SaveImage",
+              "file": "image_flux2_klein_image_edit_4b_distilled.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "username": "ComfyUI",
+        "openSource": true,
+        "searchRank": 0,
+        "thumbnail": ["thumbnail/image_flux2_klein_image_edit_4b_distilled.png"],
+        "minComfyUIVersion": "0.3.72"
+      },
+      {
+        "name": "flux_fill_inpaint_example",
+        "title": "Flux.1 Inpaint",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "description": "Fill missing parts of images using Flux.1 Fill Inpainting.",
+        "thumbnailVariant": "compareSlider",
+        "tutorialUrl": "https://docs.comfy.org/tutorials/flux/flux-1-fill-dev",
+        "tags": ["Image","Inpainting"],
+        "models": ["Flux","Flux.1"],
+        "date": "2025-03-01",
+        "size": 34144990003,
+        "usage": 452,
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 17,
+              "nodeType": "LoadImage",
+              "file": "flux_fill_inpaint_example_input_image.png",
+              "mediaType": "image"
+            }
+          ],
+          "outputs": [
+            {
+              "nodeId": 9,
+              "nodeType": "SaveImage",
+              "file": "flux_fill_inpaint_example.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "username": "ComfyUI",
+        "openSource": true,
+        "searchRank": 0,
+        "thumbnail": ["input/flux_fill_inpaint_example_input_image.png","output/flux_fill_inpaint_example.png"],
+        "minComfyUIVersion": "0.3.42"
+      },
+      {
+        "name": "flux_kontext_dev_basic",
+        "title": "Flux Kontext Dev Image Edit",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "thumbnailVariant": "hoverDissolve",
+        "description": "Smart image editing that keeps characters consistent, edits specific parts without affecting 
+others, and preserves original styles.",
+        "tutorialUrl": "https://docs.comfy.org/tutorials/flux/flux-1-kontext-dev",
+        "tags": ["Image Edit"],
+        "models": ["Flux.1 Kontext","Flux"],
+        "date": "2025-06-26",
+        "size": 17609365914,
+        "usage": 366,
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 190,
+              "nodeType": "LoadImage",
+              "file": "flux_kontext_dev_basic_input_image.jpg",
+              "mediaType": "image"
+            }
+          ],
+          "outputs": [
+            {
+              "nodeId": 136,
+              "nodeType": "SaveImage",
+              "file": "flux_kontext_dev_basic.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "username": "ComfyUI",
+        "openSource": true,
+        "searchRank": 0,
+        "minComfyUIVersion": "0.3.42"
+      },
+      {
+        "name": "image_flux2_klein_text_to_image",
+        "title": "Flux.2 [Klein] 4B: Text to Image",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "description": "BFL distilled model. Outstanding quality at sub-second speed. Great for real-time generation 
+while retaining quality. Marketing launch will focus on this model.",
+        "tags": ["Image","Text to Image"],
+        "models": ["Flux","Flux.2 Klein"],
+        "date": "2026-01-16",
+        "size": 17072495002,
+        "usage": 398,
+        "tutorialUrl": "https://docs.comfy.org/tutorials/flux/flux-2-klein",
+        "searchRank": 0,
+        "openSource": true,
+        "io": {
+          "outputs": [
+            {
+              "nodeId": 78,
+              "nodeType": "SaveImage",
+              "file": "image_flux2_klein_text_to_image.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "username": "ComfyUI",
+        "thumbnail": ["output/image_flux2_klein_text_to_image.png"],
+        "minComfyUIVersion": "0.3.72"
+      },
+      {
+        "name": "image_anima_base_v1",
+        "tutorialUrl": "https://docs.comfy.org/tutorials/image/anima/anima",
+        "title": "Anima Base v1: Text to Image",
+        "description": "Input a text prompt describing an anime or artistic illustration. Generate a 
+non-photorealistic image focused on anime concepts, characters, or styles.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["Anime","Text to Image"],
+        "models": ["Anima"],
+        "date": "2026-05-23",
+        "openSource": true,
+        "size": 5798205850,
+        "usage": 576,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "outputs": [
+            {
+              "nodeId": 46,
+              "nodeType": "SaveImage",
+              "file": "image_anima_base_v1.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "thumbnail": ["output/image_anima_base_v1.png"],
+        "minComfyUIVersion": "0.16.0"
+      },
+      {
+        "name": "image_anima_preview",
+        "tutorialUrl": "https://docs.comfy.org/tutorials/image/anima/anima",
+        "title": "Anima Anime Text-to-Image Generation",
+        "description": "Input a text prompt to generate an anime-style image using the Anima model. Configure settings 
+like steps and CFG scale to control the output. The workflow produces a non-photorealistic illustration based on your 
+description.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["Anime","Text to Image"],
+        "models": ["Anima"],
+        "date": "2025-05-07",
+        "openSource": true,
+        "usage": 194,
+        "size": 5583457485,
+        "searchRank": 0,
+        "io": {
+          "outputs": [
+            {
+              "nodeId": 46,
+              "nodeType": "SaveImage",
+              "file": "image_anima_preview.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "username": "ComfyUI",
+        "thumbnail": ["output/image_anima_preview.png"],
+        "minComfyUIVersion": "0.11.0"
+      },
+      {
+        "name": "api_google_nano_banana2_text_to_image",
+        "title": "Nano Banana 2: Text to Image",
+        "description": "Generate images from text prompts using the Nano Banana 2 model, producing one image output 
+with no file inputs required. Ideal for rapid prototyping, concept art generation, and creative exploration.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["API","Text to Image"],
+        "models": ["Nano Banana 2"],
+        "logos": [
+          {
+            "provider": "Google"
+          }
+        ],
+        "date": "2026-06-16",
+        "openSource": false,
+        "size": 0,
+        "usage": 531,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "outputs": [
+            {
+              "nodeId": 9,
+              "nodeType": "SaveImage",
+              "file": "api_google_nano_banana2_text_to_image.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "minComfyUIVersion": "0.20.3"
+      },
+      {
+        "name": "api_nano_banana_2_lite_image_edit",
+        "title": "Nano Banana 2 Lite: Image Edit",
+        "description": "Edit an image using Nano Banana 2 Lite, the fastest image generation model from Google’s 
+Gemini series, producing a side-by-side comparison of the original and edited result. I",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "thumbnailVariant": "compareSlider",
+        "tags": ["API","Image Edit"],
+        "models": ["Nano Banana 2"],
+        "logos": [
+          {
+            "provider": "Google"
+          }
+        ],
+        "date": "2026-06-30",
+        "openSource": false,
+        "size": 0,
+        "usage": 229,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 8,
+              "nodeType": "LoadImage",
+              "file": "red_f1_track_car.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "thumbnail": ["input/red_f1_track_car.png","output/api_nano_banana_2_lite_image_edit.png"],
+        "minComfyUIVersion": "0.27.0"
+      },
+      {
+        "name": "api_openai_gpt_image_2_image_edit",
+        "title": "GPT Image 2: Image Edit",
+        "description": "Upload a reference image and write a prompt to create campaign-ready posters, product shots, 
+and multilingual signage. The model renders clean text and photorealistic outputs suitable for commercial work.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["Image Edit","API"],
+        "models": ["GPT Image 2"],
+        "logos": [
+          {
+            "provider": "OpenAI"
+          }
+        ],
+        "date": "2026-04-22",
+        "openSource": false,
+        "size": 0,
+        "usage": 527,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 271,
+              "nodeType": "LoadImage",
+              "file": "product_shoe.png",
+              "mediaType": "image"
+            }
+          ],
+          "outputs": [
+            {
+              "nodeId": 269,
+              "nodeType": "SaveImage",
+              "file": "api_openai_gpt_image_2_image_edit.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "thumbnail": ["output/api_openai_gpt_image_2_image_edit.png"],
+        "minComfyUIVersion": "0.21.1"
+      },
+      {
+        "name": "api_openai_gpt_image_2_t2i",
+        "title": "GPT Image 2: Text to Image",
+        "description": "Create campaign-ready posters, product shots, and multilingual signage using OpenAI's latest 
+model. Upload an optional reference image, write a detailed prompt, and generate high-quality, photorealistic 
+outputs.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["API","Text to Image"],
+        "models": ["GPT Image 2"],
+        "logos": [
+          {
+            "provider": "OpenAI"
+          }
+        ],
+        "date": "2026-04-22",
+        "openSource": false,
+        "size": 0,
+        "usage": 232,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "outputs": [
+            {
+              "nodeId": 269,
+              "nodeType": "SaveImage",
+              "file": "api_openai_gpt_image_2_t2i.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "thumbnail": ["output/api_openai_gpt_image_2_t2i.png"],
+        "minComfyUIVersion": "0.21.1"
+      },
+      {
+        "name": "api_openai_gpt_image_25_sunburst_t2i",
+        "title": "GPT Image 2.5 Sunburst: Text to Image",
+        "description": "GPT Image 2.5 Sunburst is a high-fidelity image editing and generation template for creating 
+polished, detail-rich visuals. It preserves subject identity, complex materials, lighting consistency and scene 
+structure across iterations. Suitable for concept refinement, product visuals, character scenes, cinematic backgrounds 
+and finished artwork that requires precision, realism and visual depth.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["API","Text to Image"],
+        "models": ["GPT Image 2.5"],
+        "logos": [
+          {
+            "provider": "OpenAI"
+          }
+        ],
+        "minComfyUIVersion": "0.35.0",
+        "date": "2026-09-09",
+        "openSource": false,
+        "size": 0,
+        "usage": 576,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "outputs": [
+            {
+              "nodeId": 269,
+              "nodeType": "SaveImage",
+              "file": "api_openai_gpt_image_25_sunburst_t2i.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "thumbnail": ["output/api_openai_gpt_image_25_sunburst_t2i.png"]
+      },
+      {
+        "name": "image_sdxl_simple",
+        "title": "SDXL1.0: Text to Image (Simple)",
+        "description": "Generate high-quality images from text prompts using the SDXL 1.0 model, offering a 
+straightforward text-to-image generation workflow. Ideal for quick concept visualization, creative brainstorming, and 
+rapid prototyping of visual ideas.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["Image","Text to Image"],
+        "models": ["SDXL"],
+        "date": "2024-02-22",
+        "openSource": true,
+        "size": 6979321856,
+        "usage": 863,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "outputs": [
+            {
+              "nodeId": 7,
+              "nodeType": "SaveImage",
+              "file": "image_sdxl_simple.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "minComfyUIVersion": "0.0.1"
+      },
+      {
+        "name": "api_tencent_hy_image_3_5_preview_image_edit",
+        "title": "HY Image 3.5 Preview: Image Edit",
+        "description": "Edit images with the HY Image 3.5 Preview model, which deeply understands user intent through 
+optimized text-and-image organization to deliver high-quality results. Takes 1 image input and produces 1 image 
+output. Ideal for portrait editing, commercial posters, and film/TV marketing materials.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["API","Image Edit"],
+        "models": ["HY Image 3.5"],
+        "minComfyUIVersion": "0.37.1",
+        "date": "2026-09-21",
+        "openSource": false,
+        "size": 0,
+        "usage": 211,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "inputs": [
+            {
+              "nodeId": 5,
+              "nodeType": "LoadImage",
+              "file": "futuristic_brutalist_motorcycle.png",
+              "mediaType": "image"
+            }
+          ]
+        }
+      },
+      {
+        "name": "api_tencent_hy_image_3_5_preview_t2i",
+        "title": "HY Image 3.5 Preview: Text to Image",
+        "description": "Tencent Hunyuan's preview image model, strengthening three areas over previous versions: 
+multilingual text rendering and typesetting for advertising, infographics and UI design; photorealism and stylistic 
+range covering cinematic, comic, commercial photography and illustration; and editing consistency that preserves key 
+traits of people and products across background, outfit and style changes. Outputs up to 4K resolution.",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "tags": ["API","Text to Image"],
+        "models": ["HY Image 3.5"],
+        "logos": [
+          {
+            "provider": "Hunyuan"
+          }
+        ],
+        "minComfyUIVersion": "0.37.1",
+        "date": "2026-09-21",
+        "openSource": false,
+        "size": 0,
+        "usage": 76,
+        "searchRank": 0,
+        "username": "ComfyUI",
+        "io": {
+          "outputs": [
+            {
+              "nodeId": 2,
+              "nodeType": "SaveImageAdvanced",
+              "file": "api_tencent_hy_image_3_5_preview_t2i.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "thumbnail": ["output/api_tencent_hy_image_3_5_preview_t2i.png"]
+      },
+      {
+        "name": "image_qwen_Image_2512",
+        "tutorialUrl": "https://docs.comfy.org/tutorials/image/qwen/qwen-image-2512",
+        "title": "Qwen Image 2512",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "description": "Text-to-image model with enhanced human realism, finer natural details for landscapes and 
+animal fur, and improved text rendering with accurate layout and multimodal composition.",
+        "tags": ["Image","Text to Image"],
+        "models": ["Qwen","Qwen-Image"],
+        "date": "2025-12-31",
+        "size": 31782757990,
+        "usage": 236,
+        "searchRank": 0,
+        "openSource": true,
+        "io": {
+          "outputs": [
+            {
+              "nodeId": 60,
+              "nodeType": "SaveImage",
+              "file": "image_qwen_Image_2512.png",
+              "mediaType": "image"
+            }
+          ]
+        },
+        "username": "ComfyUI",
+        "thumbnail": ["output/image_qwen_Image_2512.png"],
+        "minComfyUIVersion": "0.4.0"
+      },
+      {
+        "name": "image_qwen_image_instantx_inpainting_controlnet",
+        "title": "Qwen-Image InstantX Inpainting ControlNet",
+        "mediaType": "image",
+        "mediaSubtype": "webp",
+        "thumbnailVariant": "compareSlider",
+        "description": "Professional inpainting and image editing with Qwen-Image InstantX ControlNet. Supports object 
+replacement, text modification, background changes, and outpainting.",
+        "tags": ["Image","ControlNet","Inpainting"],
+        "tutorialUrl": "https://docs.comfy.org/tutorials/image/qwen/qwe
+At line:4 char:122
++ ... l_index.json' -Raw -Encoding UTF8; $j = $t | ConvertFrom-Json; $j.PSO ...
++                                                  ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [ConvertFrom-Json], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException,Microsoft.PowerShell.Commands.ConvertFromJsonCommand
+ 
+
+[output truncated; full output: C:\Users\31617\AppData\Local\Temp\dsh-subprocess-XJl9N2\dsh-subprocess-23872-1-20d80f4f4a50-stderr.log]
+
+(Omitted 14599 bytes. Full formatted result stored at: C:\Users\31617\AppData\Local\Temp\dsh-spill-i2Ze0o\session-10ef7f9a16f2\65177425667a-pwsh.txt. Use read with offset/limit, or grep this path to search within it.)

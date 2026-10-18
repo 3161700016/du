@@ -1,0 +1,28 @@
+[du-archive] 2026-10-09T212627+08:00 | role=tool | blocks=text
+────────────
+{
+  "answers": [
+    {
+      "id": "logo",
+      "selected": [],
+      "custom": "\"E:\\Downloads\\logo.png\"选2，这是是一个学院的红色banner，放在顶部。其他配色以此做调整"
+    },
+    {
+      "id": "hero",
+      "selected": [
+        "留占位区 (Recommended)"
+      ]
+    },
+    {
+      "id": "color",
+      "selected": [],
+      "custom": "主色\n#bb112b\n#bb112b\n辅色\n#d0273e\n#d0273e\n辅色\n#c73647\n#c73647\n辅色\n#ea4033\n#ea4033\n辅色\n#d55f6f\n#d55f6f\n辅色\n#f5abba\n#f5abba\n辅色\n#94591f"
+    },
+    {
+      "id": "details",
+      "selected": [
+        "补全模糊处"
+      ]
+    }
+  ]
+}

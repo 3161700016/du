@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T221849+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\渡\.check_hole.png</path>
+<type>image</type>
+<content>
+image/png image, 411x520 px, 374384 bytes
+</content>

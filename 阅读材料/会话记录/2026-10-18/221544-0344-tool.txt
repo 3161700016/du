@@ -1,0 +1,11 @@
+[du-archive] 2026-10-18T221544+08:00 | role=tool | blocks=text
+────────────
+[stderr]
+& : File C:\Users\31617\Desktop\渡\项目\版心\车间\gen-batch.ps1 cannot be loaded because running scripts is disabled on this 
+system. For more information, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.
+At line:1 char:131
++ ... ng]::new($false); & 'C:\Users\31617\Desktop\渡\项目\版心\车间\gen-batch.ps1'
++                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+[status: completed, exit code: 1]

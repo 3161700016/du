@@ -1,0 +1,45 @@
+[du-archive] 2026-10-05T133506+08:00 | role=tool | blocks=text
+────────────
+lines 442 bytes 1140421
+--- types ---
+   72 step/start
+   72 assistant/message
+   72 step/end
+   67 tool/call
+   67 tool/result
+   32 agent/inbox/spliced
+   16 turn/start
+   16 user/message
+   16 turn/end
+    2 system/message
+    2 session/title
+    1 session
+    1 permission/preset
+    1 sandbox/mode
+    1 approval/policy
+    1 agent-preset/selected
+    1 request/header
+    1 request/context
+    1 session/title-llm-request
+--- shapes ---
+   72 step/start :: data,seq,time,type
+   72 assistant/message :: data,seq,surfaceOp,time,type
+   72 step/end :: data,seq,time,type
+   67 tool/call :: data,seq,time,type
+   67 tool/result :: data,seq,sourceEventSeqs,surfaceOp,time,type
+   32 agent/inbox/spliced :: data,seq,time,type
+   16 turn/start :: data,seq,time,type
+   16 user/message :: data,seq,surfaceOp,time,type
+   16 turn/end :: data,seq,time,type
+    2 session/title :: data,seq,time,type
+    1 session :: agentPreset,createdAt,cwd,delegationDepth,id,isSeeded,type,version
+    1 permission/preset :: data,seq,time,type
+    1 sandbox/mode :: data,seq,time,type
+    1 approval/policy :: data,seq,time,type
+    1 agent-preset/selected :: data,seq,time,type
+    1 system/message :: data,seq,surfaceOp,time,type
+    1 system/message :: data,seq,sourceEventSeqs,surfaceOp,time,type
+    1 request/header :: data,seq,time,type
+    1 request/context :: data,seq,time,type
+    1 session/title-llm-request :: data,seq,time,type
+

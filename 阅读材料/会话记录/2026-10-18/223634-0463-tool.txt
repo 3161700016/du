@@ -1,0 +1,43 @@
+[du-archive] 2026-10-18T223634+08:00 | role=tool | blocks=text
+────────────
+traced �ز�\B_nib-cut.png (411, 1269) -> �ز�\B_nib-vector.svg
+svg size: 576 KB
+paths: 149
+d-len total: 580522
+render: 0
+[stderr]
+python : C:\Users\31617\Desktop\��\��Ŀ\����\����\trace.py:15: DeprecationWarning: 'mode' parameter is deprecated and 
+will be removed in Pillow 13 (2026-10-15)
+At line:3 char:1
++ python 'C:\Users\31617\Desktop\渡\项目\版心\车间\trace.py' '素材\B_nib-cut.png ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\31617\...13 (2026-10-15):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  out = Image.fromarray(255 - mask, mode="L").convert("RGB")
+Cannot convert the "C:\Users\31617\Desktop\渡\项目\版心\案例\01-黄金时代\素材\B_nib-vector.svg" value of type 
+"System.Management.Automation.PathInfo" to type "System.Uri".
+At line:11 char:1
++ $uri=([uri](Resolve-Path '素材\B_nib-vector.svg')).AbsoluteUri
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : ConvertToFinalInvalidCastException
+ 
+Start-Process : Cannot validate argument on parameter 'ArgumentList'. The argument is null, empty, or an element of 
+the argument collection contains a null value. Supply a collection that does not contain any null values and then try 
+the command again.
+At line:12 char:44
++ ... rgumentList @("--headless=new","--disable-gpu","--hide-scrollbars","- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Start-Process], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,Microsoft.PowerShell.Commands.StartProcessCommand
+ 
+Get-Item : Cannot find path 'C:\Users\31617\Desktop\渡\项目\版心\案例\01-黄金时代\素材\B_nib-vector.png' because it does not exist.
+At line:13 char:15
++ "render: " + (Get-Item '素材\B_nib-vector.png').Length
++               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\31617\..._nib-vector.png:String) [Get-Item], ItemNotFoundExcep 
+   tion
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetItemCommand
+ 
+

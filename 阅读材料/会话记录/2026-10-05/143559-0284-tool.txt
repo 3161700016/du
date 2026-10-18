@@ -1,0 +1,48 @@
+[du-archive] 2026-10-05T143559+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+455: 
+456:   function systemText(session, prior, chain, groups, overflow) {
+457:     let chars = 0
+458:     for (const message of prior) chars += visibleChars(message)
+459:     const window = contextWindowOf(session)
+460:     const hints = Array.isArray(config.systemHints)
+461:       ? config.systemHints.filter(item => typeof item === 'string' && item.trim())
+462:       : []
+463:     const layer1 = groups.meta.length + groups.summaries.length
+464:     const lines = [
+465:       '【系统 · 标签:系统 · 不滚动 · 本轮一次性】',
+466:       `编号：${chain.id}。本条占连续编号；下轮撤出视野，编号不回收。`,
+467:       `时间：${localISO(new Date())}（本进程启动于 ${localISO(bootAt)}）`,
+468:       `模型：${modelOf(session)}`,
+469:       `截至本条之前：${prior.length} 条消息，${chars} 字符（可见文本，不是分词器 token）。`,
+470:     ]
+471:     if (window) lines.push(`上下文窗口：${window}（request/context 的声明值；与上面的字符数不是同一单位）。`)
+472:     const rules = groups.rules
+473:     lines.push(`笔记本：在用 ${groups.working.length + groups.sunk} 条（滚动 ${groups.working.length} / 沉底 ${groups.sunk}）。沉底线 ${rules.sinkAt}，上限 ${rules.cap}。`)
+474:     lines.push(`排序文件：${rules.path}`)
+475:     if (groups.working.length + groups.sunk > rules.sinkAt) {
+476:       lines.push('已过沉底线。哪一类沉到哪一层，以 layers.json 为准，不是写在条目上的「层级」标签。')
+477:     }
+478:     if (overflow.length) {
+479:       lines.push('下一轮将把这些第三层思维链压成一条标签为「历史摘要」的系统思维链，沉入底部。摘要只留题目和编号。')
+480:       lines.push('你要是想自己写这则摘要：本轮 chain_write 一条，labels 用 {类型:"历史摘要", 层级:"第一层", 覆盖:[这些编号]}，正文只写每条的题目。你不写，下一轮由系统只保留题目和编号。')
+481:       for (const item of overflow) lines.push(`- ${item.id} ${titleOf(item)}`)
+482:     }
+483:     if (hints.length) {
+484:       lines.push('扩展提示：')
+485:       for (const hint of hints) lines.push(`- ${hint.trim()}`)
+486:     }
+487:     return lines.join('\n')
+488:   }
+489: 
+490:   function ensureSystem(session, prior, groups) {
+491:     const sid = String(session.id)
+492:     const nb = loadBook(session)
+493:     const turn = turnOf(session)
+494:     const model = modelOf(session)
+
+(Showing lines 455-494 of 833. Use offset=495 to continue.)
+</content>

@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T221819+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\.tmp_cut.py</path>
+<type>file</type>
+<content>
+Created file
+</content>

@@ -1,0 +1,43 @@
+[du-archive] 2026-10-05T142123+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+1: /**
+2:  * du-notebook · 渡的笔记本（P0 骨架）
+3:  * 建立：2026-10-04 · 渡（DSH 本体端 desktop @19387）
+4:  *
+5:  * 一句话：把「系统自动念整卷录音带」换成「只念渡自己的笔记本」。
+6:  *
+7:  * 三件套：
+8:  *   ① 侧车笔记本 —— 链条（文字 + 标签 + 系统元信息 + 边），JSONL 追加为源、内存折叠为用
+9:  *   ② 投影覆盖   —— 覆写 Session.prototype.deriveMessages，只吐「系统事实 + 笔记本条目 + 本轮输入」
+10:  *   ③ 三个工具   —— chain_write（记一条）/ chain_drop（撤一条）/ chain_list（看现状）
+11:  *
+12:  * 设计依据：项目/5080-agent系统/5080-agent系统-方案v0.8-定稿-20261004.md（L1–L13 + 附录 C/D）
+13:  * 实验依据：项目/5080-agent系统/p0/实验一-记录-空笔记本能否自发注册.md
+14:  *
+15:  * 关键合约（已实读源码确认）：
+16:  *   · deriveMessages() 是 Session 的公开原型方法，唯一调用点 agent-loop/src/agent.ts:341
+17:  *   · 生产 composition 不挂 invariant ⇒ 无运行期守卫（结构事实，非强制）
+18:  *   · 投影只应产 user/message（surface.ts:83-113 逐字透传，framing 由生产者负责）
+19:  *   · tools.register 要求 output 里有 render 函数（tools/src/index.ts:1040-1044）
+20:  *   · 覆写用 ctx.effect 注册回滚 ⇒ 卸载即还原；mode=direct 时行为逐字等于默认 DSH
+21:  *
+22:  * ⚠ P0 边界：召回算法 = "全部 active 按 id 升序"；不做分身、不做 Jev、不做内联打标
+23:  */
+24: import fs from 'node:fs'
+25: import path from 'node:path'
+26: 
+27: export const name = 'du-notebook'
+28: // 硬依赖全部声明（du-base v1.0.2 的教训：根组兄弟行并发启动，apply 期 ctx.get 的服务必须写进 inject）
+29: export const inject = ['tools', 'systemPrompt', 'sessions']
+30: 
+31: /** 工作区（与 du-base 保持一致） */
+32: const DU_ROOT = 'C:\\Users\\31617\\Desktop\\渡'
+33: const NOTEBOOK_DIR = path.join(DU_ROOT, '项目', 'self-loop', 'notebook')
+34: 
+35: export function apply(ctx, config = {}) {
+
+(Showing lines 1-35 of 721. Use offset=36 to continue.)
+</content>

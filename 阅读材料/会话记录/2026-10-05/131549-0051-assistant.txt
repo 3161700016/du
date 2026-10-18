@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T131549+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+补推被 Git LFS 拦住了：搬出工作区的 InfoLens 缺了一个对象。我先核对文件还在不在，再决定能不能补进本地库。

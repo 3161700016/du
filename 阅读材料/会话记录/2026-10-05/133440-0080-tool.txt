@@ -1,0 +1,11 @@
+[du-archive] 2026-10-05T133440+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\.agent-presets\notebook\preset.yml</path>
+<type>file</type>
+<content>
+1: name: 渡·笔记本
+2: description: 实验预设：把「系统自动念整卷录音带」换成「只念渡自己写的笔记本」。装载 du-notebook（侧车链条 + 投影覆写 + chain_write/chain_drop/chain_list），persona 与 agent-instructions 留空、不走 runtime context。回滚 = 不选这个预设。
+3: order: 5
+
+(End of file - total 3 lines)
+</content>

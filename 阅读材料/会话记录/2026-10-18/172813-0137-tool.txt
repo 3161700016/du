@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T172813+08:00 | role=tool | blocks=text
+────────────
+exit=0
+ok 206504
+[stderr]
+206504 bytes written to file C:\Users\31617\Desktop\渡\.tmp_view\shot_top.png
+

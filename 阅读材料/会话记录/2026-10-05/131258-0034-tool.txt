@@ -1,0 +1,38 @@
+[du-archive] 2026-10-05T131258+08:00 | role=tool | blocks=text
+────────────
+Found 31 matches
+
+C:\Users\31617\.dsh\profiles\desktop\package.json
+Line 10:         "@deepseek-ai/dsh-base",
+Line 11:         "@deepseek-ai/dsh-web-app"
+
+C:\Users\31617\.dsh\profiles\desktop\cordis.patch.yml
+Line 5:   name: "@deepseek-ai/dsh-client-ui-settings-general"
+Line 8: - id: agent-default-model
+Line 9:   name: "@deepseek-ai/dsh-agent-default-model"
+Line 11:     provider: packy-grok
+Line 12:     model: grok-4.7
+Line 14:   name: "@deepseek-ai/dsh-client-locale"
+Line 18:   name: "@deepseek-ai/dsh-client-ui-conversation"
+Line 22:   name: "@deepseek-ai/dsh-permission-presets"
+Line 36:   name: "@deepseek-ai/dsh-client-ui-theme"
+Line 40: - id: llm-deepseek
+Line 41:   name: "@deepseek-ai/dsh-llm-deepseek-api-key"
+Line 43:     models:
+Line 44:       - id: deepseek-flash
+Line 50:   name: "@deepseek-ai/dsh-client-ui-chat"
+Line 56:   name: "@deepseek-ai/dsh-client-ui-settings"
+Line 60:   name: "@deepseek-ai/dsh-client-ui-settings-account"
+Line 70:   name: "@deepseek-ai/dsh-llm-pi-ai"
+Line 72:     providers:
+Line 78:         models:
+Line 85:       packy-grok:
+Line 86:         displayName: packy-grok
+Line 90:         models:
+Line 91:           - id: grok-4.5
+Line 92:             name: grok-4.5
+Line 93:           - id: grok-4.6
+Line 94:             name: grok-4.6
+Line 95:           - id: grok-4.7
+Line 96:             name: grok-4.7
+Line 99:   name: "@deepseek-ai/dsh-agent-preset-registry"

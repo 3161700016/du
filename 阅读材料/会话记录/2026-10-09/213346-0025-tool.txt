@@ -1,0 +1,15 @@
+[du-archive] 2026-10-09T213346+08:00 | role=tool | blocks=text
+────────────
+{
+  "turn": 2,
+  "files": [
+    {
+      "path": "C:\\Users\\31617\\Desktop\\2026新生英文朗诵比赛报名通知-公众号.html",
+      "description": "公众号排版成品：红色主题、内联样式、logo 已内嵌，可直接全选复制进公众号编辑器"
+    },
+    {
+      "path": "C:\\Users\\31617\\Desktop\\logo-透明底.png",
+      "description": "院徽横幅透明底副本（若粘贴时 logo 未自动转存，用它手动上传替换）"
+    }
+  ]
+}

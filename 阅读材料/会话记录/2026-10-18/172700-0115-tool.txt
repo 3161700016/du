@@ -1,0 +1,30 @@
+[du-archive] 2026-10-18T172700+08:00 | role=tool | blocks=text
+────────────
+KEY EXISTS len=56
+---HTMLHEAD---
+13259
+<section style="background-color: #F7F4FB; padding: 20px 16px 26px; box-sizing: border-box;">
+
+  <!-- du-deco: 题头框只有上右下三条边，左边空着——对应 1715 年被裁掉的那条，是设计事实，勿补线 -->
+
+  <section style="margin: 6px 0px 0px; padding: 16px 14px 14px; border-top: 2px solid #D1B3E3; border-right: 2px solid #D1B3E3; border-bottom: 2px solid #D1B3E3; background-color: #FBFAFD; text-align: center;">
+    <p style="margin: 0px 0px 12px; font-size: 12px; letter-spacing: 3px; color: #A393BD;">USTB ENGLISH · 文史哲艺 · W3</p>
+    <p style="margin: 0px; font-size: 26px; font-weight: bold; letter-spacing: 3px; color: #480C52;">不是夜景，也不完整</p>
+    <p style="margin: 10px 0px 0px; font-size: 13px; letter-spacing: 2px; color: #9C79D4; font-weight: bold;">THE NIGHT WATCH ｜ REMBRANDT VAN RIJN · 1642</p>
+  </section>
+
+  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">全荷兰最有名的一幅画，名字就叫《夜巡》。可它画的根本不是夜晚——是一场下午的出巡。这个"夜"字挂了快两百年，才被人擦出来。</p>
+  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">第二个误会更"物理"：你在国立博物馆看到的《夜巡》，是残的。1715 年它搬家进阿姆斯特丹市政厅，为了卡进两扇门之间的那面墙，四边被裁——左边下手最狠，<strong style="color: #480C52;">两位几乎完整的人物</strong>从此消失。</p>
+  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">2019 年起，博物馆把这幅画拆成一场全网公开的"手术"（Operation Night Watch）；2021 年夏天，靠一幅三百多年前的摹本加算法，被裁掉的边缘被重新"画"了回来。这期不急着夸伦勃朗多伟大，先带你看两件事：一幅画怎么被叫错名字，一幅画怎么被裁、又被找回。</p>
+
+  <section style="margin: 14px 0px;"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/The_Night_Watch_-_HD.jpg/1280px-The_Night_Watch_-_HD.jpg" alt="The Night Watch, Rembrandt, 1642" style="width: 100%; height: auto; display: block; border-radius: 8px;"></section>
+  <p style="margin: -4px 0px 12px; font-size: 12px; line-height: 1.8; color: #A393BD; text-align: center;">《夜巡》（De Nachtwacht），伦勃朗，1642，阿姆斯特丹国立博物馆藏（图源：Wikimedia Commons，公版）</p>
+
+  <section style="margin: 26px 0px 12px; text-align: center;">
+    <p style="margin: 0px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">— READING —</p>
+    <p style="margin: 8px 0px 0px; font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #480C52;">The Night Watch（节选）</p>
+    <p style="margin: 6px 0px 0px; font-size: 12px; letter-spacing: 2px; color: #9393BD;">约 175 WORDS · 阅读需要 2 分钟</p>
+  </section>
+
+  <section style="background-color: #480C52; border-radius: 12px; padding: 18px 18px; margin: 12px 0px; b
+

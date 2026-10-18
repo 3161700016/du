@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T221615+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\版心\项目摘要.txt</path>
+<type>file</type>
+<content>
+Created file
+</content>

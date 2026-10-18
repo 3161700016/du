@@ -1,0 +1,108 @@
+[du-archive] 2026-10-05T143403+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+48: 
+49:   // ════════════════════════════════════════════════════════════════
+50:   // 第一件：笔记本（侧车存储；JSONL 追加为源，内存折叠为用）
+51:   // ════════════════════════════════════════════════════════════════
+52:   const books = new Map()
+53: 
+54:   function locate(session) {
+55:     const raw = session?.header?.cwd
+56:     const cwd = (typeof raw === 'string' && path.isAbsolute(raw))
+57:       ? path.resolve(raw)
+58:       : path.join(DU_ROOT, '项目', 'self-loop', '_no-cwd')
+59:     return {
+60:       cwd,
+61:       soul: path.join(cwd, 'soul.txt'),
+62:       dir: path.join(cwd, 'self-loop'),
+63:       tape: path.join(cwd, 'self-loop', 'tape.jsonl'),
+64:       manifest: path.join(cwd, 'self-loop', 'instance.json'),
+65:     }
+66:   }
+67: 
+68:   function ensureInstance(loc) {
+69:     fs.mkdirSync(loc.dir, { recursive: true })
+70:     if (!fs.existsSync(loc.soul)) {
+71:       const template = fs.existsSync(DEFAULT_SOUL)
+72:         ? fs.readFileSync(DEFAULT_SOUL, 'utf8')
+73:         : '（default-soul.txt 缺失。这是本目录的 Soul，第0层。）\n'
+74:       const preface = [
+75:         '本文件是这个工作目录的 Soul（第0层）。',
+76:         '同一目录里新开的笔记本会话共用它，也共用 self-loop/tape.jsonl。',
+77:         '改这个文件就是改底层；下一轮投影才换上新内容。文件写入仍走原来的确认，不改 system prompt。',
+78:         '下面是建档时从插件默认模板写入的文本。',
+79:         '',
+80:         '',
+81:       ].join('\n')
+82:       fs.writeFileSync(loc.soul, preface + template, 'utf8')
+83:     }
+84:     if (!fs.existsSync(loc.tape)) fs.writeFileSync(loc.tape, '', 'utf8')
+85:     if (!fs.existsSync(loc.manifest)) {
+86:       fs.writeFileSync(loc.manifest, JSON.stringify({
+87:         createdAt: localISO(new Date()),
+88:         soul: 'soul.txt',
+89:         tape: 'self-loop/tape.jsonl',
+90:         note: '笔记本是录音带的折叠，不另存一份。',
+91:       }, null, 2) + '\n', 'utf8')
+92:     }
+93:   }
+94: 
+95:   function loadBook(session) {
+96:     const loc = locate(session)
+97:     ensureInstance(loc)
+98:     const hit = books.get(loc.tape)
+99:     if (hit) return hit
+100:     const nb = { chains: new Map(), nextSeq: 0, loc }
+101:     const f = loc.tape
+102:     try {
+103:       if (fs.existsSync(f)) {
+104:         for (const line of fs.readFileSync(f, 'utf8').split('\n')) {
+105:           if (!line.trim()) continue
+106:           let rec
+107:           try { rec = JSON.parse(line) } catch { continue }   // 坏行不丢全库
+108:           if (rec.kind === 'add') {
+109:             nb.chains.set(rec.id, {
+110:               id: rec.id, seq: rec.seq, text: rec.text ?? '', labels: rec.labels ?? {},
+111:               edges: rec.edges ?? {}, auto: rec.auto ?? {}, state: rec.state ?? 'active',
+112:               history: rec.history ?? [],
+113:             })
+114:             nb.nextSeq = Math.max(nb.nextSeq, (Number(rec.seq) || 0) + 1)
+115:           } else if (rec.kind === 'update' && nb.chains.has(rec.id)) {
+116:             const c = nb.chains.get(rec.id)
+117:             if (rec.text !== undefined) c.text = rec.text
+118:             if (rec.labels) c.labels = { ...c.labels, ...rec.labels }
+119:             if (rec.edges) c.edges = { ...c.edges, ...rec.edges }
+120:             if (rec.auto) c.auto = rec.auto
+121:             if (rec.state) c.state = rec.state
+122:             c.history.push({ at: rec.at, event: 'update', reason: rec.reason })
+123:           } else if (rec.kind === 'remove' && nb.chains.has(rec.id)) {
+124:             const c = nb.chains.get(rec.id)
+125:             c.state = 'removed'
+126:             c.history.push({ at: rec.at, event: 'remove', reason: rec.reason })
+127:           }
+128:         }
+129:       }
+130:     } catch (e) {
+131:       ctx.logger?.warn?.(`[du-notebook] 读取 ${f} 失败：${e}`)
+132:     }
+133:     books.set(loc.tape, nb)
+134:     return nb
+135:   }
+136: 
+137:   function appendRec(nb, rec) {
+138:     try {
+139:       ensureInstance(nb.loc)
+140:       fs.appendFileSync(nb.loc.tape, JSON.stringify(rec) + '\n', 'utf8')
+141:     } catch (e) {
+142:       ctx.logger?.warn?.(`[du-notebook] 写入失败：${e}`)
+143:     }
+144:   }
+145: 
+146:   function readSoul(session) {
+147:     const loc = locate(session)
+
+(Showing lines 48-147 of 776. Use offset=148 to continue.)
+</content>

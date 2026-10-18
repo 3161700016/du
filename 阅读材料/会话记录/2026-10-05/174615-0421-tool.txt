@@ -1,0 +1,6 @@
+[du-archive] 2026-10-05T174615+08:00 | role=tool | blocks=text
+────────────
+Found 1 match
+
+项目\self-loop\du-notebook插件\default-soul.txt
+Line 11: 如果我的系统提示里出现这段话的特征——「你有一个笔记本」「chain_write / chain_list / chain_drop」

@@ -1,0 +1,7 @@
+[du-archive] 2026-10-05T175447+08:00 | role=user | blocks=text
+────────────
+【缓存层 · 空 · 不滚动】
+目录：C:\Users\31617\Desktop\self-loop-test\du-loop\self-loop\cache
+把纯文本放进来才会注入。文件名必须以数字编号开头，例如 001-说明.md、002-协议.txt。
+只接受 txt、md、jsonl、csv、json、tsv、log、yml、yaml。按编号升序，排在 Soul 之后、笔记本之前。
+不占 50 条，不自动压缩。装卸只能手动增删文件。

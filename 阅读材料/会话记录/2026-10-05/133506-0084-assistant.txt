@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T133506+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+投影现在把系统事实放在最前面，而且时间一变缓存就碎。我先看测试会话里实际拼出来的上下文，再把「系统」接到末尾。

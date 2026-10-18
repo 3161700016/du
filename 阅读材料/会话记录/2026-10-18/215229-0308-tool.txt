@@ -1,0 +1,55 @@
+[du-archive] 2026-10-18T215229+08:00 | role=tool | blocks=text
+────────────
+total nodes: 985
+=== QWEN ===
+EmptyQwenImageLayeredLatentImage
+ModelMergeQwenImage
+QwenImage21Cache
+QwenImageDiffsynthControlnet
+QwenImageEditApi
+QwenImageTextToImageApi
+TextEncodeQwenImage21
+TextEncodeQwenImageEdit
+TextEncodeQwenImageEditPlus
+=== DESIGN-RELEVANT ===
+AddTextPrefix
+AddTextSuffix
+ApplyTextureToMesh
+BakeTextureFromVoxel
+BatchLatentsNode
+BatchMasksNode
+BriaEraseByText
+ByteDance2TextToVideoNode
+ByteDanceTextToVideoNode
+Canny
+CheckpointSave
+ClarityCrystalUpscaleNode
+CLIPSave
+CLIPTextEncode
+CLIPTextEncodeControlnet
+CLIPTextEncodeFlux
+CLIPTextEncodeHiDream
+CLIPTextEncodeHunyuanDiT
+CLIPTextEncodeKandinsky5
+CLIPTextEncodeLumina2
+CLIPTextEncodePixArtAlpha
+CLIPTextEncodeSD3
+CLIPTextEncodeSDXL
+CLIPTextEncodeSDXLRefiner
+ComfyCloudFlux2TextToImageNode
+ComfyCloudMageFlowTextToImageNode
+ComfyCloudMageFlowTurboTextToImageNode
+ComfyCloudMiniMaxH3TextToVideoNode
+ComfyCloudMiniMaxMusic3TextToAudioNode
+ConditioningSetMask
+ContextWindowsManual
+ControlNetApply
+ControlNetApplyAdvanced
+ControlNetApplySD3
+ControlNetInpaintingAliMamaApply
+ControlNetLoader
+CosmosImageToVideoLatent
+CosmosPredict2ImageToVideoLatent
+CropMask
+DiffControlNetLoader
+

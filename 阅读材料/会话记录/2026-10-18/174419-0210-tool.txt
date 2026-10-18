@@ -1,0 +1,58 @@
+[du-archive] 2026-10-18T174419+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\项目\大学英语公众号\语料\06-悦读乐谈-Leisure\pg308-three-men-in-a-boat.txt</path>
+<type>file</type>
+<content>
+1366: eighteen times over, but I couldn’t find my own. I put the things back
+1367: one by one, and held everything up and shook it. Then I found it inside
+1368: a boot. I repacked once more.
+1369: 
+1370: When I had finished, George asked if the soap was in. I said I didn’t
+1371: care a hang whether the soap was in or whether it wasn’t; and I
+1372: slammed the bag to and strapped it, and found that I had packed my
+1373: tobacco-pouch in it, and had to re-open it. It got shut up finally at
+1374: 10.05 p.m., and then there remained the hampers to do. Harris said that
+1375: we should be wanting to start in less than twelve hours’ time, and
+1376: thought that he and George had better do the rest; and I agreed and sat
+1377: down, and they had a go.
+1378: 
+1379: They began in a light-hearted spirit, evidently intending to show me
+1380: how to do it. I made no comment; I only waited. When George is hanged,
+1381: Harris will be the worst packer in this world; and I looked at the
+1382: piles of plates and cups, and kettles, and bottles and jars, and pies,
+1383: and stoves, and cakes, and tomatoes, &c., and felt that the thing would
+1384: soon become exciting.
+1385: 
+1386: It did. They started with breaking a cup. That was the first thing they
+1387: did. They did that just to show you what they _could_ do, and to get
+1388: you interested.
+1389: 
+1390: Then Harris packed the strawberry jam on top of a tomato and squashed
+1391: it, and they had to pick out the tomato with a teaspoon.
+1392: 
+1393: And then it was George’s turn, and he trod on the butter. I didn’t say
+1394: anything, but I came over and sat on the edge of the table and watched
+1395: them. It irritated them more than anything I could have said. I felt
+1396: that. It made them nervous and excited, and they stepped on things, and
+1397: put things behind them, and then couldn’t find them when they wanted
+1398: them; and they packed the pies at the bottom, and put heavy things on
+1399: top, and smashed the pies in.
+1400: 
+1401: They upset salt over everything, and as for the butter! I never saw two
+1402: men do more with one-and-twopence worth of butter in my whole life than
+1403: they did. After George had got it off his slipper, they tried to put it
+1404: in the kettle. It wouldn’t go in, and what _was_ in wouldn’t come out.
+1405: They did scrape it out at last, and put it down on a chair, and Harris
+1406: sat on it, and it stuck to him, and they went looking for it all over
+1407: the room.
+1408: 
+1409: “I’ll take my oath I put it down on that chair,” said George, staring
+1410: at the empty seat.
+1411: 
+1412: “I saw you do it myself, not a minute ago,” said Harris.
+1413: 
+1414: Then they started round the room again looking for it; and then they
+1415: met again in the centre, and stared at one another.
+
+(Showing lines 1366-1415 of 7784. Use offset=1416 to continue.)
+</content>

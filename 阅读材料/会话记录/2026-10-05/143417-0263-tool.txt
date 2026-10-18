@@ -1,0 +1,58 @@
+[du-archive] 2026-10-05T143417+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+420:     lines.push(`笔记本：在用 ${groups.working.length + layer1} 条（第三层 ${groups.working.length} / 第一层 ${layer1}）。沉底线 ${sinkAt}，上限 ${cap}。`)
+421:     if (groups.working.length + layer1 > sinkAt) {
+422:       lines.push('已过沉底线：元规则与历史摘要在笔记本底部，层级=第一层；其余是第三层。')
+423:     }
+424:     if (overflow.length) {
+425:       lines.push('下一轮将把这些第三层思维链压成一条标签为「历史摘要」的系统思维链，沉入底部。摘要只留题目和编号。')
+426:       lines.push('你要是想自己写这则摘要：本轮 chain_write 一条，labels 用 {类型:"历史摘要", 层级:"第一层", 覆盖:[这些编号]}，正文只写每条的题目。你不写，下一轮由系统只保留题目和编号。')
+427:       for (const item of overflow) lines.push(`- ${item.id} ${titleOf(item)}`)
+428:     }
+429:     if (hints.length) {
+430:       lines.push('扩展提示：')
+431:       for (const hint of hints) lines.push(`- ${hint.trim()}`)
+432:     }
+433:     return lines.join('\n')
+434:   }
+435: 
+436:   function ensureSystem(session, prior, groups) {
+437:     const sid = String(session.id)
+438:     const nb = loadBook(session)
+439:     const turn = turnOf(session)
+440:     const model = modelOf(session)
+441:     let chain = [...nb.chains.values()].find(c =>
+442:       c.state === 'active' && isOnceSystem(c) && c.auto?.turn === turn && c.auto?.session === sid)
+443:     if (!chain) {
+444:       const { seq, id } = allocate(nb)
+445:       chain = putChain(nb, {
+446:         id, seq, text: '…',
+447:         labels: { 类型: '系统', 层级: '事实' },
+448:         edges: {},
+449:         auto: { at: localISO(new Date()), turn, model, by: 'system', once: true, session: sid, compress: [] },
+450:         state: 'active',
+451:         history: [],
+452:       })
+453:     }
+454:     const overflow = overflowOf(groups.working, groups.meta.length + groups.summaries.length)
+455:     const text = systemText(session, prior, chain, groups, overflow)
+456:     const compress = overflow.map(c => c.id)
+457:     const sameText = chain.text === text
+458:     const sameList = JSON.stringify(chain.auto?.compress ?? []) === JSON.stringify(compress)
+459:     if (!sameText || !sameList) {
+460:       patchChain(nb, chain, {
+461:         text,
+462:         auto: { ...chain.auto, model, compress, session: sid },
+463:       }, '本轮系统条刷新')
+464:     }
+465:     return chain
+466:   }
+467: 
+468:   /** 渲染一条链：inline 标签头 + 正文。layer 只在沉底时补上，不改存储。 */
+469:   function renderChain(c, layer) {
+
+(Showing lines 420-469 of 776. Use offset=470 to continue.)
+</content>

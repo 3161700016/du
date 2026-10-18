@@ -1,0 +1,83 @@
+[du-archive] 2026-10-18T174617+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\项目\大学英语公众号\稿件\2026-10-18_文史哲艺_雅典学院_D₀.md</path>
+<type>file</type>
+<content>
+50: ## Muse News Ⅱ
+51: 
+52: The central figures are Plato and Aristotle, while below and on each side are groups arranged with the most consummate skill, including the whole "filosofica famiglia" of Dante (Infer. iv. 133-144), and a number of other leaders of thought, selected in a way that shows no slight acquaintance with the history of philosophy and science among the ancient Greeks. Many interesting portraits are introduced—Bramante as the aged Archimedes, stooping over a geometrical diagram; a beautiful, fair-haired youth on the left is Francesco Maria della Rovere, duke of Urbino; and on the extreme right figures of Raphael himself and Sodoma are introduced. The stately building in which these groups are arranged is taken with modifications from Bramante's first design for St Peter's.
+53: 
+54: 【词注】
+55: **consummate skill** 炉火纯青的技艺；**filosofica famiglia** 意大利语，但丁《地狱篇》第四歌里给这群人起的名字——"哲人的家族"；**stooping over** 俯身于……；**taken with modifications** 略作改动后取自——画里那座大厅，是从布拉曼特给圣彼得大教堂画的第一版设计里搬来的。
+56: 
+57: ## 二、两个手势，两半哲学
+58: 
+59: 正中央是柏拉图与亚里士多德。柏拉图怀里抱着《蒂迈欧篇》，一根手指朝天：真东西在理念里，在上面。亚里士多德一手拿着《伦理学》，另一只手往下压：真东西就在脚下，在这件事、这个人、这块石头里。
+60: 
+61: 这一组是全画的"标题"，剩下的人都是注释。
+62: 
+63: - 左下角，毕达哥拉斯在写，几个学生凑过去看他的三角。
+64: - 台阶上，第欧根尼不管不顾地躺在那儿，一个人占一片地。
+65: - 右下角，一位老人俯身在石板上画几何图。1911 年的百科说这是"年迈的阿基米德"，后来更常见的说法是欧几里得——两说并存，小编按"两说"记。
+66: - 最右边，两个人的脸朝着我们这边：一个是拉斐尔自己，一个据说是画家索多马。
+67: 
+68: 【图位② · 3:4 · 中央细节】
+69: 直链：https://upload.wikimedia.org/wikipedia/commons/9/98/Sanzio_01_Plato_Aristotle.jpg （HEAD 200 验活 10-18）
+70: 图注：指天的柏拉图与指地的亚里士多德。一个向上，一个向下——整幅画的第一句话（图源：Wikimedia Commons，公版）
+71: 
+72: ## 三、他把同代人塞进了古希腊
+73: 
+74: 【背景】这屋子里的人，根本不在同一个时代。苏格拉底、柏拉图、亚里士多德、毕达哥拉斯、欧几里得、托勒密，前后差了好几百年。拉斐尔画的不是历史现场，是**一间"想法住着"的屋子**——所以他敢把不同世纪的人放在一起，还让他们互相说话。
+75: 
+76: 【轶事】也正因如此，他才敢把自己人也放进去。一般说法是：柏拉图的脸取自达·芬奇；前景那个穿着靴子、靠在大理石块上写字的赫拉克利特，是米开朗基罗——而且是**画完一阵之后补上去的**，因为拉斐尔看到了隔壁西斯廷礼拜堂的天顶。那个人支着下巴，一副谁都不想理的样子。（这两条都是"一般认为"，小编没见过当年的草稿和书信，先这么记着。）
+77: 
+78: 【内涵】所以这幅画最厉害的地方不是"画得像"，是**它把一群人脑子里正在发生的事，摆成了一间厅**。文艺复兴对自己的一句总结大概就是这样：我们不是要复活古人，我们要请古人坐到自己的桌边来。
+79: 
+80: 【图位③ · 3:4 · 细节】
+81: 直链：https://upload.wikimedia.org/wikipedia/commons/6/67/Raphael_School_of_Athens_Michelangelo.jpg （HEAD 200 验活 10-18）
+82: 图注：靠在大理石上写字的赫拉克利特——据说这张脸是米开朗基罗（图源：Wikimedia Commons，公版）
+83: 
+84: ## 名家点评
+85: 
+86: > "…a number of other leaders of thought, selected in a way that shows no slight acquaintance with the history of philosophy and science among the ancient Greeks."
+87: > 还有一批别的思想领袖，从挑选的方式就能看出来：这个人对古希腊哲学与科学史，绝不陌生。
+88: > —— "Raphael Sanzio," *Encyclopædia Britannica*, 11th ed. (1911)，J. H. Middleton 撰
+89: 
+90: （就是你刚在第二块语料里读到的那句。原作者夸的是什么，值得再看一眼。）
+91: 
+92: 注意这位 1911 年的撰者在夸什么。他没夸颜色、没夸构图，夸的是**挑选**：一个画家，把古代哲学史挑得这么准，才是本事。画得美是手艺，挑得对是学问。
+93: 
+94: ## 经典一句
+95: 
+96: > "On the wall opposite the Disputa is the so-called School of Athens."
+97: > 与《圣礼的争辩》相对的那面墙上，是那幅所谓《雅典学院》。
+98: > —— 同上（1911）
+99: 
+100: **"so-called"** 这三个字，是 1911 年编者的小心：这名字不是拉斐尔起的，画上没有标题；"雅典学院"是后来的叫法。而且画里既有雅典以外的人，也有拉斐尔的同时代人——**名字比画更不准确**。记住这一点，你在美术馆里就不太容易被标签牵着走。
+101: 
+102: ## 日积月累
+103: 
+104: 1. **so-called** —— 所谓的。自带距离感：要么别人这么叫，要么叫得不太对（the so-called School of Athens）。
+105: 2. **in contrast to** —— 与……相对照。比 compared with 更硬，强调的是"反差"而不是"比较"（in contrast to that opposite…）。
+106: 3. **consummate** —— 炉火纯青的。形容词读 /kənˈsʌmət/；动词 consummate 读 /ˈkɒnsəmeɪt/，意思是"使圆满/完婚"——同一个词，两个读音，两个世界。
+107: 
+108: 【结语 · 一问】
+109: 下一期第 6 期《最后的晚餐》——他画的是说完那句话之后的一秒。
+110: 
+111: 本期问大家：**如果给你这样一间屋子，你会请谁进来，坐在同一张桌边？** 三个以内，评论区写名字就行——顺便说说，你打算让谁跟谁吵起来。
+112: 
+113: 【署名行】
+114: 文史哲艺 · 用英语看懂 16 件名作 · 第 5 期 ｜ 文字丨小编
+115: 语料丨"Raphael Sanzio." *Encyclopædia Britannica*, 11th ed. (1911)，J. H. Middleton 撰（公版，原文未改一字）
+116: 图源丨Wikimedia Commons（公版）
+117: 
+118: ---
+119: 
+120: ## 设计规格（板式为内容服务 · 排版按此执行）
+121: 
+122: ### 配色（二选一，待久阳定）
+123: - **首选 · 10-18 暖调七色**：deep #3B4A5A／sand #D8CBB8／amber #E8A23D／rust #B85C38／brick #8C3A2B＋派生米底（#FAF6EE / #FDFBF7）与墨 #2C3A47。理由：原作是赭石与青灰的湿壁画，这套色最贴身。
+124: - **备选 · 贝壳紫**（#480C52 系列，09-18 定）：栏目既有骨架，稳；但与画面偏冷。
+
+(Showing lines 50-124 of 168. Use offset=125 to continue.)
+</content>

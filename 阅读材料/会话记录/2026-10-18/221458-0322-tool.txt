@@ -1,0 +1,42 @@
+[du-archive] 2026-10-18T221458+08:00 | role=tool | blocks=text
+────────────
+size: 1240 x 1836  ratio 1:1.481
+bg top-left: (48, 47, 54)
+bg left-mid: (24, 23, 30)
+bg bottom-left: (35, 34, 39)
+bg top-right: (87, 82, 79)
+bright px fraction: 0.0098
+title rows: [(115, 169, 55), (240, 247, 8), (269, 276, 8), (286, 294, 9), (296, 311, 16), (313, 366, 54)]
+title x-extent: 227..1071  width=845  center=649
+title cap height px: 55  (3.00% of H)
+credit lines: 21
+  y  821- 826 h= 6  x 550..554
+  y  832- 835 h= 4  x 538..543
+  y  853- 869 h=17  x  59..557
+  y  873- 893 h=21  x  65..553
+  y  911- 918 h= 8  x 502..550
+  y  923- 932 h=10  x 503..557
+  y  941- 951 h=11  x  51..557
+  y  970-1003 h=34  x  48..549
+  y 1006-1012 h= 7  x 124..550
+  y 1033-1041 h= 9  x 498..557
+  y 1043-1047 h= 5  x 498..549
+  y 1083-1086 h= 4  x 496..557
+  y 1094-1097 h= 4  x 485..541
+  y 1123-1126 h= 4  x 483..520
+  y 1139-1143 h= 5  x 515..544
+  y 1148-1153 h= 6  x 488..553
+  y 1159-1162 h= 4  x 485..539
+  y 1276-1279 h= 4  x 526..549
+  y 1311-1316 h= 6  x 534..557
+  y 1517-1520 h= 4  x 460..530
+  y 1575-1579 h= 5  x 441..475
+gold px fraction: 0.1654
+gold bbox: x 44..1239  y 50..1835
+blossom(top-right) gold fraction: 0.1640
+nib(center) gold fraction: 0.3995
+pinstripe: col-mean range 7.4..47.8 std 10.30
+gold mean RGB: (155, 121, 64)
+gold p90 RGB: (199, 164, 103)
+title mean RGB: (209, 208, 213)
+

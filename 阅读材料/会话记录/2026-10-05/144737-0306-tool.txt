@@ -1,0 +1,38 @@
+[du-archive] 2026-10-05T144737+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+370:   }
+371: 
+372:   function coveredBy(chain, id) {
+373:     const listed = chain.labels?.覆盖
+374:     if (Array.isArray(listed) && listed.map(String).includes(String(id))) return true
+375:     return String(chain.text || '').includes(String(id))
+376:   }
+377: 
+378:   function compressWarned(nb, warning, turn) {
+379:     const ids = Array.isArray(warning.auto?.compress) ? warning.auto.compress : []
+380:     const still = ids.filter(id => nb.chains.get(id)?.state === 'active')
+381:     if (!still.length) return
+382:     const later = [...nb.chains.values()].filter(c =>
+383:       c.state === 'active' && chainType(c) === '历史摘要' && c.seq > warning.seq)
+384:     const uncovered = still.filter(id => !later.some(c => coveredBy(c, id)))
+385:     if (uncovered.length) {
+386:       const { seq, id } = allocate(nb)
+387:       putChain(nb, {
+388:         id, seq,
+389:         text: uncovered.map(cid => `${cid} ${titleOf(nb.chains.get(cid))}`).join('\n'),
+390:         labels: { 类型: '历史摘要', 层级: '第一层', 覆盖: uncovered },
+391:         edges: {},
+392:         auto: { at: localISO(new Date()), turn, by: 'system', once: false },
+393:         state: 'active',
+394:         history: [],
+395:       })
+396:     }
+397:     const summaryId = [...nb.chains.values()].filter(c => chainType(c) === '历史摘要').sort(bySeq).at(-1)?.id
+398:     for (const id of still) {
+399:       const c = nb.chains.get(id)
+
+(Showing lines 370-399 of 832. Use offset=400 to continue.)
+</content>

@@ -1,0 +1,9 @@
+[du-archive] 2026-10-09T213339+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+验证全部通过：
+
+- 原图本来就是 **RGBA 透明底**（四角 alpha=0，斜切口自带透明），所以无需再处理，`logo-透明底.png` 就是原样重存的无损副本
+- HTML 中 base64 已嵌入、无残留占位符
+- 中文文件名正常
+
+清理临时文件并出预览确认：

@@ -1,0 +1,15 @@
+[du-archive] 2026-10-18T221959+08:00 | role=tool | blocks=text
+────────────
+   credits  x 39..519 (w 481)  y 823..1651 (h 829)
+   gold     x 40..1239 (w 1200)  y 367..1835 (h 1469)
+
+--- ��ֵ ---
+title    dx0=+2 dx1=+0 dy0=+0 dy1=-1
+credits  dx0=+0 dx1=+165 dy0=+2 dy1=+55
+gold     dx0=-73 dx1=+0 dy0=+0 dy1=+0
+text_color dRGB=[12, 11, 4]
+bg dRGB=[11, 12, 12]
+text_frac ratio=1.57  gold_frac ratio=0.55
+[stderr]
+1208110 bytes written to file C:\Users\31617\Desktop\渡\项目\版心\案例\01-黄金时代\复原.png
+

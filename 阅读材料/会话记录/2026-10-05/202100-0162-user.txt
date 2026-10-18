@@ -1,0 +1,10 @@
+[du-archive] 2026-10-05T202100+08:00 | role=user | blocks=text
+────────────
+【系统 · 标签:系统 · 不滚动 · 本轮一次性】
+编号：c-0063。本条占连续编号；下轮撤出视野，编号不回收。
+时间：2026-10-05 20:21:00（本进程启动于 2026-10-05 17:48:03）
+模型：deepseek-official/deepseek-v4-flash
+截至本条之前：7 条消息，66105 字符（可见文本，不是分词器 token）。
+上下文窗口：1000000（request/context 的声明值；与上面的字符数不是同一单位）。
+笔记本：在用 28 条（滚动 20 / 沉底 8）。沉底线 30，上限 50。
+排序文件：C:\Users\31617\Desktop\self-loop-test\du-loop\self-loop\layers.json

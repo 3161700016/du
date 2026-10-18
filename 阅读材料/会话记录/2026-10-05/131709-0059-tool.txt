@@ -1,0 +1,18 @@
+[du-archive] 2026-10-05T131709+08:00 | role=tool | blocks=text
+────────────
+
+git-lfs/3.7.1 (GitHub; windows amd64; go 1.25.1; git b84b3384)
+Endpoint=https://github.com/3161700016/du.git/info/lfs (auth=basic)
+LocalGitDir=C:\Users\31617\Desktop\渡\.git
+LocalMediaDir=C:\Users\31617\Desktop\渡\.git\lfs\objects
+TempDir=C:\Users\31617\Desktop\渡\.git\lfs\tmp
+ConcurrentTransfers=8
+LfsStorageDir=C:\Users\31617\Desktop\渡\.git\lfs
+DownloadTransfers=basic,lfs-standalone-file,ssh
+UploadTransfers=basic,lfs-standalone-file,ssh
+git config filter.lfs.process = "git-lfs filter-process"
+git config filter.lfs.smudge = "git-lfs smudge -- %f"
+git config filter.lfs.clean = "git-lfs clean -- %f"
+
+
+

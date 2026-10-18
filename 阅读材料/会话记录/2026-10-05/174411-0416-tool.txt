@@ -1,0 +1,12 @@
+[du-archive] 2026-10-05T174411+08:00 | role=tool | blocks=text
+────────────
+Found 7 matches
+
+项目\self-loop\du-notebook插件\index.mjs
+Line 344:     out.push({ role: 'user', content: [{ type: 'text', text: cacheMessage(cache) }] })
+Line 347:     const content = [...nb.chains.values()].filter(c => c.state === 'active' && !isOnceSystem(c)).sort(bySeq)
+Line 396:   const isOnceSystem = (c) => chainType(c) === '系统' && c?.auto?.once === true
+Line 433:   const STRUCTURAL = new Set(['元规则', '历史摘要', '系统'])
+Line 518:       if (c.state !== 'active' || !isOnceSystem(c)) continue
+Line 607:     const mine = (c) => isOnceSystem(c) && c.auto?.turn === turn && c.auto?.session === sid
+Line 813:         if (kind && !STRUCTURAL.has(kind)) {

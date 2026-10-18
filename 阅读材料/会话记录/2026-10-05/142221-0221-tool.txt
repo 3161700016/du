@@ -1,0 +1,58 @@
+[du-archive] 2026-10-05T142221+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+310:     })
+311:   }
+312: 
+313:   function removeChain(sessionId, chain, reason) {
+314:     chain.state = 'removed'
+315:     chain.history.push({ at: localISO(new Date()), event: 'remove', reason })
+316:     appendRec(sessionId, { kind: 'remove', id: chain.id, at: localISO(new Date()), reason })
+317:   }
+318: 
+319:   function coveredBy(chain, id) {
+320:     const listed = chain.labels?.覆盖
+321:     if (Array.isArray(listed) && listed.map(String).includes(String(id))) return true
+322:     return String(chain.text || '').includes(String(id))
+323:   }
+324: 
+325:   function compressWarned(sessionId, nb, warning, turn) {
+326:     const ids = Array.isArray(warning.auto?.compress) ? warning.auto.compress : []
+327:     const still = ids.filter(id => nb.chains.get(id)?.state === 'active')
+328:     if (!still.length) return
+329:     const later = [...nb.chains.values()].filter(c =>
+330:       c.state === 'active' && chainType(c) === '历史摘要' && c.seq > warning.seq)
+331:     const uncovered = still.filter(id => !later.some(c => coveredBy(c, id)))
+332:     if (uncovered.length) {
+333:       const { seq, id } = allocate(nb)
+334:       putChain(nb, {
+335:         id, seq,
+336:         text: uncovered.map(cid => `${cid} ${titleOf(nb.chains.get(cid))}`).join('\n'),
+337:         labels: { 类型: '历史摘要', 层级: '第一层', 覆盖: uncovered },
+338:         edges: {},
+339:         auto: { at: localISO(new Date()), turn, by: 'system', once: false },
+340:         state: 'active',
+341:         history: [],
+342:       })
+343:     }
+344:     const summaryId = [...nb.chains.values()].filter(c => chainType(c) === '历史摘要').sort(bySeq).at(-1)?.id
+345:     for (const id of still) {
+346:       const c = nb.chains.get(id)
+347:       if (c?.state === 'active') removeChain(nb, c, `压缩进 ${summaryId || '历史摘要'}`)
+348:     }
+349:   }
+350: 
+351:   function settle(session) {
+352:     const nb = loadBook(session)
+353:     const turn = turnOf(session)
+354:     const sid = String(session.id)
+355:     for (const c of [...nb.chains.values()]) {
+356:       if (c.state !== 'active' || !isOnceSystem(c)) continue
+357:       if (c.auto?.session && c.auto.session !== sid) continue
+358:       if (c.auto?.turn === turn && c.auto?.session === sid) continue
+359:       compressWarned(nb, c, turn)
+
+(Showing lines 310-359 of 775. Use offset=360 to continue.)
+</content>

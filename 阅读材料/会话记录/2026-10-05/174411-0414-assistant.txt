@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T174411+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+现在还不行。系统说明写死在插件里，改它必须重启。我给笔记本加一种「系统提示」链：写进去就钉在 Soul 和缓存后面，下一轮就能看见，不用再换会话。

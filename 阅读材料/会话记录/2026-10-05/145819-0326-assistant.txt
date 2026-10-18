@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T145819+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+默认 Soul 是不是真能让新会话自己上手，要看它写进去的是规矩，还是只是说明。我先把模板全文和现在的机制说明对一遍。

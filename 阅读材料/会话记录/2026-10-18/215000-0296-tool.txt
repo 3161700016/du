@@ -1,0 +1,110 @@
+[du-archive] 2026-10-18T215000+08:00 | role=tool | blocks=text
+────────────
+=== run-comfy.sh ===
+#!/usr/bin/env bash
+# Start the ComfyUI server for Qwen-Image-2.1 (RTX 3070 8GB).
+cd "$(dirname "$0")" || exit 1
+exec .venv/Scripts/python.exe comfyui/main.py \
+  --listen 127.0.0.1 --port 8188 \
+  "$@"
+
+=== log tail ===
+[32m[INFO][0m Comfy model compiler graph breaks: 1, rogues: 0
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 644MB Staged. 0 patches attached. Force pre-loaded 68 weights: 102 KB.
+[32m[INFO][0m [32mPrompt executed in 42.92 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Found quantization metadata version 1
+[32m[INFO][0m Using MixedPrecisionOps for text encoder
+[32m[INFO][0m Model storage policy: fast_disk=True paths=['D:\\qwen-image\\comfyui\\models\\text_encoders\\qwen3vl_8b_w4a8.safetensors']
+[32m[INFO][0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m Requested to load Qwen3VLTEModel_
+[32m[INFO][0m Model Qwen3VLTEModel_ prepared for dynamic VRAM loading. 6018MB Staged. 0 patches attached. Force pre-loaded 255 weights: 849 KB.
+[32m[INFO][0m Model Qwen3VLTEModel_ prepared for dynamic VRAM loading. 6018MB Staged. 0 patches attached. Force pre-loaded 255 weights: 849 KB.
+[32m[INFO][0m Requested to load QwenImage21
+[32m[INFO][0m Model QwenImage21 prepared for dynamic VRAM loading. 6920MB Staged. 0 patches attached. Force pre-loaded 65 weights: 63 KB.
+
+  0%|          | 0/8 [00:00<?, ?it/s]
+  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]
+  0%|          | 0/8 [00:06<?, ?it/s,  Model Initialization complete!  ]
+ 12%|█▎        | 1/8 [00:06<00:47,  6.77s/it,  Model Initialization complete!  ]
+ 12%|█▎        | 1/8 [00:08<00:47,  6.77s/it]                                   
+ 25%|██▌       | 2/8 [00:08<00:25,  4.21s/it]
+ 38%|███▊      | 3/8 [00:12<00:21,  4.35s/it]
+ 50%|█████     | 4/8 [00:16<00:16,  4.08s/it]
+ 62%|██████▎   | 5/8 [00:20<00:12,  4.06s/it]
+ 75%|███████▌  | 6/8 [00:25<00:09,  4.53s/it]
+ 88%|████████▊ | 7/8 [00:29<00:04,  4.03s/it]
+100%|██████████| 8/8 [00:33<00:00,  4.11s/it]
+100%|██████████| 8/8 [00:33<00:00,  4.20s/it]
+[32m[INFO][0m Comfy model compiler graph breaks: 1, rogues: 0
+[32m[INFO][0m Model WanVAE prepared for dynamic VRAM loading. 644MB Staged. 0 patches attached. Force pre-loaded 68 weights: 102 KB.
+[32m[INFO][0m [32mPrompt executed in 47.57 seconds[0m
+=== tpl_t2i.json (first 1200 chars) ===
+{
+  "id": "54bb395d-3e60-4c94-b525-85523901575b",
+  "revision": 0,
+  "last_node_id": 483,
+  "last_link_id": 713,
+  "nodes": [
+    {
+      "id": 13,
+      "type": "ResolutionSelector",
+      "pos": [
+        580,
+        2750
+      ],
+      "size": [
+        300,
+        190
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "showAdvanced": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            670
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            671
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ResolutionSelector"
+      },
+      "widgets_values": [
+        "1:1 (Square)",
+        1,
+        8
+      ],
+      "widgets_values_named": {
+        "aspect_ratio": "1:1 (Square)",
+        "megapixels": 1,
+        "multiple": 8
+      }
+    },
+    {
+      "id": 459,
+      "type": "c291ceec-b98f-4751-9d0b-7bc288f27b30",
+      "pos": [
+        920,
+        2470
+      ],
+      "size": [
+        410,
+        610
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs":
+

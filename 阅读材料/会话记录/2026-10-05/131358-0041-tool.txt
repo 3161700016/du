@@ -1,0 +1,7 @@
+[du-archive] 2026-10-05T131358+08:00 | role=tool | blocks=text
+────────────
+node=D:\Program Files\nodejs\node.exe
+listen=127.0.0.1:3081 pid=11684
+http=200 bytes=29602
+browser_opened
+

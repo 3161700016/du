@@ -1,0 +1,52 @@
+[du-archive] 2026-10-09T213311+08:00 | role=tool | blocks=text
+────────────
+{
+ "mode": "RGBA",
+ "corners": {
+  "TL": [
+   204,
+   51,
+   51,
+   192
+  ],
+  "TR": [
+   204,
+   51,
+   51,
+   192
+  ],
+  "BL": [
+   255,
+   255,
+   255,
+   0
+  ],
+  "BR": [
+   255,
+   255,
+   255,
+   0
+  ],
+  "BM": [
+   204,
+   51,
+   51,
+   64
+  ],
+  "TM": [
+   204,
+   51,
+   51,
+   192
+  ]
+ },
+ "desktop_html": [
+  "C:\\Users\\31617\\Desktop\\2026新生英文朗诵比赛报名通知-公众号.html"
+ ],
+ "desktop_logo": [
+  "C:\\Users\\31617\\Desktop\\logo-透明底.png"
+ ],
+ "placeholder_left": false,
+ "has_data_uri": true,
+ "html_head": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width,init"
+}

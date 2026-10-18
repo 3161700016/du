@@ -1,0 +1,6 @@
+[du-archive] 2026-10-05T131505+08:00 | role=tool | blocks=text
+────────────
+Found 1 match
+
+C:\Users\31617\AppData\Local\Temp\dsh-spill-WgNlVu\session-34f70a7ca3bb\7350b015dd5e-pwsh.txt
+Line 332: error: failed to push some refs to 'https://github.com/3161700016/du.git'

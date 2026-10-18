@@ -1,0 +1,33 @@
+[du-archive] 2026-10-05T173136+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\p0\test-notebook-load.mjs</path>
+<type>file</type>
+<content>
+69: console.log('\n[3] 未认领 ⇒ 走原生（空会话 + 1 条输入）')
+70: live.append('user/message', { role: 'user', id: 'm1', content: [{ type: 'text', text: '本轮输入一句' }] }, { surfaceOp: 'append' })
+71: const firstOut = live.deriveMessages()
+72: ok(Array.isArray(firstOut) && firstOut.length >= 5, '首轮即走投影（Soul + 缓存层 + 笔记本 + 本轮输入 + 系统尾条）', `len=${firstOut?.length}`)
+73: ok(String(firstOut[0].content[0].text).startsWith('【Soul · 第0层'), '第 1 条 = 工作目录 Soul')
+74: ok(String(firstOut[1].content[0].text).includes('【缓存层 · 空'), '第 2 条 = 空缓存层')
+75: ok(String(firstOut[2].content[0].text).includes('动词:说'), '第 3 条已经有种下的「说」')
+76: ok(fs.existsSync(path.join(ROOT, TEST_SID, 'soul.txt')), '没有 soul.txt 时已按默认模板创建')
+77: ok(fs.existsSync(path.join(ROOT, TEST_SID, 'self-loop', 'layers.json')), '排序配置已落到实例目录')
+78: const cacheDir = path.join(ROOT, TEST_SID, 'self-loop', 'cache')
+79: fs.writeFileSync(path.join(cacheDir, '010-后.csv'), '后\n')
+80: fs.writeFileSync(path.join(cacheDir, '002-先.md'), '先\n')
+81: fs.writeFileSync(path.join(cacheDir, 'notes.txt'), '不该注入\n')
+82: const cachedOut = live.deriveMessages()
+83: const cached = String(cachedOut[1].content[0].text)
+84: const atFirst = cached.indexOf('002-先.md')
+85: const atSecond = cached.indexOf('010-后.csv')
+86: ok(atFirst > 0 && atSecond > atFirst, '缓存文件按编号排序，不按文件名字母', `${atFirst} ${atSecond}`)
+87: ok(!cached.includes('不该注入'), '没编号的文件不进缓存层')
+88: ok(firstOut.some(m => String(m.content?.[0]?.text) === '本轮输入一句'), '本轮输入仍在投影里')
+89: ok(String(firstOut[firstOut.length - 1].content[0].text).includes('【系统 · 标签:系统 · 不滚动'),
+90:   '最后一条 = 系统尾条（不滚动、一次性）', String(firstOut[firstOut.length - 1].content[0].text).slice(0, 40))
+91: ok(String(firstOut[firstOut.length - 1].content[0].text).includes('截至本条之前'), '尾条报告截至此的上下文体积')
+92: 
+93: console.log('\n[3b] 工具真跑（写入 2 条 → 列表 → 撤出 1 条）')
+
+(Showing lines 69-93 of 278. Use offset=94 to continue.)
+</content>

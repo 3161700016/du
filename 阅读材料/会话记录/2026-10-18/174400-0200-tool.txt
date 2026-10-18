@@ -1,0 +1,9 @@
+[du-archive] 2026-10-18T174400+08:00 | role=tool | blocks=text
+────────────
+HEAD main ERR The remote server returned an error: (400) Bad Request.
+GET main ERR
+HEAD hera : 200 image/jpeg
+GET hera ok 99644
+HEAD plato : 200 image/jpeg
+GET plato ok 191162
+

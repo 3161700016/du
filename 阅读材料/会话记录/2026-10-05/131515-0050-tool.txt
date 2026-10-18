@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T131515+08:00 | role=tool | blocks=text
+────────────
+C:\Users\31617\AppData\Local\Temp\dsh-subprocess-juGwXW\dsh-subprocess-25780-2-156ae859e68a-stdout.log

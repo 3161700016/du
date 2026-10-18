@@ -1,0 +1,10 @@
+[du-archive] 2026-10-18T172801+08:00 | role=tool | blocks=text
+────────────
+exe=C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+exit=0
+shot ok 622501
+[stderr]
+[4328:27308:1018/052800.017:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
+622501 bytes written to file C:\Users\31617\Desktop\渡\.tmp_view\shot.png
+[4328:19712:1018/052800.795:ERROR:components\sync\engine\get_updates_processor.cc:426] PostClientToServerMessage() failed during GetUpdates with error Network error (ERR_ABORTED)
+

@@ -1,0 +1,10 @@
+[du-archive] 2026-10-09T212718+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+收到，明确了：
+
+1. **顶部用你的红色学院 banner**：`E:\Downloads\logo.png`
+2. **头图留占位区**
+3. **主色 #bb112b 红 + 辅色系**（#d0273e / #c73647 / #ea4033 / #d55f6f / #f5abba / #94591f）
+4. **补全模糊处**：“(逸)”→“(逸夫楼)”，决赛写“时间待定，另行通知”
+
+我先看一下 logo 图的尺寸和样子，再动手写 HTML：

@@ -1,0 +1,3 @@
+[du-archive] 2026-10-09T213245+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+模板和脚本都已就位。现在用内置 Python 运行脚本：

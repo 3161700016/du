@@ -1,0 +1,78 @@
+[du-archive] 2026-10-18T174207+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\项目\大学英语公众号\语料\06-悦读乐谈-Leisure\pg308-three-men-in-a-boat.txt</path>
+<type>file</type>
+<content>
+1296: was, before we parted that evening. The next day, which was Friday, we
+1297: got them all together, and met in the evening to pack. We got a big
+1298: Gladstone for the clothes, and a couple of hampers for the victuals and
+1299: the cooking utensils. We moved the table up against the window, piled
+1300: everything in a heap in the middle of the floor, and sat round and
+1301: looked at it.
+1302: 
+1303: I said I’d pack.
+1304: 
+1305: I rather pride myself on my packing. Packing is one of those many
+1306: things that I feel I know more about than any other person living. (It
+1307: surprises me myself, sometimes, how many of these subjects there are.)
+1308: I impressed the fact upon George and Harris, and told them that they
+1309: had better leave the whole matter entirely to me. They fell into the
+1310: suggestion with a readiness that had something uncanny about it. George
+1311: put on a pipe and spread himself over the easy-chair, and Harris cocked
+1312: his legs on the table and lit a cigar.
+1313: 
+1314: This was hardly what I intended. What I had meant, of course, was, that
+1315: I should boss the job, and that Harris and George should potter about
+1316: under my directions, I pushing them aside every now and then with, “Oh,
+1317: you—!” “Here, let me do it.” “There you are, simple enough!”—really
+1318: teaching them, as you might say. Their taking it in the way they did
+1319: irritated me. There is nothing does irritate me more than seeing other
+1320: people sitting about doing nothing when I’m working.
+1321: 
+1322: I lived with a man once who used to make me mad that way. He would loll
+1323: on the sofa and watch me doing things by the hour together, following
+1324: me round the room with his eyes, wherever I went. He said it did him
+1325: real good to look on at me, messing about. He said it made him feel
+1326: that life was not an idle dream to be gaped and yawned through, but a
+1327: noble task, full of duty and stern work. He said he often wondered now
+1328: how he could have gone on before he met me, never having anybody to
+1329: look at while they worked.
+1330: 
+1331: Now, I’m not like that. I can’t sit still and see another man slaving
+1332: and working. I want to get up and superintend, and walk round with
+1333: my hands in my pockets, and tell him what to do. It is my energetic
+1334: nature. I can’t help it.
+1335: 
+1336: However, I did not say anything, but started the packing. It seemed a
+1337: longer job than I had thought it was going to be; but I got the bag
+1338: finished at last, and I sat on it and strapped it.
+1339: 
+1340: “Ain’t you going to put the boots in?” said Harris.
+1341: 
+1342: And I looked round, and found I had forgotten them. That’s just like
+1343: Harris. He couldn’t have said a word until I’d got the bag shut and
+1344: strapped, of course. And George laughed—one of those irritating,
+1345: senseless, chuckle-headed, crack-jawed laughs of his. They do make me
+1346: so wild.
+1347: 
+1348: I opened the bag and packed the boots in; and then, just as I was
+1349: going to close it, a horrible idea occurred to me. Had I packed my
+1350: tooth-brush? I don’t know how it is, but I never do know whether I’ve
+1351: packed my tooth-brush.
+1352: 
+1353: My tooth-brush is a thing that haunts me when I’m travelling, and
+1354: makes my life a misery. I dream that I haven’t packed it, and wake up
+1355: in a cold perspiration, and get out of bed and hunt for it. And, in
+1356: the morning, I pack it before I have used it, and have to unpack again
+1357: to get it, and it is always the last thing I turn out of the bag; and
+1358: then I repack and forget it, and have to rush upstairs for it at the
+1359: last moment and carry it to the railway station, wrapped up in my
+1360: pocket-handkerchief.
+1361: 
+1362: [Picture: Boot] Of course I had to turn every mortal thing out now,
+1363: and, of course, I could not find it. I rummaged the things up into much
+1364: the same state that they must have been before the world was created,
+1365: and when chaos reigned. Of course, I found George’s and Harris’s
+
+(Showing lines 1296-1365 of 7784. Use offset=1366 to continue.)
+</content>

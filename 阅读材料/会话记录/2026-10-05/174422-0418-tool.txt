@@ -1,0 +1,28 @@
+[du-archive] 2026-10-05T174422+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+335:   function project(session) {
+336:     settle(session)
+337:     const out = []
+338:     const soulText = readSoul(session).replace(/\s+$/, '')
+339:     out.push({
+340:       role: 'user',
+341:       content: [{ type: 'text', text: `【Soul · 第0层 · ${locate(session).soul}】\n${soulText}` }],
+342:     })
+343:     const cache = readCache(session)
+344:     out.push({ role: 'user', content: [{ type: 'text', text: cacheMessage(cache) }] })
+345:     const nb = loadBook(session)
+346:     const rules = readLayers(session)
+347:     const content = [...nb.chains.values()].filter(c => c.state === 'active' && !isOnceSystem(c)).sort(bySeq)
+348:     const placed = content.map(c => ({ chain: c, layer: layerOf(rules, c) }))
+349:     const over = content.length > rules.sinkAt
+350:     const sunk = new Map()
+351:     let rolling = []
+352:     for (const item of placed) {
+353:       const sinks = item.layer.sink === 'always' || (item.layer.sink === 'over' && over)
+354:       if (!sinks) rolling.push(item.chain)
+
+(Showing lines 335-354 of 948. Use offset=355 to continue.)
+</content>

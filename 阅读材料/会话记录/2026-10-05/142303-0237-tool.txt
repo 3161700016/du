@@ -1,0 +1,38 @@
+[du-archive] 2026-10-05T142303+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+210: 
+211:   /**
+212:    * 笔记本投影。
+213:    * 顺序（久阳批准的缓存友好形态 + 2026-10-04 的死循环修复）：
+214:    *   [第三层] 普通思维链，按编号升序。超过 sinkAt 时，元规则从这里拿出去沉底。
+215:    *   [第一层 · 沉底] 历史摘要始终在底部；元规则在条数超过 sinkAt 后也沉底，并标层级。
+216:    *   [本轮工作现场] 本 turn 的 user/assistant/tool 交换（逐字）
+217:    *   [系统尾条] 一条真正的思维链：占连续编号，本轮更新正文，下轮撤出视野，编号不回收。
+218:    */
+219:   function project(session) {
+220:     settle(session)
+221:     const out = []
+222:     const soulText = readSoul(session).replace(/\s+$/, '')
+223:     out.push({
+224:       role: 'user',
+225:       content: [{ type: 'text', text: `【Soul · 第0层 · ${locate(session).soul}】\n${soulText}` }],
+226:     })
+227:     const nb = loadBook(session)
+228:     const content = [...nb.chains.values()].filter(c => c.state === 'active' && !isOnceSystem(c))
+229:     const meta = content.filter(c => chainType(c) === '元规则').sort(bySeq)
+230:     const summaries = content.filter(c => chainType(c) === '历史摘要').sort(bySeq)
+231:     let working = content.filter(c => !isFoundation(c)).sort(bySeq)
+232:     if (injectLimit > 0) working = working.slice(-injectLimit)
+233:     const sinkMeta = content.length > sinkAt
+234:     const lines = []
+235:     const rolling = sinkMeta ? working : [...working, ...meta].sort(bySeq)
+236:     if (rolling.length) {
+237:       lines.push(...rolling.map(c => renderChain(c, sinkMeta ? '第三层' : null)))
+238:     }
+239:     if (sinkMeta && meta.length) {
+
+(Showing lines 210-239 of 775. Use offset=240 to continue.)
+</content>

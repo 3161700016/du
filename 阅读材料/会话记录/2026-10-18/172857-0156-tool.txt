@@ -1,0 +1,12 @@
+[du-archive] 2026-10-18T172857+08:00 | role=tool | blocks=text
+────────────
+697240
+---MD READSBACK---
+直链：https://images.pexels.com/photos/8091463/pexels-photo-8091463.jpeg?
+直链：https://images.pexels.com/photos/2622123/pexels-photo-2622123.jpeg?
+| 深主 deep | #2C3A47（由 #3B4A5A 压深两阶派生） | 题头歌名、段落卡标题 |
+图位①②两处，Pexels 可商用，**已取图并 HEAD 200 验活（10-18）**，直链见上文图位；封面＝AI 生成，见文末。
+### 成品
+- `成品/2026-10-18_weather-v0.html`（手动排版，v0；19 section / 70 p / 37 span 
+- `成品/2026-10-18_weather-v0-预览.png`（headless 渲染留档，500 宽全页）
+

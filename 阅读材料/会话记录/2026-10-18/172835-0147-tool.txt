@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T172835+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\渡\.tmp_view\shot_full.png</path>
+<type>image</type>
+<content>
+image/png image, 500x5200 px, 697240 bytes
+</content>

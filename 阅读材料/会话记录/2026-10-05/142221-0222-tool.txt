@@ -1,0 +1,128 @@
+[du-archive] 2026-10-05T142221+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+610:         text: str('这一条的内容，写给下一轮的自己看。'),
+611:         labels: obj({}),
+612:         up_from: arr({ type: 'string' }),
+613:         down_from: arr({ type: 'string' }),
+614:         hide: bool('true = 留在笔记本里但不进下一轮视野（想与说分离）。'),
+615:       }, ['text'])),
+616:     }, ['entries']),
+617:     output: {
+618:       schema: obj({
+619:         written: { type: 'integer' }, ids: arr({ type: 'string' }), total: { type: 'integer' },
+620:         rejected: arr(obj({ verb: { type: 'string' }, reason: { type: 'string' } })),
+621:       }, ['written', 'ids', 'total']),
+622:       render: (_a, v) => textBlock(
+623:         `已写入 ${v?.written ?? 0} 条：${(v?.ids ?? []).join(', ')}（笔记本共 ${v?.total ?? 0} 条）`
+624:         + ((v?.rejected ?? []).length ? `\n拒绝 ${v.rejected.length} 条：` + v.rejected.map(r => `${r.verb} ${r.reason}`).join('；') : ''),
+625:       ),
+626:     },
+627:     async execute(args) {
+628:       const sid = currentSessionId()
+629:       const nb = loadBook(sid)
+630:       const turn = currentTurn()
+631:       let model
+632:       try {
+633:         const h = currentAgent()?.session?.requestHeader?.()
+634:         if (h?.config) model = `${h.config.provider}/${h.config.model}`
+635:       } catch { /* ignore */ }
+636:       const entries = Array.isArray(args?.entries) ? args.entries : []
+637:       const ids = []
+638:       const rejected = []
+639:       const metaVerbOf = (labels) => labels?.动词 ?? labels?.verb
+640:       for (const e of entries) {
+641:         if (!e || typeof e.text !== 'string' || !e.text.trim()) continue
+642:         const labels = (e.labels && typeof e.labels === 'object') ? { ...e.labels } : {}
+643:         const kind = labels.类型 ?? labels.type
+644:         if (kind === '元规则' && !metaVerbOf(labels)) {
+645:           rejected.push({ verb: '元规则', reason: '元规则必须带「动词」字段，写明它约束的是哪个动词' })
+646:           continue
+647:         }
+648:         if (kind && !STRUCTURAL.has(kind)) {
+649:           const covered = [...nb.chains.values()].some(c =>
+650:             c.state === 'active' && chainType(c) === '元规则' && metaVerbOf(c.labels) === kind)
+651:           if (!covered) {
+652:             rejected.push({ verb: kind, reason: `上下文里没有动词「${kind}」的元规则，禁止注册。先写 类型=元规则、动词=${kind}。` })
+653:             continue
+654:           }
+655:         }
+656:         if ((kind === '元规则' || kind === '历史摘要') && !labels.层级) labels.层级 = '第一层'
+657:         const { seq, id } = allocate(nb)
+658:         putChain(sid, nb, {
+659:           id, seq, text: e.text, labels,
+660:           edges: {
+661:             ...(Array.isArray(e.up_from) && e.up_from.length ? { up_from: e.up_from } : {}),
+662:             ...(Array.isArray(e.down_from) && e.down_from.length ? { down_from: e.down_from } : {}),
+663:           },
+664:           auto: { at: localISO(new Date()), turn, model, by: 'agent', once: false },
+665:           state: e.hide === true ? 'hidden' : 'active',
+666:           history: [],
+667:         })
+668:         ids.push(id)
+669:       }
+670:       return { written: ids.length, ids, rejected, total: [...nb.chains.values()].filter(c => c.state !== 'removed').length }
+671:     },
+672:   })
+673: 
+674:   ctx.tools.register({
+675:     name: 'chain_drop',
+676:     description: '把一条思维链从笔记本里撤出去。撤出之后它不再进入你下一轮的视野（日志里仍有记录，需要时可翻旧账）。',
+677:     parameters: obj({
+678:       ids: arr({ type: 'string' }),
+679:       reason: str('为什么撤（写给以后的自己看）。'),
+680:     }, ['ids']),
+681:     output: {
+682:       schema: obj({ dropped: arr({ type: 'string' }), remaining: { type: 'integer' } }, ['dropped', 'remaining']),
+683:       render: (_a, v) => textBlock(`已撤出 ${(v?.dropped ?? []).length} 条；笔记本剩 ${v?.remaining ?? 0} 条在用。`),
+684:     },
+685:     async execute(args) {
+686:       const sid = currentSessionId()
+687:       const nb = loadBook(sid)
+688:       const dropped = []
+689:       for (const id of (Array.isArray(args?.ids) ? args.ids : [])) {
+690:         const c = nb.chains.get(String(id))
+691:         if (!c || c.state === 'removed') continue
+692:         c.state = 'removed'
+693:         c.history.push({ at: localISO(new Date()), event: 'remove', reason: args?.reason })
+694:         appendRec(sid, { kind: 'remove', id: c.id, at: localISO(new Date()), reason: args?.reason })
+695:         dropped.push(c.id)
+696:       }
+697:       return { dropped, remaining: [...nb.chains.values()].filter(x => x.state === 'active').length }
+698:     },
+699:   })
+700: 
+701:   ctx.tools.register({
+702:     name: 'chain_list',
+703:     description: '查看你笔记本里现在有哪些条目（id、状态、标签、正文前 60 字）。只读，不改变任何东西。',
+704:     parameters: obj({ include_removed: bool('true = 连已撤出的也列出来。') }),
+705:     output: {
+706:       schema: obj({
+707:         count: { type: 'integer' },
+708:         items: arr(obj({
+709:           id: { type: 'string' }, state: { type: 'string' }, labels: obj({}), head: { type: 'string' },
+710:         }, ['id', 'state', 'labels', 'head'])),
+711:       }, ['count', 'items']),
+712:       render: (_a, v) => textBlock(
+713:         `笔记本共 ${v?.count ?? 0} 条：\n`
+714:         + (v?.items ?? []).map((it) => `${it.id} [${it.state}] ${JSON.stringify(it.labels)} ${it.head}`).join('\n'),
+715:       ),
+716:     },
+717:     async execute(args) {
+718:       const nb = loadBook(currentSessionId())
+719:       const all = [...nb.chains.values()].sort((a, b) => a.seq - b.seq)
+720:       const items = all
+721:         .filter(c => args?.include_removed === true || c.state !== 'removed')
+722:         .map(c => ({ id: c.id, state: c.state, labels: c.labels, head: c.text.slice(0, 60) }))
+723:       return { count: items.length, items }
+724:     },
+725:   })
+726: 
+727:   // ════════════════════════════════════════════════════════════════
+728:   // 第四件：机制说明（只注册 section，不用 systemPrompt.context）
+729:   // 依据实验一：必须显式说"记判断与结论，不是记任务"（off-weak 1/3 不注册、只记任务）
+
+(Showing lines 610-729 of 775. Use offset=730 to continue.)
+</content>

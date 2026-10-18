@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T133348+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+昨天的 5080 线改叫 self-loop。我先看项目现状、测试会话，以及「思考是动词」原来怎么写的。

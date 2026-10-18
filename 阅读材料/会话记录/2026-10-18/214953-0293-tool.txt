@@ -1,0 +1,65 @@
+[du-archive] 2026-10-18T214953+08:00 | role=tool | blocks=text
+────────────
+
+Mode   LastWriteTime         MB Name            
+----   -------------         -- ----            
+d----- 10/15/2026 1:30:01 AM  0 .venv           
+d----- 10/15/2026 2:27:27 AM  0 comfyui         
+-a---- 10/15/2026 5:52:44 AM  0 comfy_server.log
+-a---- 10/15/2026 1:27:37 AM  0 gen.py          
+-a---- 10/15/2026 1:34:14 AM  0 run-comfy.sh    
+-a---- 10/15/2026 1:21:49 AM  0 tpl_t2i.json    
+
+
+=== COMFY ROOT ===
+
+LastWriteTime          KB Name                          
+-------------          -- ----                          
+10/14/2026 8:45:14 PM   6 .coderabbit.yaml              
+10/14/2026 8:45:14 PM   0 .gitattributes                
+10/14/2026 8:45:14 PM   0 .gitignore                    
+10/14/2026 8:45:14 PM   3 .spectral.yaml                
+10/14/2026 8:45:14 PM  24 AGENTS.md                     
+10/14/2026 8:45:14 PM   3 alembic.ini                   
+10/14/2026 8:45:14 PM   0 CODEOWNERS                    
+10/14/2026 8:45:14 PM   0 comfyui_version.py            
+10/14/2026 8:45:14 PM   2 CONTRIBUTING.md               
+10/14/2026 8:45:14 PM   4 cuda_malloc.py                
+10/14/2026 8:45:14 PM  10 default_workflow.json         
+10/14/2026 8:45:14 PM  63 execution.py                  
+10/14/2026 8:45:14 PM   2 extra_model_paths.yaml.example
+10/14/2026 8:45:14 PM  23 folder_paths.py               
+10/14/2026 8:45:14 PM   0 hook_breaker_ac10a0.py        
+10/14/2026 8:45:14 PM   6 latent_preview.py             
+10/14/2026 8:45:14 PM  34 LICENSE                       
+10/14/2026 8:45:14 PM  29 main.py                       
+10/14/2026 8:45:14 PM   0 manager_requirements.txt      
+10/14/2026 8:45:14 PM 107 nodes.py                      
+10/14/2026 8:45:14 PM   3 node_helpers.py               
+10/14/2026 8:45:14 PM 231 openapi.yaml                  
+10/14/2026 8:45:14 PM   0 protocol.py                   
+10/14/2026 8:45:14 PM   2 pyproject.toml                
+10/14/2026 8:45:14 PM   0 pytest.ini                    
+10/14/2026 8:45:14 PM   9 QUANTIZATION.md               
+10/14/2026 8:45:14 PM  29 README.md                     
+10/14/2026 8:45:14 PM   1 requirements.txt              
+10/14/2026 8:45:14 PM   3 SECURITY.md                   
+10/14/2026 8:45:14 PM  68 server.py                     
+10/15/2026 1:24:06 AM  64 tpl_index.json                
+
+
+=== BAT/PY ===
+D:\qwen-image\.venv\Scripts\activate.bat
+D:\qwen-image\.venv\Scripts\Activate.ps1
+D:\qwen-image\.venv\Scripts\deactivate.bat
+D:\qwen-image\comfyui\.ci\update_windows\update_comfyui.bat
+D:\qwen-image\comfyui\.ci\update_windows\update_comfyui_stable.bat
+D:\qwen-image\comfyui\.ci\windows_amd_base_files\run_amd_gpu.bat
+D:\qwen-image\comfyui\.ci\windows_amd_base_files\run_amd_gpu_enable_dynamic_vram.bat
+D:\qwen-image\comfyui\.ci\windows_intel_base_files\run_intel_gpu.bat
+D:\qwen-image\comfyui\.ci\windows_nightly_base_files\run_nvidia_gpu_fast.bat
+D:\qwen-image\comfyui\.ci\windows_nvidia_base_files\advanced\run_nvidia_gpu_disable_api_nodes.bat
+D:\qwen-image\comfyui\.ci\windows_nvidia_base_files\run_cpu.bat
+D:\qwen-image\comfyui\.ci\windows_nvidia_base_files\run_nvidia_gpu.bat
+D:\qwen-image\comfyui\.ci\windows_nvidia_base_files\run_nvidia_gpu_fast_fp16_accumulation.bat
+

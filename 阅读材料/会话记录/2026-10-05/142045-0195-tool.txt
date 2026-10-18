@@ -1,0 +1,150 @@
+[du-archive] 2026-10-05T142045+08:00 | role=tool | blocks=text
+────────────
+Found 105 matches
+
+D:\DeepSeekHarness\packages\session\session-projection-cache\tests\cache.spec.ts
+Line 346:     seedRow(pool, 'homed', { ver: 1, seq: 2, val: { marks: ['w'] } }, { createdAt: 0, cwd: '/work' })
+
+D:\DeepSeekHarness\packages\session\session-projection-cache\src\spec.ts
+Line 41:   cwd: z.string().optional(),
+
+D:\DeepSeekHarness\packages\session\session-persistence-jsonl\tests\zstd.spec.ts
+Line 342:     const path = logPath(root, header.cwd, header.id, 'zstd')
+Line 345:     await expect(stat(logPath(root, header.cwd, header.id, 'none'))).rejects.toThrow()
+Line 402:     const path = logPath(root, header.cwd, header.id, 'zstd')
+Line 439:     const path = logPath(root, header.cwd, header.id, 'zstd')
+Line 459:     const path = logPath(root, header.cwd, header.id, 'zstd')
+Line 514:       const path = logPath(root, header.cwd, header.id, compression)
+Line 544:     const path = logPath(root, header.cwd, header.id, 'zstd')
+Line 578:     const path = logPath(root, header.cwd, header.id, 'zstd')
+Line 592:     const path = logPath(root, header.cwd, header.id, 'zstd')
+Line 614:       logPath(root, header.cwd, header.id, 'zstd'),
+Line 626:     const path = logPath(root, header.cwd, header.id, 'zstd')
+Line 741:     await mkdir(sessionDir(root, header.cwd, header.id), { recursive: true })
+Line 742:     await writeFile(logPath(root, header.cwd, header.id, 'none'), [
+Line 748:     expect((await readdir(sessionDir(root, header.cwd, header.id))).some(name => name.endsWith('.jsonl.zstd'))).toBe(false)
+
+D:\DeepSeekHarness\packages\session\session-projection-cache\src\index.ts
+Line 291:   return { createdAt: header.createdAt, ...header.cwd === undefined ? {} : { cwd: header.cwd } }
+
+D:\DeepSeekHarness\packages\core\session\tests\session.spec.ts
+Line 982:       cwd: '/accepted',
+Line 994:       cwd: '/accepted',
+Line 1002:     expect(session.header.cwd).toBe('/accepted')
+Line 1047:       { header: { ...base, cwd: 1 }, error: /header cwd must be a string/ },
+Line 1048:       { header: { ...base, cwd: 'relative' }, error: /header cwd must be an absolute path/ },
+Line 1263:     expect(session.header.cwd).toBeUndefined()
+Line 1271:       meta: { cwd: '/work/project', parentSession: SessionId('parent') },
+Line 1276:       cwd: '/work/project',
+Line 1300:       { meta: { cwd: 1 }, error: /header cwd must be a string/ },
+Line 1326:     expect(() => ctx.sessions.create(SessionId('rel'), { meta: { cwd: 'relative/path' } }))
+
+D:\DeepSeekHarness\packages\session\session-persistence-jsonl\tests\jsonl.spec.ts
+Line 82: function rawLogPath(root: string, cwd: string | undefined, id: SessionId): string {
+Line 567:     const source = ctx.sessions.create(SessionId('persist-parent'), { meta: { cwd: '/workspace' } })
+Line 579:       cwd: '/workspace',
+Line 1102:       JSON.stringify({ type: 'session', version: 0, id: 'mixed', createdAt: 1000, cwd: '/work', delegationDepth: 0 }),
+Line 1309:     await rewriteHeader(rawLogPath(root, m.cwd, m.id), (header) => { header.cwd = '/elsewhere' })
+Line 1325:     await rewriteHeader(path, (header) => { header.cwd = aliasCwd })
+Line 1357:       const a = inner.sessions.create(SessionId('reuse'), { meta: { cwd: '/a' } })
+Line 1369:       b = inner.sessions.create(SessionId('reuse'), { meta: { cwd: '/a' } })
+Line 1418:       bad = inner.sessions.create(SessionId('divergent'), { seed: tampered, meta: { cwd: '/a' } })
+Line 1426:       const a = inner.sessions.create(SessionId('bound'), { meta: { cwd: '/a' } })
+Line 1435:       second = inner.sessions.create(SessionId('bound'), { meta: { cwd: '/a' } })
+
+D:\DeepSeekHarness\packages\session\session-checkpoint-policy\tests\crash-recovery.e2e.ts
+Line 49:     cwd: repoRoot,
+
+D:\DeepSeekHarness\packages\session\session-persistence-jsonl\src\index.ts
+Line 905:   private async rejectOppositeArtifact(cwd: string | undefined, id: SessionId): Promise<void> {
+
+D:\DeepSeekHarness\packages\session\session-persistence-jsonl\src\format.ts
+Line 57:     ...header.cwd !== undefined ? { cwd: header.cwd } : {},
+Line 79:     ...line.cwd !== undefined ? { cwd: line.cwd } : {},
+Line 147: export function projectKey(cwd: string): string {
+Line 176: export function projectDir(root: string, cwd: string | undefined): string {
+Line 189: export function sessionDir(root: string, cwd: string | undefined, id: SessionId): string {
+Line 203:   cwd: string | undefined,
+
+D:\DeepSeekHarness\packages\core\session\tests\fork.spec.ts
+Line 66:     const source = ctx.sessions.create(SessionId('empty-parent'), { meta: { cwd: '/workspace' } })
+Line 73:       cwd: '/workspace',
+Line 81:     const source = ctx.sessions.create(SessionId('parent'), { meta: { cwd: '/workspace' } })
+Line 96:       cwd: '/workspace',
+Line 119:     const source = ctx.sessions.create(SessionId('parent'), { meta: { cwd: '/workspace' } })
+Line 163:     const parent = ctx.sessions.create(SessionId('bracket-parent'), { meta: { cwd: '/workspace' } })
+
+D:\DeepSeekHarness\packages\session\session-persistence\src\coordinator.ts
+Line 1252:         if (tracked.meta.cwd !== session.header.cwd) {
+Line 1253:           throw new Error(`session "${id}" is already persisted at a different cwd (persisted: ${String(tracked.meta.cwd)}, live: ${String(session.header.cwd)}) (id collision)`)
+Line 1305:     if (meta.cwd !== session.header.cwd) {
+Line 1306:       throw new Error(`session "${session.header.id}" is already persisted at a different cwd (persisted: ${String(meta.cwd)}, live: ${String(session.header.cwd)}) (id collision)`)
+
+D:\DeepSeekHarness\packages\session\session-persistence\tests\contract.ts
+Line 95:         expect(loaded.meta).toMatchObject({ version: SESSION_FORMAT_VERSION, id: m.id, cwd: '/work' })
+Line 308:         expect(whole.meta).toMatchObject({ id: m.id, cwd: '/work' })
+
+D:\DeepSeekHarness\packages\session\session-persistence\tests\persistence.spec.ts
+Line 1865:     const session = ctx.sessions.create(SessionId('legacy-live'), { meta: { cwd: '/legacy' } })
+Line 1879:     const session = ctx.sessions.create(SessionId('legacy-fallback-live'), { meta: { cwd: '/legacy' } })
+Line 1898:     const session = ctx.sessions.create(id, { meta: { cwd: '/legacy' } })
+
+D:\DeepSeekHarness\packages\session\session-persistence\tests\coordinator-contract.ts
+Line 33:   corruptTail?: (id: SessionId, cwd: string | undefined) => Promise<void>
+Line 203:   ctx: Context, id: string, cwd: string | undefined,
+Line 232:         const session = ctx.sessions.create(SessionId('live'), { meta: { cwd: WORK } })
+Line 250:         session = inner.sessions.create(SessionId('live-load'), { meta: { cwd: WORK } })
+Line 317:         const session = ctx.sessions.create(SessionId('empty-live'), { meta: { cwd: WORK } })
+Line 334:           session = inner.sessions.create(SessionId('forked-child'), { meta: { cwd: WORK, seedLength: 3 } })
+Line 358:             meta: { cwd: WORK, parentSession: SessionId('root'), delegationDepth: 2 },
+Line 377:         const session = ctx.sessions.create(SessionId('mutate'), { meta: { cwd: WORK } })
+Line 402:         const session = ctx.sessions.create(id, { meta: { cwd: WORK } })
+Line 780:         const forked = ctx.sessions.create(SessionId('forked'), { seed, meta: { cwd: WORK } })
+Line 802:         const s1 = first.ctx.sessions.create(SessionId('resumed'), { meta: { cwd: WORK } })
+Line 812:         const s2 = second.ctx.sessions.create(SessionId('resumed'), { seed: loaded.events, meta: { cwd: WORK } })
+Line 835:       const session = ctx.sessions.create(SessionId('pre-existing'), { meta: { cwd: WORK } })
+Line 984:         const s1 = first.ctx.sessions.create(SessionId('collide'), { meta: { cwd: WORK } })
+Line 996:         const s2 = second.ctx.sessions.create(SessionId('collide'), { meta: { cwd: WORK } })
+Line 1014:           firstSession = inner.sessions.create(SessionId('abandoned'), { meta: { cwd: WORK } })
+Line 1021:           reuse = inner.sessions.create(SessionId('abandoned'), { meta: { cwd: WORK } })
+Line 1041:           first = inner.sessions.create(SessionId('buffered'), { meta: { cwd: WORK } })
+Line 1058:           reuse = inner.sessions.create(SessionId('buffered'), { meta: { cwd: WORK } })
+Line 1071:         const session = ctx.sessions.create(SessionId('idem'), { meta: { cwd: WORK } })
+Line 1099:         const live = ctx.sessions.create(SessionId('lazy-claim'), { seed: oneTurnLog(), meta: { cwd: WORK } })
+Line 1125:           fresh = inner.sessions.create(SessionId('preview'), { meta: { cwd: WORK } })
+Line 1148:         const live = ctx.sessions.create(id, { seed: events, meta: { cwd: WORK } })
+Line 1175:           ], meta: { cwd: WORK, createdAt: 2000 } })
+Line 1205:         const live = ctx.sessions.create(SessionId('wrong-cwd-claim'), { seed: oneTurnLog(), meta: { cwd: WORK } })
+Line 1223:         const live = ctx.sessions.create(SessionId('wrong-cwd-load'), { seed: events, meta: { cwd: WORK } })
+Line 1239:         const live = ctx.sessions.create(SessionId('no-cwd-state'), { seed: oneTurnLog(), meta: { cwd: WORK } })
+Line 1332:         const m = { version: 99, id: SessionId('v99'), createdAt: 1, cwd: WORK }
+Line 1348:         const m = { version: -1, id: SessionId('v-older'), createdAt: 1, cwd: WORK }
+Line 1392:         const m = { version: SESSION_FORMAT_VERSION, id: SessionId('forked-child'), createdAt: 1, cwd: WORK, parentSession: SessionId('the-parent') }
+Line 1410:         const session = ctx.sessions.create(SessionId('flush-nostate'), { meta: { cwd: WORK } })
+
+D:\DeepSeekHarness\packages\session\session-telemetry-otel\tests\otel.spec.ts
+Line 125:     const session = ctx.sessions.create(SessionId('wire'), { meta: { cwd: '/tmp/w' } })
+
+D:\DeepSeekHarness\packages\session\session-telemetry-otel\tests\loader-composition.e2e.ts
+Line 58: async function readFixtureOutput(cwd: string): Promise<FixtureOutput> {
+
+D:\DeepSeekHarness\packages\session\session-telemetry\tests\telemetry.spec.ts
+Line 111:     const session = ctx.sessions.create(SessionId('child'), { meta: { cwd: '/tmp/proj', parentSession: parent } })
+
+D:\DeepSeekHarness\packages\core\session\src\index.ts
+Line 881:       ...meta?.cwd === undefined ? {} : { cwd: meta.cwd },
+Line 1090:         ...liveSource.header.cwd !== undefined ? { cwd: liveSource.header.cwd } : {},
+
+D:\DeepSeekHarness\packages\session\session-persistence-sqlite\src\schema.ts
+Line 27:   readonly cwd: string | null
+Line 352:     ...row.cwd === null ? {} : { cwd: row.cwd },
+
+D:\DeepSeekHarness\packages\session\session-persistence-sqlite\tests\built-package.spec.ts
+Line 30:       cwd: repoRoot,
+
+D:\DeepSeekHarness\packages\session\session-persistence-sqlite\tests\sqlite.spec.ts
+Line 578:       cwd: '/project',
+Line 588:       cwd: '/project',
+Line 605:       cwd: '/project',
+Line 619:       [{ ...base, cwd: 'relative' }, /cwd.*absolute/],
+Line 620:       [{ ...base, cwd: 1 }, /cwd.*string or null/],

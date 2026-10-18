@@ -1,0 +1,9 @@
+[du-archive] 2026-10-05T133743+08:00 | role=tool | blocks=text
+────────────
+Found 4 matches
+
+项目\5080-agent系统\p0\check-preset.mjs
+Line 2:  * 预设「渡·笔记本」静态校验
+Line 17: const SRC = 'C:\\Users\\31617\\Desktop\\渡\\项目\\5080-agent系统\\du-notebook插件\\index.mjs'
+Line 71:   ok(pmeta?.name === '渡·笔记本' && typeof pmeta?.description === 'string', 'preset.yml 有 name + description', JSON.stringify(pmeta?.name))
+Line 80: ok(/id: du-notebook\n\s+name: du-notebook\n\s+disabled: true/.test(patch), 'profile patch 里那一行已 disabled（留作回退开关）')

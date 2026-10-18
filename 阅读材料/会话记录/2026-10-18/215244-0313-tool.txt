@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T215244+08:00 | role=tool | blocks=text,image
+────────────
+<path>D:\qwen-image\comfyui\output\ComfyUI_00001_.png</path>
+<type>image</type>
+<content>
+image/webp image, 1024x1024 px, 216874 bytes
+</content>

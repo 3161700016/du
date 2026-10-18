@@ -1,0 +1,20 @@
+[du-archive] 2026-10-05T144747+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+404:   function settle(session) {
+405:     const nb = loadBook(session)
+406:     const turn = turnOf(session)
+407:     const sid = String(session.id)
+408:     for (const c of [...nb.chains.values()]) {
+409:       if (c.state !== 'active' || !isOnceSystem(c)) continue
+410:       if (c.auto?.session && c.auto.session !== sid) continue
+411:       if (c.auto?.turn === turn && c.auto?.session === sid) continue
+412:       compressWarned(nb, c, turn)
+413:       removeChain(nb, c, '一次性系统条，下轮撤出视野，编号不回收')
+414:     }
+415:   }
+
+(Showing lines 404-415 of 832. Use offset=416 to continue.)
+</content>

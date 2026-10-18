@@ -1,0 +1,14 @@
+[du-archive] 2026-10-18T221702+08:00 | role=tool | blocks=text
+────────────
+running: 0  pending: 0
+
+Name              LastWriteTime         
+----              -------------         
+qwen21_00004_.png 10/18/2026 10:17:02 AM
+qwen21_00003_.png 10/18/2026 9:52:21 AM 
+[INFO] Model WanVAE prepared for dynamic VRAM loading. 644MB Staged. 0 patches attached. Force pre-loaded 68 weights: 102 KB.
+[WARNING] Could not read Windows swap usage; falling back to RAM-pressure pin eviction: PdhAddEnglishCounterW failed. Performance counters may be disabled.
+[INFO] Prompt executed in 57.20 seconds
+
+
+

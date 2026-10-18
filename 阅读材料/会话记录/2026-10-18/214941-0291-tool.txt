@@ -1,0 +1,26 @@
+[du-archive] 2026-10-18T214941+08:00 | role=tool | blocks=text
+────────────
+=== GPU(CIM) ===
+
+Name                    AdapterRAM DriverVersion
+----                    ---------- -------------
+NVIDIA GeForce RTX 3070 4293918720 32.0.16.1088 
+
+
+=== DISKS ===
+
+Name FreeGB UsedGB
+---- ------ ------
+C      19.5  236.5
+D      40.4  459.6
+E      22.2  153.3
+
+
+=== COMFY DIRS ===
+D:\qwen-image\comfyui
+D:\qwen-image\comfyui\comfy
+D:\qwen-image\comfyui\comfy_api
+D:\qwen-image\comfyui\comfy_api_nodes
+D:\qwen-image\comfyui\comfy_config
+D:\qwen-image\comfyui\comfy_execution
+[exit code: 1]

@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T145938+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call,tool-call,tool-call,tool-call
+────────────
+默认 Soul 还是昨天的草稿，而且和现在的门闩打架：它叫新会话“自由造标签”，可是没有元规则链，那些标签会被拒绝。站着的规矩我会写进模板；四个起步动词则直接种进空录音带。

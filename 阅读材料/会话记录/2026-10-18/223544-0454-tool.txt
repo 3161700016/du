@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T223544+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\渡\.z_title.png</path>
+<type>image</type>
+<content>
+image/png image, 1710x255 px, 201877 bytes
+</content>

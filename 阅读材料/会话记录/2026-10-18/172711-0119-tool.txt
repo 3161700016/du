@@ -1,0 +1,8 @@
+[du-archive] 2026-10-18T172711+08:00 | role=tool | blocks=text
+────────────
+a1 ok 24822
+b2 ok 13974
+a2 ok 36827
+b1 ok 31753
+a3 ok 23364
+

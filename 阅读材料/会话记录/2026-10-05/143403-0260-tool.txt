@@ -1,0 +1,188 @@
+[du-archive] 2026-10-05T143403+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+210: 
+211:   /**
+212:    * 笔记本投影。
+213:    * 顺序（久阳批准的缓存友好形态 + 2026-10-04 的死循环修复）：
+214:    *   [第0层] 工作目录 soul.txt。同一目录的会话共用，不进编号。
+215:    *   [第三层] 普通思维链，按编号升序。超过 sinkAt 时，元规则从这里拿出去沉底。
+216:    *   [第一层 · 沉底] 历史摘要始终在底部；元规则在条数超过 sinkAt 后也沉底，并标层级。
+217:    *   [本轮工作现场] 本 turn 的 user/assistant/tool 交换（逐字）
+218:    *   [系统尾条] 一条真正的思维链：占连续编号，本轮更新正文，下轮撤出视野，编号不回收。
+219:    */
+220:   function project(session) {
+221:     settle(session)
+222:     const out = []
+223:     const soulText = readSoul(session).replace(/\s+$/, '')
+224:     out.push({
+225:       role: 'user',
+226:       content: [{ type: 'text', text: `【Soul · 第0层 · ${locate(session).soul}】\n${soulText}` }],
+227:     })
+228:     const nb = loadBook(session)
+229:     const content = [...nb.chains.values()].filter(c => c.state === 'active' && !isOnceSystem(c))
+230:     const meta = content.filter(c => chainType(c) === '元规则').sort(bySeq)
+231:     const summaries = content.filter(c => chainType(c) === '历史摘要').sort(bySeq)
+232:     let working = content.filter(c => !isFoundation(c)).sort(bySeq)
+233:     if (injectLimit > 0) working = working.slice(-injectLimit)
+234:     const sinkMeta = content.length > sinkAt
+235:     const lines = []
+236:     const rolling = sinkMeta ? working : [...working, ...meta].sort(bySeq)
+237:     if (rolling.length) {
+238:       lines.push(...rolling.map(c => renderChain(c, sinkMeta ? '第三层' : null)))
+239:     }
+240:     if (sinkMeta && meta.length) {
+241:       lines.push('【沉底 · 第一层 · 元规则】')
+242:       lines.push(...meta.map(c => renderChain(c, '第一层')))
+243:     }
+244:     if (summaries.length) {
+245:       lines.push('【沉底 · 第一层 · 历史摘要】')
+246:       lines.push(...summaries.map(c => renderChain(c, '第一层')))
+247:     }
+248:     if (!lines.length) {
+249:       out.push({
+250:         role: 'user',
+251:         content: [{ type: 'text', text: '【笔记本 · 空的】你还没有往笔记本里写过任何东西。本轮之后你将看不到任何历史，除非你把它写进笔记本。' }],
+252:       })
+253:     } else {
+254:       out.push({
+255:         role: 'user',
+256:         content: [{ type: 'text', text: `【笔记本 · 你自己写下的条目，共 ${content.length} 条】\n${lines.join('\n')}` }],
+257:       })
+258:     }
+259: 
+260:     const windowMsgs = currentTurnWindow(session)
+261:     if (windowMsgs.length) out.push(...windowMsgs)
+262:     else out.push(...currentInputs(session))
+263: 
+264:     const sys = ensureSystem(session, out, { working, meta, summaries })
+265:     out.push({ role: 'user', content: [{ type: 'text', text: sys.text }] })
+266:     return out
+267:   }
+268: 
+269:   const bySeq = (a, b) => a.seq - b.seq
+270:   const chainType = (c) => c?.labels?.类型 ?? c?.labels?.type
+271:   const isFoundation = (c) => chainType(c) === '元规则' || chainType(c) === '历史摘要'
+272:   const isOnceSystem = (c) => chainType(c) === '系统' && c?.auto?.once === true
+273:   const STRUCTURAL = new Set(['元规则', '历史摘要', '系统'])
+274: 
+275:   function turnOf(session) {
+276:     const evs = session?.events ?? []
+277:     for (let i = evs.length - 1; i >= 0; i--) {
+278:       if (evs[i]?.type === 'turn/start') return evs[i]?.data?.turn ?? 0
+279:     }
+280:     return 0
+281:   }
+282: 
+283:   function titleOf(c) {
+284:     const line = String(c?.text || '').split('\n')[0].trim()
+285:     return line.length > 40 ? line.slice(0, 40) + '…' : line
+286:   }
+287: 
+288:   function allocate(nb) {
+289:     const seq = nb.nextSeq++
+290:     return { seq, id: `c-${String(seq + 1).padStart(4, '0')}` }
+291:   }
+292: 
+293:   function putChain(nb, chain) {
+294:     nb.chains.set(chain.id, chain)
+295:     appendRec(nb, { kind: 'add', ...chain })
+296:     return chain
+297:   }
+298: 
+299:   function patchChain(nb, chain, patch, reason) {
+300:     if (patch.text !== undefined) chain.text = patch.text
+301:     if (patch.labels) chain.labels = { ...chain.labels, ...patch.labels }
+302:     if (patch.auto) chain.auto = { ...chain.auto, ...patch.auto }
+303:     if (patch.state) chain.state = patch.state
+304:     chain.history.push({ at: localISO(new Date()), event: 'update', reason })
+305:     appendRec(nb, {
+306:       kind: 'update', id: chain.id, at: localISO(new Date()), reason,
+307:       ...(patch.text !== undefined ? { text: chain.text } : {}),
+308:       ...(patch.labels ? { labels: chain.labels } : {}),
+309:       ...(patch.auto ? { auto: chain.auto } : {}),
+310:       ...(patch.state ? { state: chain.state } : {}),
+311:     })
+312:   }
+313: 
+314:   function removeChain(nb, chain, reason) {
+315:     chain.state = 'removed'
+316:     chain.history.push({ at: localISO(new Date()), event: 'remove', reason })
+317:     appendRec(nb, { kind: 'remove', id: chain.id, at: localISO(new Date()), reason })
+318:   }
+319: 
+320:   function coveredBy(chain, id) {
+321:     const listed = chain.labels?.覆盖
+322:     if (Array.isArray(listed) && listed.map(String).includes(String(id))) return true
+323:     return String(chain.text || '').includes(String(id))
+324:   }
+325: 
+326:   function compressWarned(nb, warning, turn) {
+327:     const ids = Array.isArray(warning.auto?.compress) ? warning.auto.compress : []
+328:     const still = ids.filter(id => nb.chains.get(id)?.state === 'active')
+329:     if (!still.length) return
+330:     const later = [...nb.chains.values()].filter(c =>
+331:       c.state === 'active' && chainType(c) === '历史摘要' && c.seq > warning.seq)
+332:     const uncovered = still.filter(id => !later.some(c => coveredBy(c, id)))
+333:     if (uncovered.length) {
+334:       const { seq, id } = allocate(nb)
+335:       putChain(nb, {
+336:         id, seq,
+337:         text: uncovered.map(cid => `${cid} ${titleOf(nb.chains.get(cid))}`).join('\n'),
+338:         labels: { 类型: '历史摘要', 层级: '第一层', 覆盖: uncovered },
+339:         edges: {},
+340:         auto: { at: localISO(new Date()), turn, by: 'system', once: false },
+341:         state: 'active',
+342:         history: [],
+343:       })
+344:     }
+345:     const summaryId = [...nb.chains.values()].filter(c => chainType(c) === '历史摘要').sort(bySeq).at(-1)?.id
+346:     for (const id of still) {
+347:       const c = nb.chains.get(id)
+348:       if (c?.state === 'active') removeChain(nb, c, `压缩进 ${summaryId || '历史摘要'}`)
+349:     }
+350:   }
+351: 
+352:   function settle(session) {
+353:     const nb = loadBook(session)
+354:     const turn = turnOf(session)
+355:     const sid = String(session.id)
+356:     for (const c of [...nb.chains.values()]) {
+357:       if (c.state !== 'active' || !isOnceSystem(c)) continue
+358:       if (c.auto?.session && c.auto.session !== sid) continue
+359:       if (c.auto?.turn === turn && c.auto?.session === sid) continue
+360:       compressWarned(nb, c, turn)
+361:       removeChain(nb, c, '一次性系统条，下轮撤出视野，编号不回收')
+362:     }
+363:   }
+364: 
+365:   function overflowOf(working, sunkCount) {
+366:     const room = Math.max(0, cap - sunkCount - 1)
+367:     if (working.length <= room) return []
+368:     return [...working].sort(bySeq).slice(0, working.length - room)
+369:   }
+370: 
+371:   function visibleChars(message) {
+372:     let n = 0
+373:     const walk = (node) => {
+374:       if (node == null) return
+375:       if (typeof node === 'string') { n += node.length; return }
+376:       if (Array.isArray(node)) { for (const item of node) walk(item); return }
+377:       if (typeof node === 'object') {
+378:         if (typeof node.text === 'string') n += node.text.length
+379:         else if (node.content != null) walk(node.content)
+380:       }
+381:     }
+382:     walk(message?.content)
+383:     return n
+384:   }
+385: 
+386:   function contextWindowOf(session) {
+387:     const evs = session?.events ?? []
+388:     for (let i = evs.length - 1; i >= 0; i--) {
+389:       if (evs[i]?.type !== 'request/context') continue
+
+(Showing lines 210-389 of 776. Use offset=390 to continue.)
+</content>

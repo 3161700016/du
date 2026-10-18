@@ -1,0 +1,148 @@
+[du-archive] 2026-10-05T133854+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+160: 
+161:   /**
+162:    * 笔记本投影。
+163:    * 顺序（久阳批准的缓存友好形态 + 2026-10-04 的死循环修复）：
+164:    *   [稳定前缀] 系统事实 → 笔记本条目块
+165:    *   [本轮工作现场] 本 turn 的 user/assistant/tool 交换（逐字）
+166:    * 稳定前缀在前 ⇒ 只要笔记本不变就整块命中缓存；本轮现场永远在末尾。
+167:    */
+168:   function project(session) {
+169:     const out = []
+170:     const nb = loadBook(String(session.id))
+171: 
+172:     out.push(systemFacts(session))
+173: 
+174:     let active = [...nb.chains.values()].filter(c => c.state === 'active').sort((a, b) => a.seq - b.seq)
+175:     if (injectLimit > 0) active = active.slice(-injectLimit)
+176:     if (active.length) {
+177:       out.push({
+178:         role: 'user',
+179:         content: [{ type: 'text', text: `【笔记本 · 你自己写下的条目，共 ${active.length} 条】\n${active.map(renderChain).join('\n')}` }],
+180:       })
+181:     } else {
+182:       out.push({
+183:         role: 'user',
+184:         content: [{ type: 'text', text: '【笔记本 · 空的】你还没有往笔记本里写过任何东西。本轮之后你将看不到任何历史，除非你把它写进笔记本。' }],
+185:       })
+186:     }
+187: 
+188:     // 本轮工作现场：整 turn 取（含本步的 user 输入、本轮自己的 assistant 与工具结果）
+189:     const windowMsgs = currentTurnWindow(session)
+190:     if (windowMsgs.length) out.push(...windowMsgs)
+191:     else out.push(...currentInputs(session))   // 兜底：turn 尚未开（极少）
+192: 
+193:     // 易变的系统条放在最后：不进笔记本、不进下一轮，也不打碎前面的缓存前缀。
+194:     out.push(systemTail(session, out))
+195:     return out
+196:   }
+197: 
+198:   /** 稳定前缀。时间与模型不放这里——它们每次请求都变，放前缀会让缓存整段失效。 */
+199:   function systemFacts(session) {
+200:     const nb = loadBook(String(session.id))
+201:     const active = [...nb.chains.values()].filter(c => c.state === 'active')
+202:     const lines = [
+203:       '【系统事实 · 稳定前缀】',
+204:       `笔记本：${active.length} 条在用（累计写入 ${nb.nextSeq} 条）`,
+205:       '模型、时间、截至此的上下文体积在本轮最后一条【系统】里。',
+206:     ]
+207:     return { role: 'user', content: [{ type: 'text', text: lines.join('\n') }] }
+208:   }
+209: 
+210:   function visibleChars(message) {
+211:     let n = 0
+212:     const walk = (node) => {
+213:       if (node == null) return
+214:       if (typeof node === 'string') { n += node.length; return }
+215:       if (Array.isArray(node)) { for (const item of node) walk(item); return }
+216:       if (typeof node === 'object') {
+217:         if (typeof node.text === 'string') n += node.text.length
+218:         else if (node.content != null) walk(node.content)
+219:       }
+220:     }
+221:     walk(message?.content)
+222:     return n
+223:   }
+224: 
+225:   function contextWindowOf(session) {
+226:     const evs = session?.events ?? []
+227:     for (let i = evs.length - 1; i >= 0; i--) {
+228:       if (evs[i]?.type !== 'request/context') continue
+229:       const window = evs[i].data?.contextWindow
+230:       if (typeof window === 'number') return window
+231:     }
+232:     return undefined
+233:   }
+234: 
+235:   /**
+236:    * 标签「系统」的一次性尾条。
+237:    * 不写入笔记本（不滚动）：下一次 project() 会换成新的一条，旧的不在会话日志里，所以消失。
+238:    * prior = 本条之前已经拼好的消息，用来报「截至此」的体积。
+239:    */
+240:   function systemTail(session, prior) {
+241:     const nb = loadBook(String(session.id))
+242:     const activeN = [...nb.chains.values()].filter(c => c.state === 'active').length
+243:     let chars = 0
+244:     for (const message of prior) chars += visibleChars(message)
+245:     let model = 'unknown'
+246:     try {
+247:       const header = session.requestHeader?.()
+248:       if (header?.config) model = `${header.config.provider}/${header.config.model}`
+249:     } catch { /* 保持 unknown */ }
+250:     const window = contextWindowOf(session)
+251:     const hints = Array.isArray(config.systemHints)
+252:       ? config.systemHints.filter(item => typeof item === 'string' && item.trim())
+253:       : []
+254:     const lines = [
+255:       '【系统 · 标签:系统 · 不滚动 · 本轮一次性】',
+256:       '本条由投影临时拼在上下文末尾，不写入笔记本。下一次请求不会保留它。',
+257:       `时间：${localISO(new Date())}（本进程启动于 ${localISO(bootAt)}）`,
+258:       `模型：${model}`,
+259:       `截至本条之前：${prior.length} 条消息，${chars} 字符（可见文本，不是分词器 token）。`,
+260:     ]
+261:     if (window) lines.push(`上下文窗口：${window}（request/context 的声明值；与上面的字符数不是同一单位）。`)
+262:     lines.push(`笔记本：${activeN} 条在用。`)
+263:     if (hints.length) {
+264:       lines.push('扩展提示：')
+265:       for (const hint of hints) lines.push(`- ${hint.trim()}`)
+266:     }
+267:     return { role: 'user', content: [{ type: 'text', text: lines.join('\n') }] }
+268:   }
+269: 
+270:   /** 渲染一条链：inline 标签头 + 正文（L8：R1 显式可见必展示 / R2 系统标记折一行 / R3 汇总） */
+271:   function renderChain(c) {
+272:     const auto = c.auto ?? {}
+273:     const sysBits = [c.id, auto.turn !== undefined ? `t${auto.turn}` : '',
+274:       auto.model ? String(auto.model).split('/').pop() : ''].filter(Boolean).join(' · ')
+275:     let head = `[${sysBits}]`
+276:     if (labelStyle === 'header' && c.labels && Object.keys(c.labels).length) {
+277:       const ents = Object.entries(c.labels)
+278:       head += ' ' + ents.slice(0, 4).map(([k, v]) => `${k}:${String(v)}`).join(' ')
+279:       if (ents.length > 4) head += ` (+${ents.length - 4}维)`
+280:     }
+281:     const edges = []
+282:     if (c.edges?.up_from?.length) edges.push(`←${c.edges.up_from.join(',')}`)
+283:     if (c.edges?.down_from?.length) edges.push(`⇤${c.edges.down_from.join(',')}`)
+284:     if (edges.length) head += ` ${edges.join(' ')}`
+285:     return `${head} ${c.text}`
+286:   }
+287: 
+288:   // ════════════════════════════════════════════════════════════════
+289:   // 第二件：投影 —— 覆写 Session.prototype.deriveMessages
+290:   // ════════════════════════════════════════════════════════════════
+291:   //
+292:   // 走过的两条弯路（都记下来，免得下次再撞）：
+293:   //   ① llm/stream 改写请求体 ⇒ 不通。waterfall 只替换**返回值**，不改下游入参
+294:   //      （llm/src/index.ts:995 把 options 作为闭包传给 adapterStream），所以拿不到"改参数重发"的口子。
+295:   //   ② 从别处解析 @deepseek-ai/dsh-session 再覆写它的 Session.prototype ⇒ 不可靠。
+296:   //      DSH 仓里有十几份 dsh-session 链接，解析出来的类未必是运行时那一个；
+297:   //      本插件真踩过：patch 装上了，但 patched() 从未被调用（而 /native code/ 自检还是假阳性）。
+298:   //
+299:   // 正确做法：**从运行时真正在用的那个会话实例上取原型**。
+
+(Showing lines 160-299 of 552. Use offset=300 to continue.)
+</content>

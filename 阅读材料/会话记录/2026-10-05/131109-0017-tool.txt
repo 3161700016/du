@@ -1,0 +1,26 @@
+[du-archive] 2026-10-05T131109+08:00 | role=tool | blocks=text
+────────────
+2026-10-05 13:11:08 星期一 +08:00
+---soul---
+bytes=86541
+chars=35443
+---listen---
+---pgy---
+
+ProcessName          Id
+-----------          --
+PgyVisitorEntSafe 16532
+PgyVisitorEntSvr   5672
+
+
+
+[stderr]
+netstat : The term 'netstat' is not recognized as the name of a cmdlet, function, script file, or operable program. Che
+ck the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:437
++ ... chars=" + $text.Length); Write-Output "---listen---"; netstat -ano -p ...
++                                                           ~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (netstat:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+

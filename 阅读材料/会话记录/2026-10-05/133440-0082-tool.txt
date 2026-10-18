@@ -1,0 +1,21 @@
+[du-archive] 2026-10-05T133440+08:00 | role=tool | blocks=text
+────────────
+Found 10 matches
+
+项目\5080-agent系统\p0\e1-bare.mjs
+Line 132:       const rendered = '【笔记本 · 你上一轮自己写下的条目】\n' + entries.map((e, i) => {
+
+项目\5080-agent系统\p0\e1-turn.mjs
+Line 150:       const rendered = '【笔记本 · 你上一轮自己写下的条目】\n' + t.chains
+
+项目\5080-agent系统\p0\test-notebook-load.mjs
+Line 74: ok(firstOut && String(firstOut[1].content[0].text).includes('笔记本 · 空的'), '第 2 条 = 空册提示', String(firstOut?.[1]?.content?.[0]?.text ?? '').slice(0, 40))
+Line 110:   ok(book.includes('笔记本 · 你自己写下的条目'), '第 2 条 = 笔记本块')
+
+项目\5080-agent系统\p0\test-notebook-logic.mjs
+Line 13: if (!SRC.includes('function project(')) throw new Error('源码里找不到 project()')
+Line 44: function renderChain(c) {
+Line 61: function project(session, injectLimit = 0) {
+Line 68:     ? { role: 'user', content: [{ type: 'text', text: `【笔记本 · 你自己写下的条目，共 ${limited.length} 条】\n${limited.map(renderChain).join('\n')}` }] }
+Line 69:     : { role: 'user', content: [{ type: 'text', text: '【笔记本 · 空的】…' }] })
+Line 117: const rendered = renderChain(nb.chains.get('c-0002'))

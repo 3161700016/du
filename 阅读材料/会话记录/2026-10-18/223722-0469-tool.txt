@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T223722+08:00 | role=tool | blocks=text
+────────────
+png: 79184
+ok (411, 1269)
+[stderr]
+79184 bytes written to file C:\Users\31617\Desktop\渡\项目\版心\案例\01-黄金时代\素材\B_nib-v_200.png
+

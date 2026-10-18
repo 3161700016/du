@@ -1,0 +1,9 @@
+[du-archive] 2026-10-05T144725+08:00 | role=tool | blocks=text
+────────────
+Found 4 matches
+
+项目\self-loop\du-notebook插件\index.mjs
+Line 392:         auto: { at: localISO(new Date()), turn, by: 'system', once: false },
+Line 503:         auto: { at: localISO(new Date()), turn, model, by: 'system', once: true, session: sid, compress: [] },
+Line 516:         auto: { ...chain.auto, model, compress, session: sid },
+Line 718:           auto: { at: localISO(new Date()), turn, model, by: 'agent', once: false },

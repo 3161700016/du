@@ -64,6 +64,7 @@ export function apply(ctx, config = {}) {
       dir: path.join(cwd, 'self-loop'),
       tape: path.join(cwd, 'self-loop', 'tape.jsonl'),
       layers: path.join(cwd, 'self-loop', 'layers.json'),
+      cache: path.join(cwd, 'self-loop', 'cache'),
       manifest: path.join(cwd, 'self-loop', 'instance.json'),
     }
   }
@@ -94,12 +95,27 @@ export function apply(ctx, config = {}) {
         : JSON.stringify({ sinkAt: 30, cap: 50, layers: [{ id: 'L3', sink: 'never', types: ['*'] }] }, null, 2)
       fs.writeFileSync(loc.layers, raw.endsWith('\n') ? raw : raw + '\n', 'utf8')
     }
+    fs.mkdirSync(loc.cache, { recursive: true })
+    const cacheReadme = path.join(loc.cache, 'README.txt')
+    if (!fs.existsSync(cacheReadme)) {
+      fs.writeFileSync(cacheReadme, [
+        '缓存层。把多轮都要看见的纯文本放在这里。',
+        '文件名必须以数字编号开头，例如 001-说明.md、002-协议.txt、010-表.csv。',
+        '允许后缀：txt md markdown jsonl csv json tsv log yml yaml。',
+        '按编号从小到大注入，排在 Soul 之后、笔记本之前。',
+        '不占 50 条，不自动压缩。拿走文件就是卸载。',
+        '本说明没有编号，不会被注入。',
+        '',
+      ].join('\n'), 'utf8')
+    }
     if (!fs.existsSync(loc.manifest)) {
       fs.writeFileSync(loc.manifest, JSON.stringify({
         createdAt: localISO(new Date()),
         soul: 'soul.txt',
         tape: 'self-loop/tape.jsonl',
-        note: '笔记本是录音带的折叠，不另存一份。',
+        layers: 'self-loop/layers.json',
+        cache: 'self-loop/cache/',
+        note: '笔记本是录音带的折叠，不另存一份。缓存文件按编号排在 Soul 之后。',
       }, null, 2) + '\n', 'utf8')
     }
   }
@@ -184,6 +200,70 @@ export function apply(ctx, config = {}) {
     try { return fs.readFileSync(loc.soul, 'utf8') } catch { return '' }
   }
 
+  const CACHE_EXT = new Set(['txt', 'md', 'markdown', 'jsonl', 'csv', 'json', 'tsv', 'log', 'yml', 'yaml'])
+  const CACHE_NAME = /^(\d+)(?:[-_.].*)?\.([a-z0-9]+)$/i
+  const CACHE_MAX_CHARS = 100000
+
+  function readCache(session) {
+    const loc = locate(session)
+    ensureInstance(loc)
+    let names = []
+    try { names = fs.readdirSync(loc.cache) } catch { names = [] }
+    const accepted = []
+    const skipped = []
+    for (const name of names) {
+      if (name === 'README.txt') continue
+      const full = path.join(loc.cache, name)
+      let stat
+      try { stat = fs.statSync(full) } catch { continue }
+      if (!stat.isFile()) continue
+      const match = CACHE_NAME.exec(name)
+      const ext = match ? match[2].toLowerCase() : ''
+      if (!match || !CACHE_EXT.has(ext)) {
+        skipped.push(`${name}（文件名须为 001-标题.md 这类编号）`)
+        continue
+      }
+      let raw
+      try { raw = fs.readFileSync(full) } catch {
+        skipped.push(`${name}（读失败）`)
+        continue
+      }
+      if (raw.includes(0)) {
+        skipped.push(`${name}（不是纯文本）`)
+        continue
+      }
+      const text = raw.toString('utf8').replace(/\s+$/, '')
+      if (text.length > CACHE_MAX_CHARS) {
+        skipped.push(`${name}（超过 10 万字，未注入）`)
+        continue
+      }
+      accepted.push({ n: Number(match[1]), name, text })
+    }
+    accepted.sort((a, b) => a.n - b.n || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+    return { dir: loc.cache, accepted, skipped }
+  }
+
+  function cacheMessage(pack) {
+    if (!pack.accepted.length) {
+      return [
+        '【缓存层 · 空 · 不滚动】',
+        `目录：${pack.dir}`,
+        '把纯文本放进来才会注入。文件名必须以数字编号开头，例如 001-说明.md、002-协议.txt。',
+        '只接受 txt、md、jsonl、csv、json、tsv、log、yml、yaml。按编号升序，排在 Soul 之后、笔记本之前。',
+        '不占 50 条，不自动压缩。装卸只能手动增删文件。',
+      ].join('\n')
+    }
+    const parts = [
+      `【缓存层 · ${pack.accepted.length} 个文件 · 不滚动】`,
+      `目录：${pack.dir}`,
+      '按编号升序。此层在 Soul 之后、笔记本之前，不占 50 条，不自动压缩。',
+    ]
+    for (const file of pack.accepted) {
+      parts.push('', `【${String(file.n).padStart(3, '0')} · ${file.name}】`, file.text)
+    }
+    return parts.join('\n')
+  }
+
   // ════════════════════════════════════════════════════════════════
   // 第二件：投影（覆写 deriveMessages）
   // ════════════════════════════════════════════════════════════════
@@ -260,6 +340,8 @@ export function apply(ctx, config = {}) {
       role: 'user',
       content: [{ type: 'text', text: `【Soul · 第0层 · ${locate(session).soul}】\n${soulText}` }],
     })
+    const cache = readCache(session)
+    out.push({ role: 'user', content: [{ type: 'text', text: cacheMessage(cache) }] })
     const nb = loadBook(session)
     const rules = readLayers(session)
     const content = [...nb.chains.values()].filter(c => c.state === 'active' && !isOnceSystem(c)).sort(bySeq)
@@ -304,7 +386,7 @@ export function apply(ctx, config = {}) {
     if (windowMsgs.length) out.push(...windowMsgs)
     else out.push(...currentInputs(session))
 
-    const sys = ensureSystem(session, out, { working: compressible, sunk: protectedCount, rules })
+    const sys = ensureSystem(session, out, { working: compressible, sunk: protectedCount, rules, skipped: cache.skipped })
     if (sys) out.push({ role: 'user', content: [{ type: 'text', text: sys.text }] })
     return out
   }
@@ -509,6 +591,10 @@ export function apply(ctx, config = {}) {
     if (hints.length) {
       lines.push('扩展提示：')
       for (const hint of hints) lines.push(`- ${hint.trim()}`)
+    }
+    if (groups.skipped?.length) {
+      lines.push('缓存文件夹里这些文件没有注入：')
+      for (const item of groups.skipped) lines.push(`- ${item}`)
     }
     return lines.join('\n')
   }
@@ -815,6 +901,10 @@ export function apply(ctx, config = {}) {
     '  工作目录里的 soul.txt 拼在上下文最前面。同一目录新开的会话共用这一份，也共用 self-loop/tape.jsonl（录音带）。',
     '  目录里没有 soul.txt 时，用插件自带的 default-soul.txt 创建。改 Soul 就是改这个文件，不改 system prompt。',
     '',
+    '【缓存层】',
+    '  self-loop/cache/ 里、文件名以数字编号开头的纯文本，按编号排在 Soul 之后、笔记本之前。',
+    '  不滚动，不占 50 条。放进文件夹就是装上，拿走就是卸下。改内容或改编号会使前缀缓存从该文件起失效。',
+    '',
     '【你每一轮看到什么】',
     '  ① 笔记本。排序不写死：看工作目录 self-loop/layers.json。',
     '     默认 L1（始终沉底）= 历史摘要，L2（超过 sinkAt 才沉底）= 元规则，其余 L3 按编号滚动。',
@@ -823,6 +913,10 @@ export function apply(ctx, config = {}) {
     '  ② 本轮的工作现场 —— 本轮你说的话、工具和结果，都在这里。',
     '  ③ 末尾一条【系统】。它自己也是思维链，占连续编号。本轮一次性：下轮撤出视野，编号不回收。',
     '     它报告模型和截至此的上下文体积。超过 50 条时，它点名下一轮要压成「历史摘要」的链。',
+    '',
+    '【给系统加规矩】',
+    '  不改插件、不换会话。chain_write 一条普通思维链，类型仍是动词，labels 加 来源:"系统"。',
+    '  它按编号追加，跟滚动层一起走。下一轮就在笔记本里。要永久钉住才改 soul.txt 或缓存层。',
     '',
     '【动词先有元规则】',
     '  思维是动词。要启用一个类型（说、判断、结论……），必须先有一条',

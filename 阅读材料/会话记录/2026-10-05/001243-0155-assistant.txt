@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T001243+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+提交成功（`265d5f39`，2295 文件）。**现在试 push** —— 你说应该正常了。

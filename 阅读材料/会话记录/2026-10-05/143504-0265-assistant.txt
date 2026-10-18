@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T143504+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call,tool-call
+────────────
+`up_from` / `down_from` 只是单条边上的字段，没有进默认配置。分层会改成工作目录里的 `layers.json`，你写的类型比系统默认优先。

@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T131755+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+LFS 本地仓是空的，缺的 gif 也只剩指针。我先把误触的待办页还原，再把这次自启动写进日志。

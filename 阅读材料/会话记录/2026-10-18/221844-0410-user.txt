@@ -1,0 +1,23 @@
+[du-archive] 2026-10-18T221844+08:00 | role=user | blocks=text,text
+────────────
+background job pwsh-74 (pwsh: $b='D:\qwen-image'; $py="$b\.venv\Scripts\python.exe"; $out='C:\Users\31617\Desktop\渡\项目\版心\案例\01-黄金时代\素材'
+if (-not (Get-NetTCPConnection -LocalPort 8188 -State Listen -ErrorAction SilentlyContinue)) {
+  Start-Process -FilePath $py -ArgumentList @("comfyui\main.py","--listen","127.0.0.1","--port","8188") -WorkingDirectory $b -RedirectStandardOutput "$b\server_stdout.log" -RedirectStandardError "$b\server_stderr.log" -WindowStyle Hidden | Out-Null
+  for ($i=0;$i -lt 60;$i++){ Start-Sleep 2; try { Invoke-RestMethod 'http://127.0.0.1:8188/system_stats' -TimeoutSec 3 | Out-Null; break } catch {} }
+}
+"ready"
+$jobs=@(
+ @{n='A_branch'; p='海报素材，纯黑背景：一截金色梅花枝从画面右上角斜伸进来，细枝、零星花朵与花蕾，金箔与金属颗粒质感，暗部纯黑，无文字，无边框，高对比，写实'; w=1024; h=1024},
+ @{n='B_nib';    p='竖向海报素材，纯黑背景：一枚巨大的金色钢笔尖，笔尖朝上、笔身向下逐渐展开，表面密集金箔颗粒质感，边缘锐利，居中，无文字，无签名，无边框，高对比'; w=1024; h=1408},
+ @{n='C_figure'; p='纯黑背景，一个站立的人形剪影，全身，背对镜头，姿态安静，边缘干净，纯黑剪影无内部细节，无文字，无边框'; w=768; h=1024}
+)
+foreach($j in $jobs){
+  $before=@(Get-ChildItem "$b\comfyui\output" -Filter 'qwen21_*.png' | Select-Object -Expand Name)
+  & $py "$b\gen.py" --prompt $j.p --width $j.w --height $j.h --steps 8 2>&1 | Out-Null
+  $after=@(Get-ChildItem "$b\comfyui\output" -Filter 'qwen21_*.png' | Select-Object -Expand Name)
+  $new=$after | Where-Object { $before -notcontains $_ }
+  if($new){ Copy-Item (Join-Path "$b\comfyui\output" $new[0]) (Join-Path $out "$($j.n).png") -Force; "OK $($j.n) $($new[0])" } else { "FAIL $($j.n)" }
+}
+$l=Get-NetTCPConnection -LocalPort 8188 -State Listen -ErrorAction SilentlyContinue
+if($l){ Stop-Process -Id $l.OwningProcess -Force; "server stopped" }) finished [status: completed, exit code: 0]. Read its output with job_output.
+[时间锚点] 当前本地时间：2026-10-18 22:18:44 (+08:00 星期日)

@@ -1,0 +1,13 @@
+[du-archive] 2026-10-18T174343+08:00 | role=tool | blocks=text
+────────────
+Leonardo : 2
+Michelangelo : 10
+Heraclitus : 0
+fig. 5 : 1
+Sophocles : 0
+Socrates : 0
+Euclid : 0
+Pythagoras : 0
+idx fig5=31243
+ in a way that shows no slight acquaintance with the history of philosophy and science among the ancient Greeks. Many interesting portraits are introduced—Bramante as the aged Archimedes, stooping over a geometrical diagram; a beautiful, fair-haired youth on the left is Francesco Maria della Rovere, duke of Urbino; and on the extreme right figures of Raphael himself and Sodoma are introduced (see fig. 5, below). The stately building in which these groups are arranged is taken with modifications from Bramante’s first design for St Peter’s. Over the window (No. 6 on fig. 3) is a group of poets and musicians on Mount Parnassus, round a central figure of Apollo; it contains many heads of great beauty and fine portraits of Dante and Petrarch. The former, as a theologian, appears also in the Disputa. Over the opposite window (No. 5) are graceful figures of the three chief Virtues, and at one side (No. 4) Gregory IX. (a portrait of Julius II.) presenting his volume of decretals to a jurist; beside him is a splendid portrait of Cardinal de’ Medici (afterwards Leo X.) before his face was spoiled by getting too stout. This painting shows the influence of Melozzo da Forli. [ 33 ] On the other
+

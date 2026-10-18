@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T231049+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\渡\.z2_photo.png</path>
+<type>image</type>
+<content>
+image/png image, 975x960 px, 1034180 bytes
+</content>

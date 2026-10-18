@@ -1,0 +1,91 @@
+[du-archive] 2026-10-05T133818+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\p0\check-preset.mjs</path>
+<type>file</type>
+<content>
+1: /**
+2:  * 预设「渡·笔记本」静态校验
+3:  * ① 转发入口可 import 且 name/inject/apply 三件齐（loader 的命名导出契约）
+4:  * ② 转发入口指向的确实是工作区那一份（单一源码）
+5:  * ③ agent.cordis.yml 可被 js-yaml 解析，且顶层行 id/name 符合预期
+6:  * ④ preset.yml 可解析出 name/description/order
+7:  * ⑤ du-notebook 已不在 desktop profile 里（避免双挂载）
+8:  */
+9: import fs from 'node:fs'
+10: import path from 'node:path'
+11: import { createRequire } from 'node:module'
+12: import { pathToFileURL } from 'node:url'
+13: 
+14: const HOME = process.env.USERPROFILE
+15: const PRESET = path.join(HOME, '.dsh', '.agent-presets', 'notebook')
+16: const ENTRY = path.join(PRESET, 'plugins', 'du-notebook', 'index.mjs')
+17: const SRC = 'C:\\Users\\31617\\Desktop\\渡\\项目\\5080-agent系统\\du-notebook插件\\index.mjs'
+18: 
+19: let pass = 0, fail = 0
+20: const ok = (c, n, e) => { if (c) { pass++; console.log('  ✓', n) } else { fail++; console.log('  ✗', n, e ?? '') } }
+21: 
+22: console.log('\n[1] 插件入口（loader 契约）')
+23: const mod = await import(pathToFileURL(ENTRY).href)
+24: ok(mod.name === 'du-notebook', 'name 导出 = du-notebook', String(mod.name))
+25: ok(Array.isArray(mod.inject) && mod.inject.length >= 3, 'inject 是数组且非空', JSON.stringify(mod.inject))
+26: ok(typeof mod.apply === 'function', 'apply 是函数')
+27: 
+28: console.log('\n[2] 单一源码（联接，不是复制）')
+29: const st = fs.lstatSync(path.dirname(ENTRY))
+30: ok(st.isSymbolicLink() || fs.realpathSync(path.dirname(ENTRY)).toLowerCase().includes('desktop'),
+31:   '预设入口是链接/指向工作区（不是独立副本）', String(fs.realpathSync(path.dirname(ENTRY))))
+32: const srcTxt = fs.readFileSync(SRC, 'utf8')
+33: ok(/export const name = 'du-notebook'/.test(srcTxt), '工作区源码是真身（有 name 导出）')
+34: // 关键：入口侧不能存在第二份实现（避免漂移）
+35: const entryTxt = fs.readFileSync(ENTRY, 'utf8')
+36: ok(entryTxt === srcTxt, '入口读到的内容与工作区源码**逐字相同**（确为同一份）',
+37:   `entry=${entryTxt.length}B src=${srcTxt.length}B`)
+38: 
+39: console.log('\n[3] agent.cordis.yml 可解析 + 顶层行')
+40: let yaml = null
+41: for (const r of ['D:\\DeepSeekHarness\\apps\\cli\\node_modules', 'D:\\DeepSeekHarness\\node_modules']) {
+42:   try { yaml = createRequire(path.join(r, 'x.js'))('js-yaml'); break } catch { /* next */ }
+43: }
+44: if (!yaml) { console.log('  (未找到 js-yaml，跳过 YAML 校验)') } else {
+45:   let raw = fs.readFileSync(path.join(PRESET, 'agent.cordis.yml'), 'utf8')
+46:   raw = raw.replace(/!!js[^\n]*/g, 'placeholder')
+47:   try {
+48:     const doc = yaml.load(raw)
+49:     const rows = (doc || []).map(r => r.id + (r.group ? '(group)' : ' → ' + String(r.name)))
+50:     ok(Array.isArray(doc) && doc.length >= 5, 'YAML 解析成功，顶层行数 ≥5', `实际 ${doc?.length}`)
+51:     console.log('     ' + rows.join('\n     '))
+52:     const nb = (doc || []).find(r => r.id === 'du-notebook')
+53:     ok(nb?.name === './plugins/du-notebook/index.mjs',
+54:       'du-notebook 行写到具体文件（ESM 不接受目录导入 —— 22:37 实测踩过）', JSON.stringify(nb?.name))
+55:     ok(nb?.config?.mode === 'book', 'mode=book')
+56:     ok(!(doc || []).some(r => r.id === 'persona'),
+57:       'persona 行未挂载（其 text 必填；留空会让整个预设 mount 失败 —— 22:37 实测）')
+58:     ok(!(doc || []).some(r => r.id === 'agent-instructions'), 'agent-instructions 未挂载（符合 v0.8 L3/L4）')
+59:     const fss = (doc || []).find(r => r.id === 'tool-fs-search')
+60:     ok(fss?.config?.sampleOverCapGlobResults === false,
+61:       'tool-fs-search 的必填项 sampleOverCapGlobResults 已给（22:37 实测踩过）', JSON.stringify(fss?.config))
+62:     // 名字对还不够：入口文件必须真实可达（junction 没断）
+63:     const entryAbs = path.join(PRESET, 'plugins', 'du-notebook', 'index.mjs')
+64:     ok(fs.existsSync(entryAbs), '预设内入口文件真实可达（junction 未断）', entryAbs)
+65:     // 与 schema 对照：本预设里凡带 config 的行，其必填项都给了（只查我们已知的三处）
+66:     const persona2 = (doc || []).find(r => r.id === 'persona')
+67:     ok(persona2 === undefined, '不会出现“persona 行存在但 text 缺失”的形态')
+68:   } catch (e) { ok(false, 'YAML 解析失败', e.message) }
+69: 
+70:   const pmeta = yaml.load(fs.readFileSync(path.join(PRESET, 'preset.yml'), 'utf8'))
+71:   ok(pmeta?.name === '渡·笔记本' && typeof pmeta?.description === 'string', 'preset.yml 有 name + description', JSON.stringify(pmeta?.name))
+72:   ok(typeof pmeta?.order === 'number', 'preset.yml 有 order（排序用）')
+73: }
+74: 
+75: console.log('\n[4] 不与 profile 双挂载')
+76: const profPkg = JSON.parse(fs.readFileSync(path.join(HOME, '.dsh', 'profiles', 'desktop', 'package.json'), 'utf8'))
+77: ok(!('du-notebook' in (profPkg.dependencies ?? {})), 'desktop profile 依赖里没有 du-notebook')
+78: ok(!fs.existsSync(path.join(HOME, '.dsh', 'profiles', 'desktop', 'node_modules', 'du-notebook')), 'profile node_modules 里也没有残留副本')
+79: const patch = fs.readFileSync(path.join(HOME, '.dsh', 'profiles', 'desktop', 'cordis.patch.yml'), 'utf8')
+80: ok(/id: du-notebook\n\s+name: du-notebook\n\s+disabled: true/.test(patch), 'profile patch 里那一行已 disabled（留作回退开关）')
+81: 
+82: console.log(`\n结果：${pass} 通过 / ${fail} 失败`)
+83: process.exit(fail === 0 ? 0 : 1)
+
+(End of file - total 83 lines)
+</content>

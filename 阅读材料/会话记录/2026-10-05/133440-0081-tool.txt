@@ -1,0 +1,127 @@
+[du-archive] 2026-10-05T133440+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\.agent-presets\notebook\agent.cordis.yml</path>
+<type>file</type>
+<content>
+1: # 预设「渡·笔记本」· agent 平面组合
+2: # 建立：2026-10-04 夜 · 渡（DSH 本体端 desktop @19387）· 久阳指令：「把它写成一个新的插件组合，别动现有的默认配置」
+3: #
+4: # 定位：这是一个**实验预设**，与 standard/du 预置互不影响。
+5: #   不选它 ⇒ 一切照旧（创造模式/标准模式不受任何影响）。
+6: #   选它   ⇒ 这个会话的记忆走「笔记本」：请求里只有【系统事实 + 笔记本条目 + 本轮输入】，
+7: #            历史不再自动跟随；渡用 chain_write / chain_drop / chain_list 自己管记忆。
+8: #
+9: # 与 v0.8 定稿一致的两条：
+10: #   · L3/L4 —— 不挂 agent-instructions；**persona 不挂**（原意是"留空"，但它的 text 是必填，
+11: #     留空会导致整个预设 mount 失败 ⇒ 改为不挂这一行，用部署默认 persona；详见下面 identity 段）
+12: #   · 机制说明是"接口"不是"内容"，所以它逐轮不变、不算自动注入的内容
+13: #
+14: # 回滚：不选这个预设即可（或删掉 ~/.dsh/.agent-presets/notebook 整个目录）。
+15: # 侧车数据在 工作区 项目/5080-agent系统/notebook/<sessionId>.jsonl，删掉不影响别的模式。
+16: 
+17: # ── identity ────────────────────────────────────────────────────────────────
+18: 
+19: # ⚠ 这里【故意不挂 persona 行】。
+20: #   v0.8 L3/L4 的原意是"persona 留空"，但 `@deepseek-ai/dsh-persona` 的 `config.text` 是**必填**
+21: #   （schema 原文：`text: z.string().required()`）⇒ 留空/省略 ⇒ apply 失败 ⇒ **整个预设 mount 失败**
+22: #   （2026-10-04 22:37 实测报错：`failed to apply loader entry persona … $.text missing required value`）。
+23: #   现在的做法：不挂这一行 ⇒ 用部署默认的 persona（harness 身份 + deployment:persona）；机制说明仍由
+24: #   du-notebook 的 section 提供。若将来要真正清空人格，得给一个非空但极短的 text（如 " "）并关掉
+25: #   includeRuntimeContext —— 那条路留待需要时再走。
+26: #
+27: # 同理不挂 agent-instructions（AGENTS.md 自动注入，违反 v0.8 原则）。
+28: 
+29: # ── shell ───────────────────────────────────────────────────────────────────
+30: 
+31: - id: tool-bash
+32:   name: '@deepseek-ai/dsh-tool-bash'
+33:   disabled: !!js process.platform === 'win32'
+34: 
+35: - id: tool-pwsh
+36:   name: '@deepseek-ai/dsh-tool-pwsh'
+37:   disabled: !!js process.platform !== 'win32'
+38: 
+39: # ── filesystem ──────────────────────────────────────────────────────────────
+40: 
+41: - id: tool-fs
+42:   name: '@deepseek-ai/dsh-tool-fs'
+43: 
+44: # ⚠ sampleOverCapGlobResults 是**必填**（省略 ⇒ invalid config ⇒ 整个预设 mount 失败）
+45: - id: tool-fs-search
+46:   name: '@deepseek-ai/dsh-tool-fs-search'
+47:   config:
+48:     sampleOverCapGlobResults: false
+49: 
+50: # ── skills：【故意不挂】──────────────────────────────────────────────────────
+51: # 2026-10-04 22:43 实测教训（久阳报的死循环）：挂上 skill-filesystem + tool-skill 之后，
+52: #   技能目录会**每轮**以 user 注入的形式重贴全文（`<system-reminder> … available_skills …`）；
+53: #   而本模式下**跨轮不带工具结果**，模型又看不到"我上一轮已经加载过这个技能"
+54: #   ⇒ 它把 skill 工具当成"必须重复完成的动作"，单场重复调用 skill **251 次**
+55: #   （ef-broadcast 131 / ef-communication 116），整场 224 步、3 个 turn 里烧完。
+56: #   模型自己在正文里写着"连续三轮只写计划、没有结果"——它知道卡住了，但看不到为什么。
+57: # 结论：本模式（跨轮只带笔记本）与"每轮重贴技能目录"的机制**天然冲突**。
+58: # ⇒ 不挂这两行。将来若要技能，应改成"技能内容写进笔记本条目"的形态，而不是每轮重贴目录。
+59: 
+60: # ── 只读网络（只读检索不需要单独批准，2026-09-14 久阳裁定）─────────────────
+61: 
+62: - id: tool-web
+63:   name: '@deepseek-ai/dsh-tool-web'
+64:   config:
+65:     fetch: false
+66:     searchTimeoutMs: 60000
+67: 
+68: # ── compaction：保留但不自动压 ───────────────────────────────────────────────
+69: # 笔记本已经把上下文最小化了，自动压缩在这里是多余的；/compact 仍可手动用。
+70: # 若实测发现长会话仍会顶到窗口，把 auto 改回 true 即可。
+71: 
+72: - id: compaction
+73:   name: cordis:group
+74:   group: true
+75:   isolate:
+76:     compaction: true
+77:     toolResultPruner: true
+78:   config:
+79:     - id: compaction-basic
+80:       name: '@deepseek-ai/dsh-compaction-basic'
+81:       config:
+82:         auto: false
+83: 
+84:     - id: command-compact
+85:       name: '@deepseek-ai/dsh-command-compact'
+86: 
+87:     - id: tool-result-pruner
+88:       name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+89:       config:
+90:         thresholdChars: 8192
+91:         headChars: 4096
+92:         tailChars: 1024
+93: 
+94: # ── 人机交互 ─────────────────────────────────────────────────────────────────
+95: 
+96: - id: tool-ask-user
+97:   name: '@deepseek-ai/dsh-tool-ask-user'
+98: 
+99: # ── 本预设的核心：渡的笔记本 ────────────────────────────────────────────────
+100: # ⚠ 必须写到**具体文件**（`…/index.mjs`），不能只写目录名。
+101: #   实测（2026-10-04 22:37）：写 `./plugins/du-notebook` ⇒
+102: #   `failed to import loader entry du-notebook … Cannot find module` ——
+103: #   因为 ESM **不接受目录导入**（不像 CJS 会找 package.json/main）。
+104: #   `du` 预设的 `./plugins/du-todo.mjs` 也是这个道理（它直接写了文件名）。
+105: #
+106: # `plugins/du-notebook` 本身是一个**目录联接（junction）**，指向工作区真实源码
+107: #   工作区 项目/5080-agent系统/du-notebook插件/
+108: # ⇒ 源码只有一份（git 管理、可迭代）；不像 pnpm 的 file: 硬链接那样一改就断。
+109: # 若这个联接被误删/换机失效，重建一条：
+110: #   New-Item -ItemType Junction -Path "$env:USERPROFILE\.dsh\.agent-presets\notebook\plugins\du-notebook" `
+111: #            -Target "C:\Users\31617\Desktop\渡\项目\5080-agent系统\du-notebook插件"
+112: # config.mode: book = 走笔记本投影；direct = 逐字退回默认 DSH 行为（A/B 对照用）。
+113: 
+114: - id: du-notebook
+115:   name: ./plugins/du-notebook/index.mjs
+116:   config:
+117:     mode: book
+118:     injectLimit: 0
+119:     labelStyle: header
+
+(End of file - total 119 lines)
+</content>

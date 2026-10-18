@@ -1,0 +1,48 @@
+[du-archive] 2026-10-05T140333+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+430: 
+431:   // ════════════════════════════════════════════════════════════════
+432:   // 第二件：投影 —— 覆写 Session.prototype.deriveMessages
+433:   // ════════════════════════════════════════════════════════════════
+434:   //
+435:   // 走过的两条弯路（都记下来，免得下次再撞）：
+436:   //   ① llm/stream 改写请求体 ⇒ 不通。waterfall 只替换**返回值**，不改下游入参
+437:   //      （llm/src/index.ts:995 把 options 作为闭包传给 adapterStream），所以拿不到"改参数重发"的口子。
+438:   //   ② 从别处解析 @deepseek-ai/dsh-session 再覆写它的 Session.prototype ⇒ 不可靠。
+439:   //      DSH 仓里有十几份 dsh-session 链接，解析出来的类未必是运行时那一个；
+440:   //      本插件真踩过：patch 装上了，但 patched() 从未被调用（而 /native code/ 自检还是假阳性）。
+441:   //
+442:   // 正确做法：**从运行时真正在用的那个会话实例上取原型**。
+443:   //   agent/session-start 是"session 生命周期开始、在第一个 turn 之前"的通知（emit），
+444:   //   载荷里带着活 agent ⇒ Object.getPrototypeOf(agent.session) 就是运行时那一份的原型。
+445:   //   在 apply 期若已经有活会话（例如本插件被热装），就先装一次。
+446: 
+447:   const claimed = new Set()
+448:   let installedProto = null
+449:   let originalDerive = null
+450: 
+451:   /** 「认领」= 这个会话已经有了一条真正的用户消息（对话真的开始了） */
+452:   function shouldClaim(session) {
+453:     const evs = session?.events
+454:     if (!evs || !evs.length) return false
+455:     for (let i = evs.length - 1; i >= 0; i--) if (evs[i]?.type === 'user/message') return true
+456:     return false
+457:   }
+458: 
+459:   /**
+460:    * 在给定原型上安装投影（传原型而不是会话实例：这样单测可以用一个最小对象代替真会话）。
+461:    * 两条豁免（单测实抓）：① 无 user/message 的会话（构造瞬间）→ 投影会是空数组，必须走原生
+462:    *                    ② mode='direct' → 一律原生（A/B 对照基准，逐字等于默认 DSH）
+463:    */
+464:   function installOn(proto) {
+465:     if (!proto || typeof proto.deriveMessages !== 'function') return false
+466:     if (installedProto === proto) return true
+467:     // 换原型（罕见：进程内出现第二份 Session 类）⇒ 先把旧的原样还回去
+468:     if (installedProto && originalDerive) installedProto.deriveMessages = originalDerive
+469:     const original = proto.deriveMessages
+
+(Showing lines 430-469 of 695. Use offset=470 to continue.)
+</content>

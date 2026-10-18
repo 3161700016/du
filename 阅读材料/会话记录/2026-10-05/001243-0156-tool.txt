@@ -1,0 +1,15 @@
+[du-archive] 2026-10-05T001243+08:00 | role=tool | blocks=text
+────────────
+=== 连通性 ===
+True
+=== push ===
+exit=128
+[stderr]
+git : fatal: unable to access 'https://github.com/3161700016/du.git/': Recv failure: Connection was reset
+At line:1 char:369
++ ... ilentlyContinue); "=== push ==="; git push origin master 2>&1 | Selec ...
++                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: unable t...ction was reset:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+

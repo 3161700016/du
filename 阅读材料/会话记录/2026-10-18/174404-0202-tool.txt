@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T174404+08:00 | role=tool | blocks=text
+────────────
+HEAD main3 ERR The remote server returned an error: (400) Bad Request.
+GET main3 ERR
+HEAD main2 ERR The remote server returned an error: (400) Bad Request.
+GET main2 ERR
+

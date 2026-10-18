@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>THE GOLDEN ERA · 复原 v0</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; }
+  #stage {
+    position: relative; width: 1240px; height: 1836px; overflow: hidden;
+    background: #1b1a1d;
+    font-kerning: normal;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* L0 竖纹：13px 周期，仅 ±5 级明暗差异 */
+  .stripes {
+    position: absolute; inset: 0;
+    /* 实测：周期 13.7px，脊线 #2C2831、谷线 #0B0712，平滑过渡 */
+    background-image: repeating-linear-gradient(90deg,
+      #0b0712 0px, #120d1c 2px, #1b1526 4px, #241e2e 5.6px,
+      #2c2831 7px, #241e2e 8.4px, #1b1526 10px, #120d1c 12px, #0b0712 13.7px);
+  }
+  /* L1 梅花枝 */
+  .branch {
+    position: absolute; right: -110px; top: 40px; width: 900px; opacity: 1;
+  }
+  /* L1 笔尖 */
+  .nib-wrap {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    top: 492px; width: 500px;
+  }
+  .nib { display: block; width: 100%; }
+  /* 笔尖中缝开口（挖空，透出底色） */
+  .arch {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    bottom: 0; width: 132px; height: 660px;
+    background: #16151b;
+    border-radius: 66px 66px 0 0;
+    box-shadow: inset 0 0 22px rgba(0,0,0,.85);
+  }
+  .figure { position: absolute; left: 50%; transform: translateX(-50%); bottom: 0; width: 54px; opacity: .92; }
+  /* L2 文字 */
+  .title {
+    position: absolute; left: 227px; top: 102px;
+    font-family: "Bodoni MT", "Didot", "Times New Roman", serif;
+    font-size: 82px; line-height: 1; letter-spacing: 9px;
+    color: #d8d7dc; white-space: nowrap;
+    filter: blur(0.35px);
+    text-shadow: 0 0 1.5px rgba(216,215,220,0.35);
+            mask-image: linear-gradient(to bottom, #000 0px, #000 15px, transparent 15px, transparent 17.5px, #000 17.5px, #000 47px, transparent 47px, transparent 49.5px, #000 49.5px, #000 100px);
+  }
+  .credits { position: absolute; left: 40px; top: 818px; color: #d8d0c0; }
+  .lab {
+    font-family: "Baskerville Old Face", "Baskerville", Georgia, serif;
+    font-size: 21px; line-height: 1.12; letter-spacing: .4px; color: #c9c1b0;
+  }
+  .name {
+    font-family: "Baskerville Old Face", "Baskerville", Georgia, serif;
+    font-size: 54px; line-height: 1.06; letter-spacing: .5px; color: #d6cebe;
+  }
+  .mid {
+    font-family: "Baskerville Old Face", "Baskerville", Georgia, serif;
+    font-size: 27px; line-height: 1.24; letter-spacing: .3px; color: #c9c1b0;
+  }
+  .small {
+    font-family: "Baskerville Old Face", "Baskerville", Georgia, serif;
+    font-size: 12px; line-height: 1.3; color: #98917f;
+  }
+  .micro {
+    position: absolute; left: 40px; top: 1660px; width: 320px;
+    font-family: "Baskerville Old Face", Georgia, serif;
+    font-size: 9px; line-height: 1.55; letter-spacing: .2px; color: #6e685c;
+  }
+  .gap6 { height: 10px; } .gap10 { height: 15px; } .gap14 { height: 20px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="stripes"></div>
+
+  <img class="branch" src="素材/A_branch-cut.png" alt="">
+
+  <div class="nib-wrap">
+    <img class="nib" src="素材/B_nib-hole.png" alt="">
+  </div>
+
+  <div class="title">THE GOLDEN ERA</div>
+
+  <div class="credits">
+    <div class="lab">Directed By</div>
+    <div class="name">Ann HUI</div>
+    <div class="gap10"></div>
+    <div class="lab">Written by</div>
+    <div class="name">Li Qiang</div>
+    <div class="gap6"></div>
+    <div class="lab">Presented by</div>
+    <div class="mid">Bill Kong,</div>
+    <div class="small">Producer of <i>Crouching Tiger, Hidden Dragon</i></div>
+    <div class="gap6"></div>
+    <div class="mid">Qin Hong</div>
+    <div class="mid">La Peikang</div>
+    <div class="mid">Yuan Mei</div>
+    <div class="mid">Tsui Tit Kwan</div>
+    <div class="mid">Ma Yi Wen</div>
+    <div class="mid">Shen Hao</div>
+    <div class="mid">Dele Liu</div>
+    <div class="gap10"></div>
+    <div class="lab">Starring :</div>
+    <div class="mid">Tang Wei <span class="small">(as Xiao Hong)</span></div>
+    <div class="mid">Feng Shaofeng <span class="small">(as Xiao Jun)</span></div>
+    <div class="mid">Wang Zhiwei <span class="small">(as Lu Xun)</span></div>
+  </div>
+
+  <div class="micro">
+    Producer&nbsp; QIN HONG&nbsp;&nbsp; Executive Producer&nbsp; LI QIANG<br>
+    Director of Photography&nbsp; YU LI&nbsp;&nbsp; Art Director&nbsp; LI YANG<br>
+    Costume Design&nbsp; WEN NIAN&nbsp;&nbsp; Sound&nbsp; DU DU<br>
+    Editor&nbsp; XU WEIFENG&nbsp;&nbsp; Music&nbsp; LIM GIONG<br>
+    Presented by&nbsp; BONA FILM GROUP · EDKO FILMS<br>
+    In association with CHINA FILM CO-PRODUCTION<br>
+    A FILM BY ANN HUI&nbsp;&nbsp; 2014
+  </div>
+</div>
+</body>
+</html>

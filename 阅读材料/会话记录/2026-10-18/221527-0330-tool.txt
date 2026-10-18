@@ -1,0 +1,3 @@
+[du-archive] 2026-10-18T221527+08:00 | role=tool | blocks=text
+────────────
+started background job pwsh-70

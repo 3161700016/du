@@ -1,0 +1,22 @@
+[du-archive] 2026-10-18T223623+08:00 | role=tool | blocks=text
+────────────
+vtracer ok False
+[stderr]
+python : 
+At line:1 char:129
++ ... ing]::new($false); python -m pip install --quiet vtracer 2>&1 | Selec ...
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[notice] A new release of pip is available: 26.1.2 -> 26.2.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+where.exe : The term 'where.exe' is not recognized as the name of a cmdlet, function, script file, or operable 
+program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:309
++ ... __doc__ is not None)" 2>&1 | Select-Object -Last 2; where.exe potrace ...
++                                                         ~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (where.exe:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+[exit code: 1]

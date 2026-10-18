@@ -1,0 +1,15 @@
+[du-archive] 2026-10-05T131109+08:00 | role=tool | blocks=text
+────────────
+skills\灯光控制\.idea\灯光控制.iml
+skills\灯光控制\.idea\modules.xml
+skills\灯光控制\.idea\misc.xml
+skills\灯光控制\.idea\inspectionProfiles\profiles_settings.xml
+skills\灯光控制\.idea\.gitignore
+skills\灯光控制\__pycache__\led.cpython-311.pyc
+skills\灯光控制\led_raw.py
+skills\灯光控制\__pycache__\led_anim.cpython-311.pyc
+skills\灯光控制\灯光控制.md
+skills\灯光控制\.idea\vcs.xml
+skills\灯光控制\led.py
+skills\灯光控制\.idea\.name
+skills\灯光控制\.idea\workspace.xml

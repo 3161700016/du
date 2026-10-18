@@ -1,0 +1,6 @@
+[du-archive] 2026-10-05T143538+08:00 | role=tool | blocks=text
+────────────
+Found 1 match
+
+项目\self-loop\p0\test-notebook-load.mjs
+Line 194: ok(compBook.includes('【沉底 · 第一层 · 元规则】'), '超过 30 条后元规则沉底')

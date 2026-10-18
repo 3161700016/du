@@ -1,0 +1,9 @@
+[du-archive] 2026-10-18T231348+08:00 | role=tool | blocks=text
+────────────
+C_headW2.png (622, 572)
+D_headM2.png (522, 589)
+ok
+[stderr]
+[32888:6892:1018/111347.870:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
+2606657 bytes written to file C:\Users\31617\Desktop\渡\项目\版心\案例\02-la-ultima-tarde\复原.png
+

@@ -1,0 +1,78 @@
+[du-archive] 2026-10-05T142045+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+45:     `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`
+46:   const bootAt = new Date()
+47: 
+48:   // ════════════════════════════════════════════════════════════════
+49:   // 第一件：笔记本（侧车存储；JSONL 追加为源，内存折叠为用）
+50:   // ════════════════════════════════════════════════════════════════
+51:   const books = new Map()
+52: 
+53:   const safeName = (s) => String(s || 'unknown').replace(/[\\/:*?"<>|\r\n]+/g, '_').slice(0, 90)
+54:   const fileOf = (sessionId) => path.join(NOTEBOOK_DIR, `${safeName(sessionId)}.jsonl`)
+55: 
+56:   function loadBook(sessionId) {
+57:     const hit = books.get(sessionId)
+58:     if (hit) return hit
+59:     const nb = { chains: new Map(), nextSeq: 0 }
+60:     const f = fileOf(sessionId)
+61:     try {
+62:       if (fs.existsSync(f)) {
+63:         for (const line of fs.readFileSync(f, 'utf8').split('\n')) {
+64:           if (!line.trim()) continue
+65:           let rec
+66:           try { rec = JSON.parse(line) } catch { continue }   // 坏行不丢全库
+67:           if (rec.kind === 'add') {
+68:             nb.chains.set(rec.id, {
+69:               id: rec.id, seq: rec.seq, text: rec.text ?? '', labels: rec.labels ?? {},
+70:               edges: rec.edges ?? {}, auto: rec.auto ?? {}, state: rec.state ?? 'active',
+71:               history: rec.history ?? [],
+72:             })
+73:             nb.nextSeq = Math.max(nb.nextSeq, (Number(rec.seq) || 0) + 1)
+74:           } else if (rec.kind === 'update' && nb.chains.has(rec.id)) {
+75:             const c = nb.chains.get(rec.id)
+76:             if (rec.text !== undefined) c.text = rec.text
+77:             if (rec.labels) c.labels = { ...c.labels, ...rec.labels }
+78:             if (rec.edges) c.edges = { ...c.edges, ...rec.edges }
+79:             if (rec.auto) c.auto = rec.auto
+80:             if (rec.state) c.state = rec.state
+81:             c.history.push({ at: rec.at, event: 'update', reason: rec.reason })
+82:           } else if (rec.kind === 'remove' && nb.chains.has(rec.id)) {
+83:             const c = nb.chains.get(rec.id)
+84:             c.state = 'removed'
+85:             c.history.push({ at: rec.at, event: 'remove', reason: rec.reason })
+86:           }
+87:         }
+88:       }
+89:     } catch (e) {
+90:       ctx.logger?.warn?.(`[du-notebook] 读取 ${f} 失败：${e}`)
+91:     }
+92:     books.set(sessionId, nb)
+93:     return nb
+94:   }
+95: 
+96:   function appendRec(sessionId, rec) {
+97:     try {
+98:       fs.mkdirSync(NOTEBOOK_DIR, { recursive: true })
+99:       fs.appendFileSync(fileOf(sessionId), JSON.stringify(rec) + '\n', 'utf8')
+100:     } catch (e) {
+101:       ctx.logger?.warn?.(`[du-notebook] 写入失败：${e}`)
+102:     }
+103:   }
+104: 
+105:   // ════════════════════════════════════════════════════════════════
+106:   // 第二件：投影（覆写 deriveMessages）
+107:   // ════════════════════════════════════════════════════════════════
+108: 
+109:   /** 取"本轮输入"：最后一个 step/start 之后的 user/message；都没有则取最后一条 */
+110:   function currentInputs(session) {
+111:     const evs = session.events ?? []
+112:     let lastStep = -1
+113:     for (let i = evs.length - 1; i >= 0; i--) if (evs[i]?.type === 'step/start') { lastStep = i; break }
+114:     const picked = []
+
+(Showing lines 45-114 of 721. Use offset=115 to continue.)
+</content>

@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T003407+08:00 | role=assistant | blocks=text,tool-call
+────────────
+Now I execute the drop I just committed to — this is what makes the scheme real rather than another plan.

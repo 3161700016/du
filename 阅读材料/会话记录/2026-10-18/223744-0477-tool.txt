@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T223744+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\渡\.vec2.png</path>
+<type>image</type>
+<content>
+image/png image, 838x1269 px, 883550 bytes
+</content>

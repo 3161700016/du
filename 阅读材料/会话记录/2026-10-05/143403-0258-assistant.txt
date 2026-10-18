@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T143403+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+默认分层现在写死在插件里，实例改不了。我先把现有标签和排序核对清楚，再把分层规则放到工作目录的配置文件里。

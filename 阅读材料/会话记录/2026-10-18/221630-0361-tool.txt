@@ -1,0 +1,58 @@
+[du-archive] 2026-10-18T221630+08:00 | role=tool | blocks=text
+────────────
+
+LastWriteTime           KB Name             
+-------------           -- ----             
+10/18/2026 9:52:21 AM  762 qwen21_00003_.png
+10/15/2026 2:31:48 AM 1403 qwen21_00002_.png
+10/15/2026 2:28:43 AM 1259 qwen21_00001_.png
+
+
+=== stderr tail ===
+[32m[INFO][0m Model QwenImage21TEModel_ prepared for dynamic VRAM loading. 6018MB Staged. 0 patches attached. Force pre-loaded 255 weights: 849 KB.
+[32m[INFO][0m Found quantization metadata version 1
+[32m[INFO][0m Detected mixed precision quantization
+[32m[INFO][0m Using mixed precision operations
+[32m[INFO][0m Native ops: convrot_w4a4, w6a8_int8, int8_tensorwise, asym_w4a8_int8 , emulated ops: mxfp8, float8_e4m3fn, float8_e5m2, nvfp4
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+[32m[INFO][0m model_type FLUX
+[32m[INFO][0m Model storage policy: fast_disk=True paths=['D:\\qwen-image\\comfyui\\models\\diffusion_models\\qwen_image_2.1_turbo_int8_convrot.safetensors']
+[32m[INFO][0m Requested to load QwenImage21
+[32m[INFO][0m Model QwenImage21 prepared for dynamic VRAM loading. 6920MB Staged. 0 patches attached. Force pre-loaded 65 weights: 63 KB.
+
+  0%|          | 0/8 [00:00<?, ?it/s]
+  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ]
+  0%|          | 0/8 [00:10<?, ?it/s,  Model Initialization complete!  ]
+ 12%|█▎        | 1/8 [00:10<01:16, 10.89s/it,  Model Initialization complete!  ]
+=== stdout tail ===
+=== queue ===
+{
+    "queue_running":  [
+                          [
+                              0,
+                              "6798f3f3-7526-4419-8643-ea02a0fcf767",
+                              {
+                                  "1":  "@{class_type=UNETLoader; inputs=}",
+                                  "2":  "@{class_type=CLIPLoader; inputs=}",
+                                  "3":  "@{class_type=VAELoader; inputs=}",
+                                  "4":  "@{class_type=TextEncodeQwenImage21; inputs=}",
+                                  "5":  "@{class_type=EmptyLatentImage; inputs=}",
+                                  "6":  "@{class_type=QwenImage21Cache; inputs=}",
+                                  "7":  "@{class_type=KSampler; inputs=}",
+                                  "8":  "@{class_type=VAEDecode; inputs=}",
+                                  "9":  "@{class_type=SaveImage; inputs=}"
+                              },
+                              {
+                                  "client_id":  "qoder",
+                                  "create_time":  1792332965189
+                              },
+                              [
+                                  "9"
+                              ]
+                          ]
+                      ],
+    "queue_pending":  [
+
+                      ]
+}
+

@@ -1,0 +1,23 @@
+[du-archive] 2026-10-18T221743+08:00 | role=tool | blocks=text
+────────────
+branch copied: 158555
+shot: 280285
+[ԭͼ] 1240x1836  bg=(34, 32, 32)  text=(185, 183, 183)  text_frac=0.0072  gold_frac=0.1697
+   title    x 227..991 (w 765)  y 114..170 (h 57)
+   credits  x 39..354 (w 316)  y 821..1596 (h 776)
+   gold     x 113..1239 (w 1127)  y 367..1835 (h 1469)
+[��ԭ] 1240x1836  bg=(43, 41, 44)  text=(199, 195, 190)  text_frac=0.0096  gold_frac=0.0077
+   title    x 229..991 (w 763)  y 108..163 (h 56)
+   credits  x 39..277 (w 239)  y 811..1397 (h 587)
+   gold     x 590..1239 (w 650)  y 367..1009 (h 643)
+
+--- ��ֵ ---
+title    dx0=+2 dx1=+0 dy0=-6 dy1=-7
+credits  dx0=+0 dx1=-77 dy0=-10 dy1=-199
+gold     dx0=+477 dx1=+0 dy0=+0 dy1=-826
+text_color dRGB=[14, 12, 7]
+bg dRGB=[9, 9, 12]
+text_frac ratio=1.33  gold_frac ratio=0.05
+[stderr]
+280285 bytes written to file C:\Users\31617\Desktop\渡\项目\版心\案例\01-黄金时代\复原.png
+

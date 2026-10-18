@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T223800+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\渡\.title_cmp.png</path>
+<type>image</type>
+<content>
+image/png image, 1240x536 px, 115676 bytes
+</content>

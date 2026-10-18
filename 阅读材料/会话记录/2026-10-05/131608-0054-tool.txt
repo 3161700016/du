@@ -1,0 +1,11 @@
+[du-archive] 2026-10-05T131608+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\项目\高亮阅读引导\InfoLens\client\src\assets\images\dallas_3s.gif</path>
+<type>file</type>
+<content>
+1: version https://git-lfs.github.com/spec/v1
+2: oid sha256:e9b9ed2c0bcee04186c9c20b006fc1b2feaebe1be1e69e53a5198ab6236a82dc
+3: size 485900
+
+(End of file - total 3 lines)
+</content>

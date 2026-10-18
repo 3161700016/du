@@ -1,0 +1,63 @@
+[du-archive] 2026-10-05T143614+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+228:    */
+229:   function project(session) {
+230:     settle(session)
+231:     const out = []
+232:     const soulText = readSoul(session).replace(/\s+$/, '')
+233:     out.push({
+234:       role: 'user',
+235:       content: [{ type: 'text', text: `【Soul · 第0层 · ${locate(session).soul}】\n${soulText}` }],
+236:     })
+237:     const nb = loadBook(session)
+238:     const rules = readLayers(session)
+239:     const content = [...nb.chains.values()].filter(c => c.state === 'active' && !isOnceSystem(c)).sort(bySeq)
+240:     const placed = content.map(c => ({ chain: c, layer: layerOf(rules, c) }))
+241:     const over = content.length > rules.sinkAt
+242:     const sunk = new Map()
+243:     let rolling = []
+244:     for (const item of placed) {
+245:       const sinks = item.layer.sink === 'always' || (item.layer.sink === 'over' && over)
+246:       if (!sinks) rolling.push(item.chain)
+247:       else {
+248:         if (!sunk.has(item.layer.id)) sunk.set(item.layer.id, [])
+249:         sunk.get(item.layer.id).push(item.chain)
+250:       }
+251:     }
+252:     if (injectLimit > 0) rolling = rolling.slice(-injectLimit)
+253:     const rollingLayer = rules.layers.find(layer => layer.sink === 'never')
+254:     const lines = []
+255:     if (rolling.length) lines.push(...rolling.map(c => renderChain(c, over ? rollingLayer?.id : null)))
+256:     const sunkLayers = rules.layers.filter(layer => layer.sink !== 'never')
+257:     for (const layer of [...sunkLayers].reverse()) {
+258:       const items = sunk.get(layer.id)
+259:       if (!items?.length) continue
+260:       lines.push(`【沉底 · ${layer.id}${layer.sink === 'over' ? ` · 超过 ${rules.sinkAt} 条` : ''}】`)
+261:       lines.push(...items.map(c => renderChain(c, layer.id)))
+262:     }
+263:     const compressible = placed.filter(item => item.layer.sink === 'never').map(item => item.chain)
+264:     const protectedCount = content.length - compressible.length
+265:     if (!lines.length) {
+266:       out.push({
+267:         role: 'user',
+268:         content: [{ type: 'text', text: '【笔记本 · 空的】你还没有往笔记本里写过任何东西。本轮之后你将看不到任何历史，除非你把它写进笔记本。' }],
+269:       })
+270:     } else {
+271:       out.push({
+272:         role: 'user',
+273:         content: [{ type: 'text', text: `【笔记本 · 你自己写下的条目，共 ${content.length} 条】\n${lines.join('\n')}` }],
+274:       })
+275:     }
+276: 
+277:     const windowMsgs = currentTurnWindow(session)
+278:     if (windowMsgs.length) out.push(...windowMsgs)
+279:     else out.push(...currentInputs(session))
+280: 
+281:     const sys = ensureSystem(session, out, { working: compressible, sunk: protectedCount, rules })
+282:     if (sys) out.push({ role: 'user', content: [{ type: 'text', text: sys.text }] })
+
+(Showing lines 228-282 of 833. Use offset=283 to continue.)
+</content>

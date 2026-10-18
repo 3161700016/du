@@ -1,0 +1,6 @@
+[du-archive] 2026-10-05T144747+08:00 | role=tool | blocks=text
+────────────
+Found 1 match
+
+项目\self-loop\du-notebook插件\index.mjs
+Line 448:   function modelOf(session) {

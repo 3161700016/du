@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T231058+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\渡\.z2_sil.png</path>
+<type>image</type>
+<content>
+image/png image, 880x560 px, 398626 bytes
+</content>

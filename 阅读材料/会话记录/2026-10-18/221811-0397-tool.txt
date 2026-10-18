@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T221811+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\版心\案例\01-黄金时代\素材\B_nib.png</path>
+<type>image</type>
+<content>
+image/webp image, 1024x1408 px, 238250 bytes
+</content>

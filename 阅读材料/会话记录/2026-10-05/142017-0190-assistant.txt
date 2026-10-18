@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T142017+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+新会话现在确实是一本新笔记本，所以元规则带不走。我改成按工作目录继承：有 `soul.txt` 就垫在最底层，没有就用仓库里的默认模板建一份。

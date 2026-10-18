@@ -1,0 +1,27 @@
+[du-archive] 2026-10-18T174413+08:00 | role=tool | blocks=text
+────────────
+0
+[stderr]
+Invoke-WebRequest :  
+Error
+Too many requests. Please contact bot-traffic@wikimedia.org (fceb99d)
+If you report this error to the Wikimedia System Administrators, please include the details below.
+Request served via cp5032 cp5032, Varnish XID 608658088
+Upstream caches: cp5032 int
+Error: 429, Too many requests. Please contact bot-traffic@wikimedia.org (fceb99d) at Sun, 18 Oct 2026 09:44:25 GMT
+Sensitive client informationIP address: 2001:da8:208:38:1:41e1:fc03:2075
+At line:1 char:129
++ ... ew($false); Invoke-WebRequest -Uri 'https://upload.wikimedia.org/wiki ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-WebRequest], WebExc 
+   eption
+    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeWebRequestCommand
+Get-Item : Cannot find path 'C:\Users\31617\Desktop\渡\.tmp_view\main.jpg' because it does not exist.
+At line:1 char:324
++ ... view\main.jpg' -TimeoutSec 60; (Get-Item '.tmp_view\main.jpg').Length
++                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\31617\...p_view\main.jpg:String) [Get-Item], ItemNotFoundExcep 
+   tion
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetItemCommand
+ 
+

@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T173042+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+缓存文件要能命中前缀，就得紧挨在 Soul 后面、按编号固定排序，不能放进会滚动的层。我按这个位置加。

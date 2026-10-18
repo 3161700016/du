@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T140214+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+v0.2 的分层是：第一层沉底、第三层滚动、事实信息放末尾用完即弃。我就按这个改拼接，并让每条系统消息都占连续编号。

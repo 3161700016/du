@@ -1,0 +1,78 @@
+[du-archive] 2026-10-05T173201+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+220:       const match = CACHE_NAME.exec(name)
+221:       const ext = match ? match[2].toLowerCase() : ''
+222:       if (!match || !CACHE_EXT.has(ext)) {
+223:         skipped.push(`${name}（文件名须为 001-标题.md 这类编号）`)
+224:         continue
+225:       }
+226:       let raw
+227:       try { raw = fs.readFileSync(full) } catch {
+228:         skipped.push(`${name}（读失败）`)
+229:         continue
+230:       }
+231:       if (raw.includes(0)) {
+232:         skipped.push(`${name}（不是纯文本）`)
+233:         continue
+234:       }
+235:       const text = raw.toString('utf8').replace(/\s+$/, '')
+236:       if (text.length > CACHE_MAX_CHARS) {
+237:         skipped.push(`${name}（超过 10 万字，未注入）`)
+238:         continue
+239:       }
+240:       accepted.push({ n: Number(match[1]), name, text })
+241:     }
+242:     accepted.sort((a, b) => a.n - b.n || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+243:     return { dir: loc.cache, accepted, skipped }
+244:   }
+245: 
+246:   function cacheMessage(pack) {
+247:     if (!pack.accepted.length) {
+248:       return [
+249:         '【缓存层 · 空 · 不滚动】',
+250:         `目录：${pack.dir}`,
+251:         '把纯文本放进来才会注入。文件名必须以数字编号开头，例如 001-说明.md、002-协议.txt。',
+252:         '只接受 txt、md、jsonl、csv、json、tsv、log、yml、yaml。按编号升序，排在 Soul 之后、笔记本之前。',
+253:         '不占 50 条，不自动压缩。装卸只能手动增删文件。',
+254:       ].join('\n')
+255:     }
+256:     const parts = [
+257:       `【缓存层 · ${pack.accepted.length} 个文件 · 不滚动】`,
+258:       `目录：${pack.dir}`,
+259:       '按编号升序。此层在 Soul 之后、笔记本之前，不占 50 条，不自动压缩。',
+260:     ]
+261:     for (const file of pack.accepted) {
+262:       parts.push('', `【${String(file.n).padStart(3, '0')} · ${file.name}】`, file.text)
+263:     }
+264:     return parts.join('\n')
+265:   }
+266:   }
+267: 
+268:   // ════════════════════════════════════════════════════════════════
+269:   // 第二件：投影（覆写 deriveMessages）
+270:   // ════════════════════════════════════════════════════════════════
+271: 
+272:   /** 取"本轮输入"：最后一个 step/start 之后的 user/message；都没有则取最后一条 */
+273:   function currentInputs(session) {
+274:     const evs = session.events ?? []
+275:     let lastStep = -1
+276:     for (let i = evs.length - 1; i >= 0; i--) if (evs[i]?.type === 'step/start') { lastStep = i; break }
+277:     const picked = []
+278:     for (let i = lastStep + 1; i < evs.length; i++) {
+279:       if (evs[i]?.type === 'user/message') picked.push(evs[i].data)
+280:     }
+281:     if (!picked.length) {
+282:       for (let i = evs.length - 1; i >= 0; i--) {
+283:         if (evs[i]?.type === 'user/message') { picked.push(evs[i].data); break }
+284:       }
+285:     }
+286:     return picked
+287:   }
+288: 
+289:   /**
+
+(Showing lines 220-289 of 949. Use offset=290 to continue.)
+</content>

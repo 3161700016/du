@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T221532+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\渡\.crop_title.png</path>
+<type>image</type>
+<content>
+image/png image, 1480x220 px, 171341 bytes
+</content>

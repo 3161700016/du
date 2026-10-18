@@ -1,0 +1,3 @@
+[du-archive] 2026-10-09T211927+08:00 | role=assistant | blocks=reasoning,tool-call
+────────────
+

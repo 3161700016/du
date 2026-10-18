@@ -1,0 +1,58 @@
+[du-archive] 2026-10-18T174602+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\项目\大学英语公众号\稿件\2026-10-18_文史哲艺_雅典学院_D₀.md</path>
+<type>file</type>
+<content>
+1: 《文史哲艺》第 5 期 · 雅典学院 · D₀ 稿
+2: 撰稿：小编 ｜ 栏目：文史哲艺（用英语看懂 16 件名作）｜ 2026-10-18
+3: 说明（内部）：清单第 05 件；按选题文档 §三 七模块 + ⑧经典一句 + 全稿追加件（备选标题/图片位/出处分层/封面提示词/待裁定）。稿件一律落 MD、文末带封面生图提示词、期末尾无彩蛋。语料＝EB1911 "Raphael Sanzio"（1911，公版）原段拆两块穿插，原文未改一字。周次/发布序待久阳定（清单编号=第 5 期）。
+4: 
+5: ---
+6: 
+7: 【主标题】拉斐尔把达·芬奇塞进了古希腊
+8: 
+9: 【栏目标识行】USTB ENGLISH · 文史哲艺 · 第 5 期 ｜ THE SCHOOL OF ATHENS · RAPHAEL · 1509–1511
+10: 
+11: 【备选标题 ×5（供久阳挑）】
+12: 1. 拉斐尔把达·芬奇塞进了古希腊（钩子版，现用）
+13: 2. 一间屋子里，坐着整个古希腊（场面版）
+14: 3. 柏拉图指天，亚里士多德指地（手势版）
+15: 4. 几十个人，没有一个人看你（视线版）
+16: 5. 这幅画的名字，是后人贴的标签（so-called 版）
+17: 
+18: 【导语】
+19: 先看两个手势。
+20: 
+21: 画面正中，一位老人手指向上，另一位中年人手心向下。就这两个动作，把西方哲学的两半分了家：一半认为真东西在上面，一半认为真东西就在这儿。
+22: 
+23: 然后你往两边看——几十个人，分成一堆一堆，有人蹲在地上写字，有人趴在台阶上，有人正拉着别人争论。**没有一个人在摆姿势，也没有一个人看你。**
+24: 
+25: 这期就聊这一件事：拉斐尔怎么把一屋子人说成了一场对话。
+26: 
+27: 【图位① · 16:9 · 全幅主图】
+28: 直链：https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Raphael_School_of_Athens.jpg/1920px-Raphael_School_of_Athens.jpg （HEAD 200 验活 10-18）
+29: 图注：《雅典学院》（La Scuola di Atene），拉斐尔，1509–1511，梵蒂冈使徒宫签字厅（图源：Wikimedia Commons，公版）
+30: 
+31: 【语料头部】约 200 WORDS · 阅读需要 3 分钟
+32: 
+33: ---
+34: 
+35: ## Muse News Ⅰ
+36: 
+37: On the wall opposite the Disputa is the so-called School of Athens. In this and the succeeding frescoes all notion of decorative treatment is thrown aside, and Raphael has simply painted a magnificent series of paintings, treated as easel pictures might have been, with but little reference to their architectural surroundings. The subject of this noble fresco, in contrast to that opposite, is "Earthly Knowledge," represented by an assembly of the great philosophers, poets and men of science of ancient Greece.
+38: 
+39: 【词注】
+40: **throw aside** 扔到一边、弃之不用；**easel picture** 架上绘画（画在画布上、挂在墙上的那种，不是墙面装饰）；**with little reference to** 几乎不顾及；**earthly knowledge** 人间的知识——对面那面墙画的是神学，这一面画的是人自己知道的事。
+41: 
+42: ## 一、一间书房，四面墙
+43: 
+44: 1508 年，25 岁的拉斐尔从佛罗伦萨搬到罗马。教皇尤利乌斯二世把使徒宫楼上几间屋子交给他重画——原本墙上已经有前辈画家（佩鲁吉诺、皮耶罗·德拉·弗朗切斯卡等）的壁画，全部铲掉重来。1911 年的《大英百科》写着，拉斐尔看着这批壁画被毁，"不无遗憾"，只保住了隔壁佩鲁吉诺画的一个天顶。
+45: 
+46: 这间屋子叫签字厅（Stanza della Segnatura），是教皇签字办公的地方。四面墙，四种知识：神学、哲学、诗、法。所以《雅典学院》从来不是一幅独立的"名画"，它是一间书房的、朝西的那面墙。
+47: 
+48: 顺带一个物理事实：这房间不大，两扇相对的窗子还给它打了一道很难处理的交叉光。这幅画是为一堵"烂墙"订做的——不是先有名画，再有房间。
+49: 
+50: ## Muse News Ⅱ
+
+(Showing lines 1-50 of 164. Use offset=51 to continue.)
+</content>

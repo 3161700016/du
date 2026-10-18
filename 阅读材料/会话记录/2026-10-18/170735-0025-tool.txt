@@ -1,0 +1,36 @@
+[du-archive] 2026-10-18T170735+08:00 | role=tool | blocks=text
+────────────
+v24.18.0
+Python 3.11.4
+---SERVERHEAD---
+// du-os Todo 绐楀彛鏈嶅姟锛堢嫭绔嬭剼鏈増锛壜?v4 澶氶〉闈?// 涓?preset 鎻掍欢 du-todo.mjs 鍚屾瀯锛氬悓涓€ Todo/ 鐩綍銆佸悓涓€绔偣鍗忚銆?// v4锛氬椤甸潰鈥斺€旀瘡椤典竴浠?md锛圱odo/<椤靛悕>.md锛夛紝涔︾鍒囨崲/鏂板缓锛涙暟鎹洰褰?娓″伐浣滃尯/Todo/銆?// 瀹夊叏锛氶〉鍚嶅噣鍖栵紙绂佽矾寰勫瓧绗︿笌 ..锛屽己鍒?.md 鍚庣紑锛夛紱bind 127.0.0.1锛涘叏绔偣 no-store銆?// 杩涚▼鍏滃簳锛歶ncaught 鍙鏃ュ織涓嶉€€鍑猴紙2026-08-29 鏁欒锛夈€?import http from 'node:http'
+import { readFile, writeFile, appendFile, mkdir, stat, readdir } from 'node:fs/promises'
+import { readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const HERE = dirname(fileURLToPath(import.meta.url))
+const HTML_PATH = join(HERE, 'du-todo.html')
+const DU_ROOT = 'C:\\Users\\31617\\Desktop\\娓?
+const TODO_DIR = join(DU_ROOT, 'Todo')
+const CHANGES_PATH = join(DU_ROOT, '闃呰鏉愭枡', '浼氳瘽璁板綍', '瑙﹁抗', 'Todo.changes.jsonl')
+const SELECT_PATH = join(DU_ROOT, '闃呰鏉愭枡', '浼氳瘽璁板綍', '瑙﹁抗', 'Todo.select.json')
+const PORT = 3081
+const TEMPLATE = '# <椤靛悕>\n\n## Q1 閲嶈涓旂揣鎬n## Q2 閲嶈涓嶇揣鎬n## Q3 绱ф€ヤ笉閲嶈\n## Q4 涓嶉噸瑕佷笉绱ф€n'
+
+process.on('uncaughtException', (e) => console.error('[du-todo] uncaught:', e && e.stack || e))
+process.on('unhandledRejection', (e) => console.error('[du-todo] unhandledRejection:', e && (e.stack || e.message) || e))
+
+function safePageName(raw) {
+  let n = String(raw || '').replace(/\.md$/i, '').replace(/[\\/:*?"<>|\r\n]+/g, '_').replace(/^\.+/, '').trim().slice(0, 30)
+  if (!n || n.includes('..')) return null
+  return n + '.md'
+}
+function pagePath(name) { return join(TODO_DIR, name) }
+function json(res, status, obj) {
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
+  res.end(JSON.stringify(obj))
+}
+async function readBody(req) {
+  const dec = new TextDecoder()
+

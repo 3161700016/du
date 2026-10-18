@@ -1,0 +1,8 @@
+[du-archive] 2026-10-18T223741+08:00 | role=tool | blocks=text
+────────────
+(411, 1269) paths=1 bytes=4549
+ok
+[stderr]
+  Image.fromarray(255 - np.asarray(m), mode="L").convert("RGB").save(bw)
+12094 bytes written to file C:\Users\31617\Desktop\渡\项目\版心\案例\01-黄金时代\素材\B_nib-vec.png
+

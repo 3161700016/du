@@ -1,0 +1,11 @@
+[du-archive] 2026-10-18T221446+08:00 | role=tool | blocks=text
+────────────
+
+Length  Name  
+------  ----  
+        素材    
+2295190 原图.png
+
+
+PIL 11.3.0 numpy 2.2.1
+

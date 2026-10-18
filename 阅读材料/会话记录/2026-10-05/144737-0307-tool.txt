@@ -1,0 +1,58 @@
+[du-archive] 2026-10-05T144737+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+680:       ),
+681:     },
+682:     async execute(args) {
+683:       const nb = loadBook(currentAgent()?.session)
+684:       const turn = currentTurn()
+685:       let model
+686:       try {
+687:         const h = currentAgent()?.session?.requestHeader?.()
+688:         if (h?.config) model = `${h.config.provider}/${h.config.model}`
+689:       } catch { /* ignore */ }
+690:       const entries = Array.isArray(args?.entries) ? args.entries : []
+691:       const ids = []
+692:       const rejected = []
+693:       const metaVerbOf = (labels) => labels?.动词 ?? labels?.verb
+694:       for (const e of entries) {
+695:         if (!e || typeof e.text !== 'string' || !e.text.trim()) continue
+696:         const labels = (e.labels && typeof e.labels === 'object') ? { ...e.labels } : {}
+697:         const kind = labels.类型 ?? labels.type
+698:         if (kind === '元规则' && !metaVerbOf(labels)) {
+699:           rejected.push({ verb: '元规则', reason: '元规则必须带「动词」字段，写明它约束的是哪个动词' })
+700:           continue
+701:         }
+702:         if (kind && !STRUCTURAL.has(kind)) {
+703:           const covered = [...nb.chains.values()].some(c =>
+704:             c.state === 'active' && chainType(c) === '元规则' && metaVerbOf(c.labels) === kind)
+705:           if (!covered) {
+706:             rejected.push({ verb: kind, reason: `上下文里没有动词「${kind}」的元规则，禁止注册。先写 类型=元规则、动词=${kind}。` })
+707:             continue
+708:           }
+709:         }
+710:         if ((kind === '元规则' || kind === '历史摘要') && !labels.层级) labels.层级 = '第一层'
+711:         const { seq, id } = allocate(nb)
+712:         putChain(nb, {
+713:           id, seq, text: e.text, labels,
+714:           edges: {
+715:             ...(Array.isArray(e.up_from) && e.up_from.length ? { up_from: e.up_from } : {}),
+716:             ...(Array.isArray(e.down_from) && e.down_from.length ? { down_from: e.down_from } : {}),
+717:           },
+718:           auto: { at: localISO(new Date()), turn, model, by: 'agent', once: false },
+719:           state: e.hide === true ? 'hidden' : 'active',
+720:           history: [],
+721:         })
+722:         ids.push(id)
+723:       }
+724:       return { written: ids.length, ids, rejected, total: [...nb.chains.values()].filter(c => c.state !== 'removed').length }
+725:     },
+726:   })
+727: 
+728:   ctx.tools.register({
+729:     name: 'chain_drop',
+
+(Showing lines 680-729 of 832. Use offset=730 to continue.)
+</content>

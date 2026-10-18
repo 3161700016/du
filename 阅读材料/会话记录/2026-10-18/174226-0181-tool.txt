@@ -1,0 +1,4 @@
+[du-archive] 2026-10-18T174226+08:00 | role=tool | blocks=text
+────────────
+html ok 234461
+

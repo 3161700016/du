@@ -1,0 +1,28 @@
+[du-archive] 2026-10-05T142115+08:00 | role=tool | blocks=text
+────────────
+Found 23 matches
+
+项目\self-loop\du-notebook插件\index.mjs
+Line 56:   function loadBook(sessionId) {
+Line 96:   function appendRec(sessionId, rec) {
+Line 175:     const nb = loadBook(String(session.id))
+Line 240:   function putChain(sessionId, nb, chain) {
+Line 242:     appendRec(sessionId, { kind: 'add', ...chain })
+Line 246:   function patchChain(sessionId, chain, patch, reason) {
+Line 252:     appendRec(sessionId, {
+Line 261:   function removeChain(sessionId, chain, reason) {
+Line 264:     appendRec(sessionId, { kind: 'remove', id: chain.id, at: localISO(new Date()), reason })
+Line 273:   function compressWarned(sessionId, nb, warning, turn) {
+Line 282:       putChain(sessionId, nb, {
+Line 295:       if (c?.state === 'active') removeChain(sessionId, c, `压缩进 ${summaryId || '历史摘要'}`)
+Line 301:     const nb = loadBook(sid)
+Line 306:       compressWarned(sid, nb, c, turn)
+Line 307:       removeChain(sid, c, '一次性系统条，下轮撤出视野，编号不回收')
+Line 384:     const nb = loadBook(sid)
+Line 390:       chain = putChain(sid, nb, {
+Line 405:       patchChain(sid, chain, {
+Line 575:       const nb = loadBook(sid)
+Line 604:         putChain(sid, nb, {
+Line 633:       const nb = loadBook(sid)
+Line 640:         appendRec(sid, { kind: 'remove', id: c.id, at: localISO(new Date()), reason: args?.reason })
+Line 664:       const nb = loadBook(currentSessionId())

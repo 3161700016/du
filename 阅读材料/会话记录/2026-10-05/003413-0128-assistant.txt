@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T003413+08:00 | role=assistant | blocks=text,tool-call
+────────────
+The retrieval path works — I grepped the archive and got back the exact detail I'd dropped from the notebook. Let me record the verdict on my own scheme.

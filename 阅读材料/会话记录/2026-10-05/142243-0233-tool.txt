@@ -1,0 +1,8 @@
+[du-archive] 2026-10-05T142243+08:00 | role=tool | blocks=text
+────────────
+Found 3 matches
+
+项目\self-loop\du-notebook插件\index.mjs
+Line 587:   const currentSessionId = () => String(currentAgent()?.session?.id ?? currentAgent()?.id ?? 'unknown')
+Line 628:       const sid = currentSessionId()
+Line 629:       const nb = loadBook(sid)

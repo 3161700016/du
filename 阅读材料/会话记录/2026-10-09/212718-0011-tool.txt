@@ -1,0 +1,11 @@
+[du-archive] 2026-10-09T212718+08:00 | role=tool | blocks=text
+────────────
+size: 57.0 KB
+{
+  "attachmentId": "sha256:5bd6bb13afaf433205ff20fff9b5f289a23f0a2abff08a1387010f9cb37d0ca8",
+  "mediaType": "image/png",
+  "bytes": 58374,
+  "width": 1713,
+  "height": 389,
+  "name": "logo.png"
+}

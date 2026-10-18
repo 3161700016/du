@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T172816+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\渡\.tmp_view\shot_top.png</path>
+<type>image</type>
+<content>
+image/png image, 840x1400 px, 206504 bytes
+</content>

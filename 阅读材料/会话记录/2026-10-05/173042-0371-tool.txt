@@ -1,0 +1,58 @@
+[du-archive] 2026-10-05T173042+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+54:   const books = new Map()
+55: 
+56:   function locate(session) {
+57:     const raw = session?.header?.cwd
+58:     const cwd = (typeof raw === 'string' && path.isAbsolute(raw))
+59:       ? path.resolve(raw)
+60:       : path.join(DU_ROOT, '项目', 'self-loop', '_no-cwd')
+61:     return {
+62:       cwd,
+63:       soul: path.join(cwd, 'soul.txt'),
+64:       dir: path.join(cwd, 'self-loop'),
+65:       tape: path.join(cwd, 'self-loop', 'tape.jsonl'),
+66:       layers: path.join(cwd, 'self-loop', 'layers.json'),
+67:       manifest: path.join(cwd, 'self-loop', 'instance.json'),
+68:     }
+69:   }
+70: 
+71:   function ensureInstance(loc) {
+72:     fs.mkdirSync(loc.dir, { recursive: true })
+73:     if (!fs.existsSync(loc.soul)) {
+74:       const template = fs.existsSync(DEFAULT_SOUL)
+75:         ? fs.readFileSync(DEFAULT_SOUL, 'utf8')
+76:         : '（default-soul.txt 缺失。这是本目录的 Soul，第0层。）\n'
+77:       const preface = [
+78:         '本文件是这个工作目录的 Soul（第0层）。',
+79:         '同一目录里新开的笔记本会话共用它，也共用 self-loop/tape.jsonl。',
+80:         '改这个文件就是改底层；下一轮投影才换上新内容。文件写入仍走原来的确认，不改 system prompt。',
+81:         '下面是建档时从插件默认模板写入的文本。',
+82:         '',
+83:         '',
+84:       ].join('\n')
+85:       fs.writeFileSync(loc.soul, preface + template, 'utf8')
+86:     }
+87:     if (!fs.existsSync(loc.tape)) {
+88:       fs.writeFileSync(loc.tape, '', 'utf8')
+89:       seedStarterRules(loc)
+90:     }
+91:     if (!fs.existsSync(loc.layers)) {
+92:       const raw = fs.existsSync(DEFAULT_LAYERS)
+93:         ? fs.readFileSync(DEFAULT_LAYERS, 'utf8')
+94:         : JSON.stringify({ sinkAt: 30, cap: 50, layers: [{ id: 'L3', sink: 'never', types: ['*'] }] }, null, 2)
+95:       fs.writeFileSync(loc.layers, raw.endsWith('\n') ? raw : raw + '\n', 'utf8')
+96:     }
+97:     if (!fs.existsSync(loc.manifest)) {
+98:       fs.writeFileSync(loc.manifest, JSON.stringify({
+99:         createdAt: localISO(new Date()),
+100:         soul: 'soul.txt',
+101:         tape: 'self-loop/tape.jsonl',
+102:         note: '笔记本是录音带的折叠，不另存一份。',
+103:       }, null, 2) + '\n', 'utf8')
+
+(Showing lines 54-103 of 858. Use offset=104 to continue.)
+</content>

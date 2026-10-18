@@ -1,0 +1,17 @@
+[du-archive] 2026-10-18T175650+08:00 | role=tool | blocks=text
+────────────
+section open=11 close=11
+p open=53 close=53
+span open=3 close=3
+strong open=45 close=45
+colors: #2C3A47 #3B4A5A #6E7F8D #8C3A2B #A8B5B0 #B85C38 #D8CBB8 #E8A23D #F6EBDD #FAF6EE #FDFBF7
+---RENDER---
+athens shot 1820031
+w6 shot 859334
+[stderr]
+[23924:27884:1018/055646.074:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
+1820031 bytes written to file C:\Users\31617\Desktop\渡\athens_full.png
+[23924:17744:1018/055646.889:ERROR:components\sync\engine\get_updates_processor.cc:426] PostClientToServerMessage() failed during GetUpdates with error Network error (ERR_ABORTED)
+[9892:16708:1018/055649.116:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
+859334 bytes written to file C:\Users\31617\Desktop\渡\w6_full.png
+

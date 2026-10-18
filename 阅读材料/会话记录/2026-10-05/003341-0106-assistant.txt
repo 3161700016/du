@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T003341+08:00 | role=assistant | blocks=text,tool-call,tool-call
+────────────
+I've read my full notebook. Let me get the full text of the key entries and check the workspace before deciding.

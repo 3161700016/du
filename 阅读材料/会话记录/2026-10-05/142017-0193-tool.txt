@@ -1,0 +1,17 @@
+[du-archive] 2026-10-05T142017+08:00 | role=tool | blocks=text
+────────────
+Found 12 matches
+
+项目\self-loop\du-notebook插件\index.mjs
+Line 33: const NOTEBOOK_DIR = path.join(DU_ROOT, '项目', 'self-loop', 'notebook')
+Line 54:   const fileOf = (sessionId) => path.join(NOTEBOOK_DIR, `${safeName(sessionId)}.jsonl`)
+Line 56:   function loadBook(sessionId) {
+Line 57:     const hit = books.get(sessionId)
+Line 98:       fs.mkdirSync(NOTEBOOK_DIR, { recursive: true })
+Line 175:     const nb = loadBook(String(session.id))
+Line 301:     const nb = loadBook(sid)
+Line 384:     const nb = loadBook(sid)
+Line 575:       const nb = loadBook(sid)
+Line 633:       const nb = loadBook(sid)
+Line 664:       const nb = loadBook(currentSessionId())
+Line 720:   ctx.logger?.info?.(`[du-notebook] 已装载：mode=${mode} dir=${NOTEBOOK_DIR}`)

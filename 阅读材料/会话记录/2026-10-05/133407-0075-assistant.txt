@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T133407+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+会话文件在，预设也在。接下来读笔记本插件和 v0.8 里上下文是怎么拼的。

@@ -1,0 +1,8 @@
+[du-archive] 2026-10-18T172834+08:00 | role=tool | blocks=text
+────────────
+exit=0 size=697240
+[stderr]
+[18828:28236:1018/052833.085:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
+697240 bytes written to file C:\Users\31617\Desktop\渡\.tmp_view\shot_full.png
+[18828:22720:1018/052833.274:ERROR:components\sync\engine\get_updates_processor.cc:426] PostClientToServerMessage() failed during GetUpdates with error Network error (ERR_ABORTED)
+

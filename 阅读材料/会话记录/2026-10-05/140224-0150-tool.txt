@@ -1,0 +1,128 @@
+[du-archive] 2026-10-05T140224+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+300:     const nb = loadBook(sid)
+301:     const turn = turnOf(session)
+302:     for (const c of [...nb.chains.values()]) {
+303:       if (c.state !== 'active' || !isOnceSystem(c)) continue
+304:       if (c.auto?.turn === turn) continue
+305:       compressWarned(sid, nb, c)
+306:       removeChain(sid, c, '一次性系统条，下轮撤出视野，编号不回收')
+307:     }
+308:   }
+309: 
+310:   function overflowOf(working, sunkCount) {
+311:     const room = Math.max(0, cap - sunkCount - 1)
+312:     if (working.length <= room) return []
+313:     return [...working].sort(bySeq).slice(0, working.length - room)
+314:   }
+315: 
+316:   function visibleChars(message) {
+317:     let n = 0
+318:     const walk = (node) => {
+319:       if (node == null) return
+320:       if (typeof node === 'string') { n += node.length; return }
+321:       if (Array.isArray(node)) { for (const item of node) walk(item); return }
+322:       if (typeof node === 'object') {
+323:         if (typeof node.text === 'string') n += node.text.length
+324:         else if (node.content != null) walk(node.content)
+325:       }
+326:     }
+327:     walk(message?.content)
+328:     return n
+329:   }
+330: 
+331:   function contextWindowOf(session) {
+332:     const evs = session?.events ?? []
+333:     for (let i = evs.length - 1; i >= 0; i--) {
+334:       if (evs[i]?.type !== 'request/context') continue
+335:       const window = evs[i].data?.contextWindow
+336:       if (typeof window === 'number') return window
+337:     }
+338:     return undefined
+339:   }
+340: 
+341:   /**
+342:    * 标签「系统」的一次性尾条。
+343:    * 不写入笔记本（不滚动）：下一次 project() 会换成新的一条，旧的不在会话日志里，所以消失。
+344:    * prior = 本条之前已经拼好的消息，用来报「截至此」的体积。
+345:    */
+346:   function systemTail(session, prior) {
+347:     const nb = loadBook(String(session.id))
+348:     const activeN = [...nb.chains.values()].filter(c => c.state === 'active').length
+349:     let chars = 0
+350:     for (const message of prior) chars += visibleChars(message)
+351:     let model = 'unknown'
+352:     try {
+353:       const header = session.requestHeader?.()
+354:       if (header?.config) model = `${header.config.provider}/${header.config.model}`
+355:     } catch { /* 保持 unknown */ }
+356:     const window = contextWindowOf(session)
+357:     const hints = Array.isArray(config.systemHints)
+358:       ? config.systemHints.filter(item => typeof item === 'string' && item.trim())
+359:       : []
+360:     const lines = [
+361:       '【系统 · 标签:系统 · 不滚动 · 本轮一次性】',
+362:       '本条由投影临时拼在上下文末尾，不写入笔记本。下一次请求不会保留它。',
+363:       `时间：${localISO(new Date())}（本进程启动于 ${localISO(bootAt)}）`,
+364:       `模型：${model}`,
+365:       `截至本条之前：${prior.length} 条消息，${chars} 字符（可见文本，不是分词器 token）。`,
+366:     ]
+367:     if (window) lines.push(`上下文窗口：${window}（request/context 的声明值；与上面的字符数不是同一单位）。`)
+368:     lines.push(`笔记本：${activeN} 条在用。`)
+369:     if (hints.length) {
+370:       lines.push('扩展提示：')
+371:       for (const hint of hints) lines.push(`- ${hint.trim()}`)
+372:     }
+373:     return { role: 'user', content: [{ type: 'text', text: lines.join('\n') }] }
+374:   }
+375: 
+376:   /** 渲染一条链：inline 标签头 + 正文（L8：R1 显式可见必展示 / R2 系统标记折一行 / R3 汇总） */
+377:   function renderChain(c) {
+378:     const auto = c.auto ?? {}
+379:     const sysBits = [c.id, auto.turn !== undefined ? `t${auto.turn}` : '',
+380:       auto.model ? String(auto.model).split('/').pop() : ''].filter(Boolean).join(' · ')
+381:     let head = `[${sysBits}]`
+382:     if (labelStyle === 'header' && c.labels && Object.keys(c.labels).length) {
+383:       const ents = Object.entries(c.labels)
+384:       head += ' ' + ents.slice(0, 4).map(([k, v]) => `${k}:${String(v)}`).join(' ')
+385:       if (ents.length > 4) head += ` (+${ents.length - 4}维)`
+386:     }
+387:     const edges = []
+388:     if (c.edges?.up_from?.length) edges.push(`←${c.edges.up_from.join(',')}`)
+389:     if (c.edges?.down_from?.length) edges.push(`⇤${c.edges.down_from.join(',')}`)
+390:     if (edges.length) head += ` ${edges.join(' ')}`
+391:     return `${head} ${c.text}`
+392:   }
+393: 
+394:   // ════════════════════════════════════════════════════════════════
+395:   // 第二件：投影 —— 覆写 Session.prototype.deriveMessages
+396:   // ════════════════════════════════════════════════════════════════
+397:   //
+398:   // 走过的两条弯路（都记下来，免得下次再撞）：
+399:   //   ① llm/stream 改写请求体 ⇒ 不通。waterfall 只替换**返回值**，不改下游入参
+400:   //      （llm/src/index.ts:995 把 options 作为闭包传给 adapterStream），所以拿不到"改参数重发"的口子。
+401:   //   ② 从别处解析 @deepseek-ai/dsh-session 再覆写它的 Session.prototype ⇒ 不可靠。
+402:   //      DSH 仓里有十几份 dsh-session 链接，解析出来的类未必是运行时那一个；
+403:   //      本插件真踩过：patch 装上了，但 patched() 从未被调用（而 /native code/ 自检还是假阳性）。
+404:   //
+405:   // 正确做法：**从运行时真正在用的那个会话实例上取原型**。
+406:   //   agent/session-start 是"session 生命周期开始、在第一个 turn 之前"的通知（emit），
+407:   //   载荷里带着活 agent ⇒ Object.getPrototypeOf(agent.session) 就是运行时那一份的原型。
+408:   //   在 apply 期若已经有活会话（例如本插件被热装），就先装一次。
+409: 
+410:   const claimed = new Set()
+411:   let installedProto = null
+412:   let originalDerive = null
+413: 
+414:   /** 「认领」= 这个会话已经有了一条真正的用户消息（对话真的开始了） */
+415:   function shouldClaim(session) {
+416:     const evs = session?.events
+417:     if (!evs || !evs.length) return false
+418:     for (let i = evs.length - 1; i >= 0; i--) if (evs[i]?.type === 'user/message') return true
+419:     return false
+
+(Showing lines 300-419 of 658. Use offset=420 to continue.)
+</content>

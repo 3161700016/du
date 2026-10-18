@@ -1,0 +1,88 @@
+[du-archive] 2026-10-05T173155+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+145:   function loadBook(session) {
+146:     const loc = locate(session)
+147:     ensureInstance(loc)
+148:     const hit = books.get(loc.tape)
+149:     if (hit) return hit
+150:     const nb = { chains: new Map(), nextSeq: 0, loc }
+151:     const f = loc.tape
+152:     try {
+153:       if (fs.existsSync(f)) {
+154:         for (const line of fs.readFileSync(f, 'utf8').split('\n')) {
+155:           if (!line.trim()) continue
+156:           let rec
+157:           try { rec = JSON.parse(line) } catch { continue }   // 坏行不丢全库
+158:           if (rec.kind === 'add') {
+159:             nb.chains.set(rec.id, {
+160:               id: rec.id, seq: rec.seq, text: rec.text ?? '', labels: rec.labels ?? {},
+161:               edges: rec.edges ?? {}, auto: rec.auto ?? {}, model: rec.model ?? rec.auto?.model,
+162:               state: rec.state ?? 'active',
+163:               history: rec.history ?? [],
+164:             })
+165:             nb.nextSeq = Math.max(nb.nextSeq, (Number(rec.seq) || 0) + 1)
+166:           } else if (rec.kind === 'update' && nb.chains.has(rec.id)) {
+167:             const c = nb.chains.get(rec.id)
+168:             if (rec.text !== undefined) c.text = rec.text
+169:             if (rec.labels) c.labels = { ...c.labels, ...rec.labels }
+170:             if (rec.edges) c.edges = { ...c.edges, ...rec.edges }
+171:             if (rec.auto) c.auto = rec.auto
+172:             if (rec.state) c.state = rec.state
+173:             c.history.push({ at: rec.at, event: 'update', reason: rec.reason })
+174:           } else if (rec.kind === 'remove' && nb.chains.has(rec.id)) {
+175:             const c = nb.chains.get(rec.id)
+176:             c.state = 'removed'
+177:             c.history.push({ at: rec.at, event: 'remove', reason: rec.reason })
+178:           }
+179:         }
+180:       }
+181:     } catch (e) {
+182:       ctx.logger?.warn?.(`[du-notebook] 读取 ${f} 失败：${e}`)
+183:     }
+184:     books.set(loc.tape, nb)
+185:     return nb
+186:   }
+187: 
+188:   function appendRec(nb, rec) {
+189:     try {
+190:       ensureInstance(nb.loc)
+191:       fs.appendFileSync(nb.loc.tape, JSON.stringify(rec) + '\n', 'utf8')
+192:     } catch (e) {
+193:       ctx.logger?.warn?.(`[du-notebook] 写入失败：${e}`)
+194:     }
+195:   }
+196: 
+197:   function readSoul(session) {
+198:     const loc = locate(session)
+199:     ensureInstance(loc)
+200:     try { return fs.readFileSync(loc.soul, 'utf8') } catch { return '' }
+201:   }
+202: 
+203:   const CACHE_EXT = new Set(['txt', 'md', 'markdown', 'jsonl', 'csv', 'json', 'tsv', 'log', 'yml', 'yaml'])
+204:   const CACHE_NAME = /^(\d+)(?:[-_.].*)?\.([a-z0-9]+)$/i
+205:   const CACHE_MAX_CHARS = 100000
+206: 
+207:   function readCache(session) {
+208:     const loc = locate(session)
+209:     ensureInstance(loc)
+210:     let names = []
+211:     try { names = fs.readdirSync(loc.cache) } catch { names = [] }
+212:     const accepted = []
+213:     const skipped = []
+214:     for (const name of names) {
+215:       if (name === 'README.txt') continue
+216:       const full = path.join(loc.cache, name)
+217:       let stat
+218:       try { stat = fs.statSync(full) } catch { continue }
+219:       if (!stat.isFile()) continue
+220:       const match = CACHE_NAME.exec(name)
+221:       const ext = match ? match[2].toLowerCase() : ''
+222:       if (!match || !CACHE_EXT.has(ext)) {
+223:         skipped.push(`${name}（文件名须为 001-标题.md 这类编号）`)
+224:         continue
+
+(Showing lines 145-224 of 949. Use offset=225 to continue.)
+</content>

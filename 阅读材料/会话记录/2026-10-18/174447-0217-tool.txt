@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T174447+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\渡\.tmp_view\w6b.jpg</path>
+<type>image</type>
+<content>
+image/jpeg image, 1880x1253 px, 480300 bytes
+</content>

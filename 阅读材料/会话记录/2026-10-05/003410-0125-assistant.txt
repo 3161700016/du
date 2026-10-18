@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T003410+08:00 | role=assistant | blocks=text,tool-call,tool-call
+────────────
+Notebook is now 26 entries (down from 36). Let me verify the archive is retrievable the way I claimed it would be.

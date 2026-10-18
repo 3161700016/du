@@ -1,0 +1,13 @@
+[du-archive] 2026-10-18T221706+08:00 | role=tool | blocks=text
+────────────
+OK A_branch q
+[stderr]
+Copy-Item : Cannot find path 'D:\qwen-image\comfyui\output\q' because it does not exist.
+At line:17 char:13
++   if($new){ Copy-Item (Join-Path "$b\comfyui\output" $new[0]) (Join-P ...
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\qwen-image\comfyui\output\q:String) [Copy-Item], ItemNotFoundExcepti 
+   on
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.CopyItemCommand
+ 
+[status: running]

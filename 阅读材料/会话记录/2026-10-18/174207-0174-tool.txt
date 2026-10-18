@@ -1,0 +1,13 @@
+[du-archive] 2026-10-18T174207+08:00 | role=tool | blocks=text
+────────────
+ok 309
+[stderr]
+Exception calling "Substring" with "2" argument(s): "Index and length must refer to a location within the string.
+Parameter name: length"
+At line:3 char:1
++ (Get-Content "$dir\eb1911-raphael-sanzio.raw.txt" -Raw).Substring(0,6 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentOutOfRangeException
+ 
+[exit code: 1]

@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T174404+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\渡\.tmp_view\plato.jpg</path>
+<type>image</type>
+<content>
+image/jpeg image, 804x1052 px, 191162 bytes
+</content>

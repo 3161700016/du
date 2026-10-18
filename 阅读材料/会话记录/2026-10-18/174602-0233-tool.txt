@@ -1,0 +1,53 @@
+[du-archive] 2026-10-18T174602+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\项目\大学英语公众号\稿件\2026-10-18_悦读乐谈_Leisure_ThreeMenInABoat_D₀.md</path>
+<type>file</type>
+<content>
+1: 《悦读乐谈》W6 · Leisure Activities · Jerome K. Jerome《Three Men in a Boat》· D₀ 稿
+2: 撰稿：小编 ｜ 栏目：悦读乐谈（贝壳英语）｜ 2026-10-18
+3: 说明（内部）：按老师话题表 W6=Leisure Activities；语料取 Jerome K. Jerome《Three Men in a Boat》(1889) 第三章"打包"段，Project Gutenberg #308 全文（10-18 拉取 394,007 字节），节选约 470 词，**原文未改一字**、3 处以"……"标示删节；原文里的斜体强调（_could_）改为普通文字，字未动。备选 Stevenson《An Apology for Idlers》随时顶上。周次按话题表 W6，待久阳确认。
+4: 
+5: ============================================================
+6: 
+7: 【主标题】
+8: 最自信的打包专家，忘了自己的牙刷
+9: 
+10: 【副标题（栏目标识行）】
+11: 悦读乐谈 ｜ W6 · Leisure Activities ｜ Jerome K. Jerome, Three Men in a Boat
+12: 
+13: 【引语块】
+14: "I rather pride myself on my packing."
+15: 要说打包，我比谁都内行。
+16: ——Jerome K. Jerome，1889
+17: 
+18: 【导语】
+19: 这篇没有任何教育意义。真的，一点都没有。
+20: 
+21: 1889 年，三个伦敦上班族——再加一条叫 Montmorency 的狗——决定坐船去泰晤士河上游玩两天。出发前一晚，他们开始打包行李。
+22: 
+23: 接下来的文字，是一份一百多年前的"出发前夜实录"：一个人拍胸脯说自己最会打包，两个人往椅子上一坐准备看戏；一个小时后，靴子、牙刷、烟草袋轮流失踪，草莓酱压在西红柿上，黄油被踩过之后又被当成谜题找了半天。
+24: 
+25: 作者 Jerome K. Jerome 本来想写一本正经的泰晤士河旅行指南——据说写到后来，笑话赢了。这本书因此活了一百多年，而正经指南早就没人记得了。
+26: 
+27: 【图位① · 16:9 · 打包现场】
+28: 直链：https://images.pexels.com/photos/9185828/pexels-photo-9185828.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940 （HEAD 200 验活 10-18）
+29: 图注：一百多年过去，打包还是这件事（图源：Pexels · Timur Weber，可商用）
+30: 
+31: ────────────────
+32: 【英语语料 ｜ Packing（excerpt, 约 470 WORDS · 阅读需要 5 分钟）】
+33: ────────────────
+34: I said I'd pack.
+35: 
+36: I rather pride myself on my packing. Packing is one of those many things that I feel I know more about than any other person living. (It surprises me myself, sometimes, how many of these subjects there are.) I impressed the fact upon George and Harris, and told them that they had better leave the whole matter entirely to me. They fell into the suggestion with a readiness that had something uncanny about it. George put on a pipe and spread himself over the easy-chair, and Harris cocked his legs on the table and lit a cigar.
+37: 
+38: This was hardly what I intended. What I had meant, of course, was, that I should boss the job, and that Harris and George should potter about under my directions, I pushing them aside every now and then with, "Oh, you—!" "Here, let me do it." "There you are, simple enough!"—really teaching them, as you might say. Their taking it in the way they did irritated me. There is nothing does irritate me more than seeing other people sitting about doing nothing when I'm working.
+39: 
+40: ……
+41: 
+42: However, I did not say anything, but started the packing. It seemed a longer job than I had thought it was going to be; but I got the bag finished at last, and I sat on it and strapped it.
+43: 
+44: "Ain't you going to put the boots in?" said Harris.
+45: 
+
+(Showing lines 1-45 of 132. Use offset=46 to continue.)
+</content>

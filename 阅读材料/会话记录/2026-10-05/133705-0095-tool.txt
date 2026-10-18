@@ -1,0 +1,6 @@
+[du-archive] 2026-10-05T133705+08:00 | role=tool | blocks=text
+────────────
+linktype=Junction
+target=C:\Users\31617\Desktop\渡\项目\5080-agent系统\du-notebook插件
+attrs=Directory, ReparsePoint
+

@@ -1,0 +1,65 @@
+[du-archive] 2026-10-18T215120+08:00 | role=tool | blocks=text
+────────────
+PID=22920
+READY
+{
+    "system":  {
+                   "os":  "win32",
+                   "ram_total":  34281840640,
+                   "ram_free":  15529963520,
+                   "comfyui_version":  "0.40.0",
+                   "required_frontend_version":  "1.55.17",
+                   "installed_templates_version":  "0.11.82",
+                   "required_templates_version":  "0.11.82",
+                   "comfy_package_versions":  [
+                                                  {
+                                                      "name":  "comfyui-frontend-package",
+                                                      "installed":  "1.55.17",
+                                                      "required":  "1.55.17"
+                                                  },
+                                                  {
+                                                      "name":  "comfyui-workflow-templates",
+                                                      "installed":  "0.11.82",
+                                                      "required":  "0.11.82"
+                                                  },
+                                                  {
+                                                      "name":  "comfyui-embedded-docs",
+                                                      "installed":  "0.5.14",
+                                                      "required":  "0.5.14"
+                                                  },
+                                                  {
+                                                      "name":  "comfy-kitchen",
+                                                      "installed":  "0.2.37",
+                                                      "required":  "0.2.37"
+                                                  },
+                                                  {
+                                                      "name":  "comfy-aimdo",
+                                                      "installed":  "0.5.6",
+                                                      "required":  "0.5.6"
+                                                  }
+                                              ],
+                   "python_version":  "3.11.4 (tags/v3.11.4:d2340ef, Jun  7 2023, 05:45:37) [MSC v.1934 64 bit (AMD64)]",
+                   "pytorch_version":  "2.11.0+cu128",
+                   "embedded_python":  false,
+                   "deploy_environment":  "local-git",
+                   "argv":  [
+                                "comfyui\\main.py",
+                                "--listen",
+                                "127.0.0.1",
+                                "--port",
+                                "8188"
+                            ]
+               },
+    "devices":  [
+                    {
+                        "name":  "cuda:0 NVIDIA GeForce RTX 3070 : cudaMallocAsync",
+                        "type":  "cuda",
+                        "index":  0,
+                        "vram_total":  8589279232,
+                        "vram_free":  7459569664,
+                        "torch_vram_total":  0,
+                        "torch_vram_free":  0
+                    }
+                ]
+}
+

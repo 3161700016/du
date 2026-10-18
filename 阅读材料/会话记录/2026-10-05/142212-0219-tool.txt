@@ -1,0 +1,25 @@
+[du-archive] 2026-10-05T142212+08:00 | role=tool | blocks=text
+────────────
+Found 20 matches
+
+项目\self-loop\du-notebook插件\index.mjs
+Line 95:   function loadBook(session) {
+Line 137:   function appendRec(nb, rec) {
+Line 227:     const nb = loadBook(session)
+Line 292:   function putChain(nb, chain) {
+Line 294:     appendRec(nb, { kind: 'add', ...chain })
+Line 298:   function patchChain(nb, chain, patch, reason) {
+Line 304:     appendRec(nb, {
+Line 313:   function removeChain(sessionId, chain, reason) {
+Line 316:     appendRec(sessionId, { kind: 'remove', id: chain.id, at: localISO(new Date()), reason })
+Line 325:   function compressWarned(sessionId, nb, warning, turn) {
+Line 334:       putChain(nb, {
+Line 352:     const nb = loadBook(session)
+Line 437:     const nb = loadBook(session)
+Line 444:       chain = putChain(nb, {
+Line 459:       patchChain(nb, chain, {
+Line 629:       const nb = loadBook(sid)
+Line 658:         putChain(sid, nb, {
+Line 687:       const nb = loadBook(sid)
+Line 694:         appendRec(sid, { kind: 'remove', id: c.id, at: localISO(new Date()), reason: args?.reason })
+Line 718:       const nb = loadBook(currentSessionId())

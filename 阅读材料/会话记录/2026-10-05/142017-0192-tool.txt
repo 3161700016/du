@@ -1,0 +1,48 @@
+[du-archive] 2026-10-05T142017+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\p0\test-notebook-load.mjs</path>
+<type>file</type>
+<content>
+1: /**
+2:  * du-notebook 装载自测 v3（mock ctx + 真实 Session 实例，不需要重启 DSH）
+3:  *
+4:  * v2 的教训：mock 里的假会话挂在一个"假原型"上，补丁自然打在假原型上，
+5:  * 而测试却去查真 Session.prototype ⇒ 假阴性。**mock 必须用运行时真对象**（真 Session 实例）。
+6:  *
+7:  * 验：① apply 不抛、注册面完整
+8:  *     ② 投影真的装在真 Session.prototype 上（从活会话原型取）
+9:  *     ③ 未认领 ⇒ 走原生；认领后 ⇒ 走笔记本投影，顺序 = 系统事实 → 笔记块 → 本轮输入
+10:  *     ④ 三个工具真跑（写入/列表/撤出），侧车 JSONL 形态正确
+11:  *     ⑤ 撤出真的从投影里消失
+12:  *     ⑥ mode=direct 原样调用被保存的原生实现（A/B 对照基准）
+13:  */
+14: import fs from 'node:fs'
+15: import path from 'node:path'
+16: import { createRequire } from 'node:module'
+17: import * as plugin from '../du-notebook插件/index.mjs'
+18: 
+19: const req = createRequire(path.join('D:\\DeepSeekHarness', 'apps', 'cli', 'node_modules', 'x.js'))
+20: const { Session, SessionId } = req('@deepseek-ai/dsh-session')
+21: 
+22: let pass = 0, fail = 0
+23: const ok = (c, name, extra) => { if (c) { pass++; console.log('  ✓', name) } else { fail++; console.log('  ✗', name, extra ?? '') } }
+24: 
+25: const NB_DIR = 'C:\\Users\\31617\\Desktop\\渡\\项目\\self-loop\\notebook'
+26: const TEST_SID = 'session-loadtest-1'
+27: const nbFile = path.join(NB_DIR, `${TEST_SID}.jsonl`)
+28: fs.rmSync(nbFile, { force: true })
+29: 
+30: const pristineDerive = Session.prototype.deriveMessages
+31: const mkHeader = (id) => ({ version: 0, id, createdAt: Date.now(), cwd: 'C:\\x' })
+32: const mkUser = (text, id) => ({ role: 'user', id, content: [{ type: 'text', text }] })
+33: 
+34: // ── 真会话 + mock ctx ───────────────────────────────────────────────
+35: const live = Session.create(SessionId(TEST_SID), [], mkHeader(SessionId(TEST_SID)))
+36: const liveAgent = { id: 'a1', session: live }
+37: 
+38: const registered = [], sections = [], listeners = new Map(), warnings = []
+39: const ctx = {
+40:   logger: { info: () => {}, warn: (m) => warnings.push(String(m)) },
+
+(Showing lines 1-40 of 222. Use offset=41 to continue.)
+</content>

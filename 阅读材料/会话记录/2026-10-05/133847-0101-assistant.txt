@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T133847+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+会话里能看见拼接效果：它已经会用「说 / 判断 / 纪律」记笔记，但系统信息还堆在前缀里，时间一变缓存就碎。我把项目改名为 self-loop，并在上下文末尾加一条不滚动的「系统」尾记。

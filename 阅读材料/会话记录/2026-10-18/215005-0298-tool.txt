@@ -1,0 +1,39 @@
+[du-archive] 2026-10-18T215005+08:00 | role=tool | blocks=text
+────────────
+=== MODEL DIRS ===
+audio_encoders            1 files      0.0 GB
+background_removal        1 files      0.0 GB
+checkpoints               1 files      0.0 GB
+clip                      1 files      0.0 GB
+clip_vision               1 files      0.0 GB
+configs                  11 files      0.0 GB
+controlnet                1 files      0.0 GB
+detection                 1 files      0.0 GB
+diffusers                 1 files      0.0 GB
+diffusion_models          2 files      6.8 GB
+embeddings                1 files      0.0 GB
+frame_interpolation       1 files      0.0 GB
+geometry_estimation       1 files      0.0 GB
+gligen                    1 files      0.0 GB
+hypernetworks             1 files      0.0 GB
+latent_upscale_models     1 files      0.0 GB
+loras                     1 files      0.0 GB
+model_patches             1 files      0.0 GB
+optical_flow              1 files      0.0 GB
+photomaker                1 files      0.0 GB
+style_models              1 files      0.0 GB
+text_encoders             2 files      5.9 GB
+unet                      1 files      0.0 GB
+upscale_models            1 files      0.0 GB
+vae                       2 files      0.6 GB
+vae_approx                1 files      0.0 GB
+=== BIG MODEL FILES ===
+
+  GB FullName                                                                                   
+  -- --------                                                                                   
+6.76 D:\qwen-image\comfyui\models\diffusion_models\qwen_image_2.1_turbo_int8_convrot.safetensors
+5.88 D:\qwen-image\comfyui\models\text_encoders\qwen3vl_8b_w4a8.safetensors                     
+0.63 D:\qwen-image\comfyui\models\vae\qwen_image_2.1_vae_bf16.safetensors                       
+
+
+

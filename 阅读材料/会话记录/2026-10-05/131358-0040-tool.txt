@@ -1,0 +1,21 @@
+[du-archive] 2026-10-05T131358+08:00 | role=tool | blocks=text
+────────────
+=== modified ===
+ M Du_soul.txt
+ M Todo/总账.md
+ M 阅读材料/会话记录/触迹/2026-10-05.jsonl
+ M 项目/5080-agent系统/notebook/session-81476dd1-1cc3-4112-a15e-7f3055cecb05.jsonl
+ M 项目/渡的大脑/du-base-health.txt
+=== diffstat ===
+ Du_soul.txt  | 2 +-
+ Todo/总账.md | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+=== dest ===
+dest_exists=True
+dest_files=631
+note_mtime=2026-10-05 13:06:27
+=== soul mtime ===
+2026-10-05 13:09:04
+=== ledger mtime ===
+2026-10-05 00:12:49
+

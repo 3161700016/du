@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T231315+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\版心\案例\02-la-ultima-tarde\素材\A_couple-s7.png</path>
+<type>image</type>
+<content>
+image/webp image, 1024x1408 px, 264088 bytes
+</content>

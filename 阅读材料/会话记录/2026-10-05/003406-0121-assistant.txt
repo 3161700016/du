@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T003406+08:00 | role=assistant | blocks=text,tool-call
+────────────
+The archive is built. Now the crucial step — actually doing what I said I'd do: laying off the "现场层" entries.

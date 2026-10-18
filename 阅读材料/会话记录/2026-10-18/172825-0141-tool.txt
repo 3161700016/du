@@ -1,0 +1,8 @@
+[du-archive] 2026-10-18T172825+08:00 | role=tool | blocks=text
+────────────
+w=500 exit=0 size=124847
+w=750 exit=0 size=214977
+[stderr]
+124847 bytes written to file C:\Users\31617\Desktop\渡\.tmp_view\shot_500.png
+214977 bytes written to file C:\Users\31617\Desktop\渡\.tmp_view\shot_750.png
+

@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T232017+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\版心\案例\02-la-ultima-tarde\复原.png</path>
+<type>image</type>
+<content>
+image/png image, 1240x1749 px, 2597323 bytes
+</content>

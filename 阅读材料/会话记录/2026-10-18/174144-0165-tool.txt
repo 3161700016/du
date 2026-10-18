@@ -1,0 +1,24 @@
+[du-archive] 2026-10-18T174144+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\项目\大学英语公众号\本学期悦读乐谈话题.txt</path>
+<type>file</type>
+<content>
+1: W1	无
+2: W2	自选
+3: W3	Education
+4: W4	Song of the Soul
+5: W5	System
+6: W6	Leisure Activities
+7: W7	Behavior
+8: W8	Living on Your Own
+9: W9	Psychology
+10: W10	Sources Information
+11: W11	Nature
+12: W12	Learning Strategies
+13: W13	Environment
+14: W14	Love and Friendship
+15: W15	Social Life
+16: W16	自选
+
+(End of file - total 16 lines)
+</content>

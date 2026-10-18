@@ -1,0 +1,108 @@
+[du-archive] 2026-10-05T140005+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\p0\test-notebook-load.mjs</path>
+<type>file</type>
+<content>
+69: console.log('\n[3] 未认领 ⇒ 走原生（空会话 + 1 条输入）')
+70: live.append('user/message', { role: 'user', id: 'm1', content: [{ type: 'text', text: '本轮输入一句' }] }, { surfaceOp: 'append' })
+71: const firstOut = live.deriveMessages()
+72: ok(Array.isArray(firstOut) && firstOut.length >= 3, '首轮即走投影（系统事实 + 空册提示 + 本轮输入）', `len=${firstOut?.length}`)
+73: ok(firstOut && String(firstOut[0].content[0].text).includes('系统事实'), '第 1 条 = 系统事实')
+74: ok(firstOut && String(firstOut[1].content[0].text).includes('笔记本 · 空的'), '第 2 条 = 空册提示', String(firstOut?.[1]?.content?.[0]?.text ?? '').slice(0, 40))
+75: ok(firstOut.some(m => String(m.content?.[0]?.text) === '本轮输入一句'), '本轮输入仍在投影里')
+76: ok(String(firstOut[firstOut.length - 1].content[0].text).includes('【系统 · 标签:系统 · 不滚动'),
+77:   '最后一条 = 系统尾条（不滚动、一次性）', String(firstOut[firstOut.length - 1].content[0].text).slice(0, 40))
+78: ok(String(firstOut[firstOut.length - 1].content[0].text).includes('截至本条之前'), '尾条报告截至此的上下文体积')
+79: 
+80: console.log('\n[3b] 工具真跑（写入 2 条 → 列表 → 撤出 1 条）')
+81: // 真实循环在写 user/message 之前会先 append('turn/start')（agent.ts:255），turn 元信息由此而来
+82: live.append('turn/start', { turn: 1 })
+83: const w = registered.find(d => d.name === 'chain_write')
+84: const l = registered.find(d => d.name === 'chain_list')
+85: const dr = registered.find(d => d.name === 'chain_drop')
+86: const wr = await w.execute({ entries: [
+87:   { text: '自测第一条：任务描述', labels: { type: '任务' } },
+88:   { text: '自测第二条：结论（比第一条高）', labels: { type: '结论' }, up_from: ['c-0001'] },
+89: ] })
+90: const lr = await l.execute({})
+91: const drr = await dr.execute({ ids: [lr.items[0].id], reason: '自测撤出' })
+92: ok(wr?.written === 2, 'chain_write 写入 2 条', JSON.stringify(wr))
+93: ok(lr?.count === 2, 'chain_list 看到 2 条')
+94: ok(drr?.dropped?.length === 1 && drr.remaining === 1, 'chain_drop 撤出 1 条、剩 1 条', JSON.stringify(drr))
+95: 
+96: console.log('\n[4] 侧车落盘形态')
+97: ok(fs.existsSync(nbFile), '侧车 JSONL 落盘', nbFile)
+98: if (fs.existsSync(nbFile)) {
+99:   const lines = fs.readFileSync(nbFile, 'utf8').trim().split('\n')
+100:   ok(lines.length === 3, '三行（2 add + 1 remove）', `实际 ${lines.length}`)
+101:   const first = JSON.parse(lines[0])
+102:   ok(first.kind === 'add' && first.id === 'c-0001' && first.seq === 0, '首行 = add c-0001 seq0')
+103:   ok(first.auto && typeof first.auto.at === 'string' && first.auto.turn !== undefined,
+104:     '系统自动元信息在（时间 + 轮次）', JSON.stringify(first.auto))
+105:   console.log('     首行 =', lines[0].slice(0, 150))
+106: }
+107: 
+108: console.log('\n[5] 认领后投影：撤出的那条不在，剩下的在，边可读')
+109: const out = live.deriveMessages()
+110: ok(out.length >= 3, '投影 ≥3 条', `len=${out.length}`)
+111: if (out.length >= 3) {
+112:   const book = String(out[1].content[0].text)
+113:   ok(book.includes('笔记本 · 你自己写下的条目'), '第 2 条 = 笔记本块')
+114:   ok(!book.includes('[c-0001'), '撤出的 c-0001 不作为条目出现')
+115:   ok(book.includes('[c-0002'), 'c-0002 在笔记块里')
+116:   ok(book.includes('←c-0001'), '边仍然指向 c-0001（引用是引用，内容不回来）')
+117:   ok(out.every(m => m.role === 'user' && Array.isArray(m.content)), '全部 user + content blocks（surface 合约）')
+118:   console.log('     笔记块 =', book.split('\n').slice(1).join(' / ').slice(0, 160))
+119: }
+120: 
+121: // ══════════════════════════════════════════════════════════════════════════
+122: // [5b] 回归：2026-10-04 死循环的根因 —— 本 turn 的 assistant / tool/result
+123: //      必须进投影，否则模型每一步都看不见自己的产出 ⇒ 无限重调工具。
+124: //      实测现场：224 步 / 426 次工具调用 / skill 被重复调 251 次，
+125: //      模型自己在正文里写"连续三轮只写计划、没有结果"。
+126: // ══════════════════════════════════════════════════════════════════════════
+127: console.log('\n[5b] 回归：本 turn 的工作现场（死循环根因）')
+128: const rt = Session.create(SessionId('session-regress-turn'), [], mkHeader(SessionId('session-regress-turn')))
+129: rt.append('turn/start', { turn: 1 })
+130: rt.append('user/message', mkUser('第一轮的输入', 'r-m1'), { surfaceOp: 'append' })
+131: rt.append('assistant/message', {
+132:   turn: 1, step: 1,
+133:   message: {
+134:     role: 'assistant', id: 'r-a1',
+135:     content: [{ type: 'tool-call', id: 'call-1', name: 'chain_list', arguments: '{}' }],
+136:   },
+137: }, { surfaceOp: 'append' })
+138: rt.append('tool/call', { turn: 1, step: 1, callId: 'call-1', name: 'chain_list', arguments: '{}' })
+139: const callSeq = rt.events[rt.events.length - 1].seq
+140: rt.append('tool/result', {
+141:   turn: 1, step: 1,
+142:   message: {
+143:     role: 'user', id: 'r-tr1',
+144:     content: [{ type: 'tool-result', toolCallId: 'call-1', content: [{ type: 'text', text: '笔记本共 2 条：c-0001 …' }], isError: false }],
+145:   },
+146: }, { surfaceOp: 'append', sourceEventSeqs: [callSeq] })
+147: 
+148: const rtOut = rt.deriveMessages()
+149: const flat = JSON.stringify(rtOut)
+150: ok(rtOut.some(m => m.role === 'assistant'), '本 turn 的 assistant 消息在投影里（工具调用配对的必需一半）')
+151: ok(flat.includes('tool-result'), '本 turn 的 tool/result 在投影里（模型能看见自己刚拿到的结果）')
+152: ok(flat.includes('第一轮的输入'), '本 turn 的 user 输入也在')
+153: const assistantIdx = rtOut.findIndex(m => m.role === 'assistant')
+154: const resultIdx = rtOut.findIndex(m => JSON.stringify(m).includes('tool-result'))
+155: ok(assistantIdx >= 0 && resultIdx > assistantIdx,
+156:   'tool/result 紧随其 assistant tool-call 之后（provider 配对顺序）', `assistant@${assistantIdx} result@${resultIdx}`)
+157: ok(String(rtOut[0].content[0].text).includes('系统事实') && String(rtOut[1].content[0].text).includes('笔记本'),
+158:   '稳定前缀仍在前（系统事实 → 笔记本块）⇒ 缓存友好顺序未被破坏')
+159: console.log('     投影条数 =', rtOut.length, '| 角色序列 =', rtOut.map(m => m.role).join(','))
+160: 
+161: console.log('\n[6] mode=direct 基准：原样调用被保存的原生实现')
+162: const listeners2 = new Map()
+163: const real2 = Session.create(SessionId('session-loadtest-direct'), [], mkHeader(SessionId('session-loadtest-direct')))
+164: // 把原型恢复成原生，再让 direct 模式把它保存下来（模拟干净启动）
+165: Session.prototype.deriveMessages = pristineDerive
+166: const ctx2 = {
+167:   logger: { info: () => {}, warn: () => {} },
+168:   get: (n) => ({ sessions: { list: () => [real2], get: () => real2 }, agents: { requireInitiator: () => ({ session: real2 }), list: () => [{ session: real2 }] } })[n],
+
+(Showing lines 69-168 of 185. Use offset=169 to continue.)
+</content>

@@ -1,0 +1,6 @@
+[du-archive] 2026-10-09T213239+08:00 | role=tool | blocks=text
+────────────
+_tpl_notice.html true 9044B
+_process_logo.py true 1713B
+python = C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe
+pythonPackages = C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\site-packages

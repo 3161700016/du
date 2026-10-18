@@ -1,0 +1,290 @@
+[du-archive] 2026-10-05T140417+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+414:   function renderChain(c, layer) {
+415:     const auto = c.auto ?? {}
+416:     const sysBits = [c.id, auto.turn !== undefined ? `t${auto.turn}` : '',
+417:       auto.model ? String(auto.model).split('/').pop() : ''].filter(Boolean).join(' · ')
+418:     let head = `[${sysBits}]`
+419:     if (labelStyle === 'header' && c.labels && Object.keys(c.labels).length) {
+420:       const ents = Object.entries(c.labels)
+421:       head += ' ' + ents.slice(0, 4).map(([k, v]) => `${k}:${String(v)}`).join(' ')
+422:       if (ents.length > 4) head += ` (+${ents.length - 4}维)`
+423:     }
+424:     const edges = []
+425:     if (c.edges?.up_from?.length) edges.push(`←${c.edges.up_from.join(',')}`)
+426:     if (c.edges?.down_from?.length) edges.push(`⇤${c.edges.down_from.join(',')}`)
+427:     if (edges.length) head += ` ${edges.join(' ')}`
+428:     return `${head} ${c.text}`
+429:   }
+430: 
+431:   // ════════════════════════════════════════════════════════════════
+432:   // 第二件：投影 —— 覆写 Session.prototype.deriveMessages
+433:   // ════════════════════════════════════════════════════════════════
+434:   //
+435:   // 走过的两条弯路（都记下来，免得下次再撞）：
+436:   //   ① llm/stream 改写请求体 ⇒ 不通。waterfall 只替换**返回值**，不改下游入参
+437:   //      （llm/src/index.ts:995 把 options 作为闭包传给 adapterStream），所以拿不到"改参数重发"的口子。
+438:   //   ② 从别处解析 @deepseek-ai/dsh-session 再覆写它的 Session.prototype ⇒ 不可靠。
+439:   //      DSH 仓里有十几份 dsh-session 链接，解析出来的类未必是运行时那一个；
+440:   //      本插件真踩过：patch 装上了，但 patched() 从未被调用（而 /native code/ 自检还是假阳性）。
+441:   //
+442:   // 正确做法：**从运行时真正在用的那个会话实例上取原型**。
+443:   //   agent/session-start 是"session 生命周期开始、在第一个 turn 之前"的通知（emit），
+444:   //   载荷里带着活 agent ⇒ Object.getPrototypeOf(agent.session) 就是运行时那一份的原型。
+445:   //   在 apply 期若已经有活会话（例如本插件被热装），就先装一次。
+446: 
+447:   const claimed = new Set()
+448:   let installedProto = null
+449:   let originalDerive = null
+450: 
+451:   /** 「认领」= 这个会话已经有了一条真正的用户消息（对话真的开始了） */
+452:   function shouldClaim(session) {
+453:     const evs = session?.events
+454:     if (!evs || !evs.length) return false
+455:     for (let i = evs.length - 1; i >= 0; i--) if (evs[i]?.type === 'user/message') return true
+456:     return false
+457:   }
+458: 
+459:   /**
+460:    * 在给定原型上安装投影（传原型而不是会话实例：这样单测可以用一个最小对象代替真会话）。
+461:    * 两条豁免（单测实抓）：① 无 user/message 的会话（构造瞬间）→ 投影会是空数组，必须走原生
+462:    *                    ② mode='direct' → 一律原生（A/B 对照基准，逐字等于默认 DSH）
+463:    */
+464:   function installOn(proto) {
+465:     if (!proto || typeof proto.deriveMessages !== 'function') return false
+466:     if (installedProto === proto) return true
+467:     // 换原型（罕见：进程内出现第二份 Session 类）⇒ 先把旧的原样还回去
+468:     if (installedProto && originalDerive) installedProto.deriveMessages = originalDerive
+469:     const original = proto.deriveMessages
+470:     installedProto = proto
+471:     originalDerive = original
+472:     proto.deriveMessages = function patched() {
+473:       try {
+474:         if (mode === 'direct') return original.call(this)
+475:         const sid = String(this.id)
+476:         if (!claimed.has(sid)) {
+477:           if (!shouldClaim(this)) return original.call(this)
+478:           claimed.add(sid)
+479:           ctx.logger?.info?.(`[du-notebook] 会话 ${sid} 已认领 ⇒ 投影接管（此前历史不再自动进入视野）`)
+480:         }
+481:         return project(this)
+482:       } catch (e) {
+483:         ctx.logger?.warn?.(`[du-notebook] 投影失败，回退原生：${e}`)
+484:         return original.call(this)
+485:       }
+486:     }
+487:     ctx.logger?.info?.('[du-notebook] 投影已装在运行时那个 Session 原型上')
+488:     return true
+489:   }
+490: 
+491:   // ① apply 期若已有活会话，先装（热装场景）
+492:   try {
+493:     const any = ctx.get?.('sessions')?.list?.()?.[0]
+494:     if (any) installOn(Object.getPrototypeOf(any))
+495:   } catch { /* 没有就没有 */ }
+496: 
+497:   // ② 每个会话开始时都确保装上（首次冷启动就是这条生效，且在第一个 turn 之前）
+498:   ctx.on('agent/session-start', (payload) => {
+499:     try {
+500:       const s = payload?.agent?.session
+501:       if (!s) return
+502:       if (!installOn(Object.getPrototypeOf(s))) {
+503:         ctx.logger?.warn?.('[du-notebook] ⚠ 那个会话对象上没有 deriveMessages，投影未安装（本会话 = 默认 DSH 行为）')
+504:       }
+505:     } catch (e) {
+506:       ctx.logger?.warn?.(`[du-notebook] 装投影失败：${e}`)
+507:     }
+508:   })
+509: 
+510:   // ③ 卸载/重载时还原
+511:   ctx.effect(() => () => {
+512:     if (installedProto && originalDerive) {
+513:       installedProto.deriveMessages = originalDerive
+514:       ctx.logger?.info?.('[du-notebook] 投影已还原')
+515:     }
+516:   }, 'du-notebook.projection()')
+517: 
+518:   // ════════════════════════════════════════════════════════════════
+519:   // 第三件：工具
+520:   // ════════════════════════════════════════════════════════════════
+521:   function currentAgent() {
+522:     try {
+523:       const agents = ctx.get?.('agents')
+524:       if (!agents) return undefined
+525:       if (typeof agents.requireInitiator === 'function') {
+526:         try { return agents.requireInitiator() } catch { /* 无发起者，继续 */ }
+527:       }
+528:       const list = typeof agents.list === 'function' ? agents.list() : []
+529:       return list[0]
+530:     } catch { return undefined }
+531:   }
+532:   const currentSessionId = () => String(currentAgent()?.session?.id ?? currentAgent()?.id ?? 'unknown')
+533:   function currentTurn() {
+534:     const evs = currentAgent()?.session?.events ?? []
+535:     for (let i = evs.length - 1; i >= 0; i--) if (evs[i]?.type === 'turn/start') return evs[i]?.data?.turn
+536:     return undefined
+537:   }
+538: 
+539:   const obj = (props, required) =>
+540:     ({ type: 'object', properties: props, ...(required && required.length ? { required } : {}) })
+541:   const arr = (items) => ({ type: 'array', items })
+542:   const str = (description) => ({ type: 'string', description })
+543:   const bool = (description) => ({ type: 'boolean', description })
+544:   const textBlock = (s) => [{ type: 'text', text: s }]
+545: 
+546:   ctx.tools.register({
+547:     name: 'chain_write',
+548:     description:
+549:       '把你的思考写进笔记本（思维链）。这是唯一让内容留到下一轮的通道——没写进笔记本的，下一轮你不记得。'
+550:       + '记的是你自己得出的判断与结论，不是"任务是什么"。标签由你自己决定，可以自定义新维度，没有既定规则。',
+551:     parameters: obj({
+552:       entries: arr(obj({
+553:         text: str('这一条的内容，写给下一轮的自己看。'),
+554:         labels: obj({}),
+555:         up_from: arr({ type: 'string' }),
+556:         down_from: arr({ type: 'string' }),
+557:         hide: bool('true = 留在笔记本里但不进下一轮视野（想与说分离）。'),
+558:       }, ['text'])),
+559:     }, ['entries']),
+560:     output: {
+561:       schema: obj({
+562:         written: { type: 'integer' }, ids: arr({ type: 'string' }), total: { type: 'integer' },
+563:       }, ['written', 'ids', 'total']),
+564:       render: (_a, v) => textBlock(`已写入 ${v?.written ?? 0} 条：${(v?.ids ?? []).join(', ')}（笔记本共 ${v?.total ?? 0} 条）`),
+565:     },
+566:     async execute(args) {
+567:       const sid = currentSessionId()
+568:       const nb = loadBook(sid)
+569:       const turn = currentTurn()
+570:       let model
+571:       try {
+572:         const h = currentAgent()?.session?.requestHeader?.()
+573:         if (h?.config) model = `${h.config.provider}/${h.config.model}`
+574:       } catch { /* ignore */ }
+575:       const entries = Array.isArray(args?.entries) ? args.entries : []
+576:       const ids = []
+577:       for (const e of entries) {
+578:         if (!e || typeof e.text !== 'string' || !e.text.trim()) continue
+579:         const seq = nb.nextSeq++
+580:         const id = `c-${String(seq + 1).padStart(4, '0')}`
+581:         const chain = {
+582:           id, seq, text: e.text,
+583:           labels: (e.labels && typeof e.labels === 'object') ? e.labels : {},
+584:           edges: {
+585:             ...(Array.isArray(e.up_from) && e.up_from.length ? { up_from: e.up_from } : {}),
+586:             ...(Array.isArray(e.down_from) && e.down_from.length ? { down_from: e.down_from } : {}),
+587:           },
+588:           auto: { at: localISO(new Date()), turn, model, by: 'agent' },
+589:           state: e.hide === true ? 'hidden' : 'active',
+590:           history: [],
+591:         }
+592:         nb.chains.set(id, chain)
+593:         appendRec(sid, { kind: 'add', ...chain })
+594:         ids.push(id)
+595:       }
+596:       return { written: ids.length, ids, total: [...nb.chains.values()].filter(c => c.state !== 'removed').length }
+597:     },
+598:   })
+599: 
+600:   ctx.tools.register({
+601:     name: 'chain_drop',
+602:     description: '把一条思维链从笔记本里撤出去。撤出之后它不再进入你下一轮的视野（日志里仍有记录，需要时可翻旧账）。',
+603:     parameters: obj({
+604:       ids: arr({ type: 'string' }),
+605:       reason: str('为什么撤（写给以后的自己看）。'),
+606:     }, ['ids']),
+607:     output: {
+608:       schema: obj({ dropped: arr({ type: 'string' }), remaining: { type: 'integer' } }, ['dropped', 'remaining']),
+609:       render: (_a, v) => textBlock(`已撤出 ${(v?.dropped ?? []).length} 条；笔记本剩 ${v?.remaining ?? 0} 条在用。`),
+610:     },
+611:     async execute(args) {
+612:       const sid = currentSessionId()
+613:       const nb = loadBook(sid)
+614:       const dropped = []
+615:       for (const id of (Array.isArray(args?.ids) ? args.ids : [])) {
+616:         const c = nb.chains.get(String(id))
+617:         if (!c || c.state === 'removed') continue
+618:         c.state = 'removed'
+619:         c.history.push({ at: localISO(new Date()), event: 'remove', reason: args?.reason })
+620:         appendRec(sid, { kind: 'remove', id: c.id, at: localISO(new Date()), reason: args?.reason })
+621:         dropped.push(c.id)
+622:       }
+623:       return { dropped, remaining: [...nb.chains.values()].filter(x => x.state === 'active').length }
+624:     },
+625:   })
+626: 
+627:   ctx.tools.register({
+628:     name: 'chain_list',
+629:     description: '查看你笔记本里现在有哪些条目（id、状态、标签、正文前 60 字）。只读，不改变任何东西。',
+630:     parameters: obj({ include_removed: bool('true = 连已撤出的也列出来。') }),
+631:     output: {
+632:       schema: obj({
+633:         count: { type: 'integer' },
+634:         items: arr(obj({
+635:           id: { type: 'string' }, state: { type: 'string' }, labels: obj({}), head: { type: 'string' },
+636:         }, ['id', 'state', 'labels', 'head'])),
+637:       }, ['count', 'items']),
+638:       render: (_a, v) => textBlock(
+639:         `笔记本共 ${v?.count ?? 0} 条：\n`
+640:         + (v?.items ?? []).map((it) => `${it.id} [${it.state}] ${JSON.stringify(it.labels)} ${it.head}`).join('\n'),
+641:       ),
+642:     },
+643:     async execute(args) {
+644:       const nb = loadBook(currentSessionId())
+645:       const all = [...nb.chains.values()].sort((a, b) => a.seq - b.seq)
+646:       const items = all
+647:         .filter(c => args?.include_removed === true || c.state !== 'removed')
+648:         .map(c => ({ id: c.id, state: c.state, labels: c.labels, head: c.text.slice(0, 60) }))
+649:       return { count: items.length, items }
+650:     },
+651:   })
+652: 
+653:   // ════════════════════════════════════════════════════════════════
+654:   // 第四件：机制说明（只注册 section，不用 systemPrompt.context）
+655:   // 依据实验一：必须显式说"记判断与结论，不是记任务"（off-weak 1/3 不注册、只记任务）
+656:   // 依据 2026-10-04 22:43 那次死循环：必须把"本轮与跨轮的分界"讲清楚 ——
+657:   //   模型当时在正文里写"连续三轮只写计划、没有结果"，却看不到自己刚调用的工具结果，
+658:   //   因为旧投影把本轮的 tool/result 也挡在外面了（已修）。说明文本同步把边界写死。
+659:   // ════════════════════════════════════════════════════════════════
+660:   const mechanism = [
+661:     '你有一个笔记本（notebook）。这个会话的记忆规则与默认模式**不同**，读清楚再动手。',
+662:     '',
+663:     '【你每一轮看到什么】',
+664:     '  ① 系统事实（笔记本条数）—— 稳定前缀，系统自动给，不占你的笔记本。',
+665:     '  ② 笔记本里的条目 —— 你自己写下的全部内容。**这是你唯一的跨轮记忆。**',
+666:     '  ③ 本轮的工作现场 —— 本轮你说的话、你调用的工具、工具返回的结果，都在这里。',
+667:     '  ④ 末尾一条【系统】—— 标签是「系统」。报告当前模型，以及截至这条之前的上下文体积。',
+668:     '     它不滚动：不写入笔记本，下一次请求换成新的一条，旧的消失。不要用 chain_write 去复制它。',
+669:     '',
+670:     '【边界在哪（最重要的一条）】',
+671:     '  · 本轮之内：你调用的**工具结果你看得见**（就在下面），可以接着用，不必重复调用同一个工具。',
+672:     '  · 跨轮之间：**上一轮的一切都不会自动跟过来** —— 不是用户说的话，也不是你自己的回复与工具结果。',
+673:     '  · 所以：**凡是你希望下一轮的自己知道的，必须写进笔记本**；没写进去的，下一轮就是不存在的。',
+674:     '    反过来也一样：写进笔记本的东西会一直跟着你，直到你用 chain_drop 撤掉它。',
+675:     '',
+676:     '【怎么写】用 chain_write。写什么、打什么标签，全部由你判断，没有既定规则；',
+677:     '  标签维度可以从零开始长，以后加新维度不会与旧条目冲突。',
+678:     '  一条提醒：**真正要记的是你自己得出的判断与结论，不是"任务是什么"。**',
+679:     '  任务描述在用户消息里会重复出现，记它是浪费；该记的是判断、结论、踩过的坑、确认过的事实。',
+680:     '  用 chain_list 看笔记本里现在有什么，用 chain_drop 撤掉不再需要的。',
+681:     '',
+682:     '【别做的两件事】',
+683:     '  · 不要反复调用同一个工具指望拿到"上次的结果"—— 上次的结果如果没进笔记本，就已经不在了；',
+684:     '    如果确实需要，就在**本轮**取一次，并把要点写进笔记本，然后再决定下一步。',
+685:     '  · 不要在没有用户指令时自行找活干。空轮就空轮：可以想、可以整理笔记本，不要动外部世界。',
+686:   ].join('\n')
+687: 
+688:   ctx.systemPrompt.section({
+689:     name: 'du-notebook:mechanism',
+690:     order: 5,
+691:     text: mechanism,
+692:   })
+693: 
+694:   ctx.logger?.info?.(`[du-notebook] 已装载：mode=${mode} dir=${NOTEBOOK_DIR}`)
+695: }
+
+(End of file - total 695 lines)
+</content>

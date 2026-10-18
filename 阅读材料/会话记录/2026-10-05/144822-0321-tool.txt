@@ -1,0 +1,20 @@
+[du-archive] 2026-10-05T144822+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+448:   }
+449: 
+450:   function modelOf(session) {
+451:     try {
+452:       const header = session.requestHeader?.()
+453:       if (header?.config) return `${header.config.provider}/${header.config.model}`
+454:     } catch { /* 保持 unknown */ }
+455:     return 'unknown'
+456:   }
+457: 
+458:   function systemText(session, prior, chain, groups, overflow) {
+459:     let chars = 0
+
+(Showing lines 448-459 of 833. Use offset=460 to continue.)
+</content>

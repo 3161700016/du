@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T135807+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+思维动词要先有元规则，系统消息也要占连续编号。我先对照 v0.2 的分层沉底，再改拼接。

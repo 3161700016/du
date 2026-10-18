@@ -1,0 +1,88 @@
+[du-archive] 2026-10-18T171527+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\项目\大学英语公众号\稿件\2026-10-18_你点我播_I-Only-Watch-It-For-The-Weather_D₀.md</path>
+<type>file</type>
+<content>
+1: 《你点我播》第 2 期 · I Only Watch It For The Weather · D₀ 稿
+2: 撰稿：小编 ｜ 栏目：你点我播（轻量版：导语＋中英歌词全量＋结语）｜ 2026-10-18
+3: 说明（内部）：按 09-18 规矩——稿件一律落 MD、文末必带封面生图提示词、期末尾无彩蛋；本文件＝内容＋板式规格的单一可信源，排版按 §设计规格执行，不直接产 HTML。周次待久阳定（本期只标「第 2 期」，未猜 W 数）。
+4: 
+5: ---
+6: 
+7: 【主标题】这首"治愈 BGM"，其实是关掉电视的歌
+8: 
+9: 【栏目标识行】USTB ENGLISH · 你点我播 · 第 2 期 ｜ I ONLY WATCH IT FOR THE WEATHER · THE DELEGATES · 2019
+10: 
+11: 【备选标题 ×5（供久阳挑）】
+12: 1. 这首"治愈 BGM"，其实是关掉电视的歌（反差＋悬念，现用）
+13: 2. 我看新闻，只为了天气（直白版歌名）
+14: 3. 十点二十五分，我只等一个人报天气（画面版）
+15: 4. 没有雨，彩虹算什么（歌词金句版）
+16: 5. 它听起来像日落公路，其实在说"我不看了"（误读揭穿版）
+17: 
+18: 【导语】
+19: 你可能在某个傍晚开车的视频里听过它，只是不知道它叫什么。
+20: 
+21: 它常出现在傍晚开车的视频里：车窗降下来，风灌进来，前方的路是橘色的，角落打一行"日推"——歌单给它的说明往往是"吹着晚风，自驾追赶日落"。它听起来也确实像那么回事：鼓点松松的，人声懒懒的，全长三分二十秒，不催你。
+22: 
+23: 但这首歌的歌词，是从一场晚上十点的新闻里长出来的。
+24: 
+25: 电视里在播枪击，接着是政客的后续发言。唱这首歌的人拿了一瓶啤酒，坐在地板上，把台换到四频道的喜剧。然后是本期的歌名，也是整首歌最像玩笑的一句：**I only watch it for the weather**——新闻我也打开，但我只为天气预报打开。至少那里还留着点晴天的指望。
+26: 
+27: 所以今天不聊"一首好听的英文歌"。聊一个错位：一首被当成治愈系配乐的歌，其实在讲一个人怎么关掉电视。它之所以听起来轻，不是因为世界变好了，是因为唱歌的人放弃了。
+28: 
+29: 【音乐组件插入位】
+30: 在公众号编辑器此处插入歌曲：I Only Watch It For The Weather — The Delegates（网易云 / QQ 音乐均可，按你发布时的曲库定）。
+31: 
+32: 【图位① · 16:9 · 暗房电视】
+33: 方案：Pexels 检索 `tv glow dark room night`（备选 `television blue light living room`）
+34: 图注建议：一间只开着电视的客厅（图源：Pexels，可商用）
+35: （图未取；排版时取图后须 HEAD 验活 200 再写入正文，沿用 09-15 四图流程）
+36: 
+37: ---
+38: 
+39: ## PART 01 · 歌词 · 上
+40: 
+41: [Verse 1]
+42: Did the world wake up on the wrong side of bed
+43: 这世界是不是一睁眼就在闹脾气
+44: Sleepy eyes and a red hot pounding head
+45: 睡眼惺忪，脑袋里像有鼓在敲
+46: Oh I'm surprised that we still manage to circle the sun
+47: 说真的，我们还能绕着太阳转，我挺意外
+48: We should all be dead and buried from the damage we done
+49: 照我们干的这些事，早该入土为安了
+50: 10pm rolls around, it's the same old tale
+51: 十点一到，还是那套老剧本
+52: A shooting here and the following political trail
+53: 哪儿又响了枪，接着是政客的后续文章
+54: I grab a beer and I sit down on the floor
+55: 我拿瓶啤酒，往地板上一坐
+56: Change it over to the comedy on channel 4
+57: 换台，看四频道的喜剧
+58: 
+59: [Chorus]
+60: I only watch it for the weather
+61: 新闻我打开，只为了天气预报
+62: Then at least there's hope for sun
+63: 至少那里还留着点晴天的指望
+64: Don't tell me this goes on forever
+65: 别告诉我，这一切会永远这样
+66: The weather ain't for everyone
+67: 天气这东西，也不是人人都爱看的
+68: 
+69: 【母题行】换台 →
+70: 
+71: ---
+72: 
+73: ## PART 02 · 歌词 · 下
+74: 
+75: [Verse 2]
+76: All these guys in suits seem to make all this pain
+77: 那些西装革履的人，好像正是这些痛苦的生产者
+78: What good's a rainbow without any rain
+79: 连雨都没有，彩虹有什么用
+80: It's always crying and oppression of somebody else
+
+(Showing lines 1-80 of 211. Use offset=81 to continue.)
+</content>

@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T231311+08:00 | role=tool | blocks=text
+────────────
+ready
+OK seed=7 qwen21_00012_.png
+OK seed=99 qwen21_00013_.png
+stopped
+[status: completed, exit code: 0]

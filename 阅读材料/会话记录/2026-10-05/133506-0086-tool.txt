@@ -1,0 +1,137 @@
+[du-archive] 2026-10-05T133506+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\5080-agent系统\p0\test-notebook-logic.mjs</path>
+<type>file</type>
+<content>
+1: /**
+2:  * du-notebook 逻辑单测（不需要 DSH）
+3:  * 测三件事：① 投影顺序与形状 ② 侧车折叠（含撤出/新维度留空/坏行容忍）③ 渲染形态
+4:  * 用 node --test 或直接 node 跑。
+5:  */
+6: import fs from 'node:fs'
+7: import path from 'node:path'
+8: import os from 'node:os'
+9: 
+10: // 直接把插件源码里的纯函数搬过来测（插件本身依赖 ctx，无法整体 import）
+11: // 做法：读源码，截出 loadBook/project 依赖的核心逻辑，用同一份实现验证——避免"测的是另一份代码"
+12: const SRC = fs.readFileSync(new URL('../du-notebook插件/index.mjs', import.meta.url), 'utf8')
+13: if (!SRC.includes('function project(')) throw new Error('源码里找不到 project()')
+14: if (!SRC.includes("kind === 'add'")) throw new Error('源码里找不到 add 折叠')
+15: 
+16: // ── 复刻侧车折叠 + 投影（与插件同构，只去掉 ctx 依赖）────────────────
+17: const NOTEBOOK_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'du-nb-'))
+18: const safeName = (s) => String(s || 'unknown').replace(/[\\/:*?"<>|\r\n]+/g, '_').slice(0, 90)
+19: const fileOf = (sid) => path.join(NOTEBOOK_DIR, `${safeName(sid)}.jsonl`)
+20: const appendRec = (sid, rec) => fs.appendFileSync(fileOf(sid), JSON.stringify(rec) + '\n', 'utf8')
+21: 
+22: function loadBook(sid) {
+23:   const nb = { chains: new Map(), nextSeq: 0 }
+24:   const f = fileOf(sid)
+25:   if (fs.existsSync(f)) {
+26:     for (const line of fs.readFileSync(f, 'utf8').split('\n')) {
+27:       if (!line.trim()) continue
+28:       let rec
+29:       try { rec = JSON.parse(line) } catch { continue }
+30:       if (rec.kind === 'add') {
+31:         nb.chains.set(rec.id, {
+32:           id: rec.id, seq: rec.seq, text: rec.text ?? '', labels: rec.labels ?? {},
+33:           edges: rec.edges ?? {}, auto: rec.auto ?? {}, state: rec.state ?? 'active',
+34:         })
+35:         nb.nextSeq = Math.max(nb.nextSeq, (Number(rec.seq) || 0) + 1)
+36:       } else if (rec.kind === 'remove' && nb.chains.has(rec.id)) {
+37:         nb.chains.get(rec.id).state = 'removed'
+38:       }
+39:     }
+40:   }
+41:   return nb
+42: }
+43: 
+44: function renderChain(c) {
+45:   const auto = c.auto ?? {}
+46:   const sysBits = [c.id, auto.turn !== undefined ? `t${auto.turn}` : '',
+47:     auto.model ? String(auto.model).split('/').pop() : ''].filter(Boolean).join(' · ')
+48:   let head = `[${sysBits}]`
+49:   const ents = Object.entries(c.labels ?? {})
+50:   if (ents.length) {
+51:     head += ' ' + ents.slice(0, 4).map(([k, v]) => `${k}:${String(v)}`).join(' ')
+52:     if (ents.length > 4) head += ` (+${ents.length - 4}维)`
+53:   }
+54:   const edges = []
+55:   if (c.edges?.up_from?.length) edges.push(`←${c.edges.up_from.join(',')}`)
+56:   if (c.edges?.down_from?.length) edges.push(`⇤${c.edges.down_from.join(',')}`)
+57:   if (edges.length) head += ` ${edges.join(' ')}`
+58:   return `${head} ${c.text}`
+59: }
+60: 
+61: function project(session, injectLimit = 0) {
+62:   const out = []
+63:   const nb = loadBook(String(session.id))
+64:   const active = [...nb.chains.values()].filter(c => c.state === 'active').sort((a, b) => a.seq - b.seq)
+65:   const limited = injectLimit > 0 ? active.slice(-injectLimit) : active
+66:   out.push({ role: 'user', content: [{ type: 'text', text: '【系统事实 · 每轮自动】\n时间：…\n模型：…\n笔记本：' + limited.length + ' 条在用' }] })
+67:   out.push(limited.length
+68:     ? { role: 'user', content: [{ type: 'text', text: `【笔记本 · 你自己写下的条目，共 ${limited.length} 条】\n${limited.map(renderChain).join('\n')}` }] }
+69:     : { role: 'user', content: [{ type: 'text', text: '【笔记本 · 空的】…' }] })
+70:   // 本轮输入（关键：必须在最后）
+71:   for (const e of session.events.filter(e => e.type === 'user/message' && e.afterLastStep)) {
+72:     out.push(e.data)
+73:   }
+74:   return out
+75: }
+76: 
+77: // ── 测试 ────────────────────────────────────────────────────────────
+78: let pass = 0, fail = 0
+79: const ok = (cond, name, extra) => { if (cond) { pass++; console.log('  ✓', name) } else { fail++; console.log('  ✗', name, extra ?? '') } }
+80: 
+81: console.log('\n[1] 侧车折叠：追加 / 撤出 / 坏行容忍 / 新维度留空')
+82: const sid = 'session-test-1'
+83: appendRec(sid, { kind: 'add', id: 'c-0001', seq: 0, text: '第一条：任务', labels: { type: '任务' }, edges: {}, auto: { turn: 1, model: 'deepseek-official/deepseek-v4-flash' }, state: 'active' })
+84: appendRec(sid, { kind: 'add', id: 'c-0002', seq: 1, text: '第二条：结论', labels: { type: '结论', 重要: '高' }, edges: { up_from: ['c-0001'] }, auto: { turn: 1 }, state: 'active' })
+85: fs.appendFileSync(fileOf(sid), '{ 这不是合法 JSON\n', 'utf8')   // 坏行
+86: appendRec(sid, { kind: 'add', id: 'c-0003', seq: 2, text: '第三条：新维度', labels: { type: '观察', 新维度: 'x' }, edges: {}, auto: { turn: 2 }, state: 'active' })
+87: appendRec(sid, { kind: 'remove', id: 'c-0001', at: 'now', reason: '测撤出' })
+88: 
+89: const nb = loadBook(sid)
+90: ok(nb.chains.size === 3, '三条链都在（坏行被跳过、未丢全库）', `size=${nb.chains.size}`)
+91: ok(nb.chains.get('c-0001').state === 'removed', '撤出生效（state=removed）')
+92: ok(nb.nextSeq === 3, 'nextSeq 正确续号', `nextSeq=${nb.nextSeq}`)
+93: ok(nb.chains.get('c-0002').labels['重要'] === '高' && nb.chains.get('c-0001').labels['新维度'] === undefined,
+94:   '新维度对旧条目留空（不报错、不迁移）')
+95: 
+96: console.log('\n[2] 投影顺序与形状（缓存友好：笔记块在前、本轮输入在最后）')
+97: const session = {
+98:   id: sid,
+99:   events: [
+100:     { type: 'step/start' },
+101:     { type: 'user/message', afterLastStep: true, data: { role: 'user', content: [{ type: 'text', text: '这是本轮输入' }] } },
+102:   ],
+103: }
+104: const msgs = project(session)
+105: ok(msgs.length === 3, '投影三条：系统事实 + 笔记块 + 本轮输入', `len=${msgs.length}`)
+106: ok(msgs[0].content[0].text.startsWith('【系统事实'), '第 1 条 = 系统事实')
+107: ok(msgs[1].content[0].text.startsWith('【笔记本'), '第 2 条 = 笔记本条目块')
+108: const bookText = msgs[1].content[0].text
+109: ok(bookText.includes('[c-0002') && !bookText.includes('[c-0001'),
+110:   '已撤出的 c-0001 不作为条目出现（撤出 = 从笔记本去掉 ⇒ 自然消失）', bookText)
+111: ok(bookText.includes('←c-0001'),
+112:   '但边仍然指向它（引用是引用，内容不回来）')
+113: ok(msgs[2].content[0].text === '这是本轮输入', '第 3 条（最后）= 本轮输入 ⇒ 变化的部分在末尾，前缀可缓存')
+114: ok(msgs.every(m => m.role === 'user' && Array.isArray(m.content)), '全部是 user 角色 + content blocks（surface 合约）')
+115: 
+116: console.log('\n[3] 渲染形态（L8 标签头）')
+117: const rendered = renderChain(nb.chains.get('c-0002'))
+118: ok(rendered.startsWith('[c-0002 · t1]'), '系统标记折成一行（id · 轮次）', rendered)
+119: ok(rendered.includes('type:结论') && rendered.includes('重要:高'), '模型自己打的标签展示')
+120: ok(rendered.includes('←c-0001'), '边（up_from）展示', rendered)
+121: 
+122: console.log('\n[4] injectLimit')
+123: const lim = project(session, 1)
+124: ok(lim[1].content[0].text.includes('c-0003') && !lim[1].content[0].text.includes('c-0002'),
+125:   'injectLimit=1 时只带最后一条（active 里）')
+126: 
+127: console.log(`\n结果：${pass} 通过 / ${fail} 失败`)
+128: fs.rmSync(NOTEBOOK_DIR, { recursive: true, force: true })
+129: process.exit(fail === 0 ? 0 : 1)
+
+(End of file - total 129 lines)
+</content>

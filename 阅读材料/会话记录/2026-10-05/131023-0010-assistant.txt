@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T131023+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+环境判定为 DSH。接下来按启动协议读 `protocols/dsh.txt`，并核对目录与最近日志。

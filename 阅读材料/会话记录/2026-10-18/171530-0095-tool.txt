@@ -1,0 +1,140 @@
+[du-archive] 2026-10-18T171530+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\项目\大学英语公众号\稿件\2026-10-18_你点我播_I-Only-Watch-It-For-The-Weather_D₀.md</path>
+<type>file</type>
+<content>
+80: It's always crying and oppression of somebody else
+81: 永远是别人在哭，别人被压着
+82: Change the channel before you lose your sense of self
+83: 换台吧，趁你还没把自己弄丢
+84: My little sister doesn't look at the papers they read
+85: 我妹妹不看他们读的那些报纸
+86: All doom and gloom, never what we've achieved
+87: 满纸灰暗，从不提我们做成了什么
+88: And I don't blame her, but every night at ten twenty-five
+89: 我不怪她。只是每晚十点二十五
+90: I switch it over and hope the weatherman's alive
+91: 我还是会换过去，希望那个报天气的人还活着
+92: 
+93: [Chorus ×2]
+94: I only watch it for the weather
+95: 新闻我打开，只为了天气预报
+96: Then at least there's hope for sun
+97: 至少那里还留着点晴天的指望
+98: Don't tell me this goes on forever
+99: 别告诉我，这一切会永远这样
+100: The weather ain't for everyone
+101: 天气这东西，也不是人人都爱看的
+102: 
+103: [Bridge]
+104: And sometimes it turns out to be a cloudy day
+105: 有时候，那天偏偏是个阴天
+106: I know that come the summertime, there won't be a drop of rain
+107: 我也知道，等夏天来了，可能一滴雨都不会下
+108: You see these problems they aren't seasonal
+109: 你看，这些问题不是季节性的
+110: I've given up and I don't watch at all
+111: 我放弃了，现在根本不看
+112: 
+113: [Outro]
+114: Don't tell me this goes on forever
+115: 别告诉我，这一切会永远这样
+116: The weather ain't for everyone
+117: 天气这东西，也不是人人都爱看的
+118: 
+119: 【母题行】→ 关掉
+120: 
+121: 【图位② · 16:9 · 傍晚公路（收束用）】
+122: 方案：Pexels 检索 `sunset road windshield drive`（备选 `dusk highway car window`）
+123: 图注建议：它被听见的地方，常常是这样的路上（图源：Pexels，可商用）
+124: （图未取，同上须验活）
+125: 
+126: ---
+127: 
+128: ## PART 03 · 日积月累
+129: 
+130: 1. **wake up on the wrong side of bed** —— 一起床就不顺、带着起床气。字面是"从床的错误一侧醒来"；英语里并没有一个"正确一侧"，这个说法基本只出现在否定和疑问里：Did the world wake up on the wrong side of bed?
+131: 2. **What good's ... without ...?** —— 没有……，……有什么用？（What good's = What good is，口语常缩成一个音节）作文里比 It is useless to... 更活，但注意它自带情绪，别用在正式论证的结论句。
+132: 3. **doom and gloom** —— 一片灰暗、满眼悲观。新闻腔里的固定搭配，专门形容报道基调：All doom and gloom, never what we've achieved.
+133: 4. **the damage we done** —— 口语省音：完整说法是 the damage we've done。歌词里经常把 have 吞掉（I've given up 这种倒是留着的）——听的时候要知道，"语法错"常常只是"唱得快"。
+134: 
+135: 【结语】
+136: 整首歌只有一处，天气也救不了人。
+137: 
+138: 在最后一段，他终于承认：有时候那天偏偏是个阴天；而且 come the summertime, there won't be a drop of rain——夏天一到，可能一滴雨都没有。然后是一句最狠的：**these problems they aren't seasonal**，这些问题不是季节性的，换季不会好。
+139: 
+140: 所以他最后没等来晴天，只等到一句 I've given up and I don't watch at all。我不看了。
+141: 
+142: 这也是为什么我觉得它不适合当"治愈歌"。治愈歌承诺你会好起来；这首歌只承认有些事不会因为换台就消失——然后他还是换了台。人总得留一个不看的权利。
+143: 
+144: 如果最近你也被消息推着走，这首歌大概不给你答案，只给你一个动作：
+145: 
+146: 换台。
+147: 
+148: ——评论区聊聊：你最近"只看天气"的时刻是什么？比如打开新闻，只为看明天要不要带伞。
+149: 
+150: 【署名行】
+151: 你点我播 · 第 2 期 ｜ 文字丨小编　图丨Pexels（可商用）
+152: 歌词丨I Only Watch It For The Weather — The Delegates，版权归原版权方所有，仅作教学使用
+153: 
+154: ---
+155: 
+156: ## 设计规格（板式为内容服务 · 排版按此执行）
+157: 
+158: ### 配色 · 贝壳紫（09-18 定稿，旧橘全面退役）
+159: 
+160: | 角色 | 色 | 应用 |
+161: |------|------|------|
+162: | 深主 deep | #480C52 | 题头大字、Bridge 卡底、结语强调 |
+163: | 亮主 main | #9C79D4 | 段落小标（CHORUS 级）、母题箭头、词表编号 |
+164: | 浅紫 soft | #D1B3E3 | 分割线、卡片描边 |
+165: | 雾紫 mist | #A393BD | kicker、图注、[Verse] 标签 |
+166: | 灰紫 slate | #9393BD | 出处行、弱化信息 |
+167: | 底 cream | #F7F4FB | 全篇底色 |
+168: | 浅底 cream2 | #FBFAFD | 卡内底 |
+169: | 辅助深 brown | #6B5A7E | 歌词中文行 |
+170: | 墨 ink | #3A3442 | 英文歌词行、正文 |
+171: | 弱灰 gray | #8F89A3 | 版权行 |
+172: | 卡白 white | #FFFFFF | 歌词卡 |
+173: 
+174: ### 本期视觉母题：频道条 · 节目单
+175: - **题头**：不做大色块，代之以一条"频道条"——左端 `CH 04`，右端 `22:25`，中缝一条 soft 细线，歌名压在中间。呼应歌词里"十点二十五分换台"。
+176: - **歌词卡**：每段（Verse/Chorus/Bridge/Outro）一张白卡，卡顶一行小标签（mist 小字，如 `[VERSE 1]`），英文行 ink 加粗、中文行 brown 常规、行距略松——两行一组，像字幕。
+177: - **Chorus 卡**：描边用 soft，卡顶多一条 main 色细横线，标 `×2`（重复段只排一次，标次数，不重复铺满）。
+178: - **Bridge 卡**：反色——底 deep、字 #E9DFF5、高亮 soft。全篇唯一一处暗卡，把这句"这些问题不是季节性的"压下来。
+179: - **母题行**：居中，mist 文字＋main 箭头（换台 → / → 关掉）。
+180: - **词表**：main 编号，两行制（词条 ink 加粗／释义 brown 缩进）。
+181: - **图注/出处**：mist、gray 两级。
+182: - 禁：任何旧橘（rgb(255,129,0) 等七项对照见 09-18 夜巡 D₀ §配色）、class/id 依赖、flex/position、外链 CSS。
+183: 
+184: ### 图片位
+185: 图位①②两处，均为 Pexels 可商用；排版时取图并 HEAD 验活 200 后写入（不得用未验活直链）。封面＝AI 生成，见文末。
+186: 
+187: ### 出处与诚实分层（内部，不进推送）
+188: - **歌词文本**：取自 lrc6 与 gequfanyi 两处歌词站，两处一致（同一 LRC 源）；标点按语法还原三处（What good's / weatherman's / we done）——**未经听辨核对**（渡听不到音频）。排版前请你按音频过一遍，或直接给我要改的行。
+189: - **发行与艺人**：2019-03-20 发行（Apple Music 元数据，专辑 8 首、本曲第 2 首、3:20）；艺人登记为"英国 pop soul 组合"（MusicBrainz）。NetEase 页显示 2024 上传日期、第三方站记「2024-01-04 发行」——两处与 Apple 冲突，**正文只写 2019**，不写具体月日。
+190: - **中文互联网用法**：B 站日推歌单标题「吹着晚风，自驾追赶日落」；NetEase 三个歌单（阿猪米德作品 BGM／英文小清新／日落的西边是我追逐的方向）——转引，未做统计，正文只作氛围描述，不写"爆红""百万播放"这类数字。
+191: - **翻译**：自译，直译偏意译，一句对一句；无官方译本可依，故不声明"参考译本"。
+192: - **"四频道"**：Channel 4，英国电视台；正文保留原意，不加解释（学生可猜，猜不出不影响读）。
+193: 
+194: ### 待你定（三项）
+195: 1. 是否有投稿同学的一句话要放进去（放导语第二段之后，格式「点这首歌的同学说：……」）——没有就按现在这版走。
+196: 2. 周次：本期标 W 几。
+197: 3. 主标题从五个里挑一个，或你再给一个。
+198: 
+199: ---
+200: 
+201: ## 封面生图提示词（规矩：每期必备，文末固定位）
+202: 
+203: **主方案 · 暗房蓝光版**
+204: > A dim living room at night, seen from behind a low sofa: a single television screen glows cold blue, its light falling on a bottle of beer standing on the wooden floor, an armchair empty, curtains half-drawn with a thin strip of violet dusk sky visible, deep purple shadows (#480C52), pale lilac highlights (#D1B3E3), muted purple mid-tones (#9C79D4, #A393BD), one small warm amber accent from a distant street lamp, cinematic, quiet, slightly grainy film texture, no people's faces, no text, no watermark, --ar 2.35:1
+205: 
+206: 中文梗概：深紫暗调的客厅夜景，只亮着一块冷蓝的电视屏，地板上立着一瓶啤酒，窗帘缝里透一线紫灰的暮色，一点远处路灯的暖光作反差；无正脸、无字、2.35:1。
+207: 
+208: **备选 · 日落公路版（呼应"被误读"）**
+209: > A car windshield at dusk on an empty road, sun low and orange behind violet clouds, dashboard barely lit, rear-view mirror catching the last light, deep purple sky (#480C52) grading into pale lilac (#D1B3E3), warm amber sun as the single accent, soft motion blur at the edges, nostalgic 35mm film look, no text, no watermark, --ar 2.35:1
+210: 
+211: 中文梗概：傍晚空路上的车内视角，紫云压着橘色落日，仪表盘只剩微光，边缘轻微运动模糊；35mm 胶片质感；2.35:1。
+
+(End of file - total 211 lines)
+</content>

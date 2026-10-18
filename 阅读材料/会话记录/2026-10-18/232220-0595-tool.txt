@@ -1,0 +1,31 @@
+[du-archive] 2026-10-18T232220+08:00 | role=tool | blocks=text
+────────────
+[stderr]
+At line:1 char:139
++ ... utEncoding = [System.Text.UTF8Encoding]::new($false); python - <<'PY'
++                                                                     ~
+Missing file specification after redirection operator.
+At line:1 char:138
++ ... utEncoding = [System.Text.UTF8Encoding]::new($false); python - <<'PY'
++                                                                    ~
+The '<' operator is reserved for future use.
+At line:1 char:139
++ ... utEncoding = [System.Text.UTF8Encoding]::new($false); python - <<'PY'
++                                                                     ~
+The '<' operator is reserved for future use.
+At line:41 char:17
++ with io.open(log, "a", encoding="utf-8") as f:
++                 ~
+Missing argument in parameter list.
+At line:57 char:16
++ with io.open(tz, "a", encoding="utf-8") as f:
++                ~
+Missing argument in parameter list.
+At line:70 char:16
++ with io.open(pr, "a", encoding="utf-8") as f:
++                ~
+Missing argument in parameter list.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingFileSpecification
+ 
+[exit code: 1]

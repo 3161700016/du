@@ -1,0 +1,47 @@
+[du-archive] 2026-10-18T174204+08:00 | role=tool | blocks=text
+────────────
+
+LineNumber Line                                                                   
+---------- ----                                                                   
+       937 Throw the lumber over, man! Let your boat of life be light, packed     
+       976 religiously pack up a pair of drawers and a bath towel. I always get   
+      1058 pack.—Cussedness of tooth-brushes.—George and Harris pack.—Awful       
+      1297 got them all together, and met in the evening to pack. We got a big    
+      1303 I said I’d pack.                                                       
+      1305 I rather pride myself on my packing. Packing is one of those many      
+      1336 However, I did not say anything, but started the packing. It seemed a  
+      1348 I opened the bag and packed the boots in; and then, just as I was      
+      1349 going to close it, a horrible idea occurred to me. Had I packed my     
+      1351 packed my tooth-brush.                                                 
+      1354 makes my life a misery. I dream that I haven’t packed it, and wake up  
+      1356 the morning, I pack it before I have used it, and have to unpack again 
+      1358 then I repack and forget it, and have to rush upstairs for it at the   
+      1368 a boot. I repacked once more.                                          
+      1372 slammed the bag to and strapped it, and found that I had packed my     
+      1390 Then Harris packed the strawberry jam on top of a tomato and squashed  
+      1398 them; and they packed the pies at the bottom, and put heavy things on  
+      1429 And they got it off, and packed it in the teapot.                      
+      1442 packed; and he laboured under the fixed belief that, whenever Harris   
+      1453 The packing was done at 12.50; and Harris sat on the big hamper, and   
+      1562 that we had packed the tooth-brushes and the brush and comb (that      
+      1566 without shaving that morning, as we weren’t going to unpack that bag   
+      1735 which, being too long to pack, we had wrapped round with brown paper.  
+      1793 minute, and hang about, and get in your way), and packing ourselves    
+      5005 row about them, for us. We waited while the basket was packed, and took
+
+
+=== EB1911 RAW ===
+{{EB1911
+ |volume    = 22
+ |previous  = Rape Oil
+ |next      = Raphael Sanzio
+ |wikipedia = Raphael (archangel)
+ |wikipedia2 = Archangel
+ |wiktionary = Raphael
+}}
+
+<pages index="EB1911 - Volume 22.djvu" include=917 onlysection="Raphael" />
+
+{{DEFAULTSORT:Raphael}}
+[[Category:1911 Encyclop忙dia Britannica articles about religion]]
+

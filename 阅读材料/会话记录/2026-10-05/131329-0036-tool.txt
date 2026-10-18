@@ -1,0 +1,28 @@
+[du-archive] 2026-10-05T131329+08:00 | role=tool | blocks=text
+────────────
+=== soul ===
+readall_chars=35443
+bytes=86541
+=== infolens ===
+dir_exists=False
+note_exists=True
+=== git counts ===
+porcelain=741
+624  D
+112 ??
+5  M
+=== sample ===
+ M Du_soul.txt
+ M Todo/总账.md
+ M 阅读材料/会话记录/触迹/2026-10-05.jsonl
+...
+?? 阅读材料/会话记录/2026-10-05/131258-0033-tool.txt
+?? 阅读材料/会话记录/2026-10-05/131258-0034-tool.txt
+?? 项目/笔默/高亮阅读引导.txt
+=== dusync ===
+status=200
+{"ok":true,"service":"du-sync","version":"du-base profile v1.0.2","note":"POST {source,title,url,messages}"}
+=== traces ===
+trace=True
+archive=True
+

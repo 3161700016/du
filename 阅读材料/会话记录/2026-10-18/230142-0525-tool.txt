@@ -1,0 +1,10 @@
+[du-archive] 2026-10-18T230142+08:00 | role=tool | blocks=text
+────────────
+mask C:\Users\31617\Desktop\��\��Ŀ\����\����\02-la-ultima-tarde\�ز�/C_profileW-mask.png (832, 1216)
+mask C:\Users\31617\Desktop\��\��Ŀ\����\����\02-la-ultima-tarde\�ز�/D_profileM-mask.png (832, 1216)
+mask C:\Users\31617\Desktop\��\��Ŀ\����\����\02-la-ultima-tarde\�ز�/E_laurel-mask.png (768, 768)
+shot: 2723576
+[stderr]
+[34820:16360:1018/110140.852:ERROR:chrome\browser\task_manager\providers\fallback_task_provider.cc:126] Every renderer should have at least one task provided by a primary task provider. If a "Renderer" fallback task is shown, it is a bug. If you have repro steps, please file a new bug and tag it as a dependency of crbug.com/40528867.
+2723576 bytes written to file C:\Users\31617\Desktop\渡\项目\版心\案例\02-la-ultima-tarde\复原.png
+

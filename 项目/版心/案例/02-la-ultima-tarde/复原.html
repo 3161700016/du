@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>LA ÚLTIMA TARDE · 复原 v0</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; }
+  #stage {
+    position: relative; width: 1240px; height: 1749px; overflow: hidden;
+    background:
+      radial-gradient(1200px 900px at 50% 38%, #2a2320 0%, #1a1512 55%, #0e0b0a 100%);
+    font-family: "Arial Narrow", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .grain {
+    position: absolute; inset: 0; opacity: .25;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='0.35'/></svg>");
+  }
+  .sil { position: absolute; opacity: .95; filter: brightness(1.06) contrast(1.04); -webkit-mask-image: linear-gradient(to bottom, #000 42%, rgba(0,0,0,.35) 74%, rgba(0,0,0,0) 96%); mask-image: linear-gradient(to bottom, #000 42%, rgba(0,0,0,.35) 74%, rgba(0,0,0,0) 96%); }
+  .sil.w { left: 253px; top: 250px; width: 413px; height: 660px; transform: scaleX(-1); }
+  .sil.m { left: 673px; top: 175px; width: 446px; height: 680px; transform: scaleX(-1); }
+  .photo {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    bottom: -78px; width: 790px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%), linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%), linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+  }
+  .scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 620px; background: linear-gradient(to bottom, rgba(12,9,8,0) 0%, rgba(12,9,8,.55) 38%, rgba(10,8,7,.88) 72%, rgba(8,6,5,.96) 100%); }
+  .headline {
+    position: absolute; top: 28px; left: 0; width: 100%; text-align: center;
+    font-size: 18px; letter-spacing: 7px; color: #e8e2d8; font-weight: 400;
+  }
+  .name { position: absolute; top: 626px; font-size: 34px; line-height: 1.06; letter-spacing: 1px; color: #efe9df; font-weight: 700; }
+  .name.l { left: 54px; }
+  .name.r { right: 54px; text-align: right; }
+  .subtitle { position: absolute; left: 0; width: 100%; top: 1272px; text-align: center; font-size: 14px; letter-spacing: 2.5px; color: #ded7cb; }
+  .title {
+    position: absolute; left: 0; width: 100%; top: 1326px; text-align: center;
+    font-family: Impact, "Arial Black", sans-serif; font-size: 130px; letter-spacing: 0.5px; white-space: nowrap;
+    color: #f4efe6; line-height: 1;
+  }
+  .credits {
+    position: absolute; left: 34px; right: 34px; top: 1580px;
+    font-size: 8.6px; line-height: 1.75; letter-spacing: .3px; color: #cdc6ba; text-align: center;
+  }
+  .credits b { font-size: 11px; letter-spacing: .6px; }
+  .logos {
+    position: absolute; left: 34px; right: 34px; bottom: 26px;
+    font-size: 8.5px; letter-spacing: 1px; color: #b8b1a5; text-align: center; opacity: .85;
+  }
+  .laurel { position: absolute; width: 150px; opacity: .9; }
+  .l1 { left: 46px; top: 34px; }
+  .l2 { left: 46px; top: 190px; }
+  .l3 { left: 46px; top: 346px; }
+  .l4 { right: 46px; top: 190px; }
+  .badge { position: absolute; color: #ece6da; font-size: 9px; letter-spacing: 1px; text-align: center; line-height: 1.3; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grain"></div>
+
+  <img class="sil w" src="素材/C_headW2.png" alt="">
+  <img class="sil m" src="素材/D_headM2.png" alt="">
+
+  <img class="photo" src="素材/A_couple-s99.png" alt="">
+
+  <img class="laurel l1" src="素材/E_laurel-mask.png" alt="">
+  <img class="laurel l2" src="素材/E_laurel-mask.png" alt="">
+  <img class="laurel l3" src="素材/E_laurel-mask.png" alt="">
+  <img class="laurel l4" src="素材/E_laurel-mask.png" alt="">
+
+  <div class="badge" style="left:56px; top:82px; width:130px;">PREMIO<br>DEL PÚBLICO</div>
+  <div class="badge" style="left:56px; top:238px; width:130px;">MEJOR<br>ACTOR</div>
+  <div class="badge" style="left:56px; top:394px; width:130px;">PREMIO DE<br>LA JUVENTUD</div>
+
+  <div class="scrim"></div>
+  <div class="headline">EL PASADO SIEMPRE IMPORTA</div>
+
+  <div class="name l">LUCHO<br>CÁCERES</div>
+  <div class="name r">KATERINA<br>D'ONOFRIO</div>
+
+  <div class="subtitle">UNA PELÍCULA DE JOEL CALERO</div>
+  <div class="title">LA ÚLTIMA TARDE</div>
+
+  <div class="credits">
+    <b>KATERINA D'ONOFRIO&nbsp;&nbsp;LUCHO CÁCERES&nbsp;&nbsp;JUAN CARLOS ARANGO&nbsp;&nbsp;POLO CASTELLO</b><br>
+    DIRIGIDA POR&nbsp; JOEL CALERO&nbsp;&nbsp;·&nbsp;&nbsp;PRODUCIDA POR&nbsp; CAROLINA DENEGRI / MARIO BASSINO&nbsp;&nbsp;·&nbsp;&nbsp;FOTOGRAFÍA&nbsp; GISELA RAMÍREZ<br>
+    GUIÓN&nbsp; JOEL CALERO / CAROLINA HERRERA&nbsp;&nbsp;·&nbsp;&nbsp;DIRECCIÓN DE ARTE&nbsp; ROBERTO BENAVIDES&nbsp;&nbsp;·&nbsp;&nbsp;SONIDO&nbsp; WILLY ILIZARBE<br>
+    MONTAJE&nbsp; JAZMÍN PÉREZ&nbsp;&nbsp;·&nbsp;&nbsp;VESTUARIO&nbsp; CARLA DAVILA&nbsp;&nbsp;·&nbsp;&nbsp;MÚSICA&nbsp; KARIN ZIELINSKA<br>
+    UNA PRODUCCIÓN DE&nbsp; FACTORÍA SUR&nbsp;&nbsp;·&nbsp;&nbsp;CON EL APOYO DE&nbsp; HABANERO SALES
+  </div>
+
+  <div class="logos">FACTORÍA SUR&nbsp;&nbsp;·&nbsp;&nbsp;CONACINE&nbsp;&nbsp;·&nbsp;&nbsp;FESTIVAL DE LIMA&nbsp;&nbsp;·&nbsp;&nbsp;FESTA DEL CINEMA DI ROMA&nbsp;&nbsp;·&nbsp;&nbsp;HABANERO</div>
+</div>
+</body>
+</html>

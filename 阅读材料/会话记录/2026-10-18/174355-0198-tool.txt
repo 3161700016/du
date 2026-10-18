@@ -1,0 +1,23 @@
+[du-archive] 2026-10-18T174355+08:00 | role=tool | blocks=text
+────────────
+TITLE: File:"The School of Athens" by Raffaello Sanzio da Urbino.jpg
+  size: 3820x2964
+  url: https://upload.wikimedia.org/wikipedia/commons/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  thumb: https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/1920px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+  license: Public domain
+TITLE: File:Raphael School of Athens Michelangelo.jpg
+  size: 512x666
+  url: https://upload.wikimedia.org/wikipedia/commons/6/67/Raphael_School_of_Athens_Michelangelo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  thumb: https://upload.wikimedia.org/wikipedia/commons/6/67/Raphael_School_of_Athens_Michelangelo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled
+  license: Public domain
+TITLE: File:Sanzio 01 Plato Aristotle.jpg
+  size: 804x1052
+  url: https://upload.wikimedia.org/wikipedia/commons/9/98/Sanzio_01_Plato_Aristotle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  thumb: https://upload.wikimedia.org/wikipedia/commons/9/98/Sanzio_01_Plato_Aristotle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled
+  license: Public domain
+TITLE: File:School of Athens Raphael detail 01.jpg
+  size: 3000x2251
+  url: https://upload.wikimedia.org/wikipedia/commons/1/19/School_of_Athens_Raphael_detail_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original
+  thumb: https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/School_of_Athens_Raphael_detail_01.jpg/1920px-School_of_Athens_Raphael_detail_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+  license: Public domain
+

@@ -1,0 +1,7 @@
+[du-archive] 2026-10-05T173631+08:00 | role=tool | blocks=text
+────────────
+Found 2 matches
+
+项目\self-loop\du-notebook插件\default-soul.txt
+Line 11: 如果我的系统提示里出现这段话的特征——「你有一个笔记本」「chain_write / chain_list / chain_drop」
+Line 199: 1. `chain_list`。有旧链先读。没有，就用已经种下的四个动词，不要再写一套「我是谁」。

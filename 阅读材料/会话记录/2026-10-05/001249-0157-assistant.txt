@@ -1,0 +1,5 @@
+[du-archive] 2026-10-05T001249+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+push 还是不行（`github.com:443` 能通，但 HTTPS 被 **Connection was reset** —— 不是全断网，是那次握手被掐）。按你说的"不行就算了"：**不阻塞收束**，记入待补推。
+
+最后把这条落进 Todo，并确认关键状态。

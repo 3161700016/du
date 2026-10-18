@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T003344+08:00 | role=assistant | blocks=text,tool-call,tool-call
+────────────
+I have my notebook. Two things are now clear: the recall mechanism has a hard limit, and the workspace has no session archive yet. Let me record the framing and build the archive.

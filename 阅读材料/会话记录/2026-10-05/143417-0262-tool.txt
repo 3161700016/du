@@ -1,0 +1,23 @@
+[du-archive] 2026-10-05T143417+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\du-notebook插件\index.mjs</path>
+<type>file</type>
+<content>
+35: 
+36: export function apply(ctx, config = {}) {
+37:   const mode = config.mode ?? 'book'
+38:   const injectLimit = config.injectLimit ?? 0
+39:   const labelStyle = config.labelStyle ?? 'header'
+40:   const sinkAt = config.sinkAt ?? 30
+41:   const cap = config.cap ?? 50
+42:   ctx.logger?.info?.(`[du-notebook] apply 收到 config=${JSON.stringify(config)} ⇒ mode=${mode}`)
+43: 
+44:   const pad = (n) => String(n).padStart(2, '0')
+45:   const localISO = (d) =>
+46:     `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`
+47:   const bootAt = new Date()
+48: 
+49:   // ════════════════════════════════════════════════════════════════
+
+(Showing lines 35-49 of 776. Use offset=50 to continue.)
+</content>

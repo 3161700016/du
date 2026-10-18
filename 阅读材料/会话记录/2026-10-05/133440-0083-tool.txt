@@ -1,0 +1,35 @@
+[du-archive] 2026-10-05T133440+08:00 | role=tool | blocks=text
+────────────
+[stderr]
+At line:10 char:95
++ ... } catch { $types['PARSE_FAIL'] = 1 + ($types['PARSE_FAIL'] ?? 0); ret ...
++                                                                ~~
+Unexpected token '??' in expression or statement.
+At line:10 char:94
++ ... on } catch { $types['PARSE_FAIL'] = 1 + ($types['PARSE_FAIL'] ?? 0);  ...
++                                                                  ~
+Missing closing ')' in expression.
+At line:10 char:44
++   try { $o = $_ | ConvertFrom-Json } catch { $types['PARSE_FAIL'] = 1 ...
++                                            ~
+Missing closing '}' in statement block or type definition.
+At line:7 char:61
++ Get-Content -LiteralPath $p -Encoding UTF8 | ForEach-Object {
++                                                             ~
+Missing closing '}' in statement block or type definition.
+At line:10 char:99
++ ... atch { $types['PARSE_FAIL'] = 1 + ($types['PARSE_FAIL'] ?? 0); return ...
++                                                                 ~
+Unexpected token ')' in expression or statement.
+At line:10 char:109
++ ... ch { $types['PARSE_FAIL'] = 1 + ($types['PARSE_FAIL'] ?? 0); return }
++                                                                         ~
+Unexpected token '}' in expression or statement.
+At line:14 char:1
++ }
++ ~
+Unexpected token '}' in expression or statement.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnexpectedToken
+ 
+[exit code: 1]

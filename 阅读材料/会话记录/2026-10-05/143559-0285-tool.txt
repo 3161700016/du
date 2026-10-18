@@ -1,0 +1,28 @@
+[du-archive] 2026-10-05T143559+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\p0\test-notebook-load.mjs</path>
+<type>file</type>
+<content>
+185: const sum = await w.execute({ entries: [{
+186:   text: `${named?.[1] ?? 'missing'} 的题目`,
+187:   labels: { 类型: '历史摘要', 层级: '第一层', 覆盖: named ? [named[1]] : [] },
+188: }] })
+189: ok(sum.written === 1, '自己写的历史摘要写入', JSON.stringify(sum))
+190: comp.append('turn/start', { turn: 2 })
+191: const next = comp.deriveMessages()
+192: const compNote = next.find(m => String(m.content?.[0]?.text).includes('笔记本 ·'))
+193: const compBook = String(compNote?.content?.[0]?.text ?? '')
+194: ok(compBook.includes('【沉底 · 第一层 · 元规则】'), '超过 30 条后元规则沉底')
+195: ok(compBook.includes('【沉底 · 第一层 · 历史摘要】'), '历史摘要沉底')
+196: ok(compBook.includes('层级:第一层'), '沉底条目标了层级')
+197: ok(named && !compBook.includes(`[${named[1]}`), '被压缩的原链不再以自己的编号出现', named?.[1])
+198: liveAgent.session = live
+199: 
+200: console.log('\n[8] 同一工作目录的新会话继承 Soul 和笔记本')
+201: const shared = path.join(ROOT, TEST_SID)
+202: const heir = Session.create(SessionId('session-heir'), [], { version: 0, id: SessionId('session-heir'), createdAt: Date.now(), cwd: shared })
+203: heir.append('turn/start', { turn: 9 })
+204: heir.append('user/message', mkUser('我是后开的会话', 'heir-1'), { surfaceOp: 'append' })
+
+(Showing lines 185-204 of 233. Use offset=205 to continue.)
+</content>

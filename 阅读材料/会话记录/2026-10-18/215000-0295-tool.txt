@@ -1,0 +1,95 @@
+[du-archive] 2026-10-18T215000+08:00 | role=tool | blocks=text
+────────────
+<path>D:\qwen-image\gen.py</path>
+<type>file</type>
+<content>
+1: import argparse
+2: import json
+3: import sys
+4: import time
+5: import urllib.error
+6: import urllib.request
+7: 
+8: SERVER = "http://127.0.0.1:8188"
+9: 
+10: # ComfyUI loads quantized weights from the file's own metadata, so weight_dtype stays "default".
+11: def build(prompt, negative, steps, cfg, seed, width, height):
+12:     return {
+13:         "1": {"class_type": "UNETLoader", "inputs": {
+14:             "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+15:             "weight_dtype": "default"}},
+16:         "2": {"class_type": "CLIPLoader", "inputs": {
+17:             "clip_name": "qwen3vl_8b_w4a8.safetensors",
+18:             "type": "qwen_image", "device": "default"}},
+19:         "3": {"class_type": "VAELoader", "inputs": {
+20:             "vae_name": "qwen_image_2.1_vae_bf16.safetensors"}},
+21:         "4": {"class_type": "TextEncodeQwenImage21", "inputs": {
+22:             "clip": ["2", 0], "prompt": prompt, "negative_prompt": negative,
+23:             "vae": ["3", 0], "resolution": 1024}},
+24:         "5": {"class_type": "EmptyLatentImage", "inputs": {
+25:             "width": width, "height": height, "batch_size": 1}},
+26:         "6": {"class_type": "QwenImage21Cache", "inputs": {
+27:             "model": ["1", 0], "device": "auto", "dtype": "default"}},
+28:         "7": {"class_type": "KSampler", "inputs": {
+29:             "model": ["6", 0], "seed": seed, "control_after_generate": "fixed",
+30:             "steps": steps, "cfg": cfg, "sampler_name": "euler",
+31:             "scheduler": "simple", "denoise": 1.0,
+32:             "positive": ["4", 0], "negative": ["4", 1], "latent_image": ["5", 0]}},
+33:         "8": {"class_type": "VAEDecode", "inputs": {"samples": ["7", 0], "vae": ["3", 0]}},
+34:         "9": {"class_type": "SaveImage", "inputs": {"images": ["8", 0], "filename_prefix": "qwen21"}},
+35:     }
+36: 
+37: 
+38: def post(path, payload):
+39:     data = json.dumps(payload).encode()
+40:     req = urllib.request.Request(SERVER + path, data=data,
+41:                                  headers={"Content-Type": "application/json"})
+42:     return json.loads(urllib.request.urlopen(req, timeout=60).read())
+43: 
+44: 
+45: def wait_done(prompt_id, timeout):
+46:     start = time.time()
+47:     while time.time() - start < timeout:
+48:         hist = json.loads(urllib.request.urlopen(
+49:             SERVER + "/history/" + prompt_id, timeout=60).read())
+50:         if prompt_id in hist:
+51:             entry = hist[prompt_id]
+52:             status = entry.get("status", {})
+53:             if status.get("status_str") == "error":
+54:                 for msg in status.get("messages", []):
+55:                     print("ERR:", json.dumps(msg)[:800], file=sys.stderr)
+56:                 sys.exit(1)
+57:             return entry
+58:         time.sleep(2)
+59:     sys.exit("timed out waiting for generation")
+60: 
+61: 
+62: def main():
+63:     ap = argparse.ArgumentParser()
+64:     ap.add_argument("--prompt", required=True)
+65:     ap.add_argument("--negative", default="")
+66:     ap.add_argument("--steps", type=int, default=8)
+67:     ap.add_argument("--cfg", type=float, default=1.0)
+68:     ap.add_argument("--seed", type=int, default=42)
+69:     ap.add_argument("--width", type=int, default=1024)
+70:     ap.add_argument("--height", type=int, default=1024)
+71:     ap.add_argument("--timeout", type=int, default=3600)
+72:     a = ap.parse_args()
+73: 
+74:     out = post("/prompt", {"prompt": build(a.prompt, a.negative, a.steps, a.cfg, a.seed,
+75:                                            a.width, a.height), "client_id": "qoder"})
+76:     pid = out["prompt_id"]
+77:     print("queued", pid)
+78:     entry = wait_done(pid, a.timeout)
+79: 
+80:     for node in entry.get("outputs", {}).values():
+81:         for img in node.get("images", []):
+82:             print("IMAGE", img["subfolder"] + "/" + img["filename"] if img["subfolder"] else img["filename"])
+83:     print("done")
+84: 
+85: 
+86: if __name__ == "__main__":
+87:     main()
+
+(End of file - total 87 lines)
+</content>

@@ -1,0 +1,7 @@
+[du-archive] 2026-10-18T221830+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\渡\.crop_arch.png</path>
+<type>image</type>
+<content>
+image/png image, 480x1360 px, 643919 bytes
+</content>

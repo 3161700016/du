@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T172444+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+按收束来：补日志和总账，只提交今天这摊必要改动，不推远端。

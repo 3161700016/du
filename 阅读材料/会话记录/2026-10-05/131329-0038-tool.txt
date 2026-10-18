@@ -1,0 +1,9 @@
+[du-archive] 2026-10-05T131329+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\笔默\高亮阅读引导.txt</path>
+<type>file</type>
+<content>
+1: 文件夹已经移动至"C:\Users\31617\Desktop\项目\高亮阅读引导"
+
+(End of file - total 1 lines)
+</content>

@@ -1,0 +1,4 @@
+[du-archive] 2026-10-18T221530+08:00 | role=user | blocks=text,text
+────────────
+background job pwsh-70 (pwsh: pwsh -NoProfile -File "C:\Users\31617\Desktop\渡\项目\版心\车间\gen-batch.ps1") finished [status: completed, exit code: 1]. Read its output with job_output.
+[时间锚点] 当前本地时间：2026-10-18 22:15:30 (+08:00 星期日)

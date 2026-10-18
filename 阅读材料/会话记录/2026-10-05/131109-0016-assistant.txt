@@ -1,0 +1,3 @@
+[du-archive] 2026-10-05T131109+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call,tool-call
+────────────
+协议要求完整自检。我先核对本地时间、端口和最近收束，再决定要不要拉起服务。

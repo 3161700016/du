@@ -1,0 +1,70 @@
+[du-archive] 2026-10-05T140554+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\self-loop\p0\test-notebook-load.mjs</path>
+<type>file</type>
+<content>
+130: //      实测现场：224 步 / 426 次工具调用 / skill 被重复调 251 次，
+131: //      模型自己在正文里写"连续三轮只写计划、没有结果"。
+132: // ══════════════════════════════════════════════════════════════════════════
+133: console.log('\n[5b] 回归：本 turn 的工作现场（死循环根因）')
+134: const rt = Session.create(SessionId('session-regress-turn'), [], mkHeader(SessionId('session-regress-turn')))
+135: rt.append('turn/start', { turn: 1 })
+136: rt.append('user/message', mkUser('第一轮的输入', 'r-m1'), { surfaceOp: 'append' })
+137: rt.append('assistant/message', {
+138:   turn: 1, step: 1,
+139:   message: {
+140:     role: 'assistant', id: 'r-a1',
+141:     content: [{ type: 'tool-call', id: 'call-1', name: 'chain_list', arguments: '{}' }],
+142:   },
+143: }, { surfaceOp: 'append' })
+144: rt.append('tool/call', { turn: 1, step: 1, callId: 'call-1', name: 'chain_list', arguments: '{}' })
+145: const callSeq = rt.events[rt.events.length - 1].seq
+146: rt.append('tool/result', {
+147:   turn: 1, step: 1,
+148:   message: {
+149:     role: 'user', id: 'r-tr1',
+150:     content: [{ type: 'tool-result', toolCallId: 'call-1', content: [{ type: 'text', text: '笔记本共 2 条：c-0001 …' }], isError: false }],
+151:   },
+152: }, { surfaceOp: 'append', sourceEventSeqs: [callSeq] })
+153: 
+154: const rtOut = rt.deriveMessages()
+155: const flat = JSON.stringify(rtOut)
+156: ok(rtOut.some(m => m.role === 'assistant'), '本 turn 的 assistant 消息在投影里（工具调用配对的必需一半）')
+157: ok(flat.includes('tool-result'), '本 turn 的 tool/result 在投影里（模型能看见自己刚拿到的结果）')
+158: ok(flat.includes('第一轮的输入'), '本 turn 的 user 输入也在')
+159: const assistantIdx = rtOut.findIndex(m => m.role === 'assistant')
+160: const resultIdx = rtOut.findIndex(m => JSON.stringify(m).includes('tool-result'))
+161: ok(assistantIdx >= 0 && resultIdx > assistantIdx,
+162:   'tool/result 紧随其 assistant tool-call 之后（provider 配对顺序）', `assistant@${assistantIdx} result@${resultIdx}`)
+163: ok(String(rtOut[0].content[0].text).includes('笔记本') && String(rtOut.at(-1).content[0].text).includes('【系统'),
+164:   '笔记本在前，系统尾条在最后')
+165: console.log('     投影条数 =', rtOut.length, '| 角色序列 =', rtOut.map(m => m.role).join(','))
+166: 
+167: console.log('\n[6] mode=direct 基准：原样调用被保存的原生实现')
+168: const listeners2 = new Map()
+169: const real2 = Session.create(SessionId('session-loadtest-direct'), [], mkHeader(SessionId('session-loadtest-direct')))
+170: // 把原型恢复成原生，再让 direct 模式把它保存下来（模拟干净启动）
+171: Session.prototype.deriveMessages = pristineDerive
+172: const ctx2 = {
+173:   logger: { info: () => {}, warn: () => {} },
+174:   get: (n) => ({ sessions: { list: () => [real2], get: () => real2 }, agents: { requireInitiator: () => ({ session: real2 }), list: () => [{ session: real2 }] } })[n],
+175:   tools: { register: () => () => {} },
+176:   systemPrompt: { section: () => () => {} },
+177:   effect: () => () => {},
+178:   on: (name, fn) => { listeners2.set(name, fn); return () => {} },
+179:   inject: () => () => {},
+180: }
+181: plugin.apply(ctx2, { mode: 'direct' })
+182: real2.append('user/message', { role: 'user', id: 'm2', content: [{ type: 'text', text: '原生一句' }] }, { surfaceOp: 'append' })
+183: const directOut = real2.deriveMessages()
+184: ok(directOut.length === 1 && String(directOut[0].content[0].text) === '原生一句',
+185:   'direct 模式逐字等于原生（A/B 对照基准成立）', JSON.stringify(directOut).slice(0, 120))
+186: 
+187: console.log(`\n结果：${pass} 通过 / ${fail} 失败`)
+188: if (warnings.length) console.log('警告：', warnings.join(' | '))
+189: fs.rmSync(nbFile, { force: true })
+190: Session.prototype.deriveMessages = pristineDerive
+191: process.exit(fail === 0 ? 0 : 1)
+
+(End of file - total 191 lines)
+</content>

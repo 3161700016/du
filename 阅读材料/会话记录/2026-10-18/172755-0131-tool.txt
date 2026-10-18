@@ -1,0 +1,22 @@
+[du-archive] 2026-10-18T172755+08:00 | role=tool | blocks=text
+────────────
+len=16559
+section: open=19 close=19
+p: open=70 close=70
+span: open=37 close=37
+strong: open=10 close=10
+div: open=0 close=0
+img: open=2 close=0
+br: 37
+forbidden class= : 0
+forbidden id= : 0
+forbidden flex : 0
+forbidden position: : 0
+forbidden background-image : 0
+forbidden <style : 0
+forbidden <script : 0
+forbidden rgb(255,129,0) : 0
+forbidden #9C79D4 : 0
+forbidden #480C52 : 0
+colors: #2C3A47 #3B4A5A #6E7F8D #8C3A2B #9A948A #A8B5B0 #B85C38 #D8CBB8 #E8A23D #F3EADC #F6EBDD #FAF6EE #FDFBF7 #FFFFFF
+
