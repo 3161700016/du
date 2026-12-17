@@ -249,3 +249,7 @@
 {"ts":"2026-12-17T22:46:32+08:00","name":"pwsh","key":"sh:Push after restoring all InfoLens LFS objects","session":"session-6a59d6d7-b112-4f71-9ba9-7bd0fba67859"}
 {"ts":"2026-12-17T22:46:54+08:00","name":"pwsh","key":"sh:Retry push and check remote branch","session":"session-6a59d6d7-b112-4f71-9ba9-7bd0fba67859"}
 {"ts":"2026-12-17T22:47:48+08:00","name":"pwsh","key":"sh:Disable LFS lock verification and retry push","session":"session-6a59d6d7-b112-4f71-9ba9-7bd0fba67859"}
+{"ts":"2026-12-17T22:49:02+08:00","name":"pwsh","key":"sh:Commit closure receipt locally","session":"session-6a59d6d7-b112-4f71-9ba9-7bd0fba67859"}
+{"ts":"2026-12-17T22:55:16+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\渡\\_scan_secrets.py","session":"session-6a59d6d7-b112-4f71-9ba9-7bd0fba67859"}
+{"ts":"2026-12-17T22:56:08+08:00","name":"pwsh","key":"sh:Locate key-like tokens without printing values","session":"session-6a59d6d7-b112-4f71-9ba9-7bd0fba67859"}
+{"ts":"2026-12-17T22:56:27+08:00","name":"pwsh","key":"sh:Show masked lines containing API keys","session":"session-6a59d6d7-b112-4f71-9ba9-7bd0fba67859"}

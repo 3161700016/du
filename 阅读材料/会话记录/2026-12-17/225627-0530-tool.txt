@@ -1,0 +1,47 @@
+[du-archive] 2026-12-17T225627+08:00 | role=tool | blocks=text
+────────────
+
+## C:\Users\31617\Desktop\��\�Ķ�����\�Ự��¼\2026-12-07\142913-0013-tool.txt
+6 1: version: 1
+7 2: refs:
+8 3:   DEEPSEEK_API_KEY: ***
+9 4:   ZAI_CODING_CN_API_KEY: ***
+10 5:   PACKY_GROK_API_KEY: ***
+11 6:   OPENROUTER_API_KEY: ***
+12 7:   PACKY_API_KEY: ***
+13 8:   PACKY_QWEN_API_KEY: ***
+14 9:   ZAI_API_KEY: ***
+
+## C:\Users\31617\Desktop\��\�Ķ�����\�Ự��¼\2026-10-04\214632-0254-tool.txt
+6 1: Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass; cd "C:\Users\31617\Desktop\��"; claude
+7 2:
+8 3: # 1. ��ʱ����ű�����
+9 4: Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+10 5:
+11 6: # 2. ������ĿĿ¼
+12 7: cd C:\Users\31617\Desktop\��
+13 8:
+14 9: # 3. ���� Claude Code
+
+## C:\Users\31617\Desktop\��\�Ķ�����\�Ự��¼\2026-12-15\143259-0387-tool.txt
+6 1: {
+7 2:   "gateway": {
+8 3:     "apiKey": "***",
+9 4:     "customHeaders": {
+10 5:       "x-goog-api-key": "***"
+11 6:     },
+12 7:     "enabled": true,
+13 8:     "url": "https://cf.api.fan",
+14 9:     "wireProtocol": "genai"
+
+## C:\Users\31617\Desktop\��\�Ķ�����\�Ự��¼\2026-12-17\224029-0464-tool.txt
+6     "actions":  {
+7                     "download":  {
+8                                      "href":  "https://github-cloud.githubusercontent.com/alambic/media/1143107266/e9/b9/e9b9ed2c0bcee04186c9c20b006fc1b2feaebe1be1e69e53a5198ab6236a82dc?X-Amz-Algorithm=AWS4-HMAC-SHA256\u0026X-Amz-Credential=***%2F20261217%2Fus-east-1%2Fs3%2Faws4_request\u0026X-Amz-Date=20261217T144151Z\u0026X-Amz-Expires=3600\u0026X-Amz-Signature=***\u0026X-Amz-SignedHeaders=host\u0026actor_id=0\u0026key_id=0\u0026repo_id=1278092019\u0026token=1",
+9                                      "expires_at":  "2026-12-17T15:41:51Z",
+10                                      "expires_in":  3600
+11                                  }
+12                 }
+13 }
+14 
+
