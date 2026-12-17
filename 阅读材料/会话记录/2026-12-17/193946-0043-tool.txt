@@ -1,0 +1,48 @@
+[du-archive] 2026-12-17T193946+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\项目\渡的大脑\du-os\server.js</path>
+<type>file</type>
+<content>
+1: // du-os Todo 窗口服务（独立脚本版）· v4 多页面
+2: // 与 preset 插件 du-todo.mjs 同构：同一 Todo/ 目录、同一端点协议。
+3: // v4：多页面——每页一份 md（Todo/<页名>.md），书签切换/新建；数据目录 渡工作区/Todo/。
+4: // 安全：页名净化（禁路径字符与 ..，强制 .md 后缀）；bind 127.0.0.1；全端点 no-store。
+5: // 进程兜底：uncaught 只记日志不退出（2026-08-29 教训）。
+6: import http from 'node:http'
+7: import { readFile, writeFile, appendFile, mkdir, stat, readdir } from 'node:fs/promises'
+8: import { readFileSync } from 'node:fs'
+9: import { dirname, join } from 'node:path'
+10: import { fileURLToPath } from 'node:url'
+11: 
+12: const HERE = dirname(fileURLToPath(import.meta.url))
+13: const HTML_PATH = join(HERE, 'du-todo.html')
+14: const DU_ROOT = 'C:\\Users\\31617\\Desktop\\渡'
+15: const TODO_DIR = join(DU_ROOT, 'Todo')
+16: const CHANGES_PATH = join(DU_ROOT, '阅读材料', '会话记录', '触迹', 'Todo.changes.jsonl')
+17: const SELECT_PATH = join(DU_ROOT, '阅读材料', '会话记录', '触迹', 'Todo.select.json')
+18: const PORT = 3081
+19: const TEMPLATE = '# <页名>\n\n## Q1 重要且紧急\n## Q2 重要不紧急\n## Q3 紧急不重要\n## Q4 不重要不紧急\n'
+20: 
+21: process.on('uncaughtException', (e) => console.error('[du-todo] uncaught:', e && e.stack || e))
+22: process.on('unhandledRejection', (e) => console.error('[du-todo] unhandledRejection:', e && (e.stack || e.message) || e))
+23: 
+24: function safePageName(raw) {
+25:   let n = String(raw || '').replace(/\.md$/i, '').replace(/[\\/:*?"<>|\r\n]+/g, '_').replace(/^\.+/, '').trim().slice(0, 30)
+26:   if (!n || n.includes('..')) return null
+27:   return n + '.md'
+28: }
+29: function pagePath(name) { return join(TODO_DIR, name) }
+30: function json(res, status, obj) {
+31:   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
+32:   res.end(JSON.stringify(obj))
+33: }
+34: async function readBody(req) {
+35:   const dec = new TextDecoder()
+36:   let text = ''
+37:   for await (const chunk of req) text += dec.decode(chunk, { stream: true })
+38:   text += dec.decode()
+39:   return text
+40: }
+
+(Showing lines 1-40 of 117. Use offset=41 to continue.)
+</content>

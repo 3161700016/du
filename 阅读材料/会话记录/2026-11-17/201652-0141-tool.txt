@@ -1,0 +1,13 @@
+[du-archive] 2026-11-17T201652+08:00 | role=tool | blocks=text
+────────────
+
+Name                                                                                                                   
+----                                                                                                                   
+.I finally saw quantum physics with my own eyes... (It's spoo [KfODG5REyss].f137.part                                  
+.I finally saw quantum physics with my own eyes... (It's spoo [KfODG5REyss].f137.part.chunks.json                      
+Veritasium - I finally saw quantum physics with my own eyes... (It's spookier than I expected) [KfODG5REyss].en.srt    
+Veritasium - I finally saw quantum physics with my own eyes... (It's spookier than I expected)                         
+[KfODG5REyss].f137.mp4.part                                                                                            
+
+
+

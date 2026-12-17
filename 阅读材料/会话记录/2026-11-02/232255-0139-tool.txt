@@ -1,0 +1,16 @@
+[du-archive] 2026-11-02T232255+08:00 | role=tool | blocks=text
+────────────
+fig2-1.png      1800x 1725  aspect 1.04
+fig4-1.png      1698x 1086  aspect 1.56
+fig4-2.png      1755x 2080  aspect 0.84
+fig4-3.png      1680x 1190  aspect 1.41
+fig4-4.png       980x  560  aspect 1.75
+fig4-5.png      2571x  994  aspect 2.59
+fig4-6.png      2100x 1650  aspect 1.27
+fig5-1.png      1125x 1200  aspect 0.94
+fig5-2.png      1826x 1058  aspect 1.73
+fig5-3.png      2458x 1103  aspect 2.23
+fig5-4.png      1692x 1086  aspect 1.56
+ustb-logo.jpg    368x  368  aspect 1.00
+text width 14.66 cm, text height ~21.0 cm
+

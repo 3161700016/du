@@ -1,0 +1,10 @@
+[du-archive] 2026-12-10T150639+08:00 | role=tool | blocks=text
+────────────
+200 https://www.packyapi.ai/api/pricing len= 33166
+{"auto_groups":["cc"],"catalog_version":1940,"data":[{"model_name":"v6-max","vendor_id":48,"quota_type":1,"model_ratio":0,"model_price":0.004444,"model_price_min":0.026664,"model_price_max":1.86648,"owner_by":"","completion_ratio":0,"price_currency":"USD","enable_groups":["video"],"supported_endpoin
+403 https://www.packyapi.ai/api/models len= 200
+404 https://cf.api.fan/api/pricing len= 9
+404 https://cf.api.fan/api/models len= 9
+200 https://www.packyapi.com/api/pricing len= 33166
+{"auto_groups":["cc"],"catalog_version":1925,"data":[{"model_name":"gemini-3.8-flash","vendor_id":4,"quota_type":0,"model_ratio":0.375,"model_price":0,"owner_by":"","completion_ratio":5,"cache_ratio":0.1,"price_currency":"USD","enable_groups":["gemini-slb"],"supported_endpoint_types":["gemini"]},{"m
+

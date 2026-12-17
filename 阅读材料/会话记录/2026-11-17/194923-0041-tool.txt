@@ -1,0 +1,24 @@
+[du-archive] 2026-11-17T194923+08:00 | role=tool | blocks=text
+────────────
+
+Mode     MB Name               
+----     -- ----               
+d-----    0 node_modules       
+-a---- 0.01 cordis.patch.yml   
+-a----    0 cordis.yml         
+-a----    0 package.json       
+-a----    0 pnpm-lock.yaml     
+-a----    0 pnpm-workspace.yaml
+
+
+=== plugins dir ===
+=== config files ===
+
+FullName                                                                       
+--------                                                                       
+C:\Users\31617\.dsh\profiles\desktop\package.json                              
+C:\Users\31617\.dsh\profiles\desktop\node_modules\.package-map.json            
+C:\Users\31617\.dsh\profiles\desktop\node_modules\.pnpm-workspace-state-v1.json
+
+
+

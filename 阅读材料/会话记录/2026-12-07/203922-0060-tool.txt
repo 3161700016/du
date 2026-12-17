@@ -1,0 +1,38 @@
+[du-archive] 2026-12-07T203922+08:00 | role=tool | blocks=text
+────────────
+MoO2-MoO3.png                        962x 750  aspect=1.28
+MoO2.png                             914x 736  aspect=1.24
+MoO3.png                             878x 759  aspect=1.16
+Volcano-Plot.png                    1702x1134  aspect=1.50
+annealing-schema.jpg                1080x 530  aspect=2.04
+xps-MoO2-MoO3.png                    876x 746  aspect=1.17
+xps-MoO2.png                         889x 776  aspect=1.15
+xps-MoO3.png                         906x 737  aspect=1.23
+AFM\MoO2\15-AFM.png                  869x 688  aspect=1.26
+AFM\MoO2\15-curve.png                879x 743  aspect=1.18
+AFM\MoO2\15-xianwei.png              474x 432  aspect=1.10
+AFM\MoO2\25-AFM.png                  824x 713  aspect=1.16
+AFM\MoO2\25-curve.png                888x 725  aspect=1.22
+AFM\MoO2\25-xianwei.png              368x 350  aspect=1.05
+AFM\MoO2\30-AFM.jpeg                 403x 463  aspect=0.87
+AFM\MoO2\30-curve.png                922x 753  aspect=1.22
+AFM\MoO2\30-xianwei.png              503x 474  aspect=1.06
+AFM\MoO2-MoO3\15-AFM.png             275x 296  aspect=0.93
+AFM\MoO2-MoO3\15-curve.png           921x 762  aspect=1.21
+AFM\MoO2-MoO3\15-xianwei.png         407x 350  aspect=1.16
+AFM\MoO2-MoO3\25-AFM.png             824x 659  aspect=1.25
+AFM\MoO2-MoO3\25-curve.png           871x 724  aspect=1.20
+AFM\MoO2-MoO3\25-xianwei.png         577x 510  aspect=1.13
+AFM\MoO2-MoO3\30-AFM.png             824x 659  aspect=1.25
+AFM\MoO2-MoO3\30-curve.png           894x 722  aspect=1.24
+AFM\MoO2-MoO3\30-xianwei.png         524x 482  aspect=1.09
+AFM\MoO3\15-AFM.png                  826x 278  aspect=2.97
+AFM\MoO3\15-curve.png                879x 732  aspect=1.20
+AFM\MoO3\15-xianwei.png             1046x1016  aspect=1.03
+AFM\MoO3\25-AFM.png                  395x 452  aspect=0.87
+AFM\MoO3\25-curve.png                909x 730  aspect=1.25
+AFM\MoO3\25-xianwei.png              508x 486  aspect=1.05
+AFM\MoO3\30-AFM.jpg                  403x 463  aspect=0.87
+AFM\MoO3\30-curve.png                875x 732  aspect=1.20
+AFM\MoO3\30-xianwei.png              547x 538  aspect=1.02
+

@@ -1,0 +1,10 @@
+[du-archive] 2026-11-09T225047+08:00 | role=tool | blocks=text
+────────────
+
+Output written on main.pdf (4 pages).
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+sections/02-principle.tex hanzi 566
+sections/03-procedure.tex hanzi 754
+
+
+

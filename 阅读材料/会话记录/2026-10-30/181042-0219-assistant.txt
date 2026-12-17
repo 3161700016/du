@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T181042+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+2 页了。补上成像透镜焦距 $f$ 的定义（之前删多了），再验证页数与内容：

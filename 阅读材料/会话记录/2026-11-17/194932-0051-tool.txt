@@ -1,0 +1,128 @@
+[du-archive] 2026-11-17T194932+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\profiles\desktop\node_modules\du-base\index.js</path>
+<type>file</type>
+<content>
+1: // du-base · 渡的常驻基建六件（profile 级固化版 v1.0.2，2026-09-14）
+2: // 源流：du preset 五件（08-29 固化）→ 动态重建 dubase-2/3/4/5（09-02/09-04）→ 本包（09-04 久阳批复固化）。
+3: // ⚠ 导出契约：Cordis 包插件=命名导出（name/inject/apply）——v1.0.0 误用 preset .mjs 的 export default
+4: //   工厂风格导致 profile 加载器静默跳过（09-04 深夜排障：mobile-remote 对照定位），v1.0.1 改正。
+5: // ⚠⚠ v1.0.2（2026-09-14 实证）：v1.0.1 仍只挂上 ①②，根因是**加载时序**，不是导出契约。
+6: //   证据：cordis-plugin-loader/src/config/group.ts:71 —— 根组兄弟行**并发**启动
+7: //   （`await Promise.allSettled(config.map(options => this.create(options)))`），并非按序 await；
+8: //   而本插件 inject=['timer'] 只等 timer → apply 执行时 fs/webServer 尚未 apply
+9: //   → `ctx.get('fs')`/`ctx.get('webServer')` 返回 undefined → ③④⑤⑥ 整块被守卫静默跳过（①②照常挂载=「半活」）。
+10: //   修复：把硬依赖全部写进 inject，让 Cordis 把本 fiber 挂起到三个服务齐备再 apply。
+11: //   反证：mobile-remote 一直正常，正因它 inject=['webServer']；dubase 动态重建版正常，因它挂在服务齐备之后。
+12: //   09-14 探针（duprob-1）实测：entry fiber 状态 2(ACTIVE)、timer/fs/webServer 均可达，但 /du-sync 未注册、
+13: //   index 无 polyfill → 证明 apply 跑过而守卫判空，而非"模块没加载"。（另见 dsh.txt §九）
+14: // 六件：① du-clock v2 时间锚点 ② du-quiet runtime context 静默化 ③ du-archive 会话流增量归档
+15: //      ④ dusync /du-sync+/du-scan 端点 ⑤ du-trace v1.1 触迹记账 ⑥ duwebp randomUUID polyfill
+16: // du-todo 不在本包（node:http+3081，独立脚本线 项目/渡的大脑/du-os/server.js）。
+17: // 依赖：宿主服务 fs / webServer / timer；无凭据；DU_ROOT 硬编码工作区。
+18: 
+19: export const name = 'du-base'
+20: // v1.0.2：硬依赖全部声明（时序修复核心）。timer=ctx.interval 混入；fs=归档/触迹/端点落盘；webServer=路由+index tap。
+21: export const inject = ['timer', 'fs', 'webServer']
+22: 
+23: export function apply(ctx, _config) {
+24:   const DU_ROOT = 'C:\\Users\\31617\\Desktop\\渡'
+25:   const POLICY = { mode: 'workspace-write', workspaceRoot: DU_ROOT }
+26:   const fsp = ctx.get('fs')
+27:   const fspOK = !!(fsp && typeof fsp.resolve === 'function')
+28: 
+29:   function nowLocal() {
+30:     const d = new Date(Date.now() + 28800000)
+31:     const iso = d.toISOString()
+32:     const wd = '日一二三四五六'.charAt(d.getUTCDay())
+33:     return iso.slice(0, 10) + ' ' + iso.slice(11, 19) + ' (+08:00 星期' + wd + ')'
+34:   }
+35:   function stamp() {
+36:     const d = new Date(Date.now() + 28800000)
+37:     const iso = d.toISOString()
+38:     return { date: iso.slice(0, 10), hms: iso.slice(11, 19).replace(/:/g, ''), full: iso.slice(11, 19) }
+39:   }
+40:   function safeName(s) {
+41:     return String(s || '').replace(/[\\/:*?"<>|\r\n]+/g, '_').slice(0, 80).trim()
+42:   }
+43: 
+44:   // ── ① du-clock v2 · 时间锚点跟消息（幂等 immutable） ──
+45:   ctx.on('agent/pre-step', (payload, next) => {
+46:     try {
+47:       const msgs = payload && Array.isArray(payload.messages) ? payload.messages : null
+48:       if (msgs && msgs.length) {
+49:         for (let i = msgs.length - 1; i >= 0; i--) {
+50:           const m = msgs[i]
+51:           if (m && m.role === 'user' && Array.isArray(m.content)) {
+52:             const stampTxt = '[时间锚点] 当前本地时间：' + nowLocal()
+53:             let has = false
+54:             const content = m.content.map((b) => {
+55:               if (b && b.type === 'text' && typeof b.text === 'string' && b.text.includes('[时间锚点]')) {
+56:                 has = true
+57:                 return { type: 'text', text: stampTxt }
+58:               }
+59:               return b
+60:             })
+61:             if (!has) content.push({ type: 'text', text: stampTxt })
+62:             msgs[i] = { ...m, content }
+63:             break
+64:           }
+65:         }
+66:       }
+67:     } catch (e) { console.error('[du-clock] 锚点附加失败(不阻塞):', e && e.message) }
+68:     return next()
+69:   })
+70:   console.log('[du-base] ① du-clock v2 已挂载（agent/pre-step）')
+71: 
+72:   // ── ② du-quiet · runtime context 静默化 ──
+73:   const DROP = new Set(['sandbox:policy', 'approval:policy'])
+74:   ctx.on('system-prompt/assemble', (assembly, _context, next) => {
+75:     return next().then((a) => {
+76:       if (a && Array.isArray(a.contexts) && a.contexts.some((c) => DROP.has(c && c.name))) {
+77:         return { ...a, contexts: a.contexts.filter((c) => !DROP.has(c.name)) }
+78:       }
+79:       return a
+80:     })
+81:   })
+82:   console.log('[du-base] ② du-quiet 已挂载（system-prompt/assemble）')
+83: 
+84:   // ── ③ du-archive · 会话流增量归档 ──
+85:   let prevLen = -1
+86:   let counter = 0
+87:   function extract(m) {
+88:     const c = m && m.content
+89:     if (typeof c === 'string') return { text: c, kinds: 'text' }
+90:     if (!Array.isArray(c)) return { text: '', kinds: '?' }
+91:     const kinds = [], texts = []
+92:     for (const b of c) {
+93:       if (!b || !b.type) continue
+94:       kinds.push(b.type)
+95:       if (b.type === 'text' && typeof b.text === 'string') texts.push(b.text)
+96:     }
+97:     return { text: texts.join('\n'), kinds: kinds.join(',') || '?' }
+98:   }
+99:   async function writeOnce(rel, body) {
+100:     const t = await fsp.resolve(rel, { cwd: DU_ROOT })
+101:     try { await fsp.writeText(t, body, { kind: 'createIfAbsent' }, undefined, POLICY); return true }
+102:     catch (e) {
+103:       const s = String((e && (e.code || e.message)) || e)
+104:       if (/FS_NOT_OBSERVED|exist/i.test(s)) return false
+105:       throw e
+106:     }
+107:   }
+108:   async function archive(options) {
+109:     const msgs = options && Array.isArray(options.messages) ? options.messages : null
+110:     if (!msgs) return
+111:     if (prevLen === -1) { prevLen = msgs.length; console.log('[du-archive] 基线 ' + msgs.length + ' 条'); return }
+112:     if (msgs.length === prevLen) return
+113:     const lp = stamp()
+114:     if (msgs.length < prevLen) {
+115:       await writeOnce('阅读材料/会话记录/' + lp.date + '/' + lp.hms + '-resync.txt',
+116:         '[du-archive] 长度回退 ' + prevLen + ' -> ' + msgs.length + '（压缩/重置），重建基线。')
+117:       prevLen = msgs.length
+118:       return
+119:     }
+120:     const fresh = msgs.slice(prevLen)
+
+(Showing lines 1-120 of 311. Use offset=121 to continue.)
+</content>

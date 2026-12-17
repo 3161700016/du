@@ -1,0 +1,4 @@
+[du-archive] 2026-10-30T180859+08:00 | role=tool | blocks=text
+────────────
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+

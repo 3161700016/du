@@ -1,0 +1,3 @@
+[du-archive] 2026-11-11T194435+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+第一次修复（重启设备）没成功，但我发现了一个更关键的线索——先确认驱动文件是否还在。

@@ -1,0 +1,5 @@
+[du-archive] 2026-11-13T122131+08:00 | role=tool | blocks=text
+────────────
+_说明, default-orange, mona-gold, rebel-pink, shell-purple, blue-ocean, midnight-coral, cenacolo-plaster, shell-sienna, shell-teal, walden-green, garden-earth, solitude-clay, liberation-blue, coast-sun, wave-blue, dusty-study, night-harbor, midnight-gold
+night-harbor keys: 16 | midnight-gold keys: 14
+

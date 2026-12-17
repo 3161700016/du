@@ -1,0 +1,4 @@
+[du-archive] 2026-11-09T224211+08:00 | role=user | blocks=text,text
+────────────
+"C:\Users\31617\Desktop\理科物理实验IV\锁相放大器"这是这周的实验，里面有教材的图片供参考。"C:\Users\31617\Desktop\理科物理实验IV\实验报告模板.txt"这是报告模板，预习报告只写一二三部分就行，其余空着。先写md格式，再按要求用latex排版"C:\Users\31617\Desktop\理科物理实验IV\latex-template"
+[时间锚点] 当前本地时间：2026-11-09 22:42:08 (+08:00 星期一)

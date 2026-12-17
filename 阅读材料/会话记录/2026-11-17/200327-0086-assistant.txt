@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T200327+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+`Path.with_suffix` 在含多个点号的标题上会截断文件名，先修掉这个隐患。

@@ -1,0 +1,3 @@
+[du-archive] 2026-11-09T224432+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+接下来我用自己画的框图来生成示意图。

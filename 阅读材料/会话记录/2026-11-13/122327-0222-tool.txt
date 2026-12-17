@@ -1,0 +1,28 @@
+[du-archive] 2026-11-13T122327+08:00 | role=tool | blocks=text
+────────────
+
+Name                     
+----                     
+_html存档-20260918         
+_build-great-wave.mjs    
+_build-maybe-tomorrow.mjs
+_build-one-day.mjs       
+_check-w12.js            
+_check-w15.js            
+_recolor-plague.mjs      
+_shot-plague.png         
+_sync-w15.mjs            
+_verify-plague.mjs       
+_verify-song.mjs         
+---
+
+
+
+Name                                Length
+----                                ------
+2026-11-13-maybe-tomorrow-v0.html    22266
+2026-11-13-plague-journal-v1.html    25713
+2026-11-13_你点我播_MaybeTomorrow_D₀.md  15262
+
+
+

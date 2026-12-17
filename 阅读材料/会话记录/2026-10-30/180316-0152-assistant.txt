@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T180316+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+遇到版本冲突：ctex 被自动装成了最新版，但 MiKTeX 24.1 内核/L3 太旧。先看包管理器的更新选项：

@@ -1,0 +1,44 @@
+[du-archive] 2026-11-13T122313+08:00 | role=tool | blocks=text
+────────────
+OK C:\Users\31617\Desktop\大学英语公众号 - Copy\成品\2026-11-13-maybe-tomorrow-v0.html 19312 chars
+title: 也许明天，就找到回家的路了 | requester: crysalism 同学 | subtitle: Stereophonics《Maybe Tomorrow》｜ 你点我播
+guide: 9 paras | lyrics: 5 segs | ending: 3 paras
+   [Verse 1] 8 pairs 0 notes
+   [Chorus] 4 pairs 1 notes
+   [Verse 2] 8 pairs 0 notes
+   [Chorus] 4 pairs 0 notes
+   [Outro] 4 pairs 2 notes
+用色种数： 14 ｜白名单外： 无 ✓
+七色是否全部用上： ✓
+  #1B2A41 46
+  #2E4A62 38
+  #5C7A8A 5
+  #A8BFC9 4
+  #E8D9B5 2
+  #F2A65A 4
+  #C1543A 7
+
+对比度：
+✓ 正文 #1B2A41 / 米底 #F6F0E2 = 12.71:1（下限 4.5）
+=== 成品\2026-11-13-maybe-tomorrow-v0.html （19312 字符）
+   section 58/58 ✓
+   p 102/102 ✓
+   span 0/0 ✓
+   strong 3/3 ✓
+   em 0/0 ✓
+   img 2（自闭/空标签，无需配对）
+   br 2（自闭/空标签，无需配对）
+   色值：hex 14 种，零 rgb()
+   判定：全部通过 ✓
+=== 成品\2026-11-13-plague-journal-v1.html （21664 字符）
+   section 35/35 ✓
+   p 78/78 ✓
+   span 22/22 ✓
+   strong 25/25 ✓
+   em 2/2 ✓
+   img 3（自闭/空标签，无需配对）
+   br 8（自闭/空标签，无需配对）
+   ✗ 白名单外标签：html, head, meta, title, body
+   色值：hex 12 种，零 rgb()
+   判定：1 项不通过
+

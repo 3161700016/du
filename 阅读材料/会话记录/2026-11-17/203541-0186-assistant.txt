@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T203541+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+好，那我等下载跑完再装。现在等视频下载完成。

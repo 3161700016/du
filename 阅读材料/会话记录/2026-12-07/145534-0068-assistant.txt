@@ -1,0 +1,10 @@
+[du-archive] 2026-12-07T145534+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+机制完全确认了。打包版里的代理包逻辑非常清晰:
+
+- `resolveProxyPolicy(env)` 从分层环境(真实变量 > 调用目录 .env > **harness-home .env**)解析 `http_proxy/https_proxy/all_proxy/no_proxy`
+- 只要解析到代理 URL,就通过 `createPolicyDispatcher`(undici `ProxyAgent` + 按源站分流的 `Agent`)**替换全局 dispatcher → host 内所有裸 `fetch()`(也就是 LLM 调用)全部走代理**
+- `NO_PROXY` 永远自动附加 loopback(localhost/127.0.0.1/::1),所以 DSH 自己的 19387 网页界面不受影响
+- 子进程会被写入成对的大小写变量 + `NODE_USE_ENV_PROXY`,路由策略与父进程一致；SOCKS 会被拒收并给诊断(7877 是 HTTP 代理，没问题)
+
+最后一步确认桌面 host 确实加载 `~/.dsh/.env`,然后写入配置：

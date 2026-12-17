@@ -1,0 +1,3 @@
+[du-archive] 2026-12-15T143259+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+好的。先确认当前配置和新域名是否可用，再改：

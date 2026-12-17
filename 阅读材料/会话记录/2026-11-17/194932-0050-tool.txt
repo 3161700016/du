@@ -1,0 +1,19 @@
+[du-archive] 2026-11-17T194932+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\profiles\desktop\node_modules\du-base\package.json</path>
+<type>file</type>
+<content>
+1: {
+2:   "name": "du-base",
+3:   "version": "1.0.2",
+4:   "type": "module",
+5:   "main": "index.js",
+6:   "exports": {
+7:     ".": "./index.js",
+8:     "./package.json": "./package.json"
+9:   },
+10:   "description": "渡的常驻基建六件（du-clock v2 / du-quiet / du-archive / dusync / du-trace v1.1 / duwebp）——由动态重建（dubase-2/3/4/5）固化为 profile 级插件，2026-09-04 久阳批复。导出契约=命名导出（name/inject/apply），v1.0.0 误用 default 工厂致加载器静默跳过，v1.0.1 改正"
+11: }
+
+(End of file - total 11 lines)
+</content>

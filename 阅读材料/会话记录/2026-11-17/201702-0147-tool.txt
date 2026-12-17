@@ -1,0 +1,36 @@
+[du-archive] 2026-11-17T201702+08:00 | role=tool | blocks=text
+────────────
+[stderr]
+Get-Content : An object at the specified path C:\Users\31617\Desktop\物理效应：低温物理\downloads\.I finally saw quantum 
+physics with my own eyes... (It's spoo [KfODG5REyss].f137.part.chunks.json does not exist, or has been filtered by the 
+-Include or -Exclude parameter.
+At line:3 char:28
++ $txt = [string]::Join("", (Get-Content $f))
++                            ~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (System.String[]:String[]) [Get-Content], Exception
+    + FullyQualifiedErrorId : ItemNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 
+Exception calling "Join" with "2" argument(s): "Value cannot be null.
+Parameter name: values"
+At line:3 char:1
++ $txt = [string]::Join("", (Get-Content $f))
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentNullException
+ 
+ConvertFrom-Json : Cannot bind argument to parameter 'InputObject' because it is null.
+At line:4 char:13
++ $s = $txt | ConvertFrom-Json
++             ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [ConvertFrom-Json], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationErrorNullNotAllowed,Microsoft.PowerShell.Commands.ConvertFrom 
+   JsonCommand
+ 
+Attempted to divide by zero.
+At line:6 char:1
++ "{0:N1} MB / {1:N1} MB  ({2:N1}%)  分段 {3}" -f ($done/1MB), ($s.size/1 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], RuntimeException
+    + FullyQualifiedErrorId : RuntimeException
+ 
+[exit code: 1]

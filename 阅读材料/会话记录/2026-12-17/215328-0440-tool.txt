@@ -1,0 +1,5 @@
+[du-archive] 2026-12-17T215328+08:00 | role=tool | blocks=text
+────────────
+lines=1260
+chars=92917
+

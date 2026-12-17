@@ -1,0 +1,30 @@
+[du-archive] 2026-12-07T143726+08:00 | role=tool | blocks=text
+────────────
+
+Mode   Length    Name             
+----   ------    ----             
+d-----           app.asar.unpacked
+d-----           runtime          
+-a---- 306       app-update.yml   
+-a---- 121348951 app.asar         
+-a---- 111073    default_app.asar 
+-a---- 120808    elevate.exe      
+-a---- 128820    icon.png         
+-a---- 15698     tray.ico         
+
+
+
+== app.asar is file or dir?
+
+
+Mode     : -a----
+Length   : 121348951
+LinkType : 
+
+
+
+
+== node on PATH?
+D:\Program Files\nodejs\node.exe
+v24.18.0
+

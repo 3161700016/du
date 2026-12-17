@@ -1,0 +1,5 @@
+[du-archive] 2026-12-10T151002+08:00 | role=tool | blocks=text
+────────────
+=== ~/.gemini contents ===
+[still running after 120000ms; moved to background job pwsh-22]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.

@@ -1,0 +1,4 @@
+[du-archive] 2026-11-09T224432+08:00 | role=tool | blocks=text
+────────────
+['FangSong', 'KaiTi', 'Microsoft JhengHei', 'Microsoft YaHei', 'STKaiti', 'STSong', 'SimHei', 'SimSun', 'SimSun-ExtB']
+

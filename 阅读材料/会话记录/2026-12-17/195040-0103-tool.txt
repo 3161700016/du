@@ -1,0 +1,195 @@
+[du-archive] 2026-12-17T195040+08:00 | role=tool | blocks=text
+────────────
+--- src tree (depth 3) ---
+src\actions.rs
+src\audio_devices.rs
+src\audio_recovery.rs
+src\auth.rs
+src\bar.rs
+src\brand.rs
+src\browser.rs
+src\config.rs
+src\cursor.rs
+src\demo.rs
+src\fonts.rs
+src\frame.rs
+src\gnome_overlay.rs
+src\ink.rs
+src\lib.rs
+src\main.rs
+src\native.rs
+src\options.rs
+src\overlay.rs
+src\process.rs
+src\protocol.rs
+src\readback.rs
+src\renderer.rs
+src\sandbox.rs
+src\session.rs
+src\single_instance.rs
+src\tray.rs
+src\ui.html
+src\x11_overlay.rs
+src\auth\profiles.rs
+src\auth\profiles\tests.rs
+src\backend\android.rs
+src\backend\bindings.rs
+src\backend\capture.rs
+src\backend\input_fixture.rs
+src\backend\keys.rs
+src\backend\linux.rs
+src\backend\mod.rs
+src\backend\portal.rs
+src\backend\windows.rs
+src\backend\win_capture.rs
+src\backend\x11.rs
+src\backend\win_capture\hdr.rs
+src\backend\x11\tests.rs
+src\bar\accounts.rs
+src\bar\planner.rs
+src\bar\x11.rs
+src\bin\freefall-wayland.rs
+src\bin\freefall-rtc\audio.rs
+src\bin\freefall-rtc\main.rs
+src\brand\mark.png
+src\brand\mark.svg
+src\brand\wordmark-dark.png
+src\brand\wordmark-dark.svg
+src\brand\wordmark.png
+src\brand\wordmark.svg
+src\ink\card.rs
+src\readback\windows.rs
+src\session\planner.rs
+src\session\planner\codex.rs
+src\session\planner\task.rs
+src\session\planner\tests.rs
+src\wake\audio.rs
+src\wake\bpe.rs
+src\wake\fbank.rs
+src\wake\kws.rs
+src\wake\mod.rs
+src\wake\model.rs
+src\x11_overlay\replies.rs
+src\x11_overlay\tests.rs
+--- docs ---
+docs\protocol.md
+docs\images\actions-overlay.webp
+docs\images\android-overlay.webp
+docs\images\bar-expanded-dark.webp
+docs\images\bar-expanded-light.webp
+docs\images\bar-pill-dark.webp
+docs\images\bar-pill-light.webp
+docs\images\bar-settings-dark.webp
+docs\images\bar-settings-light.webp
+docs\images\chart-overlay.webp
+docs\images\code-overlay.webp
+docs\site\captions.vtt
+docs\site\index.html
+docs\site\share.png
+docs\site\site.css
+docs\site\site.js
+--- Cargo.toml ---
+[package]
+name = "freefall"
+default-run = "freefall"
+version = "0.12.6"
+edition = "2024"
+description = "Linux, Windows, and Android WebRTC client for Skydive"
+license = "MIT"
+publish = false
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio", "ws"] }
+base64 = "0.22"
+bytes = "1"
+bzip2-rs = "0.1"
+clap = { version = "4.6", features = ["derive"] }
+cosmic-text = "0.19"
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow"] }
+enigo = "0.6"
+futures-util = { version = "0.3", features = ["sink"] }
+hound = "3.5"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+jpeg-decoder = { version = "0.3", default-features = false }
+openh264 = "0.9"
+opus = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+rustfft = "6.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tar = "0.4"
+tempfile = "3"
+tiny-skia = "0.12"
+tokio = { version = "1", features = ["io-std", "io-util", "macros", "net", "process", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+toml = "1"
+tract-onnx = "0.22"
+unicode-script = "0.5"
+unicode-segmentation = "1"
+uuid = { version = "1", features = ["v4"] }
+webrtc = "0.17.4"
+xcap = "0.10"
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", features = ["fs", "net", "process"] }
+
+[target.'cfg(any(target_os = "linux", windows))'.dependencies]
+earshot = "2.0.0"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ashpd = { version = "0.14", default-features = false, features = ["async-io", "pipewire", "remote_desktop", "screencast"] }
+eframe = { version = "0.38", default-features = false, features = ["wayland", "x11"] }
+ksni = { version = "0.3", default-features = false, features = ["tokio"] }
+pipewire = "0.10"
+reis = { version = "0.7", features = ["tokio"] }
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging", "unstable"] }
+wayland-protocols-misc = { version = "0.3", features = ["client"] }
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+x11rb = { version = "0.13.2", features = ["shape", "randr"] }
+xkbcommon = "0.9"
+
+[target.'cfg(windows)'.dependencies]
+cpal = "0.18"
+half = "2"
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_Media_Speech",
+    "Win32_System_Com",
+] }
+windows-sys = { version = "0.61", features = [
+    "Win32_Devices_Display",
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Console",
+    "Win32_System_JobObjects",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Pipes",
+    "Win32_System_RemoteDesktop",
+    "Win32_System_Threading",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+embed-resource = "3"
+
+[dev-dependencies]
+half = "2"
+tokio = { version = "1", features = ["test-util"] }
+tokio-tungstenite = { version = "0.29", default-features = false, features = ["connect", "handshake"] }
+
+[patch.crates-io]
+# Prepared by the flake, for freefall's single pre-negotiated channel.
+webrtc-sctp = { path = ".deps/webrtc-sctp" }
+
+

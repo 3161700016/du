@@ -1,0 +1,7 @@
+[du-archive] 2026-12-07T185508+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\.env</path>
+<type>file</type>
+<content>
+Created file
+</content>

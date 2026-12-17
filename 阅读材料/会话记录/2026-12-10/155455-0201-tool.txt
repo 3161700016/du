@@ -1,0 +1,31 @@
+[du-archive] 2026-12-10T155455+08:00 | role=tool | blocks=text
+────────────
+exit code: 0
+=== D:\Antigravity ===
+
+Name                      Length   
+----                      ------   
+locales                            
+resources                          
+Antigravity.exe           246746776
+chrome_100_percent.pak    719654   
+chrome_200_percent.pak    1269017  
+d3dcompiler_47.dll        4741488  
+dxcompiler.dll            25755800 
+dxil.dll                  1509760  
+ffmpeg.dll                3123864  
+icudtl.dat                10875024 
+LICENSE.electron.txt      1096     
+LICENSES.chromium.html    20477229 
+resources.pak             12436085 
+snapshot_blob.bin         369024   
+Uninstall Antigravity.exe 352072   
+v8_context_snapshot.bin   742456   
+version                   6        
+vk_swiftshader.dll        5530776  
+vk_swiftshader_icd.json   106      
+vulkan-1.dll              949912   
+
+
+=== default C location (should be empty) ===
+

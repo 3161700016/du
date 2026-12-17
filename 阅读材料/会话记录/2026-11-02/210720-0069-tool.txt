@@ -1,0 +1,7 @@
+[du-archive] 2026-11-02T210720+08:00 | role=tool | blocks=text
+────────────
+create  README.md                汉字 551
+create  00-封面与基本信息.md            汉字 353
+create  01-实验目的与仪器.md            汉字 293
+create  02-实验原理.md               汉字 502
+create  03-实验步骤.md               汉字 524

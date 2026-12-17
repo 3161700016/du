@@ -1,0 +1,10 @@
+[du-archive] 2026-12-17T132726+08:00 | role=tool | blocks=text
+────────────
+
+Section CJK NonWhitespace AllChars
+------- --- ------------- --------
+原理        0             0        0
+步骤        0             0        0
+
+
+

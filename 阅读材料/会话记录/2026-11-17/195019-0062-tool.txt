@@ -1,0 +1,7 @@
+[du-archive] 2026-11-17T195019+08:00 | role=tool | blocks=text
+────────────
+=== format 137 direct url ===
+https://rr5---sn-ajaig5-51.googlevideo.com/videoplayback?expire=1794937851&ei=mz_8aqnuJ_WhxN8Pi6yL-Ao&ip=23.81.37.170&id=o-AI9MbU80wolKorJVXxW5MwZq3-R82dTXwzgX6
+=== hls format 270 url ===
+https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1794937866/ei/qj_8avTxDOKw8uMPmtb2QQ/ip/23.81.37.170/id/29f3831b9444cacb/itag/270/source/youtu
+

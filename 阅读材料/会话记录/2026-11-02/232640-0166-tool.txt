@@ -1,0 +1,16 @@
+[du-archive] 2026-11-02T232640+08:00 | role=tool | blocks=text
+────────────
+no change 01-objectives.tex
+no change 02-principle.tex
+patched 03-procedure.tex
+patched 04-data.tex
+patched 05-discussion.tex
+no change 06-conclusion.tex
+patched 07-raw-data.tex
+01-objectives.tex    caption*: 0 labels: 0
+02-principle.tex     caption*: 0 labels: 10
+03-procedure.tex     caption*: 1 labels: 0
+04-data.tex          caption*: 16 labels: 4
+05-discussion.tex    caption*: 10 labels: 7
+06-conclusion.tex    caption*: 0 labels: 0
+07-raw-data.tex      caption*: 2 labels: 0

@@ -1,0 +1,12 @@
+[du-archive] 2026-12-17T132557+08:00 | role=tool | blocks=text
+────────────
+TARGET_MISSING: C:\Users\31617\Desktop\理科物理实验IV\弗兰克赫兹\预习实验报告
+
+Source                                                                  Version 
+------                                                                  ------- 
+C:\Users\31617\AppData\Local\Programs\MiKTeX\miktex\bin\x64\xelatex.exe 26.5.0.0
+MiKTeX-XeTeX 4.18 (MiKTeX 26.5)
+© 1994-2008 SIL International, © 2009-2026 Jonathan Kew, © 2010-2012 Hàn Thế Thành, © 2012-2013 Khaled Hosny
+
+
+[exit code: 1]

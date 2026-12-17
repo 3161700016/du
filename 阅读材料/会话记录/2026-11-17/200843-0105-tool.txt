@@ -1,0 +1,13 @@
+[du-archive] 2026-11-17T200843+08:00 | role=tool | blocks=text
+────────────
+{'http': 'http://127.0.0.1:7877', 'https': 'http://127.0.0.1:7877', 'ftp': 'http://127.0.0.1:7877'}
+=== IE proxy ===
+
+
+ProxyEnable   : 1
+ProxyServer   : 127.0.0.1:7877
+AutoConfigURL : 
+
+
+
+

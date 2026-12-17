@@ -1,0 +1,23 @@
+[du-archive] 2026-11-17T210120+08:00 | role=tool | blocks=text
+────────────
+resolve OK, exports: apply,inject,name | inject: ["tools"]
+=== 工作区最终结构 ===
+       0.1 MB  ChatGPT-低温物理效应介绍-20261117-0832.md
+       0.0 MB  README.md
+       0.1 MB  Veritasium - I finally saw quantum physics with my own eyes... (It's spookier than I expected) [KfODG5REyss].en.txt
+       0.1 MB  downloads\I finally saw quantum physics with my own eyes... (It's spookier than I expected) [KfODG5REyss].en.srt
+     894.4 MB  downloads\I finally saw quantum physics with my own eyes... (It's spookier than I expected) [KfODG5REyss].mp4
+       0.0 MB  plugins\_selftest.mjs
+       0.0 MB  plugins\dsh-youtube-dl\index.js
+       0.0 MB  plugins\dsh-youtube-dl\install.ps1
+       0.0 MB  plugins\dsh-youtube-dl\local.json
+       0.0 MB  plugins\dsh-youtube-dl\package.json
+       0.0 MB  plugins\dsh-youtube-dl\README.md
+       0.0 MB  plugins\dsh-youtube-dl\uninstall.ps1
+       0.0 MB  plugins\dsh-youtube-dl\ytdl.py
+     100.5 MB  tools\ffmpeg.exe
+       0.0 MB  tools\probe_speed.py
+       0.0 MB  tools\progress.py
+       0.0 MB  tools\ytdl.py
+       0.0 MB  tools\__pycache__\ytdl.cpython-311.pyc
+

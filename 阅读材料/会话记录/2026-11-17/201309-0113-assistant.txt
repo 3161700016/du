@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T201309+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+下载成功，但平均只有 0.28 MB/s —— 分段比连接数少，尾部有空转。改成“小分段 + 工作队列”，并让非终端输出降噪。

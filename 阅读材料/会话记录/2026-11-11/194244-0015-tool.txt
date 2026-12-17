@@ -1,0 +1,7 @@
+[du-archive] 2026-11-11T194244+08:00 | role=tool | blocks=text
+────────────
+PATH=C:\Program Files\Microsoft\jdk-21.0.11.10-hotspot\bin;D:\Programs\Python\Python311\Scripts\;D:\Programs\Python\Python311\;D:\ADBTools;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\NVIDIA Corporation\NVIDIA NvDLISR;D:\Program Files (x86)\EasyShare\x86\;D:\Program Files (x86)\EasyShare\x64\;D:\Program Files (x86)\pcsuite\;C:\Program Files\Wolfram Research\WolframScript\;D:\Program Files\nodejs\;D:\Program Files\Git\cmd;C:\Program Files\GitHub CLI\;C:\Users\31617\.cargo\bin;C:\Users\31617\AppData\Local\Microsoft\WindowsApps;C:\Users\31617\.lmstudio\bin;C:\Users\31617\AppData\Local\Programs\MiKTeX\miktex\bin\x64\;C:\Users\31617\AppData\Roaming\npm;D:\MySQL\bin;C:\Users\31617\.bun\bin;D:\eigenflux;
+=== 尝试启动 bthserv ===
+启动失败: Service 'Bluetooth Support Service (bthserv)' cannot be started due to the following error: Cannot open bthserv service on computer '.'.
+=== 服务失败事件 ===
+

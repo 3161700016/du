@@ -1,0 +1,33 @@
+[du-archive] 2026-12-17T132635+08:00 | role=tool | blocks=text
+────────────
+) (C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty)
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettit
+lestring.sty
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+)))
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.s
+ty) (C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
+) (C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
+) (C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def)
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc
+.sty)))
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hxetex.def
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfil
+echeck.sty
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquec
+ounter.sty)))) (main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/translations/dicts\tran
+slations-basic-dictionary-english.trsl) (main.out) (main.out)
+(sections/01-objectives.tex
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd))
+(sections/02-principle.tex [1]) (sections/03-procedure.tex) [2] (main.aux) )
+Output written on main.pdf (2 pages).
+Transcript written on main.log.
+

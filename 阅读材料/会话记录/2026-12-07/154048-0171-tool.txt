@@ -1,0 +1,14 @@
+[du-archive] 2026-12-07T154048+08:00 | role=tool | blocks=text
+────────────
+00-摘要.md: non_ws=7336, zh_chars=978
+01-引言.md: non_ws=3786, zh_chars=2550
+02-文献综述.md: non_ws=7376, zh_chars=3910
+03-二维α-MoO3样品的制备与表征.md: non_ws=5401, zh_chars=2604
+04-退火相变调控与异质结构建表征.md: non_ws=8528, zh_chars=3361
+05-片上微器件构建与电化学性能测试.md: non_ws=9600, zh_chars=4703
+06-结论与展望.md: non_ws=2936, zh_chars=1369
+07-参考文献.md: non_ws=2393, zh_chars=126
+
+Citation first-appearance order: [2, 3, 1, 4, 5, 6, 11, 7, 8, 9, 10, 13, 12, 14, 15, 16, 17]
+Formula/Syntax Errors: NONE!
+

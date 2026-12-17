@@ -1,0 +1,247 @@
+[du-archive] 2026-11-02T210231+08:00 | role=tool | blocks=text
+────────────
+import os
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+
+plt.rcParams['font.sans-serif'] = ['Microsoft YaHei', 'SimHei']
+plt.rcParams['axes.unicode_minus'] = False
+plt.rcParams['mathtext.fontset'] = 'dejavusans'
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+R = 109737.31
+RH = 109677.58
+
+
+def wn(lam):
+    return 1e7 / lam
+
+
+# anchor: 3p fixed term (average of sharp/diffuse global fits)
+T3p = (24485.5 + 24488.0) / 2.0
+T3s = T3p + wn(589.300)
+
+T4p = T3s - wn(330.1963)
+T5p = T3s - wn(285.5255)
+T5s = T3p - wn(615.745)
+T7s = T3p - wn(475.1552)
+T4d = T3p - wn(568.575)
+T5d = T3p - wn(498.075)
+T6d = T3p - wn(466.8104)
+
+split3p = wn(588.9813) - wn(589.6187)
+split4d = wn(568.2919) - wn(568.8581)
+split5d = wn(497.8396) - wn(498.3104)
+split6d = wn(466.49) - wn(466.86)
+
+T3p32, T3p12 = T3p - split3p / 2, T3p + split3p / 2
+T4d52, T4d32 = T4d - split4d / 2, T4d + split4d / 2
+T5d52, T5d32 = T5d - split5d / 2, T5d + split5d / 2
+T6d52, T6d32 = T6d - split6d / 2, T6d + split6d / 2
+
+T4s = R / (4 - 2 + 0.64821) ** 2
+T6s = R / (6 - 2 + 0.64821) ** 2
+T6p = R / (6 - 1 + 0.11185) ** 2
+T3d = R / (3 - 1 + 0.98792) ** 2
+
+# schematic y positions (not to scale)
+levels = [
+    dict(name='3s', term=r'$3\,^2S_{1/2}$', T=T3s, sig=10, meas=True, note='', y=0.98),
+    dict(name='3p1/2', term=r'$3\,^2P_{1/2}$', T=T3p12, sig=10, meas=True, note='589.6', y=0.855),
+    dict(name='3p3/2', term=r'$3\,^2P_{3/2}$', T=T3p32, sig=10, meas=True, note='589.0', y=0.835),
+    dict(name='4s', term=r'$4\,^2S_{1/2}$', T=T4s, sig=45, meas=False, note='首线未测', y=0.745),
+    dict(name='3d', term=r'$3\,^2D$', T=T3d, sig=35, meas=False, note='首线未测', y=0.665),
+    dict(name='4p', term=r'$4\,^2P_{1/2,3/2}$', T=T4p, sig=25, meas=True, note='双线未分辨', y=0.585),
+    dict(name='5s', term=r'$5\,^2S_{1/2}$', T=T5s, sig=10, meas=True, note='', y=0.505),
+    dict(name='4d', term=r'$4\,^2D_{3/2,5/2}$', T=T4d, sig=10, meas=True, note='双线', y=0.425),
+    dict(name='5p', term=r'$5\,^2P_{1/2,3/2}$', T=T5p, sig=40, meas=True, note='双线未分辨', y=0.350),
+    dict(name='6s', term=r'$6\,^2S_{1/2}$', T=T6s, sig=10, meas=False, note='515 nm 无信号', y=0.285),
+    dict(name='5d', term=r'$5\,^2D_{3/2,5/2}$', T=T5d, sig=10, meas=True, note='双线', y=0.215),
+    dict(name='6p', term=r'$6\,^2P_{1/2,3/2}$', T=T6p, sig=100, meas=False, note='268 nm 未探测', y=0.155),
+    dict(name='7s', term=r'$7\,^2S_{1/2}$', T=T7s, sig=15, meas=True, note='', y=0.095),
+    dict(name='6d', term=r'$6\,^2D_{3/2,5/2}$', T=T6d, sig=15, meas=True, note='双线', y=0.040),
+]
+
+H_TERMS = [(n, RH / n ** 2) for n in range(3, 9)]
+
+# =========================================================
+# Fig 1: schematic
+# =========================================================
+fig, ax = plt.subplots(figsize=(12, 11.5))
+ax.set_xlim(0, 1.62)
+ax.set_ylim(1.06, -0.04)
+ax.axis('off')
+
+xl, xr = 0.16, 0.98
+for lv in levels:
+    y = lv['y']
+    color = '0.12' if lv['meas'] else '0.66'
+    ls = '-' if lv['meas'] else (0, (4, 3))
+    ax.hlines(y, xl, xr, color=color, lw=1.8 if lv['meas'] else 1.2, zorder=2)
+    label = f"{lv['term']}   T={lv['T']:,.0f}"
+    if not lv['meas']:
+        label += '  (未测)'
+    ax.text(xr + 0.015, y, label, va='center',
+            fontsize=9, color=color, weight='bold' if lv['meas'] else 'normal')
+    if lv['note'] and lv['name'] in ('6s', '6p', '4s', '3d'):
+        ax.text(xr + 0.015, y - 0.018, lv['note'], va='center', fontsize=6.5, color='0.45')
+
+ax.hlines(0, xl, xr, color='0.45', lw=1, linestyle=':')
+ax.text(xr + 0.015, 0, r'电离极限  $T=0$', va='center', fontsize=9, color='0.35')
+
+# transitions
+trans = [
+    # x, upper y, lower y, label, color, measured?
+    (0.24, 0.835, 0.98, '589.0', 'C0', True),
+    (0.29, 0.855, 0.98, '589.6', 'C0', True),
+    (0.19, 0.585, 0.98, '330.23/330.29', 'C0', True),
+    (0.14, 0.350, 0.98, '285.28/285.36', 'C0', True),
+    (0.55, 0.505, 0.855, '616.07/615.42', 'C2', True),
+    (0.62, 0.095, 0.855, '475.19/474.90', 'C2', True),
+    (0.69, 0.285, 0.855, '515.37/514.91', '0.65', False),
+    (0.77, 0.425, 0.855, '568.89/568.26', 'C1', True),
+    (0.83, 0.215, 0.855, '498.29/497.86', 'C1', True),
+    (0.89, 0.040, 0.855, '466.86/466.49', 'C1', True),
+    (0.09, 0.155, 0.98, '268.07/268.04', '0.65', False),
+]
+for x, yu, yl, lab, color, meas in trans:
+    ls = '-' if meas else (0, (3, 2))
+    ax.annotate('', xy=(x, yl), xytext=(x, yu),
+                arrowprops=dict(arrowstyle='-|>', color=color, lw=1.4,
+                                linestyle=ls, shrinkA=0, shrinkB=0))
+    # label just below the upper level, horizontal
+    ly = yu + 0.017 if yu < yl else yu - 0.017
+    ax.text(x, ly, lab, rotation=0, ha='center', va='top' if yu < yl else 'bottom',
+            fontsize=6.4, color=color,
+            bbox=dict(boxstyle='round,pad=0.12', fc='white', ec='none', alpha=.9))
+
+# legend
+handles = [
+    plt.Line2D([], [], color='C0', lw=1.5, label='主线系 3s-np'),
+    plt.Line2D([], [], color='C2', lw=1.5, label='锐线系 3p-ns'),
+    plt.Line2D([], [], color='C1', lw=1.5, label='漫线系 3p-nd'),
+    plt.Line2D([], [], color='0.65', lw=1.3, ls=(0, (3, 2)), label='未测/外推'),
+]
+ax.legend(handles=handles, loc='lower center', fontsize=8.5, frameon=True, ncol=4,
+          bbox_to_anchor=(0.5, -0.035))
+
+ax.set_title('钠原子能级示意图（不按比例）\n实线：实测；浅灰虚线：未测或外推', fontsize=14)
+ax.text(0.0, -0.02, r'$R_{\mathrm{Na}}=109737.31\ \mathrm{cm^{-1}}$；$T$ 为光谱项，0 为电离极限；纵向位置仅示意',
+        fontsize=8, color='0.35')
+fig.tight_layout()
+fig.savefig(os.path.join(HERE, 'fig_na_schematic.png'), dpi=150)
+plt.close(fig)
+
+# =========================================================
+# Fig 2: to-scale Na + H, four panels
+# =========================================================
+fig = plt.figure(figsize=(14, 11))
+gs = fig.add_gridspec(2, 2, width_ratios=[1.15, 1], height_ratios=[1, 1],
+                      wspace=0.32, hspace=0.30)
+ax_main = fig.add_subplot(gs[:, 0])
+ax_zoom = fig.add_subplot(gs[0, 1])
+ax_3p = fig.add_subplot(gs[1, 1])
+
+# main full scale
+for lv in levels:
+    T = lv['T']
+    color = '0.12' if lv['meas'] else '0.66'
+    ls = '-' if lv['meas'] else (0, (4, 3))
+    ax_main.hlines(T, 0.12, 0.68, color=color, lw=1.6 if lv['meas'] else 1.0, linestyle=ls, zorder=3)
+    if lv['meas']:
+        ax_main.errorbar(0.40, T, yerr=lv['sig'], fmt='none', ecolor='C0',
+                         elinewidth=1.0, capsize=3, zorder=4)
+for n, T in [(3, RH / 3 ** 2), (4, RH / 4 ** 2), (5, RH / 5 ** 2), (6, RH / 6 ** 2)]:
+    ax_main.hlines(T, 0.95, 1.45, color='teal', lw=1.2)
+    ax_main.text(1.48, T, f'n={n}', va='center', fontsize=8.5, color='teal')
+ax_main.hlines(0, 0.95, 1.45, color='teal', lw=.8, ls=':')
+ax_main.text(1.48, 0, r'n=$\infty$', va='center', fontsize=8.5, color='teal')
+ax_main.set_xlim(0, 1.7)
+ax_main.set_ylim(45000, 0)
+ax_main.set_yticks(np.arange(0, 45001, 5000))
+ax_main.set_xticks([])
+ax_main.set_ylabel(r'光谱项 $T$ / cm$^{-1}$   （0 = 电离极限）', fontsize=10)
+ax_main.set_title('钠原子能级图（按比例；带 ±σ 误差棒）', fontsize=12)
+ax_main.text(0.40, -1800, 'Na I', ha='center', fontsize=11, weight='bold')
+ax_main.text(1.20, -1800, 'H I 参考', ha='center', fontsize=11, weight='bold', color='teal')
+# selective labels for overview
+for lv, txt in [('3s', '3s'), ('3p1/2', '3p（双线）'), ('4s', '4s*'), ('3d', '3d*'), ('4p', '4p')]:
+    q = next(v for v in levels if v['name'] == lv)
+    ax_main.text(0.70, q['T'], txt, va='center',
+                 fontsize=9, color='0.12' if q['meas'] else '0.55')
+ax_main.text(0.70, 7600, '5s–6d\n见放大图', va='center', fontsize=8, color='0.35')
+ax_main.text(0.02, 800, '实线=实测；浅灰虚线=未测/外推；* 未直接测量', fontsize=7.2, color='0.35')
+
+# zoom 0-9000
+zoom = [v for v in levels if v['T'] <= 9000]
+for k, lv in enumerate(sorted(zoom, key=lambda z: z['T'])):
+    T = lv['T']
+    color = '0.12' if lv['meas'] else '0.66'
+    ls = '-' if lv['meas'] else (0, (4, 3))
+    ax_zoom.hlines(T, 0.20, 0.72, color=color, lw=1.5 if lv['meas'] else 1.0, linestyle=ls, zorder=3)
+    if lv['meas']:
+        ax_zoom.errorbar(0.46, T, yerr=lv['sig'], fmt='none', ecolor='C0',
+                         elinewidth=1.0, capsize=3, zorder=4)
+    txt = f"{lv['name']}  {T:,.0f}" + (f"±{lv['sig']:.0f}" if lv['meas'] else ' (未测)')
+    lx = 0.76 if k % 2 == 0 else 0.99
+    ax_zoom.text(lx, T, txt, va='center', fontsize=7.0,
+                 color='0.12' if lv['meas'] else '0.55')
+for n, T in [(4, RH / 4 ** 2), (5, RH / 5 ** 2), (6, RH / 6 ** 2), (7, RH / 7 ** 2)]:
+    ax_zoom.hlines(T, 1.12, 1.38, color='teal', lw=1.0)
+    ax_zoom.text(1.40, T, f'n={n}', va='center', fontsize=7, color='teal')
+ax_zoom.set_xlim(0, 1.55)
+ax_zoom.set_ylim(9000, 0)
+ax_zoom.set_yticks(np.arange(0, 9001, 2000))
+ax_zoom.set_xticks([])
+ax_zoom.set_ylabel(r'$T$ / cm$^{-1}$', fontsize=9)
+ax_zoom.set_title('高能级区放大（0–9000 cm$^{-1}$）', fontsize=10)
+ax_zoom.text(0.02, 350, '误差棒 = ±σ$_T$', fontsize=7, color='0.35')
+
+# 3p doublet
+for T, lab in [(T3p32, r'$3\,^2P_{3/2}$（589.0 nm）'), (T3p12, r'$3\,^2P_{1/2}$（589.6 nm）')]:
+    ax_3p.hlines(T, 0.12, 0.62, color='0.12', lw=1.5)
+    ax_3p.errorbar(0.37, T, yerr=10, fmt='none', ecolor='C0', capsize=4)
+    ax_3p.text(0.65, T, f'{lab}   T={T:.1f}±10', va='center', fontsize=7.5)
+ax_3p.annotate('', xy=(0.08, T3p32), xytext=(0.08, T3p12),
+               arrowprops=dict(arrowstyle='<->', color='C3', lw=1.1))
+ax_3p.text(0.06, (T3p32 + T3p12) / 2, r'$\Delta T=18.4$', rotation=90,
+           ha='right', va='center', fontsize=7, color='C3')
+ax_3p.set_xlim(0, 1.40)
+ax_3p.set_ylim(T3p + 80, T3p - 80)
+ax_3p.set_xticks([])
+ax_3p.set_yticks([T3p32, T3p12])
+ax_3p.set_ylabel(r'$T$ / cm$^{-1}$', fontsize=9)
+ax_3p.set_title('3p 双线放大（589 nm 双黄线）', fontsize=10)
+
+
+fig.suptitle('钠原子能级图（按比例，带误差棒）与氢原子参考', fontsize=13, y=0.98)
+fig.savefig(os.path.join(HERE, 'fig_na_scaled.png'), dpi=150)
+plt.close(fig)
+
+# =========================================================
+# Fig 3: hydrogen
+# =========================================================
+fig, ax = plt.subplots(figsize=(7.5, 8))
+for n, T in H_TERMS:
+    ax.hlines(T, 0.15, 0.85, color='teal', lw=1.7)
+    ax.text(0.88, T, f'n={n}   T={T:,.1f}', va='center', fontsize=9, color='teal')
+ax.hlines(0, 0.15, 0.85, color='teal', lw=1, linestyle=':')
+ax.text(0.88, 0, r'n=$\infty$   T=0', va='center', fontsize=9, color='teal')
+ax.set_xlim(0, 1.4)
+ax.set_ylim(13500, 0)
+ax.set_yticks(np.arange(0, 13501, 2000))
+ax.set_xticks([])
+ax.set_ylabel(r'光谱项 $T_{\mathrm{H}}=R_{\mathrm{H}}/n^2$ / cm$^{-1}$', fontsize=10)
+ax.set_title('氢原子光谱项能级（按比例，参考）', fontsize=12, pad=20)
+ax.text(0.03, 300, r'$R_{\mathrm{H}}=109677.58\ \mathrm{cm^{-1}}$；0 = 电离极限', fontsize=8, color='0.35')
+fig.tight_layout()
+fig.savefig(os.path.join(HERE, 'fig_h_scaled.png'), dpi=150)
+plt.close(fig)
+
+print('Na levels:')
+for lv in levels:
+    print(f"{lv['name']:8s} T={lv['T']:9.2f} sigma={lv['sig']:5.1f} measured={lv['meas']} {lv['note']}")
+print('splittings', split3p, split4d, split5d, split6d)
+print('H', [(n, round(T, 1)) for n, T in H_TERMS])

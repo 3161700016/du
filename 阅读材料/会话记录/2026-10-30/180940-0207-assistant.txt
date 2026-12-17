@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T180940+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+仍差 2 行。再精简几处冗余表述，把全文压进 2 页：

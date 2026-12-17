@@ -1,0 +1,3 @@
+[du-archive] 2026-11-02T210659+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+图与能级图分析已更新。现在建目录、按章写草稿。

@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T180906+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+文本内容与编号都正确。检查是否有 Overfull 盒子，并统计原理/步骤字数是否在 800 字限制内：

@@ -1,0 +1,3 @@
+[du-archive] 2026-12-10T153907+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+models 正常,但 smoke test 空返回。不丢 stderr 重跑看真实原因:

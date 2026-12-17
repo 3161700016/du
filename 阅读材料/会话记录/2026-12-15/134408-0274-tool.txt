@@ -1,0 +1,34 @@
+[du-archive] 2026-12-15T134408+08:00 | role=tool | blocks=text
+────────────
+
+Name                     Length
+----                     ------
+fig1_photoresistor.png   206964
+fig2_solar_load.png      417198
+fig3_solar_power.png     618771
+fig4_solar_iv.png        142983
+fig4_solar_loadlines.png 612316
+fig5_time_full.png       192785
+fig6_time_zoom.png       153734
+fig7_pmt.png             341003
+
+
+
+
+Name           
+----           
+_diode.py      
+_diode2.py     
+_diode_res.py  
+_ff.py         
+_mpptrend.py   
+_patch_fig4.py 
+_patch_model.py
+_print_model.py
+_refl.py       
+_renum.py      
+_section2.py   
+
+
+
+

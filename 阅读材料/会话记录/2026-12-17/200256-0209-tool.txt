@@ -1,0 +1,128 @@
+[du-archive] 2026-12-17T200256+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\native.rs</path>
+<type>file</type>
+<content>
+90:                     })
+91:                     .await?;
+92:                 if transmitted && !repeat {
+93:                     last_sent = Some(frame);
+94:                 }
+95:             }
+96:         }
+97:     }
+98:     Ok(())
+99: }
+100: 
+101: async fn read(
+102:     reader: &mut tokio::io::Lines<impl tokio::io::AsyncBufRead + Unpin>,
+103:     incoming: session::Incoming,
+104: ) -> Result<()> {
+105:     while let Some(line) = reader.next_line().await? {
+106:         let event: Value = serde_json::from_str(&line)?;
+107:         // EOF can win the session's select before a queued fatal event is read.
+108:         if event["kind"] == "fatal" {
+109:             bail!("{}", event["message"].as_str().unwrap_or("Media error"));
+110:         }
+111:         incoming.send(event).await?;
+112:     }
+113:     bail!("Media worker closed unexpectedly")
+114: }
+115: 
+116: async fn handshake(
+117:     opts: &Options,
+118:     backend: &Backend,
+119:     worker: &mut Worker,
+120:     trace: &Trace,
+121:     planner: Option<protocol::PlannerClient>,
+122: ) -> Result<()> {
+123:     let mut config = json!({"mic":opts.mic(),"play":opts.play_audio(),"input":opts.audio_input,"output":opts.audio_output});
+124:     if opts.idle_timeout.is_some() {
+125:         config["report_voice"] = json!(true);
+126:     }
+127:     if opts.system_audio() {
+128:         config["system_audio"] = json!(true);
+129:     }
+130:     if let Some(mic_device) = opts.mic_device() {
+131:         config["mic_device"] = json!(mic_device);
+132:     }
+133:     if let Some(speaker_device) = opts.speaker_device() {
+134:         config["speaker_device"] = json!(speaker_device);
+135:     }
+136:     send(worker.stdin()?, &serde_json::to_vec(&config)?).await?;
+137:     let line = worker
+138:         .reader
+139:         .next_line()
+140:         .await?
+141:         .context("freefall-rtc exited before signaling")?;
+142:     let offer: Value = serde_json::from_str(&line)?;
+143:     ensure!(offer["kind"] == "offer", "Expected a WebRTC offer");
+144:     let sdp = offer["sdp"].as_str().context("Missing offer SDP")?;
+145:     let (status, answer) =
+146:         protocol::signal_with_planner(opts, backend.screen, &backend.capture, trace, sdp, planner)
+147:             .await?;
+148:     ensure!(status.is_success(), "Skydive offer failed (HTTP {status})");
+149:     send(
+150:         worker.stdin()?,
+151:         &serde_json::to_vec(&json!({"kind":"answer","sdp":answer}))?,
+152:     )
+153:     .await
+154: }
+155: 
+156: async fn drain(worker: &mut Worker, trace: &Trace) -> Result<()> {
+157:     drop(worker.writer.take());
+158:     while let Some(line) = worker.reader.next_line().await? {
+159:         let event: Value = serde_json::from_str(&line)?;
+160:         if event["kind"] == "stats" {
+161:             session::stats(trace, &event);
+162:         }
+163:     }
+164:     let status = worker.child.wait().await?;
+165:     ensure!(status.success(), "freefall-rtc exited with {status}");
+166:     Ok(())
+167: }
+168: 
+169: pub async fn run(opts: &Options, mut backend: Backend, trace: Trace) -> Result<()> {
+170:     let limit = opts.limit().context("Missing session timeout")?;
+171:     let deadline = tokio::time::Instant::now() + limit;
+172:     if opts.mode != Mode::Sandbox {
+173:         tokio::select! {
+174:             signal = crate::interrupt() => return signal,
+175:             frame = tokio::time::timeout_at(deadline, backend.capture.frame(FrameEncoding::NativeRaw)) => {
+176:                 frame.context("Timed out checking screen capture")?
+177:                     .context("Cannot capture the screen before connecting")?;
+178:             }
+179:         }
+180:     }
+181:     let mut worker = Worker::start("freefall-rtc", [])?;
+182:     let (session, events, peer) = session::pair(opts, &trace, &backend.capture);
+183:     let ready = peer.ready;
+184:     let mut writer = None;
+185:     let mut interrupted = false;
+186:     let result = {
+187:         let exchange = async {
+188:             handshake(
+189:                 opts,
+190:                 &backend,
+191:                 &mut worker,
+192:                 &trace,
+193:                 session.planner_client(),
+194:             )
+195:             .await?;
+196:             let stdin = worker.writer.take().context("Media input closed")?;
+197:             // Finish writing any in-flight packet before closing the pipe.
+198:             writer = Some(tokio::spawn(write(stdin, peer.outgoing)));
+199:             tokio::select! {
+200:                 result = session.run(&mut backend,events) => result?,
+201:                 result = read(&mut worker.reader,peer.incoming) => result?,
+202:             }
+203:             ensure!(
+204:                 *ready.borrow(),
+205:                 "Connection closed before the session started"
+206:             );
+207:             Ok(())
+208:         };
+209:         tokio::select! {
+
+(Showing lines 90-209 of 510. Use offset=210 to continue.)
+</content>

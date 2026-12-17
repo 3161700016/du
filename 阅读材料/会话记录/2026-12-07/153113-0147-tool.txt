@@ -1,0 +1,17 @@
+[du-archive] 2026-12-07T153113+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\srtp\结题\研究报告\latex-template\sections\06-conclusion.tex</path>
+<type>file</type>
+<content>
+1: \section{结论}
+2: 
+3: 本文采用现场工业试验和实验室研究相结合的方法，围绕着硬线的表面脱碳与氧化问题，进行了一些研究工作，得到的主要结论如下：
+4: 
+5: （1）工业试验研究的结果表明，轧后冷却工艺可以显著影响 70 钢盘条氧化层的厚度。相同的风冷条件下，吐丝温度由 \qty{890}{\celsius} 降低到 \qty{850}{\celsius}，氧化层厚度减少 \qty{3.0}{\micro\metre}，减少 40\%。控制相变结束后至集卷段平均冷却速度由 \qty{2.6}{\celsius\per\second} 升至 \qty{4.2}{\celsius\per\second}，集卷温度由 \qty{475}{\celsius} 降为 \qty{385}{\celsius}，就能达到显著降低氧化层厚度的目的。
+6: 
+7: （2）60 钢存在一个发生全脱碳的敏感温度区间 \mbox{\qtyrange{700}{800}{\celsius}}，在 \qty{700}{\celsius} 时全脱碳达到最大值 \qty{75}{\micro\metre}，并且随着温度的升高，全脱碳深度降低。结果证实了完全脱碳产生的温度区间与 \ce{Fe-Fe3C} 相图上 $\alpha+\gamma$ 两相区温度区间基本一致。
+8: 
+9: （3）碳含量对硬线脱碳的影响：处于 $\gamma$ 单相区时，发生部分脱碳，且脱碳层深度随碳含量的升高而增大；处于 $\alpha+\gamma$ 两相区时，硬线主要发生全脱碳，且随着碳含量的增加，全脱碳层深度先减小后增大。
+
+(End of file - total 9 lines)
+</content>

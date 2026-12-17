@@ -1,0 +1,18 @@
+[du-archive] 2026-12-17T132552+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告\sections\01-objectives.tex</path>
+<type>file</type>
+<content>
+1: \section{实验目的与实验仪器}
+2: 
+3: \begin{enumerate}
+4:   \item 掌握核磁共振的量子描述与经典描述，理解核自旋、核磁矩、旋磁比以及拉莫尔进动之间的关系。
+5:   \item 采用扫场法观察掺硫酸铜水样品中质子的稳态核磁共振信号，测定样品所在处的恒定磁场 \(B_0\) 及其对应的共振频率。
+6:   \item 观察聚四氟乙烯固体样品中 \(^{19}\mathrm{F}\) 的核磁共振信号，并由共振频率比测定氟核的朗德因子 \(g\)。
+7:   \item 比较水样品与聚四氟乙烯样品的共振波形和线宽特征，认识弛豫、磁场均匀性与射频场强度对信号的影响。
+8: \end{enumerate}
+9: 
+10: \noindent\textbf{实验仪器：} FD-CNMR-C 型连续波核磁共振实验仪（永久磁铁、扫场线圈、边限振荡器及探头、实验主机），掺有硫酸铜的水样品，聚四氟乙烯样品，多功能计数器（频率计）和示波器。
+
+(End of file - total 10 lines)
+</content>

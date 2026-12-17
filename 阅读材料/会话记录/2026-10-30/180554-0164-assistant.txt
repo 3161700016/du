@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T180554+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+继续排查。先确认 `expl3` 的实际版本、`ctex` 的检查逻辑，以及 `mpm` 是否真有安装/更新能力：

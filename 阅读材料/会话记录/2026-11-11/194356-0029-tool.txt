@@ -1,0 +1,3 @@
+[du-archive] 2026-11-11T194356+08:00 | role=tool | blocks=text
+────────────
+{"answers":[{"id":"howto","selected":["我来执行，屏幕上弹 UAC 我点“是”（推荐）"]}]}

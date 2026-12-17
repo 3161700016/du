@@ -1,0 +1,17 @@
+[du-archive] 2026-12-10T153907+08:00 | role=tool | blocks=text
+────────────
+agy.exe : error: request failed (code 503): {"error":{"message":"No available Gemini accounts: no available accounts 
+(no_schedulable_account) (request_ori_id: 1ada8413-7863-482a-b262-e7e43075ac7e) (request id: 
+01M9FEARGW02GTRTPYEQC4WR6E)","type":"packy_INTERNAL","param":"","code":"INTERNAL"}}
+At line:1 char:129
++ ... ew($false); & "D:\agy\bin\agy.exe" -p "请只回复两个字:成功" --print-timeout 15 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: request ...e":"INTERNAL"}}:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+AGY_ERROR: {"short_error":"request failed (code 503): {\"error\":{\"message\":\"No available Gemini accounts: no 
+available accounts (no_schedulable_account) (request_ori_id: 1ada8413-7863-482a-b262-e7e43075ac7e) (request id: 01M9FEA
+RGW02GTRTPYEQC4WR6E)\",\"type\":\"packy_INTERNAL\",\"param\":\"\",\"code\":\"INTERNAL\"}}","retryable":false,"error_id"
+:"48729ebc-3c1e-47e7-bec5-76773242f549-9"}
+
+[exit code: 1]

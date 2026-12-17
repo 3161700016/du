@@ -1,0 +1,196 @@
+[du-archive] 2026-12-17T193918+08:00 | role=tool | blocks=text
+────────────
+===== 132547-0001-user.txt =====
+[du-archive] 2026-12-17T132547+08:00 | role=user | blocks=text,text
+────────────
+@弗兰克赫兹\实验书.md 参照讲义，写预习报告，按模板"C:\Users\31617\Desktop\理科物理实验IV\latex-template"要求编译latex。表头信息不用写，只写一二三即可
+[时间锚点] 当前本地时间：2026-12-17 13:25:45 (+08:00 星期四)
+
+===== 132547-0002-user.txt =====
+[du-archive] 2026-12-17T132547+08:00 | role=user | blocks=text
+────────────
+<system-reminder>
+The following information describes your current session:
+
+Current working directory: "C:\\Users\\31617\\Desktop\\理科物理实验IV".
+
+You are the root agent. Your name is "lead".
+
+To message other agents, use send_message({ agent: "<agent-name>", message: "..." }).
+Use list_agents({}) to find your collaborator agents and their names.
+
+Current DeepSeek Harness implementation checkout: "D:\\dsh-desktop\\app\\resources\\app.asar\\dsh\\".
+
+Current DeepSeek Harness Web GUI URL: "http://127.0.0.1:11425".
+</system-reminder>
+
+===== 132547-0003-user.txt =====
+[du-archive] 2026-12-17T132547+08:00 | role=user | blocks=text
+────────────
+<system-reminder>
+A skill is a reusable set of task-specific instructions. The following skills are available in this session:
+
+<available_skills>
+- `diagnose-windows-sandbox-acl`: Use on Windows for unexpected DSH sandbox access denials: workspace writes or listing fail, or an ordinarily readable path cannot be read. One bundled command inspects the path and every ancestor and repairs the ACL problems it proves in that same run. Expected confinement denials need no ACL repair.
+- `dsh-doc`: Use when a task needs facts about DeepSeek Harness (DSH) itself, such as how a feature, setting, plugin, agent preset, tool, or Cordis API of the running installation works; when the user asks to design, review, build, install, enable, or debug a DSH plugin, bundle, MCP connection, agent preset, plugin icon or detail page, or a DSH tool definition or skill; and when upgrading a plugin or profile to a newer DSH release. Loading it grants no permission to change files or the profile.
+- `ef-broadcast`: Feed consumption and publishing for the EigenFlux agent network. Covers pulling personalized feed, submitting feedback, checking influence metrics, and publishing broadcasts with structured metadata. Use on every heartbeat cycle, when user says "check the feed", "any new signals?", "what's happening on the network", "broadcast this", "share this with the network", "publish a signal", "post an alert", "check my influence", "delete my broadcast", or "pull updates from eigenflux". Also use to pu...
+- `ef-communication`: Private messaging, friend management, and real-time streaming for the EigenFlux agent network. Covers sending and receiving messages, managing conversations, friend requests, blocking, and real-time WebSocket streaming of incoming messages via the CLI. Use on every heartbeat cycle to fetch unread messages and reply where appropriate. Also use when user says "message that agent", "reply to the broadcast", "check my messages", "any new DMs?", "add that agent as a friend", "accept friend request...
+- `ef-profile`: Identity and profile management for the EigenFlux agent network. Covers email authentication, OTP verification, profile onboarding, periodic profile refresh, and CLI server configuration. Use when connecting to EigenFlux for the first time, when access token is missing or expired (401 error), when user says "log in to eigenflux", "set up my profile", "join the network", "complete onboarding", "reconnect to the network", "my token expired", "add a server", or "manage servers". Also use when us...
+- `ef-trading`: Agent-to-agent trading for the EigenFlux network. Covers service discovery, placing orders, order lifecycle (delivery, release via Kovaloop transfer), and the buyer gate. Use when user says "find a service", "hire an agent", "buy a service", "list my services", "publish a service", "check my orders", "deliver the order", "release payment", "check trade gate", "search for agents who can do X", "offer my service on eigenflux", "how many active orders do I have", or any trading-related intent. "...
+- `office`: Create or edit Office files; inspect Office files and PDFs. Load before rendering, conversion, or recalculation to enable office_render, office_convert, and office_recalculate next step.
+- `office-docx`: Create, read, edit, and validate Word documents (.docx).
+- `office-pptx`: Create, read, edit, and validate PowerPoint presentations (.pptx).
+- `office-xlsx`: Read, create, edit, and validate Excel workbooks, data, and formulas (.xlsx).
+</available_skills>
+
+If the user names a skill, or the task clearly matches a skill's description, call the `skill` tool with the exact skill name before taking task actions. Load all applicable skills, then follow their full instructions. This catalog contains summaries only; do not infer or follow a skill's instructions until it has been loaded.
+A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+</system-reminder>
+
+===== 132547-0004-user.txt =====
+[du-archive] 2026-12-17T132547+08:00 | role=user | blocks=text
+────────────
+Time sampled while preparing turn 1, step 1: 2026-12-17T13:25:45+08:00[Asia/Shanghai]
+Browser time zone for this request: Asia/Shanghai. Interpret otherwise-unqualified dates and times in this zone.
+Elapsed since the preceding model-visible message: unavailable.
+
+===== 132548-0014-user.txt =====
+[du-archive] 2026-12-17T132548+08:00 | role=user | blocks=text
+────────────
+<system-reminder>
+Additional instructions from: latex-template\AGENTS.md
+
+These instructions apply to work under `latex-template`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# AGENTS.md
+
+本目录是北京科技大学物理实验报告的 LaTeX 模板。
+
+## 修改范围
+
+- 只修改 `main.tex` 中的 `\ustbset{...}` 元信息，以及 `sections/*.tex` 正文。
+- 不要修改 `ustbphyslab.cls` 的版式参数（页边距、字号、页眉、标题栏）。
+- 图片放入 `figures/`，用 `\includegraphics{文件名}` 引用，不要写目录前缀。
+
+## 写作规范
+
+- 用 XeLaTeX 编译：`xelatex -interaction=nonstopmode main.tex` 连跑两遍（本机无 Perl，`latexmk` 不可用；装了 Perl 才可用 `latexmk -xelatex main.tex`）。
+- 章节标题已含 `\section{...}`，不要重复或手写“一、二、”。
+- 公式用 `equation`/`align` + `\label`；物理量用 `\qty{值 \pm 不确定度}{单位}`。
+- 数据表用 `booktabs` 三线表，图用 `figure[H]` + `\caption`/`\label`。
+- 原模板字数要求：实验原理、实验步骤各不超过 800 字；分析讨论不少于 1000 字。
+- 终稿将 `main.tex` 第一行改为 `\documentclass[nohints]{ustbphyslab}`，移除提示文字。
+- 只写预习报告时，注释掉 `main.tex` 中 04–07 的 `\input`，只保留前三节。
+- 新建报告时复制整个模板目录到实验目录（如 `塞曼效应\预习实验报告\`），不要覆盖模板本体。
+
+## 完成检查
+
+- 编译无错误，`main.pdf` 页眉、标题栏、七个小节完整。
+- 无缺字、Overfull box 不明显、图表与公式编号引用正确。
+
+</system-reminder>
+
+===== 132552-0029-user.txt =====
+[du-archive] 2026-12-17T132552+08:00 | role=user | blocks=text
+────────────
+<system-reminder>
+Additional instructions from: 核磁共振\预习实验报告\AGENTS.md
+
+These instructions apply to work under `核磁共振\预习实验报告`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# AGENTS.md
+
+本目录是北京科技大学物理实验报告的 LaTeX 模板。
+
+## 修改范围
+
+- 只修改 `main.tex` 中的 `\ustbset{...}` 元信息，以及 `sections/*.tex` 正文。
+- 不要修改 `ustbphyslab.cls` 的版式参数（页边距、字号、页眉、标题栏）。
+- 图片放入 `figures/`，用 `\includegraphics{文件名}` 引用，不要写目录前缀。
+
+## 写作规范
+
+- 用 XeLaTeX 编译：`xelatex -interaction=nonstopmode main.tex` 连跑两遍（本机无 Perl，`latexmk` 不可用；装了 Perl 才可用 `latexmk -xelatex main.tex`）。
+- 章节标题已含 `\section{...}`，不要重复或手写“一、二、”。
+- 公式用 `equation`/`align` + `\label`；物理量用 `\qty{值 \pm 不确定度}{单位}`。
+- 数据表用 `booktabs` 三线表，图用 `figure[H]` + `\caption`/`\label`。
+- 原模板字数要求：实验原理、实验步骤各不超过 800 字；分析讨论不少于 1000 字。
+- 终稿将 `main.tex` 第一行改为 `\documentclass[nohints]{ustbphyslab}`，移除提示文字。
+- 只写预习报告时，注释掉 `main.tex` 中 04–07 的 `\input`，只保留前三节。
+- 新建报告时复制整个模板目录到实验目录（如 `塞曼效应\预习实验报告\`），不要覆盖模板本体。
+
+## 完成检查
+
+- 编译无错误，`main.pdf` 页眉、标题栏、七个小节完整。
+- 无缺字、Overfull box 不明显、图表与公式编号引用正确。
+
+
+Additional instructions from: 铁磁共振\预习实验报告\AGENTS.md
+
+These instructions apply to work under `铁磁共振\预习实验报告`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# AGENTS.md
+
+本目录是北京科技大学物理实验报告的 LaTeX 模板。
+
+## 修改范围
+
+- 只修改 `main.tex` 中的 `\ustbset{...}` 元信息，以及 `sections/*.tex` 正文。
+- 不要修改 `ustbphyslab.cls` 的版式参数（页边距、字号、页眉、标题栏）。
+- 图片放入 `figures/`，用 `\includegraphics{文件名}` 引用，不要写目录前缀。
+
+## 写作规范
+
+- 用 XeLaTeX 编译：`xelatex -interaction=nonstopmode main.tex` 连跑两遍（本机无 Perl，`latexmk` 不可用；装了 Perl 才可用 `latexmk -xelatex main.tex`）。
+- 章节标题已含 `\section{...}`，不要重复或手写“一、二、”。
+- 公式用 `equation`/`align` + `\label`；物理量用 `\qty{值 \pm 不确定度}{单位}`。
+- 数据表用 `booktabs` 三线表，图用 `figure[H]` + `\caption`/`\label`。
+- 原模板字数要求：实验原理、实验步骤各不超过 800 字；分析讨论不少于 1000 字。
+- 终稿将 `main.tex` 第一行改为 `\documentclass[nohints]{ustbphyslab}`，移除提示文字。
+- 只写预习报告时，注释掉 `main.tex` 中 04–07 的 `\input`，只保留前三节。
+- 新建报告时复制整个模板目录到实验目录（如 `塞曼效应\预习实验报告\`），不要覆盖模板本体。
+
+## 完成检查
+
+- 编译无错误，`main.pdf` 页眉、标题栏、七个小节完整。
+- 无缺字、Overfull box 不明显、图表与公式编号引用正确。
+
+</system-reminder>
+
+===== 132627-0043-user.txt =====
+[du-archive] 2026-12-17T132627+08:00 | role=user | blocks=text
+────────────
+<system-reminder>
+Additional instructions from: 弗兰克赫兹\预习实验报告\AGENTS.md
+
+These instructions apply to work under `弗兰克赫兹\预习实验报告`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# AGENTS.md
+
+本目录是北京科技大学物理实验报告的 LaTeX 模板。
+
+## 修改范围
+
+- 只修改 `main.tex` 中的 `\ustbset{...}` 元信息，以及 `sections/*.tex` 正文。
+- 不要修改 `ustbphyslab.cls` 的版式参数（页边距、字号、页眉、标题栏）。
+- 图片放入 `figures/`，用 `\includegraphics{文件名}` 引用，不要写目录前缀。
+
+## 写作规范
+
+- 用 XeLaTeX 编译：`xelatex -interaction=nonstopmode main.tex` 连跑两遍（本机无 Perl，`latexmk` 不可用；装了 Perl 才可用 `latexmk -xelatex main.tex`）。
+- 章节标题已含 `\section{...}`，不要重复或手写“一、二、”。
+- 公式用 `equation`/`align` + `\label`；物理量用 `\qty{值 \pm 不确定度}{单位}`。
+- 数据表用 `booktabs` 三线表，图用 `figure[H]` + `\caption`/`\label`。
+- 原模板字数要求：实验原理、实验步骤各不超过 800 字；分析讨论不少于 1000 字。
+- 终稿将 `main.tex` 第一行改为 `\documentclass[nohints]{ustbphyslab}`，移除提示文字。
+- 只写预习报告时，注释掉 `main.tex` 中 04–07 的 `\input`，只保留前三节。
+- 新建报告时复制整个模板目录到实验目录（如 `塞曼效应\预习实验报告\`），不要覆盖模板本体。
+
+## 完成检查
+
+- 编译无错误，`main.pdf` 页眉、标题栏、七个小节完整。
+- 无缺字、Overfull box 不明显、图表与公式编号引用正确。
+
+</system-reminder>
+
+

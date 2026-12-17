@@ -1,0 +1,18 @@
+[du-archive] 2026-12-15T131208+08:00 | role=tool | blocks=text
+────────────
+126: pv_lin = {}
+127: pv_pow = {}
+136:     pv_lin[rn] = dict(slope_uA_per_lx=lr.slope, intercept_uA=lr.intercept,
+140:     pv_pow[rn] = pw
+146: mpp = {}
+154:     mpp[float(e)] = dict(P_uW=float(best[0]), R_nom_kOhm=best[1], V_mV=float(best[2]),
+158:                   effective=pv_eff, linear_fits=pv_lin, power_fits=pv_pow,
+159:                   mpp=mpp, E=E_pv.tolist())
+369: # 图 3：硅光电池伏安特性
+385: fig.savefig(FIG / "fig4_solar_iv.png")
+389: # 图 4：硅光电池 I-E 线性
+396:            label=f"$R_L={rn:g}$ kΩ ($R_{{\\rm ext}}={rn+R_A_mean:.2f}$ kΩ, $R^2={pv_lin[rn]['r2']:.4f}$)")
+398:     a.plot(xx, pv_lin[rn]["slope_uA_per_lx"]*xx + pv_lin[rn]["intercept_uA"],
+404: fig.savefig(FIG / "fig3_solar_linearity.png")
+546:     lines.append(f"R_nom={rn}k: I-E linear slope={pv_lin[rn]['slope_uA_per_lx']:.5f} uA/lx, R^2={pv_lin[rn]['r2']:.4f}, max rel residual at 697lx={pv_lin[rn]['rel_resid_at_maxE_pct']:.2f}%; power gamma={pv_pow[rn]['gamma']:.3f}")
+547: lines.append("MPP at 697 lx: " + str(R['solar']['mpp'][float(Es[-1])]))

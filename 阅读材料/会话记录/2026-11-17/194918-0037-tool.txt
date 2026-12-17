@@ -1,0 +1,13 @@
+[du-archive] 2026-11-17T194918+08:00 | role=tool | blocks=text
+────────────
+=== top-level docs ===
+[stderr]
+Get-ChildItem : Cannot find path 'D:\dsh-desktop\app\resources\app.asar\dsh' because it does not exist.
+At line:2 char:1
++ Get-ChildItem $d -Force | Select-Object Mode, Name | Format-Table -Au ...
++ ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\dsh-desktop\...es\app.asar\dsh:String) [Get-ChildItem], ItemNotFound 
+   Exception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+[exit code: 1]

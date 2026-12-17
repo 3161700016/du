@@ -1,0 +1,47 @@
+[du-archive] 2026-11-13T122107+08:00 | role=tool | blocks=text
+────────────
+[stderr]
+At line:1 char:287
++ ... f8');const t=h.replace(/<[^>]+>/g,'');const q=(t.match(/\"/g)||[]).le ...
++                                                                 ~
+Unexpected token ')' in expression or statement.
+At line:1 char:288
++ ... ');const t=h.replace(/<[^>]+>/g,'');const q=(t.match(/\"/g)||[]).leng ...
++                                                                ~~
+The token '||' is not a valid statement separator in this version.
+At line:1 char:291
++ ... );const t=h.replace(/<[^>]+>/g,'');const q=(t.match(/\"/g)||[]).lengt ...
++                                                                  ~
+Missing type name after '['.
+At line:1 char:292
++ ... const t=h.replace(/<[^>]+>/g,'');const q=(t.match(/\"/g)||[]).length; ...
++                                                                 ~
+Unexpected token ')' in expression or statement.
+At line:1 char:337
++ ... match(/\"/g)||[]).length;console.log('visible ASCII quotes:',q);if(q) ...
++                                                                  ~
+Missing expression after ','.
+At line:1 char:337
++ ... atch(/\"/g)||[]).length;console.log('visible ASCII quotes:',q);if(q)c ...
++                                                                 ~
+Unexpected token 'q' in expression or statement.
+At line:1 char:337
++ ... match(/\"/g)||[]).length;console.log('visible ASCII quotes:',q);if(q) ...
++                                                                  ~
+Missing closing ')' in expression.
+At line:1 char:338
++ ... tch(/\"/g)||[]).length;console.log('visible ASCII quotes:',q);if(q)co ...
++                                                                 ~
+Unexpected token ')' in expression or statement.
+At line:1 char:344
++ ... "/g)||[]).length;console.log('visible ASCII quotes:',q);if(q)console. ...
++                                                                 ~
+Missing statement block after if ( condition ).
+At line:1 char:488
++ ... (t.match(/[\u201c\u201d]/g)||[]).length);console.log(t.slice(0,300))"
++                                                                          ~
+Missing closing ')' in expression.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnexpectedToken
+ 
+[exit code: 1]

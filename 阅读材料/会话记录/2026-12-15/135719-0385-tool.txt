@@ -1,0 +1,23 @@
+[du-archive] 2026-12-15T135719+08:00 | role=tool | blocks=text
+────────────
+{
+  "turn": 4,
+  "files": [
+    {
+      "path": "C:\\Users\\31617\\Desktop\\光学实验\\实验六-光电探测器应用技术实验\\实验报告LaTeX\\main.pdf",
+      "description": "最终 LaTeX 版实验报告（16页，XeLaTeX 编译，姓名李久阳/学号U202441923）"
+    },
+    {
+      "path": "C:\\Users\\31617\\Desktop\\光学实验\\实验六-光电探测器应用技术实验\\实验报告LaTeX\\main.tex",
+      "description": "LaTeX 入口：Word 模板页眉/标题/姓名栏与四段式版式设置"
+    },
+    {
+      "path": "C:\\Users\\31617\\Desktop\\光学实验\\实验六-光电探测器应用技术实验\\实验报告LaTeX\\README.md",
+      "description": "编译说明与项目结构"
+    },
+    {
+      "path": "C:\\Users\\31617\\Desktop\\光学实验\\实验六-光电探测器应用技术实验\\实验六-实验报告.md",
+      "description": "审阅通过的 Markdown 原稿（公式已按要求重排）"
+    }
+  ]
+}

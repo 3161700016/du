@@ -1,0 +1,98 @@
+[du-archive] 2026-12-17T200159+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\session.rs</path>
+<type>file</type>
+<content>
+630:         self.send_event(permit, event);
+631:         Ok(())
+632:     }
+633: 
+634:     fn send_event(&self, permit: mpsc::Permit<'_, Packet>, event: Value) {
+635:         if event["type"] == "input.text.append" {
+636:             self.touch();
+637:         }
+638:         self.trace.record("out", &event);
+639:         permit.send(Packet::Json(json!({"kind":"dc_send","event":event})));
+640:     }
+641: 
+642:     async fn frames(&self) -> Result<()> {
+643:         let mut capture = self.freshness.capture.clone();
+644:         let mut banner = capture.watch_banner();
+645:         let period = Duration::from_secs_f64(1.0 / self.opts.fps());
+646:         let encoding = match self.opts.transport() {
+647:             Transport::Rust => FrameEncoding::NativeRaw,
+648:             Transport::Chrome => FrameEncoding::Jpeg,
+649:         };
+650:         let mut failures = 0;
+651:         loop {
+652:             let start = Instant::now();
+653:             let target = capture.wait_target().await?;
+654:             let epoch = target.epoch();
+655:             let revision = banner.revision();
+656:             let frame = capture.frame_target(&target, revision, encoding).await;
+657:             if !self.freshness.is_current(epoch) {
+658:                 continue;
+659:             }
+660:             let frame = match frame {
+661:                 Ok(Some(bytes)) => bytes,
+662:                 Ok(None) => {
+663:                     failures = 0;
+664:                     continue;
+665:                 }
+666:                 Err(e) => {
+667:                     *self.freshness.delivered.lock().unwrap() = None;
+668:                     failures += 1;
+669:                     eprintln!("[CAPTURE] {e:#}");
+670:                     if failures >= 3 {
+671:                         return Err(e.context("Screen capture failed three times, disconnecting"));
+672:                     }
+673:                     sleep(Duration::from_millis(150)).await;
+674:                     continue;
+675:                 }
+676:             };
+677:             failures = 0;
+678:             if capture.banner_revision() != revision {
+679:                 continue;
+680:             }
+681:             let permit = self.outgoing.reserve().await.context("Peer closed")?;
+682:             if !self.freshness.is_current(epoch) || capture.banner_revision() != revision {
+683:                 continue;
+684:             }
+685:             let (completed, delivered) = oneshot::channel();
+686:             let sample = self.planner.as_ref().and_then(|p| p.sample(&frame));
+687:             permit.send(Packet::Frame(
+688:                 frame,
+689:                 Delivery {
+690:                     epoch,
+691:                     revision,
+692:                     freshness: self.freshness.clone(),
+693:                     completed,
+694:                     sample,
+695:                 },
+696:             ));
+697:             // Dropping an obsolete or failed packet also frees the producer.
+698:             let _ = timeout(Duration::from_secs(4), delivered)
+699:                 .await
+700:                 .context("Frame delivery stalled")?;
+701:             tokio::select! {
+702:                 changed = capture.display_changed() => changed?,
+703:                 changed = banner.changed() => changed?,
+704:                 _ = sleep(period.saturating_sub(start.elapsed())) => {}
+705:             }
+706:         }
+707:     }
+708: 
+709:     async fn receive(
+710:         &self,
+711:         mut input: mpsc::Receiver<StampedPacket>,
+712:         commands: mpsc::Sender<Command>,
+713:     ) -> Result<()> {
+714:         let mut batch_seq: u64 = 0;
+715:         while let Some(StampedPacket { packet, ingress }) = input.recv().await {
+716:             match packet["kind"].as_str().unwrap_or_default() {
+717:                 "voice_activity" => self.touch(),
+718:                 "stats" => stats(self.trace, &packet),
+719:                 "mic_level" => {
+
+(Showing lines 630-719 of 3711. Use offset=720 to continue.)
+</content>

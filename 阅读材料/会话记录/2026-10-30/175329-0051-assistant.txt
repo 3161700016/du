@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T175329+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+提取 v1 里的英文语料原句（保证逐字不动），然后全量重排 v2。

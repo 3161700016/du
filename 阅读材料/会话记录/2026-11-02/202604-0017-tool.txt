@@ -1,0 +1,5 @@
+[du-archive] 2026-11-02T202604+08:00 | role=tool | blocks=text
+────────────
+update false false
+backslash-backtick: 1
+lines: 128

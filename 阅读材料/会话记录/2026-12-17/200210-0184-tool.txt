@@ -1,0 +1,53 @@
+[du-archive] 2026-12-17T200210+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\protocol.rs</path>
+<type>file</type>
+<content>
+1199: fn event_id() -> String {
+1200:     format!("evt_{}", Uuid::new_v4().simple())
+1201: }
+1202: 
+1203: pub fn text_event(text: &str) -> Value {
+1204:     json!({"event_id":event_id(),"type":"input.text.append","text":text,"source":"typed","submission_id":Uuid::new_v4().to_string()})
+1205: }
+1206: 
+1207: pub fn format_session_context_update(context: &str) -> String {
+1208:     let trimmed = context.trim();
+1209:     if trimmed.is_empty() {
+1210:         "[Updated session context — apply for the rest of this session]: (cleared — no extra session notes)"
+1211:             .to_owned()
+1212:     } else {
+1213:         format!("[Updated session context — apply for the rest of this session]:\n{trimmed}")
+1214:     }
+1215: }
+1216: 
+1217: pub fn session_context_update_event(context: &str) -> Value {
+1218:     text_event(&format_session_context_update(context))
+1219: }
+1220: 
+1221: pub fn result(id: &str, start: Instant, succeeded: bool) -> Value {
+1222:     let mut item = json!({"command_id":id, "timestamp":start.elapsed().as_micros() as u64,
+1223:         "status": if succeeded { "succeeded" } else { "failed" }});
+1224:     if !succeeded {
+1225:         item["code"] = json!("execution_failed");
+1226:     }
+1227:     item
+1228: }
+1229: 
+1230: pub fn acknowledgment(results: Vec<Value>, modifiers: &[String]) -> Value {
+1231:     json!({"event_id":event_id(),"type":"computer.command.results","results":results,"held_modifiers":modifiers})
+1232: }
+1233: 
+1234: #[cfg(test)]
+1235: mod tests {
+1236:     use super::*;
+1237:     use clap::Parser;
+1238:     #[cfg(unix)]
+1239:     use std::os::unix::fs::PermissionsExt;
+1240: 
+1241:     #[test]
+1242:     fn niri_lists_enabled_displays_and_only_advertises_spotlight() -> Result<()> {
+1243:         let screen = Screen {
+
+(Showing lines 1199-1243 of 1947. Use offset=1244 to continue.)
+</content>

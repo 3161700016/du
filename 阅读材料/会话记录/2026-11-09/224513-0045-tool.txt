@@ -1,0 +1,12 @@
+[du-archive] 2026-11-09T224513+08:00 | role=tool | blocks=text
+────────────
+ok
+
+Name       Length
+----       ------
+fig2-1.png 185911
+fig3-1.png 180182
+fig3-2.png 107521
+
+
+

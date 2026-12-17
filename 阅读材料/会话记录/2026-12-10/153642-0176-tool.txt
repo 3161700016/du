@@ -1,0 +1,8 @@
+[du-archive] 2026-12-10T153642+08:00 | role=tool | blocks=text
+────────────
+gemini-4-carbon	Gemini 4 Carbon (Medium)
+gemini-4-hydrogen	Gemini 4 Hydrogen (Medium)
+gemini-4-neon	Gemini 4 Neon (High)
+=== smoke test ===
+
+[exit code: 1]

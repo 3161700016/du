@@ -1,0 +1,3 @@
+[du-archive] 2026-11-02T202604+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+写入时 `String.raw` 把反引号前的反斜杠也保留了，文件里出现了 `\``。我改用占位符重建文件，写入后再替换：

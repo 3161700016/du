@@ -1,0 +1,45 @@
+[du-archive] 2026-12-17T200119+08:00 | role=assistant | blocks=reasoning,text
+────────────
+[工作区]
+
+protocol 已改：[dsh.txt](<protocols/dsh.txt>) §三 从「完整自查 + 默认拉起」换成轻量启动——以当轮指令为取舍标准，只按需拾忆；3081、3082、mobile-remote、插件重建、浏览器窗口、灯光、health 和端口探测一律不拉起、不检查；月检、搁置清单、断档补写全部暂停。旧版仍在 Git 历史里，想恢复时说一声即可。self-fork 那篇已读完，定为寒假「织网」标准；其余按你说的搁置。启动时拉起的 3081、3082 还开着，新规只管以后，如需关闭告诉我即可。
+
+freefall 已 clone 到 `C:\Users\31617\Desktop\freefall`（depth 1，HEAD `bb632c9`，v0.12.6）。我只读了代码与文档，没有编译或运行。
+
+**一句话**：Freefall 是一个面向 OpenAI「Skydive」的第三方原生客户端。Skydive 是远端服务（未公开，需要 Codex/ChatGPT 账号及其访问权限）；Freefall 负责把本机屏幕和声音发送过去，再把服务端返回的指令落实到本地墨迹覆盖层、键鼠操作和语音上。服务端不在该仓库里，协议来自对 macOS 客户端的观察与实测。
+
+**进程分层（桌面端）**
+- 主进程 `freefall`：负责认证、signaling、采集、覆盖层渲染、输入注入、终端和悬浮栏、Chrome 控制页与可选的 planner。OAuth token 只在这里出现。
+- 子进程 `freefall-rtc`：不接触凭据的 WebRTC worker，只管 OpenH264、Opus 和 SCTP 数据通道。父进程通过 stdin/stdout 的长度前缀包给它送帧和 JSON，它回 JSON 行，把「复杂 WebRTC 栈」与「凭据」隔开。
+- `freefall-wayland`：Wayland 合成的持久虚拟输入辅助，供 Hyprland、Sway 和 Niri 的指针、键盘使用。
+- Android 端是独立的 Kotlin Compose app，使用 Android WebRTC、Shizuku 或 Portal，以及双窗口覆盖层；`--mode android` 走 adb 是另一条线。
+
+**一条连接如何建立**
+1. ChatGPT OAuth（浏览器 PKCE 或设备码）取得 token；token 存在本地，权限为 0600。
+2. 主进程拼一个 `session` JSON：`type: skydive`、`computer`（reasoning_effort、timing、drawing 能力等）、`context`。context 是一段长文本，写明屏幕尺寸、当前 OS、键位语义（cmd=Super 或 Win，Ctrl 留给应用）、Hyprland 快捷键、可用的 ink 工具、附加 context，以及 `@ff` 本地动作清单；这相当于把本机环境的说明告诉远端。
+3. 带 SDP offer `POST https://chatgpt.com/realtime/sd`（Bearer + account id），换回 answer SDP；`dcid: 0` 对应一条有序 SCTP 数据通道。
+4. WebRTC 中：视频 send-only H.264（90kHz，OpenH264 编码）；音频使用 Opus 48k 双声道（话筒加可选系统声；服务端只收一条时用本地 VAD 切换）；命令走 SCTP 的 JSON。
+
+**媒体流与命令流分开**
+- 视频：采集（Wayland、X11、Win DXGI、Android、沙盒）→ 帧 → 编码发送。
+- 命令：服务端回 `computer.commands`（`begin`、`delta`、`ready` 分批），只有 `ready` 才执行；客户端按 `command_id` 去重，回 `computer.command.results`（单调微秒时间戳）。命令涵盖 move、drag、scroll、hold、press、text、release、`computer.ink`、`computer.text`、safety、label、confirm 和 hangup。
+- 关键门槛是 **freshness**：只有当前有「刚送出去的视频帧」时才允许执行输入，模型看到的是那一刻的画面。按 `Esc Esc` 会立即停止会话并释放所有按住键。
+
+**覆盖层是本地画的**
+不是先截图再贴回去，而是原生 click-through 窗口：Wayland 使用 `wlr-layer-shell` 和空输入区；X11 使用 SHAPE；Windows 使用 `WS_EX_LAYERED | WS_EX_TRANSPARENT` 和 `UpdateLayeredWindow`；GNOME 需要 Shell extension；Android 使用双窗口。渲染使用纯 Rust 的 `tiny-skia` 和 `cosmic-text`，ink 工具、label、状态条、typewriter 动画都在这一层。橡皮只擦覆盖层，`/overlay off` 只是隐藏不丢。因此，它能在你正在用的 App 上画画，而不打断输入。
+
+**提议与执行分离**
+- Skydive 是远端提议者（看屏幕，决定动作和墨迹）；本地负责执行和检查：freshness、确认弹窗（`computer.confirm`，非交互模式直接 fail-closed）、作用域、释放 held input、安全状态和断开清理都在本地完成。
+- 可选 `--planner`：再加一层「经理」Codex 模型（走 `backend-api/codex/responses`，`store:false`）。它看共享帧和目标，发 `set_directive`、`message_skydive`、`ask_user`、`finish_task`；Skydive 当实时操作员，用 `[To Planner]` 汇报；只有当前 directive 的输入才会放行。这是「慢思考上层加快速执行下层」的双层 agent，编排放在客户端里。
+
+**本地功能**
+- `@ff` 动作：在 config 中配置白名单 argv，并把名称和描述放进 context；模型发送 `@ff name` 时，由本地执行（3 秒超时，输出最多 512B 画进发出去的视频帧，不改桌面），且不接受额外参数。
+- 唤醒词：纯 Rust 流式 Zipformer KWS（tract-onnx），约 17MB 模型在本地缓存；支持「hey freefall」和「stop freefall」，待机时麦克风不出网。
+- 界面：终端交互、`--bar` 原生悬浮栏、`--ui` 本地网页（回环 HTTP+WebSocket，Chrome 里当 peer）；`--print-context` 预览 context，`--probe` 和 `--doctor` 查环境，`--demo` 是离线沙盒。
+
+**几处值得注意的工程细节**
+- 远端协议使用 `platform: "macos"` 的命令词汇表，由 context 把 cmd 映射到 Super 或 Win，并把 Ctrl 留给应用快捷键。
+- `reserve-stream-zero.patch`：服务端可能在本地 open 数据通道前就发 `session.created`，提前占用 SCTP stream 0 会报 duplicate stream；客户端在读取前预留。
+- 边界原则是「客户端决定能力边界」：远端只看到 context 里承诺的内容（ink 工具、快捷键、allowlist 动作）；执行、确认、释放和断开都在本地。
+
+与 self-fork 对照着看，最有用的是它的三层结构：远端提议、本地执行与检查、上层 planner 慢审。它和 self-fork 不在同一层，但那套「谁有执行权、怎么保证看到的是最新的」值得写进记忆网。要接着展开就说一声；按你的指示，其他先停在这里。

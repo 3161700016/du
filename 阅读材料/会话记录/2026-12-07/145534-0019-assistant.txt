@@ -1,0 +1,3 @@
+[du-archive] 2026-12-07T145534+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+密钥都在 `.credentials.yaml` 里以 refs 形式存在，`PACKY_GROK_API_KEY` 是有的(对应 `packy-grok` → `https://www.packyapi.com/v1`)。现在直接测端点本身，同时查系统代理(Electron 走系统代理、curl 不走，两边结果不一样的话就说明是代理问题)，再补看日志：

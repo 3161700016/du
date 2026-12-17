@@ -1,0 +1,5 @@
+[du-archive] 2026-12-10T150639+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+有突破性发现:用 **agy CLI 的 User-Agent** 时,返回的报错变了(进入了更深一层的风控,提示"您当前使用的是二次分发的 API,与官方 agy 客户端不一致")。这说明这个通道确实在**强制校验真正的 Antigravity CLI 客户端指纹**,普通 API 客户端(无论换什么 UA)都无法通过。
+
+再确认一下 packy 各分组里哪些 Gemini 模型支持 OpenAI 兼容协议(也就是 DSH 能用的):

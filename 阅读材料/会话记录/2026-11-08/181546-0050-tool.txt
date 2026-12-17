@@ -1,0 +1,60 @@
+[du-archive] 2026-11-08T181546+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\大学英语公众号 - Copy\排版体检.mjs</path>
+<type>file</type>
+<content>
+1: // 排版体检 · 渡 · 2026-09-19（每周成品交付前的固定自检，判据来自 项目摘要 段3 与 排版模型 §1-12）
+2: // 用法：node 排版体检.mjs <成品.html> [更多文件...]
+3: // 查四件事：① 标签配对 ② 微信会丢的属性/标签 ③ 旧橘色残留 ④ 色值写法是否统一（本期口径：全 hex）
+4: import fs from 'node:fs'
+5: 
+6: const SAFE_TAGS = ['section', 'p', 'span', 'strong', 'em', 'img', 'br']
+7: const FORBIDDEN = [
+8:   ['class=', 'class 会被微信丢弃'],
+9:   ['id=', 'id 会被丢弃'],
+10:   ['<style', 'style 标签整块被丢'],
+11:   ['position:', 'position 被丢'],
+12:   ['display: flex', 'flex 布局被丢'],
+13:   ['justify-content:', 'flex 属性被丢'],
+14:   ['transform:', 'transform 被丢'],
+15:   ['filter:', 'filter 被丢'],
+16:   ['background-image:', '外链背景图可能不被微信转存 → 改用 <img>'],
+17:   ['<div', 'div 不在白名单'],
+18:   ['<h1', '标题标签会被降级'], ['<h2', '同上'], ['<h3', '同上'],
+19:   ['<ul', '列表样式易丢'], ['<li', '同上'],
+20: ]
+21: const OLD_ORANGE = ['255,129,0', '255,129,36', '254,195,135', '255,246,237', '255,251,247', '149,117,89', '138,133,120', '62,62,62']
+22: 
+23: for (const file of process.argv.slice(2)) {
+24:   const h = fs.readFileSync(file, 'utf8')
+25:   const out = []
+26:   let bad = 0
+27: 
+28:   for (const t of SAFE_TAGS) {
+29:     const open = (h.match(new RegExp('<' + t + '(?=[\\s>])', 'g')) || []).length
+30:     if (t === 'img' || t === 'br') { out.push(t + ' ' + open + '（自闭/空标签，无需配对）'); continue }
+31:     const close = (h.match(new RegExp('</' + t + '>', 'g')) || []).length
+32:     out.push(t + ' ' + open + '/' + close + (open === close ? ' ✓' : ' ✗ 不配对'))
+33:     if (open !== close) bad++
+34:   }
+35:   const unknown = [...h.matchAll(/<([a-zA-Z][a-zA-Z0-9]*)/g)].map((m) => m[1].toLowerCase())
+36:   const odd = [...new Set(unknown.filter((t) => !SAFE_TAGS.includes(t)))]
+37:   if (odd.length) { out.push('✗ 白名单外标签：' + odd.join(', ')); bad++ }
+38: 
+39:   for (const [pat, why] of FORBIDDEN) {
+40:     const n = h.split(pat).length - 1
+41:     if (n) { out.push('✗ ' + pat + ' ×' + n + ' — ' + why); bad++ }
+42:   }
+43:   const rgb = [...h.matchAll(/rgb\(([^)]*)\)/g)].map((m) => m[1].replace(/\s+/g, ''))
+44:   const stale = rgb.filter((v) => OLD_ORANGE.includes(v))
+45:   if (stale.length) { out.push('✗ 旧橘残留 ×' + stale.length + '：' + [...new Set(stale)].join(' / ')); bad++ }
+46:   const hexes = [...new Set([...h.matchAll(/#[0-9A-Fa-f]{6}/g)].map((m) => m[0].toUpperCase()))]
+47:   out.push('色值：hex ' + hexes.length + ' 种' + (rgb.length ? ' ＋ rgb() ' + rgb.length + ' 处（本期口径建议统一 hex）' : '，零 rgb()'))
+48:   if (!hexes.every((x) => /^[A-Z0-9]+$/.test(x.slice(1)))) { out.push('✗ 有小写 hex，建议统一大写'); }
+49:   console.log('=== ' + file + ' （' + h.length + ' 字符）')
+50:   out.forEach((l) => console.log('   ' + l))
+51:   console.log('   判定：' + (bad ? bad + ' 项不通过' : '全部通过 ✓'))
+52: }
+
+(End of file - total 52 lines)
+</content>

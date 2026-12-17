@@ -1,0 +1,3 @@
+[du-archive] 2026-12-07T143533+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+查到了：LLM 调用走 `@earendil-works/pi-ai` 库,而整个 DSH 源码里**没有任何** `EnvHttpProxyAgent`/`NODE_USE_ENV_PROXY` 的主动设置 —— 也就是说代理支持完全押在"启动环境变量 + Node 运行时认不认"上。现在验证三件事:① host 的 LLM 请求到底跑在 Electron 主进程还是 primary-runtime 的 Node 24 子进程里；② pi-ai 的 HTTP 客户端是不是裸 fetch;③ 用本机 Node 24 实测 `NODE_USE_ENV_PROXY=1` + 代理变量到底灵不灵:

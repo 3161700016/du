@@ -1,0 +1,56 @@
+[du-archive] 2026-12-17T200253+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\session\planner.rs</path>
+<type>file</type>
+<content>
+550:                 .await?;
+551:         }
+552:         Ok(())
+553:     }
+554: 
+555:     pub(super) async fn submit_text(&self, text: &str) -> Result<()> {
+556:         let Some(planner) = &self.planner else {
+557:             return self.event(protocol::text_event(text)).await;
+558:         };
+559:         let mut words = text.split_whitespace();
+560:         let held = if words.next() == Some("/planner") {
+561:             match (words.next(), words.next(), words.next()) {
+562:                 (Some("status"), None, None) => {
+563:                     self.planner_log(&planner.state.lock().unwrap().review_summary());
+564:                     return self.planner_notice(&planner.status()).await;
+565:                 }
+566:                 (Some("pause"), None, None) => planner.revise(|s| s.paused = true),
+567:                 (Some("resume"), None, None) => {
+568:                     if !planner.state.lock().unwrap().paused {
+569:                         return self.planner_notice(&planner.status()).await;
+570:                     }
+571:                     planner.revise(|s| s.paused = false)
+572:                 }
+573:                 (Some("interval"), Some(value), None) if let Ok(seconds) = value.parse() => {
+574:                     return self
+575:                         .update_planner_review(ReviewChange::IntervalSeconds(seconds))
+576:                         .await;
+577:                 }
+578:                 (Some("reports"), Some(value @ ("on" | "off")), None) => {
+579:                     return self
+580:                         .update_planner_review(ReviewChange::ReviewOnReport(value == "on"))
+581:                         .await;
+582:                 }
+583:                 _ => {
+584:                     self.planner_log("Use /planner interval <5–3600>, /planner reports on|off, /planner status, /planner pause or /planner resume.");
+585:                     return Ok(());
+586:                 }
+587:             }
+588:         } else {
+589:             planner.revise(|s| s.task.get_or_insert_default().update(text))
+590:         };
+591:         self.hold_if_needed(held).await?;
+592:         self.planner_notice(&planner.status()).await
+593:     }
+594: }
+595: 
+596: #[cfg(test)]
+597: mod tests;
+
+(End of file - total 597 lines)
+</content>

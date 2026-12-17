@@ -1,0 +1,19 @@
+[du-archive] 2026-12-07T192014+08:00 | role=tool | blocks=text
+────────────
+=== slide 5
+rId3 blip <- blipFill <- pic <- spTree <- cSld <- sld ../media/image9.png
+rId4 blip <- blipFill <- pic <- spTree <- cSld <- sld ../media/image10.png
+rId5 blip <- blipFill <- pic <- spTree <- cSld <- sld ../media/image11.png
+rId6 blip <- blipFill <- pic <- spTree <- cSld <- sld ../media/image12.png
+rId7 blip <- blipFill <- spPr <- sp <- Fallback <- AlternateContent ../media/image13.png
+=== slide 20
+rId4 blip <- blipFill <- pic <- spTree <- cSld <- sld ../media/image19.png
+rId4 blip <- blipFill <- pic <- spTree <- cSld <- sld ../media/image19.png
+=== slide 26
+rId3 blip <- blipFill <- pic <- spTree <- cSld <- sld ../media/image84.png
+rId4 blip <- blipFill <- pic <- spTree <- cSld <- sld ../media/image85.png
+rId5 blip <- blipFill <- spPr <- sp <- Fallback <- AlternateContent ../media/image86.png
+rId6 blip <- blipFill <- spPr <- sp <- Fallback <- AlternateContent ../media/image87.png
+rId7 blip <- blipFill <- spPr <- sp <- Fallback <- AlternateContent ../media/image88.png
+rId8 blip <- blipFill <- pic <- spTree <- cSld <- sld ../media/image89.png
+

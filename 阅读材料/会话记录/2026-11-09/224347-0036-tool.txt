@@ -1,0 +1,24 @@
+[du-archive] 2026-11-09T224347+08:00 | role=tool | blocks=text
+────────────
+
+FullName                                                               
+--------                                                               
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\figures                   
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\sections                  
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\AGENTS.md                 
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\main.pdf                  
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\main.tex                  
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\README.md                 
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\ustbphyslab.cls           
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\figures\ustb-logo.jpg     
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\sections\01-objectives.tex
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\sections\02-principle.tex 
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\sections\03-procedure.tex 
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\sections\04-data.tex      
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\sections\05-discussion.tex
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\sections\06-conclusion.tex
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\sections\07-raw-data.tex  
+
+
+
+

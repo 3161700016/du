@@ -1,0 +1,5 @@
+[du-archive] 2026-12-10T151112+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+`~/.gemini` 目录还不存在 —— agy 装了但从未配置过。也就是说你把 key 配到了 DSH 里，而这个 key 所在的 `gemini` 分组 packy 只允许官方 agy 客户端使用，DSH 这种通用 API 客户端必然被 403。
+
+修复方案就是：**把这个 key 配到 agy 本该在的地方**(packy 官方文档的标准接法)。我现在直接写好配置文件：

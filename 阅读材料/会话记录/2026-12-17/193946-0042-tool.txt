@@ -1,0 +1,8 @@
+[du-archive] 2026-12-17T193946+08:00 | role=tool | blocks=text
+────────────
+[OK] ������,�����
+exit=0
+--- node ---
+D:\Program Files\nodejs\node.exe
+v24.18.0
+

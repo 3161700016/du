@@ -1,0 +1,11 @@
+[du-archive] 2026-12-07T203844+08:00 | role=tool | blocks=text
+────────────
+
+Name         Source                                                                  
+----         ------                                                                  
+xelatex.exe  C:\Users\31617\AppData\Local\Programs\MiKTeX\miktex\bin\x64\xelatex.exe 
+pdflatex.exe C:\Users\31617\AppData\Local\Programs\MiKTeX\miktex\bin\x64\pdflatex.exe
+pdftoppm.exe C:\Users\31617\AppData\Local\Programs\MiKTeX\miktex\bin\x64\pdftoppm.exe
+
+
+[exit code: 1]

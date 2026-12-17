@@ -1,0 +1,3 @@
+[du-archive] 2026-11-09T224722+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+图形看起来没问题，接下来写 Markdown 版报告。

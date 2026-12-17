@@ -1,0 +1,70 @@
+[du-archive] 2026-11-11T194547+08:00 | role=tool | blocks=text
+────────────
+
+
+RadioState                     : 2
+DeviceSelectiveSuspended       : 
+SelectiveSuspendEnabled        : 
+EnhancedPowerManagementEnabled : 
+PnPCapabilities                : 
+
+
+
+=== 电源管理: 允许计算机关闭此设备 ===
+56
+0
+0
+0
+1
+0
+0
+0
+127
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+1
+0
+0
+0
+3
+0
+0
+0
+3
+0
+0
+0
+3
+0
+0
+0
+3
+0
+0
+0
+4
+0
+0
+0
+5
+0
+0
+0
+

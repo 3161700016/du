@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T175820+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+直接用 write 传完整内容，绕开 JS 字符串解析。

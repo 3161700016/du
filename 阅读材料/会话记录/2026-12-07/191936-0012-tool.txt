@@ -1,0 +1,35 @@
+[du-archive] 2026-12-07T191936+08:00 | role=tool | blocks=text
+────────────
+slide order: ['ppt/slides/slide1.xml', 'ppt/slides/slide2.xml', 'ppt/slides/slide3.xml', 'ppt/slides/slide4.xml', 'ppt/slides/slide5.xml', 'ppt/slides/slide6.xml', 'ppt/slides/slide7.xml', 'ppt/slides/slide8.xml', 'ppt/slides/slide9.xml', 'ppt/slides/slide10.xml', 'ppt/slides/slide11.xml', 'ppt/slides/slide12.xml', 'ppt/slides/slide13.xml', 'ppt/slides/slide14.xml', 'ppt/slides/slide15.xml', 'ppt/slides/slide16.xml', 'ppt/slides/slide17.xml', 'ppt/slides/slide18.xml', 'ppt/slides/slide19.xml', 'ppt/slides/slide20.xml', 'ppt/slides/slide21.xml', 'ppt/slides/slide22.xml', 'ppt/slides/slide23.xml', 'ppt/slides/slide24.xml', 'ppt/slides/slide25.xml', 'ppt/slides/slide26.xml', 'ppt/slides/slide27.xml', 'ppt/slides/slide28.xml']
+1 [('blip', 'image1.png')]
+2 [('blip', 'image2.png'), ('blip', 'image3.png')]
+3 [('blip', 'image4.png'), ('blip', 'image5.jpeg')]
+4 [('blip', 'image6.png'), ('blip', 'image7.png'), ('blip', 'image8.png')]
+5 [('blip', 'image9.png'), ('blip', 'image10.png'), ('blip', 'image11.png'), ('blip', 'image12.png'), ('blip', 'image13.png')]
+6 [('blip', 'image13.jpeg'), ('blip', 'image14.jpeg'), ('blip', 'image15.png'), ('blip', 'image16.png')]
+7 [('blip', 'image17.png'), ('blip', 'image18.png'), ('blip', 'image19.png'), ('blip', 'image20.png')]
+8 [('blip', 'image21.png'), ('blip', 'image22.png')]
+9 [('blip', 'image23.png'), ('blip', 'image24.png'), ('blip', 'image25.png'), ('blip', 'image26.png'), ('blip', 'image27.png'), ('blip', 'image28.png'), ('blip', 'image29.png'), ('blip', 'image30.png'), ('blip', 'image31.png')]
+10 [('blip', 'image32.png'), ('blip', 'image33.png'), ('blip', 'image34.png')]
+11 [('blip', 'image35.png'), ('blip', 'image36.png'), ('blip', 'image37.jpeg'), ('blip', 'image38.png')]
+12 [('blip', 'image39.png'), ('blip', 'image40.png'), ('blip', 'image37.jpeg'), ('blip', 'image41.png')]
+13 [('blip', 'image42.png'), ('blip', 'image43.png'), ('blip', 'image37.jpeg'), ('blip', 'image44.png')]
+14 [('blip', 'image45.jpeg'), ('blip', 'image46.png'), ('blip', 'image47.jpeg'), ('blip', 'image48.png')]
+15 [('blip', 'image49.png'), ('blip', 'image50.png'), ('blip', 'image37.jpeg'), ('blip', 'image51.png')]
+16 [('blip', 'image52.png'), ('blip', 'image53.png'), ('blip', 'image37.jpeg'), ('blip', 'image54.png')]
+17 [('blip', 'image55.png'), ('blip', 'image56.png'), ('blip', 'image37.jpeg'), ('blip', 'image57.png')]
+18 [('blip', 'image58.png'), ('blip', 'image59.png'), ('blip', 'image37.jpeg'), ('blip', 'image60.png')]
+19 [('blip', 'image61.png'), ('blip', 'image62.png'), ('blip', 'image37.jpeg'), ('blip', 'image63.png')]
+20 [('blip', 'image19.png')]
+21 [('blip', 'image64.png')]
+22 [('blip', 'image65.png'), ('blip', 'image66.png'), ('blip', 'image67.png'), ('blip', 'image68.png'), ('blip', 'image69.png'), ('blip', 'image70.png')]
+23 [('blip', 'image71.png'), ('blip', 'image72.png'), ('blip', 'image73.png'), ('blip', 'image74.png'), ('blip', 'image75.png'), ('blip', 'image76.png')]
+24 [('blip', 'image77.png'), ('blip', 'image78.png'), ('blip', 'image79.png'), ('blip', 'image80.png'), ('blip', 'image81.png'), ('blip', 'image82.png')]
+25 [('blip', 'image83.png')]
+26 [('blip', 'image84.png'), ('blip', 'image85.png'), ('blip', 'image86.png'), ('blip', 'image87.png'), ('blip', 'image88.png'), ('blip', 'image89.png')]
+27 [('blip', 'image90.png'), ('blip', 'image91.png'), ('blip', 'image92.png'), ('blip', 'image93.png')]
+28 NO IMAGE
+total slide image refs (unique per slide): 102
+media files: 95
+unused by slides: ['image14.png']
+

@@ -1,0 +1,7 @@
+[du-archive] 2026-12-15T123147+08:00 | role=user | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\figures\fig3_solar_iv.png</path>
+<type>image</type>
+<content>
+image/webp image, 1856x1339 px, 97882 bytes
+</content>

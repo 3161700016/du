@@ -1,0 +1,14 @@
+[du-archive] 2026-12-10T154834+08:00 | role=tool | blocks=text
+────────────
+agy : [agy] print timeout after 2m30s with turn in progress; returning partial output
+At line:1 char:284
++ ... "Path","User"); agy -p "请只回复两个字:成功" --print-timeout 150s 2>&1 | Out-S ...
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([agy] print tim... partial output:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+error: print timeout after 2m30s with the turn still in progress; the response is partial
+AGY_ERROR: {"short_error":"print timeout after 2m30s with the turn still in progress; the response is 
+partial","status":"DEADLINE_EXCEEDED","retryable":false,"reason":"print_timeout"}
+
+[exit code: 1]

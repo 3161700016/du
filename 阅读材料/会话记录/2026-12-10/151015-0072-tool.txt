@@ -1,0 +1,4 @@
+[du-archive] 2026-12-10T151015+08:00 | role=tool | blocks=text
+────────────
+(no ~/.gemini directory)
+

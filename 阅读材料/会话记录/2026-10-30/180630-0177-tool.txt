@@ -1,0 +1,8 @@
+[du-archive] 2026-10-30T180630+08:00 | role=tool | blocks=text
+────────────
+[
+ {
+  "id": "pwsh-12",
+  "status": "completed"
+ }
+]

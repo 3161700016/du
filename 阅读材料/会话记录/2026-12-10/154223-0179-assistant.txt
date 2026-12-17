@@ -1,0 +1,3 @@
+[du-archive] 2026-12-10T154223+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+503 来自 packy 服务端:"No available Gemini accounts" —— 他们的号池这会儿暂时没可用账号(和上一轮的 429 排队同类,只是更严重一档),跟装在哪没关系。等一会儿重试一次:

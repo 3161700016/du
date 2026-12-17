@@ -1,0 +1,10 @@
+[du-archive] 2026-12-15T135559+08:00 | role=tool | blocks=text
+────────────
+124: 
+125: \begin{table}[H]
+126:   \centering
+127:   \caption{不同负载下 $I$--$E$、$I^2$--$E$、$I$--$\sqrt{E}$ 拟合的 $R^2$ 对比}
+128:   \scriptsize
+129:   \setlength{\tabcolsep}{1pt}
+130:   \begin{tabular}{rrrrrrrr}
+131:     \toprule

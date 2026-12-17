@@ -1,0 +1,7 @@
+[du-archive] 2026-12-15T123150+08:00 | role=user | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\figures\fig5_time_full.png</path>
+<type>image</type>
+<content>
+image/webp image, 2124x1360 px, 123624 bytes
+</content>

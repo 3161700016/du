@@ -1,0 +1,32 @@
+[du-archive] 2026-12-15T134140+08:00 | role=tool | blocks=text
+────────────
+408:     a.get_xaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
+409:     a.minorticks_off()
+410: ax[2].legend(ncol=2, frameon=False, loc="upper left", fontsize=7.5)
+411: fig.tight_layout()
+412: fig.savefig(FIG / "fig2_solar_load.png")
+413: plt.close(fig)
+414: 
+415: # =====================================================================
+416: # 图 3：硅光电池伏安特性
+417: # =====================================================================
+418: fig, a = plt.subplots(figsize=(6.3, 4.6))
+419: for k, e in enumerate(Es):
+420:     vv, ii = [], []
+421:     for rn in R_nom:
+422:         d = pv[rn]
+423:         idx = int(np.where(np.isclose(d["E"], e))[0][0])
+424:         vv.append(d["V_mV"][idx]); ii.append(d["I_uA"][idx])
+425:     a.plot(vv, ii, "-o", ms=4, lw=1.3, color=colors_curve[e], label=f"{int(e)} lx")
+426: a.set_xlabel("电压 $V$ / mV"); a.set_ylabel("电流 $I$ / μA")
+427: a.set_title("硅光电池的伏安特性曲线")
+428: a.legend(ncol=2, frameon=False, fontsize=8)
+429: a.annotate("照度增大", xy=(350, 45), xytext=(240, 20),
+430:            arrowprops=dict(arrowstyle="->", color="0.3"), color="0.3", fontsize=9)
+431: fig.tight_layout()
+432: fig.savefig(FIG / "fig4_solar_iv.png")
+433: plt.close(fig)
+434: 
+435: # =====================================================================
+436: # 图 3：硅光电池的电流、功率与照度关系
+437: # =====================================================================

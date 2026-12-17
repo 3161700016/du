@@ -1,0 +1,20 @@
+[du-archive] 2026-11-08T183356+08:00 | role=tool | blocks=text
+────────────
+[stderr]
+[stdin]:44
+2. 图位②（16:9，PART THREE 词注后、NOTES 前）＝**已补齐 Pexels 实图**：一团毛线放在木桌上（Pexels 5660058 · Eva Bronzini，可商用，1200×675），已下载 `素材/图片/W9-psychology/body-1-16x9.jpg`；图注句＝"每一次破例，都像把卷到一半的线团掉在地上"
+                                                                                                                 ^^
+Unexpected character '₀'
+
+SyntaxError: Unexpected identifier '素材'
+    at makeContextifyScript (node:internal/vm:194:14)
+    at compileScript (node:internal/process/execution:388:10)
+    at evalTypeScript (node:internal/process/execution:260:22)
+    at node:internal/main/eval_stdin:51:5
+    at Socket.<anonymous> (node:internal/process/execution:205:5)
+    at Socket.emit (node:events:521:24)
+    at endReadableNT (node:internal/streams/readable:1729:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+
+Node.js v24.18.0
+[exit code: 1]

@@ -1,0 +1,6 @@
+[du-archive] 2026-11-08T183220+08:00 | role=tool | blocks=text
+────────────
+200 image/jpeg 419569 https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Great_Wave_off_Kanagawa2.jpg/1280px-Great_Wave_off_Kanagawa2.jpg
+200 image/jpeg 62409 https://upload.wikimedia.org/wikipedia/commons/e/e1/The_Great_Wave_off_Kanagawa_-_Title_and_signature.jpg
+200 image/jpeg 125321 https://upload.wikimedia.org/wikipedia/commons/a/af/Debussy_-_La_Mer_-_The_great_wave_of_Kanaga_from_Hokusai.jpg
+

@@ -1,0 +1,3 @@
+[du-archive] 2026-11-11T194533+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+设备已经回到 **OK** 状态了。我确认一下蓝牙无线电是否真的可用。

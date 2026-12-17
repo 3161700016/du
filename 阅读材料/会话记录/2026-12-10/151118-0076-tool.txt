@@ -1,0 +1,14 @@
+[du-archive] 2026-12-10T151118+08:00 | role=tool | blocks=text
+────────────
+gemini-4-carbon	Gemini 4 Carbon (Medium)
+gemini-4-hydrogen	Gemini 4 Hydrogen (Medium)
+gemini-4-neon	Gemini 4 Neon (High)
+[stderr]
+agy.exe : Fetching available models...
+At line:1 char:129
++ ... ew($false); & "$env:LOCALAPPDATA\agy\bin\agy.exe" models 2>&1 | Selec ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Fetching available models...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[exit code: 1]

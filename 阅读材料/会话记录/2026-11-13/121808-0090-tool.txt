@@ -1,0 +1,3 @@
+[du-archive] 2026-11-13T121808+08:00 | role=tool | blocks=text
+────────────
+Error: cannot read "C:\Users\31617\AppData\Local\Temp\plague-seg0.png" as an image: model "deepseek-flash" does not declare image input; switch to an image-capable model to read images

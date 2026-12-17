@@ -1,0 +1,43 @@
+[du-archive] 2026-11-09T224833+08:00 | role=tool | blocks=text
+────────────
+(sections/01-objectives.tex
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd))
+(sections/02-principle.tex
+
+LaTeX Warning: Reference `eq:mix' on page 1 undefined on input line 24.
+
+[1]
+
+LaTeX Warning: Reference `eq:vrms' on page 2 undefined on input line 56.
+
+) (sections/03-procedure.tex [2]
+Overfull \hbox (29.93246pt too wide) in paragraph at lines 19--20
+[]\TU/SimSun(0)/b/n/10.53937 改 变 信 噪 比 测 量。|  \TU/SimSun(0)/m/n/10.53937 保 持 噪 
+声 [][] 不 变，|  用 有 用 信 号 一 路 的 拨 码 衰 减 器 依 次 取 $\OT1/cmr/m/n/10.53937 0/20/40/60
+ []$
+
+LaTeX Warning: Reference `fig:setup-harmonic' on page 3 undefined on input line
+ 26.
+
+[3]
+
+LaTeX Warning: Reference `eq:vrms' on page 4 undefined on input line 30.
+
+) [4] (main.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information)
+Output written on main.pdf (4 pages).
+Transcript written on main.log.
+

@@ -1,0 +1,22 @@
+[du-archive] 2026-12-07T185508+08:00 | role=tool | blocks=text
+────────────
+Found 9 matches
+
+C:\Users\31617\.dsh\storages\session_projcache\sessions\session-c3bb48cd-9e28-4aca-a286-e61cdd4e0cbf.json
+Line 250:             "provider": "packy-gemini",
+
+C:\Users\31617\.dsh\storages\session_projcache\sessions\session-83fadb46-a410-497d-9a80-fc96c501628d.json
+Line 239:             "provider": "packy-gemini",
+Line 240:             "model": "gemini-4-hydrogen"
+
+C:\Users\31617\.dsh\storages\session_projcache\sessions\session-0f40a921-e0e3-4e90-9c58-495dbfadd421.json
+Line 250:             "provider": "packy-gemini",
+Line 251:             "model": "gemini-4-hydrogen"
+
+C:\Users\31617\.dsh\storages\session_projcache\sessions\session-0f38f3de-fee3-4f7c-9f18-37eb22e572ae.json
+Line 250:             "provider": "packy-gemini",
+
+C:\Users\31617\.dsh\profiles\desktop\cordis.patch.yml
+Line 152:       packy-gemini:
+Line 164:           - id: gemini-4-hydrogen
+Line 165:             name: gemini-4-hydrogen

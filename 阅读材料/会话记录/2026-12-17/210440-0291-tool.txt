@@ -1,0 +1,23 @@
+[du-archive] 2026-12-17T210440+08:00 | role=tool | blocks=text
+────────────
+<path>E:\New folder\物理效应：低温物理\物理效应报告\第二部分及其他\Part II Outline.txt</path>
+<type>file</type>
+<content>
+1: **Measurement of viscosity**
+2: 1.how did we find it any special?
+3: video：leak.mp4,full screen
+4: 2.左侧图片或html动画对比泊肃叶定律在普通流体和超流体的速度分布
+5: 右上放公式Q=πr⁴Δp/(8ηL)，右下放capilary.png
+6: 3.light-fountain-closeup.mp4和siphon.mp4，简要解释
+7: 4.迈斯那的扭摆示意图和原始文献图
+8: 5.The two-fluid model那一页保留，图片待另找
+9: 6.mix-phase.png用html演示重做成可互动的
+10: **second sound**
+11: 7.推导，原样保留
+12: 8.第一、第二声音对比互动演示
+13: **Applications**
+14: 9.一页，放三个选项：散热、流体、量子相干
+15: 每一项点击后展示若干个此效应的应用的大科学装置图，待找
+
+(End of file - total 15 lines)
+</content>

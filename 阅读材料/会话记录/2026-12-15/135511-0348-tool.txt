@@ -1,0 +1,46 @@
+[du-archive] 2026-12-15T135511+08:00 | role=tool | blocks=text
+────────────
+EXIT1 0
+EXIT2 0
+) (C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+)
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefine
+keys.sty)
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.s
+ty) (C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
+) (C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty)
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettit
+lestring.sty
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+)))
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.s
+ty) (C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
+) (C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
+) (C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def)
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc
+.sty)))
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hxetex.def
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfil
+echeck.sty
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquec
+ounter.sty)))) (main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/translations/dicts\tran
+slations-basic-dictionary-english.trsl) (main.out) (main.out)
+(sections/01-photoresistor.tex
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd)
+[1]) (sections/02-solar.tex [2] [3] [4] [5] [6] [7] [8] [9])
+(sections/03-pmt.tex [10] [11] [12]) (sections/04-reflection.tex [13] [14])
+(sections/05-refs.tex [15]) (sections/06-appendix.tex) [16] (main.aux) )
+Output written on main.pdf (16 pages).
+Transcript written on main.log.
+
+

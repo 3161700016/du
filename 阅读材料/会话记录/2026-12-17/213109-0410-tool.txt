@@ -1,0 +1,26 @@
+[du-archive] 2026-12-17T213109+08:00 | role=tool | blocks=text
+────────────
+wrote C:\Users\31617\Desktop\��\.tmp_report\build_lowtemp\lowtemp_report.tex chars 14925 equations 22
+--- compile ---
+pass1 exit=0
+pass2 exit=0
+--- warnings ---
+--- pdf info ---
+Creator:         LaTeX with hyperref
+Producer:        MiKTeX-dvipdfmx (20260404)
+CreationDate:    Thu Dec 17 21:31:09 2026 China Standard Time
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           9
+Encrypted:       no
+Page size:       595.28 x 841.89 pts (A4)
+Page rot:        0
+File size:       455713 bytes
+Optimized:       no
+PDF version:     1.7
+

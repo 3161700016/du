@@ -1,0 +1,11 @@
+[du-archive] 2026-11-13T122046+08:00 | role=tool | blocks=text
+────────────
+25077
+viewport=526
+docScrollWidth=526 ok
+imgs=A dirt road through fields under dramatic dark clouds:1200x900|350 ; A lighthouse casting light on a calm sea at twilight:1200x800|350
+wrap bg=rgb(246, 240, 226) pad=16px/16px w=420
+pOverflowCount=0
+maxParaLines=7 @这首歌 2003 年 7 月 21 日发行，唱它
+samples=USTB ENGLISH=rgb(242, 166, 90)/12px/400 ; 也许明天，就找到回家的路=rgb(255, 255, 255)/27px/700 ; Stereophonic=rgb(232, 217, 181)/13px/400 ; 它只说“也许”，没说一定=rgb(232, 217, 181)/13px/400 ; ♪ 点歌人 · crys=rgb(242, 166, 90)/12px/400 ; ♪ 歌曲组件插入位 ｜ =rgb(46, 74, 98)/13px/400 ; 你点我播 ｜ 文字丨小编=rgb(78, 100, 116)/12px/400 ; 歌词丨Maybe Tom=rgb(78, 100, 116)/12px/400 ; 点歌丨crysalism=rgb(78, 100, 116)/12px/400
+

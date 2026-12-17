@@ -1,0 +1,283 @@
+[du-archive] 2026-12-07T153040+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\srtp\结题\研究报告\参考文献\参考文献与提纲观点对应表.txt</path>
+<type>file</type>
+<content>
+1: 《用于析氢反应的二维钼氧化物复合体系的可控制备与组分调节》
+2: 研究报告参考文献著录与提纲观点对应表
+3: （著录格式：GB/T 7714—2015；文献原文均摘自本目录内对应 PDF 正文）
+4: 
+5: ====================================================================
+6: 一、编制说明
+7: ====================================================================
+8: 1. 依据《大纲.md》第 1—6 章的论证需要检索并归档文献 17 篇，编号与文件名前缀一致，
+9:    全部 PDF 存于本目录（C:\Users\31617\Desktop\srtp\结题\研究报告\参考文献）。
+10: 2. 每条给出三项内容：GB/T 7714 著录条目；支撑该论点的文献原文（verbatim，仅统一连字符
+11:    与 PDF 连字，不改动措辞）；对应的提纲章节与具体观点。
+12: 3. 引用时请按正文首次出现顺序重新编号；本表编号仅用于管理文件。
+13: 4. 本工作实测数据（如 η10 = 62/204/302 mV、j0 = 3.81 mA·cm−2、MoO2 功函数 5.06 eV）
+14:    属于原始结果，不引文献；文献仅用于方法依据、机理框架与横向比较。
+15: 
+16: 提纲章节—文献编号索引
+17:   1.1 氢能背景与制氢路线 …………………………………… 1、2、3
+18:   1.2 HER 催化剂分类与优劣 ……………………………… 2、16、17
+19:   2.1 ΔG_H* 描述符与火山曲线 …………………………… 2、4、9、17
+20:   2.2 内建电场（BIEF）原理与先例 ……………………… 5、6、7、8、9
+21:   2.3 MoO2、MoO3 性质与异质结构筑依据 ……………… 3、9、10、11、12、13
+22:   3.1 α-MoO3 单晶热蒸发制备 …………………………… 10、12、14
+23:   3.3 退火前 Raman/XPS 物相确认 ……………………… 12、14
+24:   4.1 退火原位相变路线 …………………………………… 12、13
+25:   4.2 价态演变、Mo0 归属与功函数测试局限 …………… 11、12、13
+26:   5.1 片上微器件设计思路 ………………………………… 15、16
+27:   5.2 微纳加工与开窗工艺 ………………………………… 15、16
+28:   5.3 电化学指标与比较基准 ……………………………… 16、17
+29:   6   结论与展望（机理闭环）……………………………… 5、9、11
+30: 
+31: ====================================================================
+32: 二、文献著录、原文与对应论点
+33: ====================================================================
+34: 
+35: 【1】01_IEA_2025_Global_Hydrogen_Review.pdf
+36: IEA. Global hydrogen review 2025[R]. Paris: International Energy Agency, 2025.
+37: 
+38: 原文：
+39: "Global hydrogen demand increased to almost 100 million tonnes (Mt) in 2024, up 2% from 2023 and in line with overall energy demand growth. ... The supply of hydrogen continued to be dominated by fossil fuels, using 290 billion cubic metres (bcm) of natural gas and 90 million tonnes of coal equivalent (Mtce) in 2024. Low-emissions hydrogen production grew by 10% in 2024 and is on track to reach 1 Mt in 2025, but it still accounts for less than 1% of global production."
+40: 
+41: 对应论点：
+42: 1.1「氢能的优势与需求规模」——提供全球氢需求近 1 亿吨的规模量级，并说明现阶段的供给仍以天然气与煤为主、低碳氢占比不足 1%。该数据可直接替代提纲中拟引用的"氢气委员会 2030 年产能预测"，且为 2025 年最新口径，适合作为"电解水制氢规模化迫在眉睫"的立论依据。
+43: 1.1「主流制氢路线对比」——"天然气 290 bcm、煤 90 Mtce"的原料结构，可作为甲烷蒸汽重整与煤气化仍占主导、因而必须发展可再生能源电解水的定量佐证。
+44: 
+45: --------------------------------------------------------------------
+46: 
+47: 【2】02_Wu_2025_电解水析氢催化剂研究进展.pdf
+48: 吴琼, 刘聪志, 王建立, 等. 电解水析氢催化剂研究进展[J]. 低碳化学与化工, 2025, 50(6): 140-147.
+49: 
+50: 原文：
+51: ① "与传统制氢技术相比，电解水制氢是一种高效且环保的制氢方法，只产生氢气和氧气，不产生温室气体，是实现碳循环的重要工具。"
+52: ② "电解水制氢包括阴极的析氢反应（HER）和阳极的析氧反应（OER）两个半反应，阳极 OER 可以使用廉价碳材料或镍基材料催化，但阴极 HER 反应通常需要昂贵的贵金属参与，迫切需要发展更加廉价、高效且稳定的 HER 催化剂。"
+53: ③ "在众多贵金属中，Pt 因具有最佳本征性能和相对丰富的储量而被广泛关注。"
+54: ④ "HER 在很大程度上受到电解液 pH 值的影响，主要遵循 Volmer-Heyrovsky 或 Volmer-Tafel 机理。"
+55: ⑤ 图 2 题名："HER 的吉布斯自由能与交换电流密度的火山图"
+56: 
+57: 对应论点：
+58: 1.1「主流制氢路线对比与电解水核心地位」——原文①支撑"电解水制氢高纯度、无温室气体排放"的判断；原文②把 HER 界定为决定阴极能耗的核心半反应，并指出贵金属依赖是规模化瓶颈，与提纲"开发高效、低成本、稳定 HER 电极是关键"的表述一致。
+59: 1.2「催化剂体系分类」——该综述以贵金属、非贵金属、碳基三类为框架（英文摘要："precious metals, non-precious metals and carbon-based catalysts"），可作为正文三类划分与对比表的分类依据；原文③给出 Pt 作为活性基准的地位。
+60: 2.1「HER 反应路径」——原文④列出 Volmer-Heyrovsky 与 Volmer-Tafel 两条路径，可直接用于 2.1 开头的基元步骤叙述。
+61: 2.1「火山曲线」——图 2 将 ΔG_H* 与交换电流密度并列，适合作为火山关系的中文引证（与【4】配合，前者给图、后者给原始模型）。
+62: 
+63: --------------------------------------------------------------------
+64: 
+65: 【3】03_Chang_2022_Ru_MoO3-x_氧空位.pdf
+66: 常亚楠, 陆徐云, 马张玉, 等. Ru 纳米团簇/MoO3-x 纳米带双功能催化剂的合成及其肼辅助全解水性能[J]. 无机化学学报, 2022, 38(10): 2037-2046.
+67: 
+68: 原文：
+69: ① "氢气(H2)由于其清洁和可再生等优势，被认为是化石燃料的最佳替代品之一。与传统的制氢方法相比，电催化全解水(OWS)具有环境友好、操作简便和制氢纯度高等优点。"
+70: ② "如此优异的性能主要归因于 Ru 纳米团簇有利于 HzOR 中 N2H4 的脱氢和 HER 氢中间体的吸/脱附平衡以及 MoO3-x 中的氧空位和 Ru/MoO3-x 异质结构导致的丰富的电化学活性位点和优化的电子转移动力学。"
+71: 
+72: 对应论点：
+73: 1.1「氢能的优势」——原文①可用于氢能清洁属性与电解水制氢优势的中文表述。
+74: 2.3「MoO3-x 氧空位特征」——原文②明确将氧空位与"丰富的电化学活性位点""优化的电子转移动力学"联系起来，支撑提纲"氧空位一方面提供额外活性位点、另一方面调控能级结构"的前半句；该文同时给出 MoO3-x 与金属相复合提升 HER 的先例，可用于 2.3 异质结构筑的旁证。
+75: 
+76: --------------------------------------------------------------------
+77: 
+78: 【4】04_Norskov_2005_JES_exchange_current.pdf
+79: Nørskov J K, Bligaard T, Logadottir A, et al. Trends in the exchange current for hydrogen evolution[J]. Journal of The Electrochemical Society, 2005, 152(2): J23-J26.
+80: 
+81: 原文：
+82: ① "A volcano curve is obtained when measured exchange currents are plotted as a function of the calculated hydrogen adsorption energies and a simple kinetic model is developed to understand the origin of the volcano."
+83: ② "Clearly ΔGH* = 0 separates the two legs of the volcano."
+84: 
+85: 对应论点：
+86: 2.1「Sabatier 原理与火山曲线」——原文①是"以氢吸附自由能为横轴、交换电流密度为纵轴得到火山曲线"的原始出处，可直接支撑提纲关于火山图构造的叙述；原文②支撑"ΔG_H* ≈ 0 时吸附与脱附达到最优平衡、交换电流密度最高"的核心判断，也是后文用 j0 评价异质结本征动力学的理论前提。
+87: 说明：该文以金属为对象，用于氧化物体系时应表述为"描述符框架的普适性"，不宜直接外推数值。
+88: 
+89: --------------------------------------------------------------------
+90: 
+91: 【5】05_Wang_2025_CarbonNeutralization_BIEF.pdf
+92: Wang K, Shen Z, Qi F, et al. Recent advances in built-in electric field for efficient energy electrocatalysis[J]. Carbon Neutralization, 2025, 4: e70029.
+93: 
+94: 原文：
+95: "When two distinct materials (A and B, with at least one semiconductor) form an intimate contact interface, interfacial polarization induced by their energy band difference generates a potential gradient. This potential difference drives directional electron transportation until Fermi level equilibration, creating spatially separated electron-rich and electron-deficient regions. The resultant charge distribution gradient establishes a BIEF oriented from the lower work function material to the higher work function counterpart."
+96: 
+97: 对应论点：
+98: 2.2「异质结与 BIEF 的形成机制」——完整覆盖提纲要求的三步逻辑：能带差异产生电势梯度 → 电子定向迁移至费米能级平衡 → 形成由低功函数侧指向高功函数侧的内建电场与电子富集/贫化区。该句可直接支撑"接触后电子自发从低功函数侧向高功函数侧迁移"的表述，并为 4.2 中"电子由 MoO2 向 MoO3 界面迁移"的方向判断提供判据（MoO2 ≈5.1 eV < MoO3 ≥6.3 eV）。
+99: 2.2「BIEF 对电催化性能的调控」——该综述将 BIEF 作用归纳为加速电荷传输、优化中间体吸/脱附、提升导电性与调节局域微环境，可支撑"降低电荷转移阻力、调节 ΔG_H*"两句。
+100: 
+101: --------------------------------------------------------------------
+102: 
+103: 【6】06_Guo_2025_异质结综述.pdf
+104: 郭小云, 周雨洁, 赵浩如, 等. 异质结的种类、制备方法及应用的研究进展[J]. 化工技术与开发, 2025, 54(11): 66-74.
+105: 
+106: 原文：
+107: "肖特基异质结（Schottky heterojunction）是在金属-半导体界面处形成的非对称势垒结构。其物理机制源于金属与半导体间的费米能级差，使得界面处产生空间电荷区并形成内建电场（方向由半导体指向金属），这不仅抑制了 e- 从半导体向金属的迁移，还能有效防止 h+ 从半导体向金属界面回流。"
+108: 
+109: 对应论点：
+110: 2.2「金属-半导体 Mott–Schottky 异质结」——给出金属-半导体界面"费米能级差 → 空间电荷区 → 内建电场"的中文规范表述，可直接用于 2.2 第一段的概念界定；"非对称势垒"与"空间电荷区"两个术语与后文 KPFM 测界面电势的表述可衔接。
+111: 注意：该文语境为光催化，正文引用时应限定为"机制层面"的借用，不宜连同等 Photogenerated carrier 相关结论一并引入。
+112: 
+113: --------------------------------------------------------------------
+114: 
+115: 【7】07_Sun_2022_NanoEnergy_MottSchottky_MoS2.pdf
+116: Sun Z, Lin L, Yuan M, et al. Mott–Schottky heterostructure induce the interfacial electron redistribution of MoS2 for boosting pH-universal hydrogen evolution with Pt-like activity[J]. Nano Energy, 2022, 101: 107563.
+117: 
+118: 原文：
+119: "Combining semiconductors with metals as Mott-Schottky heterojunctions (MSH) has been regarded as an effective way to improve catalytic activity. Herein, a pH-universal adaptability Mo-MoS2 MSH has been constructed via an in-situ lithiation method. The constructed MSH structure can effectively optimize the sulfur sites' electronic structure with interfacial electron redistribution and enhance the proton adsorption property under all pH conditions."
+120: 
+121: 对应论点：
+122: 2.2「研究现状与体系演进」——Mo/MoS₂ 是提纲点名的典型金属-半导体异质结先例；该文给出"界面电子重分布 → 优化 S 位点电子结构 → 改善质子吸附"的因果链，可作为"BIEF 诱导界面局域电子态重分布、调节活性位点吸附能"的实验证据，也说明该类体系确能同时改善酸/碱条件下的 HER 动力学。
+123: 
+124: --------------------------------------------------------------------
+125: 
+126: 【8】08_Chen_2025_SCM_Mo2N-MoSe2_功函数.pdf
+127: Chen X, Feng S, Xie S, et al. Boosting hydrogen evolution via work-function-accelerated electronic reconfiguration of Mo-based heterojunction[J]. Science China Materials, 2025, 68(1): 189-198.
+128: 
+129: 原文：
+130: "The strong electronic interaction between Mo2N and MoSe2, combined with the lower work function of Mo2N, creates an intrinsic electric field at the heterojunction interface, which markedly improves charge transfer efficiency."
+131: 
+132: 对应论点：
+133: 2.2「功函数差驱动内建电场」——以钼基异质结为例，明确"较低功函数组分 + 强电子相互作用 → 界面内建电场 → 电荷转移效率提升"的因果链；可用于论证提纲"以功函数差异作为组分选择依据"的合理性，并与 MoO2/MoO3 的功函数差（≈5.1 vs ≥6.3 eV）形成方法学类比。
+134: 该文同时给出 η20 = 65 mV、Tafel 斜率 96 mV·dec−1，可在 5.3 讨论"异质结降低过电位"时作为外部参照（注意电流密度基准为 20 mA·cm−2，与本工作 η10 不可直接并列）。
+135: 
+136: --------------------------------------------------------------------
+137: 
+138: 【9】09_Kang_2025_CarbonEnergy_MoO2-MoS2.pdf
+139: Kang M, Zhang X, Wang J, et al. Asymmetric charge distribution boosts hydrogen evolution performance in two-dimensional MoO2/MoS2 step heterostructure[J]. Carbon Energy, 2025, 7: e663.
+140: 
+141: 原文：
+142: ① "...suggesting that the lower work function of MoS2 at the heterostructure induces electron flow from MoS2 to MoO2. The asymmetrical charge distribution leads to directional charge flow."
+143: ② "The width of the space charge layer is about 2.5 μm, and the potential difference at the interface (ΔEF) is about 55 mV."
+144: ③ "The charge density difference reveals that electrons from Mo atoms in MoO2 near the interface transfer to S atoms in MoS2, resulting in charge redistribution."
+145: ④ "The ideal HER catalyst has a ΔGH close to 0 eV."
+146: 
+147: 对应论点：
+148: 2.2「界面电荷重排的可测性」——原文①②表明二维钼氧化物异质界面的电荷转移方向可由 SKPFM 表面电势差直接判定，并给出空间电荷层宽度与界面电势差的量级（2.5 μm、55 mV）。这为 4.2「KPFM 界面电势分布」与 6.2「补充 UPS/KPFM 完善内建电场证据」提供方法先例与可比数据。
+149: 2.3「MoO2 作为金属相组分」——原文③说明 MoO2 一侧的 Mo 原子向界面处半导体侧供电子，与 MoO2 半金属性、高电导率相一致，可支撑"金属相提供电子源"的判断。
+150: 2.1「ΔG_H* 判据」——原文④可用于复述描述符判据；但需注意该文报道的 MoO2/MoS2 台阶异质结 ΔG_H 为 1.531 eV（MoS2 为 1.858 eV），数值为正且绝对值大，与本工作"接近 0"的表述不可混用，正文引用时仅取判据本身。
+151: 
+152: --------------------------------------------------------------------
+153: 
+154: 【10】10_Shaikh_2024_SCE_Mo_oxides.pdf
+155: Shaikh A A, Bhattacharjee J, Datta P, et al. A comprehensive review of the oxidation states of molybdenum oxides and their diverse applications[J]. Sustainable Chemistry for the Environment, 2024, 7: 100125.
+156: 
+157: 原文：
+158: ① "The orthorhombic MoO3 crystal structure demonstrates the layered structure in the (010) direction."
+159: ② "The arbitrary loss of bridging oxygen atoms or the presence of empty oxygen due to ion bombardment, chemical reactions, or annealing in an oxygen-depleted environment can modify the surface of MoOx, leading to adjustments in energy levels."
+160: ③ "Sublimation typically occurs at temperatures exceeding 750ºC, while redeposition occurs below 600ºC. Different crystal phases can be formed within the temperature range of 400–600ºC, and crystals with substantial layered structures are often obtained around 550ºC. The stoichiometry of deposited molybdenum oxide films can be significantly influenced by controlled oxygen exposure and the choice of substrate materials."
+161: ④ "areas with crystalline MoO3 ... where the work function is higher than 6.3 eV (up to 6.9 eV)"
+162: 
+163: 对应论点：
+164: 2.3「MoO3 的结构与性质」——原文①支撑"α-MoO3 层状正交结构、沿 (010) 方向堆垛"的表述；原文②支撑"缺氧环境、退火等条件使桥氧缺失形成氧空位并改变能级"的机制描述，与 3.1、4.1 的退火气氛设计直接相关。
+165: 3.1「关键工艺参数调控」——原文③是提纲"升华温度 >750 ℃、沉积温度 <600 ℃"的明确文献依据，并补充 400–600 ℃ 相区、550 ℃ 附近易得层状晶体、氧暴露量与基底影响化学计量比三条，可完整支撑该段论证。
+166: 2.3/4.2「功函数差异」——原文④给出洁净晶态 MoO3 功函数 6.3–6.9 eV，与 MoO2 的 ≈5.1 eV 形成约 1.2–1.8 eV 的差值，是 MoO2/MoO3 界面电子由 MoO2 流向 MoO3 的能量学基础。
+167: 
+168: --------------------------------------------------------------------
+169: 
+170: 【11】11_Cauduro_2017_ACSAMI_MoOx.pdf
+171: Cauduro A L F, dos Reis R, Chen G, et al. Crystalline molybdenum oxide thin-films for application as interfacial layers in optoelectronic devices[J]. ACS Applied Materials & Interfaces, 2017, 9: 7717-7724.
+172: 
+173: 原文：
+174: "The surface nanoaggregates possess various electronic properties, such as a work function ranging from 5.5 eV up to 6.2 eV, as determined from low-energy electron microscopy studies. The crystalline underlayer possesses a work function greater than 6.3 eV, up to 6.9 eV, characteristic of a very clean and nearly defect-free MoO3."
+175: 
+176: 对应论点：
+177: 2.3/4.2「MoO3 功函数取值及其不确定性」——该文用 LEEM 测得洁净晶态 MoO3 为 >6.3 eV（至 6.9 eV），而亚化学计量表面纳米聚集体仅 5.5–6.2 eV，说明 MoO3 功函数对表面缺陷与化学计量高度敏感。这一敏感性正是 4.2 中"KPFM 难以对半导体 MoO3 给出稳定功函数、需补 UPS"的实验依据；同时提示正文引用 MoO3 功函数时应给出区间而非单一值。
+178: 4.2「电子转移方向」——与【10】④、【12】原文②合用，可支撑"MoO2（≈5.1 eV）→ MoO3（≥6.3 eV）"的电子迁移方向，与 XPS 中 Mo6+/Mo4+ 结合能负移的观察相互印证。
+179: 
+180: --------------------------------------------------------------------
+181: 
+182: 【12】12_Li_2024_Small_MoO2.pdf
+183: Li T, Jiang W, Wu Y, et al. Controlled fabrication of metallic MoO2 nanosheets towards high-performance p-type 2D transistors[J]. Small, 2024, 20(43): 2403118.
+184: 
+185: 原文：
+186: ① "MoO2 does not have a vdW layered structure, so it is hard to mechanically exfoliate monolayer or few-layer flakes from bulk MoO2. However, α-MoO3 belongs to a 2D layered structure, and can be transformed into MoO2 by annealing. Therefore, we employed a two-step method to obtain MoO2 nanosheets."
+187: ② "Measured by Kelvin probe force microscopy (KPFM), the work function of MoO2 is as high as ≈5.1 eV"
+188: ③ "Raman vibration modes for α-MoO3 flakes mainly located at 110, 153, 194, 213, 280, 334, 363, 666, 821, and 999 cm−1."
+189: ④ "the 3d3/2 and 3d5/2 peaks of Mo4+ oxidation state are found to be at 235.84 and 232.73 eV"
+190: 
+191: 对应论点：
+192: 2.3/3.1/4.1「原位相工程路线」——原文①是本工作"先以 PVD 生长 α-MoO3 单晶、再经退火原位还原为 MoO2"两步法的直接先例，并解释了选择该路线的物理原因（MoO2 非范德华层状、难以直接剥离）。可用于支撑提纲"不同于传统机械堆垛拼合，在同一晶体内诱导局域相变"的方法学定位。
+193: 3.3「退火前 Raman 物相确认」——原文③给出 α-MoO3 的完整峰位组（含 213/280/334/821 cm−1），与本工作标定的 220、280、336、821 cm−1 在峰位归属上一致，可作为峰位指认依据；引用时应说明峰位随厚度与应力可有数 cm−1 偏移。
+194: 4.2「KPFM 功函数基准」——原文②的 ≈5.1 eV 与本工作实测 5.06 eV 吻合，可作为 MoO2 功函数的独立复核值。
+195: 3.3/4.2「XPS 价态参考」——原文④给出 Mo4+ 3d3/2、3d5/2 的参考结合能（235.84/232.73 eV），与本工作纯 MoO2 的 235.83/232.71 eV 几乎一致，可用于分峰拟合的荷电校正与价态指认。
+196: 
+197: --------------------------------------------------------------------
+198: 
+199: 【13】13_Garland_2022_ApplSurfSci_XPS.pdf
+200: Garland B M, Fairley N, Strandwitz N C, et al. A study of in situ reduction of MoO3 to MoO2 by X-ray photoelectron spectroscopy[J]. Applied Surface Science, 2022, 598: 153827.
+201: 
+202: 原文：
+203: ① "Molybdenum oxides are comprised of two binary oxide stoichiometries: Mo(VI) - MoO3 and Mo(IV) - MoO2."
+204: ② "The primary MoO2 structure is that of distorted rutile."
+205: ③ "An interesting observation was that thin films (~20 nm), upon reduction, yielded MoO2 as the lowest oxidation state while bulk MoO3 was reduced to metallic Mo."
+206: ④ "exposing MoO3 to X-rays induces chemical changes that can be observed in spectra"
+207: 
+208: 对应论点：
+209: 2.3「MoO2 结构与价态体系」——原文①②支撑"MoO2 为扭曲金红石结构、Mo(VI)/Mo(IV) 构成二元氧化物体系"的表述，并与【10】的亚化学计量相（Mo18O52、Mo8O23、Mo4O11）叙述互补。
+210: 4.2「Mo0 信号的归属」——原文③说明还原终产物与样品厚度相关：约 20 nm 薄膜倾向于止于 MoO2，而体相 MoO3 可被深度还原至金属 Mo。这为本工作异质结中出现 Mo0（233.10/229.58 eV）提供两种可能解释：界面局域过还原或 Mo–Mo 金属键形成，支持提纲"Mo0 是否源于局部深度还原尚需 XAFS 确认"的谨慎表述。
+211: 4.2「XPS 测试本身的影响」——原文④提示 MoO3 在 X 射线照射下即发生可观测的化学变化，属测试伪影来源；正文讨论价态演变时应说明采谱条件与束流时间，避免把束致还原误判为退火产物。
+212: 
+213: --------------------------------------------------------------------
+214: 
+215: 【14】14_Molina-Mendoza_2016_ChemMater_MoO3.pdf
+216: Molina-Mendoza A J, Lado J L, Island J O, et al. Centimeter-scale synthesis of ultrathin layered MoO3 by van der Waals epitaxy[J]. Chemistry of Materials, 2016, 28(11): 4042-4051.
+217: 
+218: 原文：
+219: ① "By this method we are able to synthetize high quality centimeter-scale MoO3 crystals with thicknesses ranging from 1.4 nm (two layers) up to a few nanometers."
+220: ② "XPS and Raman spectra, give a clear proof that the grown material is pure α-MoO3."
+221: 
+222: 对应论点：
+223: 3.1/3.2「厘米尺度单晶与薄层获取」——原文①证明厘米级 α-MoO3 的可控制备在文献中已有先例（该文为云母基底上的范德华外延，与本工作的热蒸发 PVD 路线不同），可用于说明"厘米尺度"并非孤例，同时通过路线差异凸显本工作"同一样品内连续相变"的特点。引用时须注明其生长方式，避免读者误认为方法相同。
+224: 3.3「物相判定策略」——原文②支撑"Raman 与 XPS 联合判定纯 α-MoO3"的做法，与本工作先 Raman 定相、再 XPS 定价的表征顺序一致。
+225: 
+226: --------------------------------------------------------------------
+227: 
+228: 【15】15_Xia_2023_NatCommun_microcell.pdf
+229: Xia H, Sang X, Shu Z, et al. The practice of reaction window in an electrocatalytic on-chip microcell[J]. Nature Communications, 2023, 14: 6838.
+230: 
+231: 原文：
+232: ① "However, when investigating catalytic properties and mechanisms, conventional testing methods in which materials spin- or drip-coated onto the glassy carbon electrode or conductive thin films still face limitations. First, the measured results are based on the average data of thousands of catalysts with varied sizes, shapes, and structures (e.g., edge, basal, and defect sites), thus making it challenging to probe the catalytic property of a specific microscopic structure. Second, catalysts are commonly mixed with binders and conductive additives, forming complex interfaces inside the electrodes."
+233: ② "A developed on-chip microcell facilitates this study by creating a reaction window that exposes the catalyst region of interest."
+234: 
+235: 对应论点：
+236: 5.1「传统测试局限」——原文①逐条对应提纲的两点批评：宏观平均信号掩盖微区差异；粘结剂与导电添加剂引入非本征界面。可直接作为该段的核心引证。
+237: 5.1/5.2「微器件测试优势与开窗设计」——原文②支撑"以反应窗口限定暴露区域、隔离非目标区域"的设计逻辑；该文进一步指出非金属催化剂在半开窗条件下存在电导调制问题、全开窗电导可提高约十倍，这一点应在 5.2 讨论"窗口边界模糊、残留未除净"之外一并考虑，作为开窗几何设计的约束条件。
+238: 
+239: --------------------------------------------------------------------
+240: 
+241: 【16】16_Yan_2025_AFM_Pt-MoS2.pdf
+242: Yan W, Zhao Z, Xin Z, et al. Atomic-scale robust modulation of Pt on monolayer MoS2 for enhanced on-chip hydrogen evolution reaction[J]. Advanced Functional Materials, 2025, 35: 2423262.
+243: 
+244: 原文：
+245: ① "On-chip microreactors enable precise measurements of catalytic activity in specific regions, advancing the understanding of structure-property relationships."
+246: ② "Pt clusters-MoS2 exhibited superior activity, achieving a 94 mV overpotential at 10 mA cm−2, much lower than that of Pt SAs-MoS2 (202 mV) and Pt NPs-MoS2 (259 mV)"
+247: ③ "...protected by the ultraviolet positive photoresist (UPP) with an open window, exposing only a small square of Pt-loaded MoS2"
+248: 
+249: 对应论点：
+250: 1.2「贵金属催化剂」——原文②给出 Pt 基体系在 η10 上的活性基准（94 mV），并显示同一载体上 Pt 的分散状态即可造成 100 mV 以上的差异，可支撑"贵金属活性高但需精细调控、且用量受限"的判断。
+251: 5.1「片上微器件优势」——原文①是"微反应器实现特定微区精确测量、建立结构—性能对应"的直接表述，与提纲 5.1 的论证目标一致。
+252: 5.2「微纳加工流程」——原文③给出"光刻胶保护 + 开窗仅暴露小面积"的具体工艺，可作为本工作"旋涂 PMMA—EBL 开窗"流程的对照方案；正文讨论 PMMA 残留问题时，可对比紫外正胶开窗的可去除性。
+253: 
+254: --------------------------------------------------------------------
+255: 
+256: 【17】17_Li_2022_NatCommun_Mo2C-MoC.pdf
+257: Li C, Wang Z, Liu M, et al. Ultrafast self-heating synthesis of robust heterogeneous nanocarbides for high current density hydrogen evolution reaction[J]. Nature Communications, 2022, 13: 3338.
+258: 
+259: 原文：
+260: ① "...numerous Mo2C/MoC hetero-interfaces offer abundant active sites with a moderate hydrogen adsorption free energy ΔGH* (0.02 eV)"
+261: ② "...achieves low overpotentials of 233 and 255 mV at 1000 and 1500 mA cm−2 in 1 M KOH"
+262: 
+263: 对应论点：
+264: 1.2「非贵金属催化剂」——原文②表明非贵金属体系经界面工程后可在安培级电流密度下保持较低过电位，支撑"非贵金属最具替代潜力"的判断，同时提示本工作仅在 η10 量级比较，二者不属同一评价区间。
+265: 2.1「ΔG_H* 与活性的关联」——原文①把"异质界面—活性位点—ΔG_H* 接近 0"三者串联，可作为 2.1 结尾"需从电子结构层面优化 ΔG_H*"的例证，并为 5.4 的 DFT 验证思路提供范式。
+266: 
+267: ====================================================================
+268: 三、需补充或修正的引用事项
+269: ====================================================================
+270: 1. 1T/2H-MoS2 功函数 3.83/4.83 eV：在可检索到的文献中未找到该对数值的原始出处，建议删去具体数值，改为定性表述"1T 相功函数高于 2H 相、界面形成电荷转移"，并引【9】（MoO2/MoS2 界面电势差 55 mV、空间电荷层 2.5 μm）与【7】（Mo/MoS2 MSH 界面电子重分布）作为实测支撑。
+271: 2. 1T-MoS2 热力学亚稳：本表未收录相稳定性计算的原始文献，【7】【9】仅能间接支持"亚稳相需稳定化"。若正文保留该判断，建议补一篇 2H↔1T 相变第一性原理研究作为直接依据。
+272: 3. 4.2 中 Mo0 的成因：现有文献只能提供"薄膜与体相还原深度不同"的类比（【13】③），不能判定本工作界面处 Mo0 的来源；正文措辞应维持在"可能源于界面局域过还原或 Mo–Mo 金属键"，并以 XAFS 作为后续验证手段。
+273: 4. 5.3 拟补测的 EIS（Rct）与 ECSA 归一化：本表暂无对应方法学引文，待测试完成后补引阻抗拟合与双电层电容标定的规范文献。
+274: 5. 【14】为云母基底范德华外延，与本工作热蒸发 PVD 路线不同，引用时须限定为"厘米尺度制备的可行性"，不可用于支撑温区参数；温区参数应引【10】③。
+275: 6. 中文文献著录中的卷、期、页码已按刊面信息核对；英文文献的卷号与文献号（e70029、e663、2423262、2403118、107563、153827、6838、3338）均取自 PDF 首页或页脚，引用时保留文献号即可，无需补期号。
+
+(End of file - total 275 lines)
+</content>

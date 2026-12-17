@@ -1,0 +1,48 @@
+[du-archive] 2026-11-13T122117+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\大学英语公众号 - Copy\素材\歌词\one-day-lyrics.txt</path>
+<type>file</type>
+<content>
+1: One Day — Matisyahu
+2: album: Light (Epic Records, 2009-08-25)
+3: writers: Philip Lawrence / Bruno Mars / Ari Levine / Matthew Miller
+4: source A: https://www.azlyrics.com/lyrics/matisyahu/oneday.html （Musixmatch 授权文本，2026-11-08 抓取）
+5: source B: https://api.lyrics.ovh/v1/Matisyahu/One%20Day （2026-11-08 抓取）
+6: 两源差异（A 为本文正文采用口径）：
+7:   A "some day it'll all turn around"  / B "someday"
+8:   A "There will be no more wars"      / B "there'll be no more wars"
+9:   A "Down with the hate"              / B "Stop with the hate"
+10:   A 副歌尾句记作 One day [6x]，B 展开为多行
+11: 为双语对齐，正文个别断行按语义合并（如 Sometimes I lay under the moon）。
+12: 
+13: ----------------------------------------
+14: [Verse 1]
+15: Sometimes I lay under the moon
+16: And thank God I'm breathing
+17: Then I pray, "Don't take me soon"
+18: 'Cause I am here for a reason
+19: 
+20: [Pre-Chorus]
+21: Sometimes in my tears I drown
+22: But I never let it get me down
+23: So when negativity surrounds
+24: I know some day it'll all turn around because...
+25: 
+26: [Chorus]
+27: All my life I've been waiting for
+28: I've been praying for
+29: For the people to say
+30: That we don't wanna fight no more
+31: There will be no more wars
+32: And our children will play
+33: One day (one day), one day (one day), one day...
+34: 
+35: [Verse 2]
+36: It's not about win or lose
+37: 'Cause we all lose
+38: When they feed on the souls of the innocent
+39: Blood-drenched pavement
+40: Keep on moving though the waters stay raging
+
+(Showing lines 1-40 of 66. Use offset=41 to continue.)
+</content>

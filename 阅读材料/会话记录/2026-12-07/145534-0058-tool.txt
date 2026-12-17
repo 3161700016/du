@@ -1,0 +1,9 @@
+[du-archive] 2026-12-07T145534+08:00 | role=tool | blocks=text
+────────────
+<path>D:\dsh-desktop\app\version</path>
+<type>file</type>
+<content>
+1: 44.0.0
+
+(End of file - total 1 lines)
+</content>

@@ -1,0 +1,11 @@
+[du-archive] 2026-12-15T131408+08:00 | role=tool | blocks=text
+────────────
+Error: code run failed (exception): ToolCallError: grep pattern rejected by ripgrep: rg: regex parse error:
+    (?:P=VI|P_{\\rm out}|P_L|表 9|表 8|表 7|表 6|400 nm 的 $T$|小约 6)
+               ^
+error: repetition quantifier expects a valid decimal
+    at bindingFailure (file:///D:/dsh-desktop/app/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-ptc-runtime-node/lib/process.js:1074:22)
+    at Object.value [as grep] (file:///D:/dsh-desktop/app/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-ptc-runtime-node/lib/process.js:1102:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async eval (eval at evaluate (file:///D:/dsh-desktop/app/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-ptc-runtime-node/lib/process.js:1293:33), <anonymous>:4:11)
+File sandbox: danger-full-access.

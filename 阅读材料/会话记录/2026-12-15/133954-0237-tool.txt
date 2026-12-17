@@ -1,0 +1,15 @@
+[du-archive] 2026-12-15T133954+08:00 | role=tool | blocks=text
+────────────
+params a,I0,n,Rs,Rsh: [9.06871123e-08 8.78585823e-10 1.52874093e+00 9.25317022e+01
+ 2.92714557e+05]
+cost 7.988344071197644e-12 optimality 1.3485682178875327e-10
+I residuals uA: min max rms -1.276524573216502 1.6599233186055786 0.7553780544108665
+E=101 lx Voc=359.9 mV Vmp=274.1 mV Imp=7.30 uA Pmp=2.002 uW Rmp=37.545 kOhm
+E=203 lx Voc=390.2 mV Vmp=302.0 mV Imp=15.47 uA Pmp=4.673 uW Rmp=19.517 kOhm
+E=300 lx Voc=406.6 mV Vmp=316.6 mV Imp=23.32 uA Pmp=7.383 uW Rmp=13.574 kOhm
+E=401 lx Voc=418.5 mV Vmp=327.0 mV Imp=31.53 uA Pmp=10.310 uW Rmp=10.371 kOhm
+E=498 lx Voc=427.4 mV Vmp=334.5 mV Imp=39.43 uA Pmp=13.192 uW Rmp=8.484 kOhm
+E=599 lx Voc=434.9 mV Vmp=340.8 mV Imp=47.68 uA Pmp=16.249 uW Rmp=7.148 kOhm
+E=697 lx Voc=441.0 mV Vmp=345.8 mV Imp=55.69 uA Pmp=19.258 uW Rmp=6.210 kOhm
+
+

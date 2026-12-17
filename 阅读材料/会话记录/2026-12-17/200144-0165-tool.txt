@@ -1,0 +1,148 @@
+[du-archive] 2026-12-17T200144+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\backend\mod.rs</path>
+<type>file</type>
+<content>
+320:     pub(crate) fn action_request<'a>(&self, cmd: &'a Value) -> Option<&'a str> {
+321:         (matches!(self.input, Input::Linux(_) | Input::Windows(_))
+322:             && cmd["type"].as_str() == Some("computer.text"))
+323:         .then(|| cmd["text"].as_str().and_then(|t| self.actions.request(t)))
+324:         .flatten()
+325:     }
+326: 
+327:     #[cfg(all(test, unix))]
+328:     pub(crate) fn use_desktop_input_for_tests(&mut self) {
+329:         self.input = Input::Windows(Box::new(Windows::new(Monitor::default_for(
+330:             Compositor::Windows,
+331:         ))));
+332:     }
+333: 
+334:     pub async fn execute(&mut self, cmd: &Value) -> Result<()> {
+335:         self.execute_command(cmd).await.map(|_| ())
+336:     }
+337: 
+338:     pub(crate) async fn execute_command(&mut self, cmd: &Value) -> Result<bool> {
+339:         self.check_input()?;
+340:         let kind = cmd["type"].as_str().context("Missing command type")?;
+341:         if let Some(name) = self.action_request(cmd) {
+342:             let renderer = self
+343:                 .renderer
+344:                 .as_ref()
+345:                 .context("Local actions require an overlay")?;
+346:             let revision = self.capture.clear_banner();
+347:             let result = if let Some(action) = self.actions.run(name) {
+348:                 if let Input::Linux(linux) = &mut self.input {
+349:                     linux.prepare_action().await?;
+350:                 }
+351:                 let result = action.await;
+352:                 if let Input::Linux(linux) = &mut self.input {
+353:                     linux.sync_niri_monitor(renderer).await?;
+354:                 }
+355:                 result
+356:             } else {
+357:                 Err(anyhow::anyhow!("Unknown Freefall action"))
+358:             };
+359:             Actions::show_result(name, result, &self.capture, revision)?;
+360:             return Ok(false);
+361:         }
+362:         if !matches!(kind, "computer.wait" | "computer.sleep") && self.capture.has_banner() {
+363:             self.capture.clear_banner();
+364:         }
+365:         if is_drawing(kind) {
+366:             let applied = self
+367:                 .renderer
+368:                 .as_ref()
+369:                 .context("Overlay unavailable")?
+370:                 .apply(cmd)
+371:                 .await?;
+372:             return Ok(applied.cleared);
+373:         }
+374:         match kind {
+375:             "computer.stop" | "computer.hangup" => return Ok(false),
+376:             "computer.wait" | "computer.sleep" => {
+377:                 let seconds = cmd["duration"]
+378:                     .as_f64()
+379:                     .or_else(|| cmd["seconds"].as_f64())
+380:                     .unwrap_or_else(|| {
+381:                         cmd["ms"].as_f64().unwrap_or(if kind == "computer.sleep" {
+382:                             100.0
+383:                         } else {
+384:                             250.0
+385:                         }) / 1000.0
+386:                     });
+387:                 sleep(Duration::from_secs_f64(seconds.clamp(0.0, 2.0))).await;
+388:                 return Ok(false);
+389:             }
+390:             "computer.confirm" => {
+391:                 let title = crate::session::confirm_title(cmd);
+392:                 self.status(&format!("Confirm: {title}"), Tone::Warning)
+393:                     .await;
+394:                 bail!("Human confirmation required");
+395:             }
+396:             "computer.confirm.cancel" => {
+397:                 self.status("", Tone::Info).await;
+398:                 return Ok(false);
+399:             }
+400:             _ => {}
+401:         }
+402:         match &mut self.input {
+403:             Input::Sandbox => {
+404:                 self.step = self
+405:                     .renderer
+406:                     .as_ref()
+407:                     .context("Sandbox missing")?
+408:                     .apply(cmd)
+409:                     .await?
+410:                     .step
+411:             }
+412:             Input::Linux(linux) => linux.execute(kind, cmd).await?,
+413:             Input::Windows(windows) => windows.execute(kind, cmd).await?,
+414:             Input::Android(android) => android.execute(kind, cmd).await?,
+415:         }
+416:         Ok(false)
+417:     }
+418: 
+419:     pub(crate) fn discard_pending_gesture(&mut self) {
+420:         if let Input::Android(device) = &mut self.input {
+421:             device.cancel_drag();
+422:         }
+423:     }
+424: 
+425:     pub(crate) async fn release_inputs(&mut self) -> Result<()> {
+426:         match &mut self.input {
+427:             Input::Linux(linux) if linux.has_holds() => {
+428:                 linux.execute("computer.release", &Value::Null).await?
+429:             }
+430:             Input::Windows(windows) => windows.execute("computer.release", &Value::Null).await?,
+431:             Input::Android(device) => device.cancel_drag(),
+432:             _ => {}
+433:         }
+434:         Ok(())
+435:     }
+436: 
+437:     pub async fn reset(&mut self) -> Result<()> {
+438:         self.capture.clear_banner();
+439:         self.discard_pending_gesture();
+440:         let input = match &mut self.input {
+441:             Input::Linux(linux) => linux.reset().await,
+442:             Input::Windows(windows) => {
+443:                 windows.reset().await;
+444:                 Ok(())
+445:             }
+446:             _ => Ok(()),
+447:         };
+448:         self.step = 1;
+449:         if let Some(renderer) = &self.renderer
+450:             && let Err(e) = renderer.reset().await
+451:         {
+452:             eprintln!("[OVERLAY] Reset failed: {e:#}");
+453:         }
+454:         input
+455:     }
+456: }
+457: 
+458: #[cfg(test)]
+459: mod tests {
+
+(Showing lines 320-459 of 616. Use offset=460 to continue.)
+</content>

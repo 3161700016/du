@@ -1,0 +1,3 @@
+[du-archive] 2026-12-10T155415+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+找到了。下载页有两类产品:**Antigravity App**(2.39.0,主桌面客户端)和 **Antigravity IDE**(2.10.0 编辑器)。你 machine 是 x64。先并行确认 App 是什么形态 + 开始下载安装包:

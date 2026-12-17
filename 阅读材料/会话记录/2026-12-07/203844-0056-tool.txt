@@ -1,0 +1,72 @@
+[du-archive] 2026-12-07T203844+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\srtp\结题\研究报告\latex-template\sections\03-materials.tex</path>
+<type>file</type>
+<content>
+1: \section{实验材料及方案}
+2: 
+3: \subsection{实验材料}
+4: 
+5: 实验材料为 3 种不同成分的硬线，60、70 和 82B。其化学成分如表~\ref{tab:3-1} 所示。
+6: 
+7: \begin{table}[H]
+8:   \centering
+9:   \caption{实验钢的化学成分}
+10:   \label{tab:3-1}
+11:   \fontsize{9pt}{11pt}\selectfont
+12:   \renewcommand{\arraystretch}{1.2}
+13:   \setlength{\tabcolsep}{4pt}
+14:   \begin{tabular}{|c|c|c|c|c|c|c|c|}
+15:     \hline
+16:     \diagbox[width=2.5cm,height=1.15cm]{钢种}{成分（wt\%）}
+17:       & C & Si & Mn & S & P & Cr & Ni \\ \hline
+18:     60  & 0.57～0.65 & 0.17～0.37 & 0.50～0.80 & $\leq$0.035 & $\leq$0.035 & $\leq$0.25 & $\leq$0.30 \\ \hline
+19:     70  & 0.67～0.75 & 0.17～0.37 & 0.50～0.80 & $\leq$0.035 & $\leq$0.035 & $\leq$0.25 & $\leq$0.30 \\ \hline
+20:     82B & 0.79～0.86 & 0.17～0.37 & 0.50～0.80 & $\leq$0.035 & $\leq$0.035 & $\leq$0.25 & $\leq$0.30 \\ \hline
+21:   \end{tabular}
+22: \end{table}
+23: 
+24: \subsection{实验原理与方案}
+25: 
+26: 综合采用工业试验及实验室研究，研究了硬线表面氧化和脱碳规律。
+27: 
+28: \subsubsection{氧化实验}
+29: 
+30: 氧化实验针对 70 钢 $\Phi$6.5\,mm 硬线，采用工业实验研究控制冷却参数对 70 钢氧化铁皮厚度的影响，工业实验方案采用 4 组冷却工艺，如表~\ref{tab:3-2} 所示。
+31: 
+32: \begin{table}[H]
+33:   \centering
+34:   \caption{70 钢 $\Phi$6.5\,mm 硬线试轧工艺要点}
+35:   \label{tab:3-2}
+36:   \fontsize{9pt}{11pt}\selectfont
+37:   \renewcommand{\arraystretch}{1.2}
+38:   \setlength{\tabcolsep}{4pt}
+39:   \begin{tabular}{|>{\centering\arraybackslash}m{1.4cm}|>{\raggedright\arraybackslash}m{12.4cm}|}
+40:     \hline
+41:     \multicolumn{1}{|c|}{编号} & \multicolumn{1}{c|}{风冷工艺} \\ \hline
+42:     G1 & 吐丝 \qty{890}{\celsius}，1～5\# 风机开 100\%，6～14\# 风机开 50\%，保温罩全开 \\ \hline
+43:     G2 & 吐丝 \qty{850}{\celsius}，1～5\# 风机开 100\%，6～14\# 风机开 50\%，保温罩全开 \\ \hline
+44:     G3 & 吐丝 \qty{890}{\celsius}，1～5\# 风机开 100\%，6～14\# 风机关，保温罩全开 \\ \hline
+45:     G4 & 吐丝 \qty{890}{\celsius}，1～5\# 风机开 100\%，6～12\# 风机开 30\%，13～14\# 风机关，保温罩全开 \\ \hline
+46:   \end{tabular}
+47: \end{table}
+48: 
+49: 分别测定 4 组冷却工艺的冷却曲线，如图~\ref{fig:3-1} 所示。
+50: 
+51: \begin{figure}[H]
+52:   \centering
+53:   \includegraphics[width=6.5cm]{fig3-1a}\hspace{0.35cm}%
+54:   \includegraphics[width=6.5cm]{fig3-1b}\\[2pt]
+55:   \includegraphics[width=6.5cm]{fig3-1c}\hspace{0.35cm}%
+56:   \includegraphics[width=6.5cm]{fig3-1d}
+57:   \caption{实测斯太尔摩风冷曲线}
+58:   \label{fig:3-1}
+59:   \figsubcaption{（a）G1 工艺；（b）G2 工艺；（c）G3 工艺；（d）G4 工艺}
+60: \end{figure}
+61: 
+62: \subsubsection{脱碳实验}
+63: 
+64: 脱碳实验研究了 60、70 与 82B 钢的加热过程脱碳行为。采用箱式电阻炉分别加热 4 个钢种的试样到不同温度（\qty{650}{\celsius}、\qty{700}{\celsius}、\qty{750}{\celsius}、\qty{800}{\celsius}、\qty{850}{\celsius}、\qty{900}{\celsius}），加热时间为 90\,min，出炉后空冷。脱碳实验后，将试样进行打磨、抛光和浸蚀，采用光学金相显微镜观察脱碳层形貌，并测定脱碳层深度。
+
+(End of file - total 64 lines)
+</content>

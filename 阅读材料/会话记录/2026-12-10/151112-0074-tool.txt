@@ -1,0 +1,5 @@
+[du-archive] 2026-12-10T151112+08:00 | role=tool | blocks=text
+────────────
+written: C:\Users\31617\.gemini\config\config.json
+key tail in file: ...DlgWEo
+

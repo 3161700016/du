@@ -1,0 +1,37 @@
+[du-archive] 2026-11-17T210115+08:00 | role=tool | blocks=text
+────────────
+插件源：  C:\Users\31617\Desktop\物理效应：低温物理\plugins\dsh-youtube-dl
+目标 profile：C:\Users\31617\.dsh\profiles\desktop
+python：   D:\Programs\Python\Python311\python.exe
+yt-dlp：   2026.10.26
+ffmpeg：   D:\Programs\Python\Python311\Lib\site-packages\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v9.0.2.exe
+已写 local.json（python 绝对路径 + 默认输出目录）
+已挂载：  C:\Users\31617\.dsh\profiles\desktop\node_modules\dsh-youtube-dl -> C:\Users\31617\Desktop\物理效应：低温物理\plugins\dsh-youtube-dl
+已追加 insert 条目到：C:\Users\31617\.dsh\profiles\desktop\cordis.patch.yml（备份 cordis.patch.yml.bak-20261117-090115）
+
+安装完成。下一步：重启 DSH 桌面端，然后在会话里直接说「用 youtube_download 下载 <链接>」。
+卸载：powershell -ExecutionPolicy Bypass -File uninstall.ps1
+=== 校验 ===
+
+
+LinkType : Junction
+Target   : {C:\Users\31617\Desktop\物理效应：低温物理\plugins\dsh-youtube-dl}
+
+
+
+--- cordis.patch.yml 尾部 ---
+ig:
+    mode: book
+    injectLimit: 0
+    labelStyle: header
+- id: agent-loop
+  name: "@deepseek-ai/dsh-agent-loop"
+  config:
+    agents: []
+    maxParallelToolCalls: 20
+
+# 20261117-090115 dsh-youtube-dl：YouTube 多连接下载器（youtube_download / youtube_download_status）
+- insert:
+    - id: youtube-dl
+      name: dsh-youtube-dl
+

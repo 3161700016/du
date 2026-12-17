@@ -1,0 +1,98 @@
+[du-archive] 2026-12-07T185508+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\profiles\desktop\cordis.patch.yml</path>
+<type>file</type>
+<content>
+69: - id: llm-pi-ai
+70:   name: "@deepseek-ai/dsh-llm-pi-ai"
+71:   config:
+72:     providers:
+73:       packy:
+74:         displayName: packy-mimo
+75:         apiKeyEnv: PACKY_API_KEY
+76:         api: openai-completions
+77:         baseURL: https://www.packyapi.ai/v1
+78:         models:
+79:           - id: mimo-v2.5
+80:           - id: mimo-v2.6-pro
+81:             contextWindow: 1000000
+82:           - id: mimo-v2.6-pro-ultraspeed
+83:           - id: mimo-v2.6-flash
+84:           - id: mimo-v2.5-pro
+85:       packy-grok:
+86:         displayName: packy-grok
+87:         apiKeyEnv: PACKY_GROK_API_KEY
+88:         api: openai-responses
+89:         baseURL: https://www.packyapi.com/v1
+90:         models:
+91:           - id: grok-4.5
+92:             name: grok-4.5
+93:           - id: grok-4.6
+94:             name: grok-4.6
+95:           - id: grok-4.7
+96:             name: grok-4.7
+97:             contextWindow: 1000000
+98:       packy-qwen:
+99:         apiKeyEnv: PACKY_QWEN_API_KEY
+100:         api: openai-responses
+101:         baseURL: https://www.packyapi.ai/v1
+102:         models:
+103:           - id: qwen3.8-flash
+104:             contextWindow: 1000000
+105:             name: qwen3.8-flash
+106:       zai:
+107:         models:
+108:           - id: glm-4.7
+109:             name: GLM-4.7
+110:             contextWindow: 204800
+111:             maxTokens: 131072
+112:             input:
+113:               - text
+114:           - id: glm-5-turbo
+115:             name: GLM-5-Turbo
+116:             contextWindow: 200000
+117:             maxTokens: 131072
+118:             input:
+119:               - text
+120:           - id: glm-5.2
+121:             name: GLM-5.2
+122:             contextWindow: 1000000
+123:             maxTokens: 131072
+124:             input:
+125:               - text
+126:           - id: glm-5.2-highspeed
+127:             name: GLM-5.2 Highspeed
+128:             contextWindow: 1000000
+129:             maxTokens: 131072
+130:             input:
+131:               - text
+132:           - id: glm-5.3
+133:             name: GLM-5.3
+134:             contextWindow: 1000000
+135:             maxTokens: 131072
+136:             input:
+137:               - text
+138:           - id: glm-5.3-flash
+139:             name: GLM-5.3-Flash
+140:             contextWindow: 1000000
+141:             maxTokens: 131072
+142:             input:
+143:               - text
+144:               - image
+145:           - id: glm-5.3-highspeed
+146:             name: GLM-5.3 Highspeed
+147:             contextWindow: 1000000
+148:             maxTokens: 131072
+149:             input:
+150:               - text
+151:         apiKeyEnv: ZAI_API_KEY
+152:       packy-gemini:
+153:         apiKeyEnv: PACKY_GEMINI_API_KEY
+154:         api: openai-responses
+155:         baseURL: https://www.packyapi.com/v1
+156:         models:
+157:           - id: gemini-4-neon
+158:             name: gemini-neon
+
+(Showing lines 69-158 of 213. Use offset=159 to continue.)
+</content>

@@ -1,0 +1,41 @@
+[du-archive] 2026-11-11T194533+08:00 | role=tool | blocks=text
+────────────
+=== 蓝牙无线电 ===
+
+
+Status       : OK
+Problem      : CM_PROB_NONE
+FriendlyName : 英特尔(R) 无线 Bluetooth(R)
+
+
+
+=== 蓝牙服务 ===
+
+Name         Status StartType
+----         ------ ---------
+BTAGService Running    Manual
+BthAvctpSvc Running    Manual
+bthserv     Running    Manual
+
+
+=== 蓝牙栈设备状态统计 ===
+
+Name    Count
+----    -----
+OK         34
+Unknown    33
+
+
+=== 枚举器 ===
+
+Status  FriendlyName                          
+------  ------------                          
+Unknown Microsoft Bluetooth Enumerator        
+OK      Microsoft Bluetooth Enumerator        
+Unknown Bluetooth Device (RFCOMM Protocol TDI)
+OK      Bluetooth Device (RFCOMM Protocol TDI)
+Unknown Microsoft Bluetooth LE Enumerator     
+OK      Microsoft Bluetooth LE Enumerator     
+
+
+

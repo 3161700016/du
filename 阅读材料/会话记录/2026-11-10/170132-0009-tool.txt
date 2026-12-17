@@ -1,0 +1,3 @@
+[du-archive] 2026-11-10T170132+08:00 | role=tool | blocks=text
+────────────
+Error: cannot read "C:\Users\31617\Desktop\srtp\报销\按人\发票信息OCR识别结果.csv": invalid UTF-8 text

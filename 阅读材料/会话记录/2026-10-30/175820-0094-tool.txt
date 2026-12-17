@@ -1,0 +1,493 @@
+[du-archive] 2026-10-30T175820+08:00 | role=tool | blocks=text
+────────────
+{
+  "path": "C:\\Users\\31617\\Desktop\\大学英语公众号 - Copy\\选题-悦读乐谈-2026秋季学期提纲.md",
+  "offset": 1,
+  "lines": [
+    {
+      "number": 1,
+      "text": "# 选题提纲 · 悦读乐谈 · 2026 秋季学期"
+    },
+    {
+      "number": 2,
+      "text": ""
+    },
+    {
+      "number": 3,
+      "text": "建立：2026-09-18（渡，久阳指令\"做个提纲，以后每期不用现讨论\"）。"
+    },
+    {
+      "number": 4,
+      "text": "主题表（单一可信源）：`本学期悦读乐谈话题.txt`（W1 无 / W2 自选 / W3–W15 老师定 / W16 自选）。"
+    },
+    {
+      "number": 5,
+      "text": "本期结构金标准：`稿件/2026-09-15_悦读乐谈_Education_Douglass_D₀.md`（355 词公版语料＋词表＋中文要点＋Fun Fact＋一问）。"
+    },
+    {
+      "number": 6,
+      "text": ""
+    },
+    {
+      "number": 7,
+      "text": "## 总注（每周开产前必读）"
+    },
+    {
+      "number": 8,
+      "text": ""
+    },
+    {
+      "number": 9,
+      "text": "1. 本提纲=**语料方向＋角度＋钩子储备**，不是定稿语料。每周开产仍走 选题文档§二 量化筛选（授权可查/长度可切/六级档/有故事/可核查），抓到原文再定。"
+    },
+    {
+      "number": 10,
+      "text": "2. 语料一律公版（Gutenberg / EB1911 / Wikisource）；**PG 编号与字数逐周抓取时核实**，下表不凭记忆写编号（仅 W3 的 #23 与 W6 的 #308、W15 的 #1342 为既有确认项）。"
+    },
+    {
+      "number": 11,
+      "text": "3. 难度红线：四六级档。19 世纪散文句长超标风险高 → 一律摘短段＋词注兜底（W3 先例：Douglass 1845 年散文选 355 词三处删节）。"
+    },
+    {
+      "number": 12,
+      "text": "4. 时长锚：3–5 分钟 ≈ 300–400 词正文语料。"
+    },
+    {
+      "number": 13,
+      "text": "5. W1–W3 已过/在产（W3=Douglass，D₀ 已成稿，久阳三裁决在途：周次确认/难度裁定/排版骨架），不入本提纲。"
+    },
+    {
+      "number": 14,
+      "text": ""
+    },
+    {
+      "number": 15,
+      "text": "---"
+    },
+    {
+      "number": 16,
+      "text": ""
+    },
+    {
+      "number": 17,
+      "text": "## W4 · Song of the Soul"
+    },
+    {
+      "number": 18,
+      "text": "- **主**：Whitman《草叶集·自己之歌》选段（\"I celebrate myself…\" 或 \"I am large, I contain multitudes\" 节点段，Gutenberg 收录）。"
+    },
+    {
+      "number": 19,
+      "text": "- **备**：Du Bois《黑人的灵魂》\"Of Our Spiritual Strivings\"（Gutenberg #408）——与 W3 Douglass 一脉呼应；再备 Gibran《先知》诗散文（Gutenberg 收录，最易读）。"
+    },
+    {
+      "number": 20,
+      "text": "- **角度**：灵魂不是名词是动词——\"包含万物\"是一种扩容练习。"
+    },
+    {
+      "number": 21,
+      "text": "- **Fun Fact 思路**：1855 年首版自费、自己写匿名书评（一说，逐周核）。"
+    },
+    {
+      "number": 22,
+      "text": "- **一问思路**：你的 multitudes 里都住着谁？"
+    },
+    {
+      "number": 23,
+      "text": ""
+    },
+    {
+      "number": 24,
+      "text": "## W5 · System"
+    },
+    {
+      "number": 25,
+      "text": "- **主**：Thoreau《瓦尔登湖》\"经济篇\"铁路段（\"We do not ride on the railroad; it rides upon us\" 上下文，Gutenberg #205）。"
+    },
+    {
+      "number": 26,
+      "text": "- **备**：Kipling《The Secret of the Machines》诗（Gutenberg 收录，韵脚友好）。"
+    },
+    {
+      "number": 27,
+      "text": "- **角度**：你在用系统，还是系统在用你？"
+    },
+    {
+      "number": 28,
+      "text": "- **Fun Fact 思路**：瓦尔登湖离镇中心步行约半小时——\"隐居\"其实是郊区（待核）。"
+    },
+    {
+      "number": 29,
+      "text": "- **一问思路**：哪一款 app 正在\"骑着你\"？"
+    },
+    {
+      "number": 30,
+      "text": "- **生产状态（09-19）**：✅ 主候选命中，且 Fun Fact 升级——不走\"待核\"，改用同书 Ch. II 一手原文（Fitchburg 铁路离小屋 about a hundred rods ≈ 五百米，\"and so I am.\"）。语料＝Gutenberg #205 铁路段 A/B/C/D 四段 354 词，逐字校验通过、仅 1 处删节（`语料/W5-system-reading/`，校验件 check.mjs + 回校.mjs）。D₀ 落 `稿件/2026-09-19_悦读乐谈_System_Thoreau_D₀.md`，手动排版 `成品/2026-09-19-w5-system-thoreau-v0.html`（**09-19 换板：久阳指定绿系七色 → 配色模板.json walden-green，本期不用贝壳紫**；体检 0 禁用项/0 旧橘残留/无紫残留/6 档字号）。内容图 ×2 已落 **Wikimedia Commons 验活直链**（①湖岸单线铁路 CC BY 4.0 ②旧木枕特写 CC BY-SA 3.0，图注带摄影署名；L1 通道＝`素材/图片/commons-cand.mjs`，keyless；Pexels 仍需放行）。待久阳：周次确认＋七件裁定见稿尾（含\"每期一板是否延续\"\"隔夜改未走\"）。"
+    },
+    {
+      "number": 31,
+      "text": ""
+    },
+    {
+      "number": 32,
+      "text": "## W6 · Leisure Activities"
+    },
+    {
+      "number": 33,
+      "text": "- **主**：Jerome K. Jerome《三人同舟》\"打包\"名场面段（Gutenberg #308）——幽默散文，难度友好。"
+    },
+    {
+      "number": 34,
+      "text": "- **备**：Stevenson《An Apology for Idlers》（为懒汉一辩，Gutenberg 收录）。"
+    },
+    {
+      "number": 35,
+      "text": "- **角度**：悠闲是门技术活——书里三个大人把一次短途游搞成灾难现场。"
+    },
+    {
+      "number": 36,
+      "text": "- **Fun Fact 思路**：此书出版后泰晤士河游船客大增（待核）。"
+    },
+    {
+      "number": 37,
+      "text": "- **一问思路**：你上一次\"什么都不干\"是什么时候？"
+    },
+    {
+      "number": 38,
+      "text": ""
+    },
+    {
+      "number": 39,
+      "text": "## W7 · Behavior"
+    },
+    {
+      "number": 40,
+      "text": "- **主**：Franklin《自传》\"十三美德\"章（自记小本、每周一项、画黑点自查；Gutenberg 收录）。"
+    },
+    {
+      "number": 41,
+      "text": "- **备**：Twain《败坏了哈德莱堡的人》开篇序曲（Gutenberg #119）。"
+    },
+    {
+      "number": 42,
+      "text": "- **角度**：行为改造的古典 hack——没有 App 的年代怎么追踪自己。"
+    },
+    {
+      "number": 43,
+      "text": "- **Fun Fact 思路**：富兰克林承认 Order 这条一辈子没做到。"
+    },
+    {
+      "number": 44,
+      "text": "- **一问思路**：让你给行为装追踪，你会列哪三条？"
+    },
+    {
+      "number": 45,
+      "text": "- 状态（09-19）：**已产**——语料＝Gutenberg #20203（1916 插图注释本）一手公版 391 词（A 项目缘起＋B 小本子做法＋F 承认失败），D₀ 见 `稿件/2026-09-19_悦读乐谈_Behavior_Franklin_D₀.md`，成品＝`成品/2026-09-19-behavior-franklin-v0.html`（贝壳紫首套，20,326 字符）。**待久阳**：周次/期数口径、'd 缩写加注是否保留、表样卡去留、图位②取图路径、中转站目检。Fun Fact 实际用了\"第 13 条谦卑是贵格会朋友当面指出后才加的\"（Order 那句已进语料与要点，不再当彩蛋用）。"
+    },
+    {
+      "number": 46,
+      "text": ""
+    },
+    {
+      "number": 47,
+      "text": "## W8 · Living on Your Own"
+    },
+    {
+      "number": 48,
+      "text": "- **主**：Thoreau《瓦尔登湖》\"Solitude（独处）\"章（Gutenberg #205，与 W5 不同章）。"
+    },
+    {
+      "number": 49,
+      "text": "- **备**：Emerson《论自立》（Gutenberg 收录）。"
+    },
+    {
+      "number": 50,
+      "text": "- **角度**：一个人住 ≠ 孤独——独处是空间的，孤独是关系的。"
+    },
+    {
+      "number": 51,
+      "text": "- ~~**Fun Fact 思路**：湖边小屋离家约两英里、常回家吃饭（一说，待核）。~~ ✅ **09-19 结案：这条弃用**——pg205 全书 \"two miles\" 仅 1 处（Hollowell 农场购买段，非湖边小屋）；Solitude 章自述是\"最近邻居一英里\"，\"常回家吃饭\"未在语料中核到。本期实改用两条可定位事实：小屋 10×15 英尺（Economy 自述）＋\"三把椅子/一次 25–30 个灵魂\"（**在 \"Visitors\" 章，不在 Solitude**）。见 稿件/2026-09-19_悦读乐谈_独处_Thoreau_D₀.md。"
+    },
+    {
+      "number": 52,
+      "text": "- **一问思路**：独居第一顿饭，你做什么？（已用于 D₀ 结语）"
+    },
+    {
+      "number": 53,
+      "text": "- **状态（09-19）**：D₀ MD `稿件/2026-09-19_悦读乐谈_独处_Thoreau_D₀.md` ＋ 手动排版 v0 `成品/2026-09-19-w8-solitude-thoreau-v0.html` 已出（语料＝Solitude 章 331 词逐字校验通过；体检：标签全配对、零 class/position/flex、无旧橘、17,392 字符）。五件待裁定见 MD 文末（主标题/词表条数/长句难度/椅子行是否入组件库/发布档期）。隔夜改待续。"
+    },
+    {
+      "number": 54,
+      "text": ""
+    },
+    {
+      "number": 55,
+      "text": "## W9 · Psychology"
+    },
+    {
+      "number": 56,
+      "text": "- **主**：William James《Habit（习惯）》章（《Talks to Teachers》，Gutenberg 收录）——\"习惯是神经系统的飞轮\"。"
+    },
+    {
+      "number": 57,
+      "text": "- **备**：Darwin《人与动物的情绪表达》节选（Gutenberg 收录）。"
+    },
+    {
+      "number": 58,
+      "text": "- **角度**：心理学的第一课是省电：让好行为自动挡。"
+    },
+    {
+      "number": 59,
+      "text": "- **Fun Fact 思路**：\"21 天养成习惯\"是讹传，James 的说法保守得多（待核）。"
+    },
+    {
+      "number": 60,
+      "text": "- **一问思路**：你最想把哪件小事改成自动挡？"
+    },
+    {
+      "number": 61,
+      "text": ""
+    },
+    {
+      "number": 62,
+      "text": "## W10 · Sources Information"
+    },
+    {
+      "number": 63,
+      "text": "- **主**：Defoe《瘟疫年纪事》谣言与庸医段（1665 年伦敦的假消息生态；Gutenberg 收录）。"
+    },
+    {
+      "number": 64,
+      "text": "- **备**：Twain 谈报纸的段落（待核来源）；EB1911 相关条。"
+    },
+    {
+      "number": 65,
+      "text": "- **角度**：信息过载不是新问题——1665 年就有\"转发\"与\"辟谣\"。"
+    },
+    {
+      "number": 66,
+      "text": "- **Fun Fact 思路**：Defoe 当时约五岁，书是六十年后写的\"纪实小说\"（待核）。"
+    },
+    {
+      "number": 67,
+      "text": "- **一问思路**：你信过哪条转发？"
+    },
+    {
+      "number": 68,
+      "text": "- **状态（09-19）**：D₀ MD `稿件/2026-09-19_悦读乐谈_SourcesInfo_Defoe_D₀.md` ＋ 手动排版 v0 `成品/2026-09-19-plague-journal-v0.html` 已出（交付＝MD+HTML，久阳 09-19 明示）。语料＝Wikisource 全文抓取（`语料/10-瘟疫年纪事/`，518,164 字符）一手公版，三块\"谣言／神药／辟谣\"393 实词、4 处删节，13 片段逐字比对**不符 0 处**（已声明的字形转写规则见 MD 出处分层）；体检（`排版体检.mjs`）：标签全配对、禁用项 0、旧橘残留 0、字号 6 档、全文件 21,664 字符（正文口径 21,308）（高于 2 万保险线，MD 已列三级压缩顺序；比对＋体检件归档在 `语料/10-瘟疫年纪事/校验.mjs`，根目录 `node 语料/10-瘟疫年纪事/校验.mjs` 可重跑）。图×3 Commons 直链 HEAD 09-19 两次实测均 200（收尸车＋Bills of Mortality 各 CC BY 4.0 已署名，扉页 PD）。新设计件＝**仿 17 世纪街头告示卡**（深紫底＋双线＋全大写），可入组件库。Fun Fact 按\"通说＋一说\"学生腔落笔，\"姨父手记\"一说经查证与所据材料不合，未采。五件待裁定见 MD 文末（主标题 1/4 号、语料长度、词汇卡 8→6、三图去留、骨架沿用）。隔夜改与中转站目检/粘贴实测待续。"
+    },
+    {
+      "number": 69,
+      "text": ""
+    },
+    {
+      "number": 70,
+      "text": "## W11 · Nature"
+    },
+    {
+      "number": 71,
+      "text": "- **主**：Darwin《贝格尔号航行日记》加拉帕戈斯段（Gutenberg 收录）。"
+    },
+    {
+      "number": 72,
+      "text": "- **备**：Gilbert White《塞尔彭自然史》（Gutenberg 收录，观察小品的鼻祖）。"
+    },
+    {
+      "number": 73,
+      "text": "- **角度**：观察如何改变观察者——最大的发现常被当事人当场错过。"
+    },
+    {
+      "number": 74,
+      "text": "- **Fun Fact 思路**：达尔文在船上先被 mockingbird 起疑、标本后来才理清（待核）。"
+    },
+    {
+      "number": 75,
+      "text": "- **一问思路**：哪一次观察改了你的想法？"
+    },
+    {
+      "number": 76,
+      "text": "- **09-19 实际产出（改道记录）**：主候选核验受阻——维基文库 Journal of Researches 分卷章节错位（Ch.3 火岛地质/Ch.4 巴塔哥尼亚），\"lost in astonishment\" 名句逐章 grep 无着；提纲两处钩子作废（\"船上起疑\"系讹——他在加拉帕戈斯已记录近似种；\"21 天\"条与本期无关）。改采《物种起源》第 6 版结尾\"杂木堤岸\"段（232 词一手公版，PG #2009；Fun Fact＝1859/1872 版差 \"by the Creator\"，本地两版直接对照）。D₀＝`稿件/2026-09-19_悦读乐谈_Nature_Darwin_D₀.md`，成品＝`成品/2026-09-19-tangled-bank-v0.html`，待久阳目检。"
+    },
+    {
+      "number": 77,
+      "text": ""
+    },
+    {
+      "number": 78,
+      "text": "## W12 · Learning Strategies"
+    },
+    {
+      "number": 79,
+      "text": "- **主**：柯南·道尔《血字的研究》\"生命之书\"段（大脑=阁楼、容量有限、要挑着装；Gutenberg #244）。"
+    },
+    {
+      "number": 80,
+      "text": "- **备**：Seneca 书信选段（Gutenberg 收录）。"
+    },
+    {
+      "number": 81,
+      "text": "- **角度**：学习策略第一课=注意力是稀缺资源——删比存难。"
+    },
+    {
+      "number": 82,
+      "text": "- **Fun Fact 思路**：福尔摩斯原型是爱丁堡的老师 Joseph Bell，靠观察诊断（道尔致贝尔信在案）。"
+    },
+    {
+      "number": 83,
+      "text": "- **一问思路**：你的大脑阁楼里，最近扔掉了什么？"
+    },
+    {
+      "number": 84,
+      "text": ""
+    },
+    {
+      "number": 85,
+      "text": "## W13 · Environment"
+    },
+    {
+      "number": 86,
+      "text": "- **主**：Dickens《荒凉山庄》开篇雾段（\"Fog everywhere…\"，Gutenberg #1023）——雾既是天气也是制度。"
+    },
+    {
+      "number": 87,
+      "text": "- **备**：与【你点我播】联动：Joni Mitchell《Big Yellow Taxi》歌词（\"paved paradise\"，按你点我播规格引用）。"
+    },
+    {
+      "number": 88,
+      "text": "- **角度**：环境书写从来不只写环境。"
+    },
+    {
+      "number": 89,
+      "text": "- **Fun Fact 思路**：1952 伦敦烟雾事件 → 1956 清洁空气法——小说写了一百年后真应验。"
+    },
+    {
+      "number": 90,
+      "text": "- **一问思路**：用三个词形容你城市的天色。"
+    },
+    {
+      "number": 91,
+      "text": ""
+    },
+    {
+      "number": 92,
+      "text": "## W14 · Love and Friendship"
+    },
+    {
+      "number": 93,
+      "text": "- **主**：Shakespeare 商籁第 116 首（\"Let me not to the marriage of true minds\"；Gutenberg 收录）。"
+    },
+    {
+      "number": 94,
+      "text": "- **备**：Bacon《论友谊》（Gutenberg 收录，散文对仗）。"
+    },
+    {
+      "number": 95,
+      "text": "- **角度**：爱是恒定物还是变更物——116 首立场先给你，反驳权给你。"
+    },
+    {
+      "number": 96,
+      "text": "- **Fun Fact 思路**：商籁集献词里的\"Mr. W.H.\"是谁，吵了两百年。"
+    },
+    {
+      "number": 97,
+      "text": "- **一问思路**：116 里哪一行你不同意？"
+    },
+    {
+      "number": 98,
+      "text": "- **状态（09-19）**：D₀ MD `稿件/2026-09-19_悦读乐谈_LoveAndFriendship_D₀.md` ＋ 手动排版 v0 `成品/2026-09-19-love-and-friendship-v0.html` 已出（交付＝MD+HTML）。语料＝本提纲\"主＋备\"双篇：Sonnet 116 全 14 行 109 词（Wikisource Yale 1923 校本文字）＋ Bacon《Of Friendship》5 段 238 词（1908 Scott 编本），合计 347 词落在 3–5 分钟锚内；逐字比对 14/14 行、5/5 段命中，源件存 `语料/W14-爱与友谊/`。体检：标签全配对（section 25/25、p 80/80）、零 class/position/flex/外链背景、无旧橘、18,185 字符（低于 2 万保险线）。内容图 2 张＝莎士比亚＋培根肖像，Commons 按名取（L1）、HEAD 200。MD↔HTML 逐段回校不一致 0 条。六件待裁定见 MD 文末（双文本是否成常例、\"……\"碎不碎、词表 8→6、档期、两图去留、主标题）。中转站目检与真机粘贴实测待续。"
+    },
+    {
+      "number": 99,
+      "text": ""
+    },
+    {
+      "number": 100,
+      "text": "## W15 · Social Life"
+    },
+    {
+      "number": 101,
+      "text": "- **主**：Austen《傲慢与偏见》开篇＋第一次舞会段（Gutenberg #1342）——社交规则=那个年代的操作系统。"
+    },
+    {
+      "number": 102,
+      "text": "- **备**：EB1911 \"Manners\" 条（待核）。"
+    },
+    {
+      "number": 103,
+      "text": "- **角度**：舞会上的每条规矩都在替人发言。"
+    },
+    {
+      "number": 104,
+      "text": "- **Fun Fact 思路**：奥斯汀把版权 £110 一口价卖断（待核），后来出版社赚翻。"
+    },
+    {
+      "number": 105,
+      "text": "  - ⚠ 09-19 核：#17797《奥斯汀回忆录》全文检索无此记录，二手转述不可靠，本期已**不采用**，改用同书可查的\"生前四本收益不足 700 镑\"＋\"1797 年 21 岁前写完、原拟题 First Impressions\"。此条从备选里划掉。"
+    },
+    {
+      "number": 106,
+      "text": "- **一问思路**：今天哪条社交规矩最像\"a truth universally acknowledged\"？"
+    },
+    {
+      "number": 107,
+      "text": "- **状态（09-19）**：D₀ MD `稿件/2026-09-19_悦读乐谈_W15_SocialLife_Austen_D₀.md` ＋ 手动排版 v0 `成品/2026-09-19-social-life-austen-v0.html` 已出（交付＝MD+HTML）。语料＝Gutenberg #1342（1894 George Allen 本，Hugh Thomson 插图）Vol. I Ch. I＋Ch. III 六块 387 词，切分器逐块回验为原文连续子串 6/6 ✓，HTML 侧再逐字回校 6/6 ✓；弯引号 40/40 成对。体检：字符数 20,000（LF，正好压 2 万线，初版 20,944 收紧而来）、标签全配对（section 28/28、p 91/91、span 11/11）、零 class/flex/背景图、无旧橘、离色 0。本篇专属组件＝\"舞会三条规矩对照卡\"（视觉主角）。内容图 2 张＝Cassandra Austen 绘奥斯汀像＋1894 本舞会插图（同书同插图系统），Commons 按名取（L1）、HEAD 200。两处版面撤下（写作升级位第三行、Fun Fact 第 4 条）已在 MD 内标注留档。七件待裁定见 MD 文末（周次档期、tolerable 译法、词表 8→6、对照卡去留、升级位是否常设、两图去留、W16 三方案要不要写进正文）。中转站未启动，目检＋真机粘贴实测待续。"
+    },
+    {
+      "number": 108,
+      "text": ""
+    },
+    {
+      "number": 109,
+      "text": "## W16 · 自选（学期收官档）"
+    },
+    {
+      "number": 110,
+      "text": "- **方案 A**：读者票选——本学期 12 篇里投票重读一篇＋小编逐句精讲。"
+    },
+    {
+      "number": 111,
+      "text": "- **方案 B**：学期金句串烧——每期一句连成一篇＋小编答问。"
+    },
+    {
+      "number": 112,
+      "text": "- **方案 C**：与【你点我播】联动——歌词即文本，选一首学期内点播歌做精读。"
+    },
+    {
+      "number": 113,
+      "text": "- 期末周流量高峰（上学期数据：13–16 周暴涨），适合放互动档。"
+    },
+    {
+      "number": 114,
+      "text": ""
+    },
+    {
+      "number": 115,
+      "text": "---"
+    },
+    {
+      "number": 116,
+      "text": ""
+    },
+    {
+      "number": 117,
+      "text": "## 每周开产流程（固化）"
+    },
+    {
+      "number": 118,
+      "text": ""
+    },
+    {
+      "number": 119,
+      "text": "1. 读老师话题表当周主题 → 本提纲取主候选（备选随时顶上）→ Gutenberg/Wikisource 抓原文 → 量化筛选（§二门槛）。"
+    },
+    {
+      "number": 120,
+      "text": "2. D₀ 按金标准结构（导语/语料/词表/要点/Fun Fact/一问）→ 隔夜改 → **手动排版**（09-18 久阳裁定：板式为内容服务，文章各有设计环节；语料头部统一「约 X WORDS · 阅读需要 X 分钟」，删节/版权口径进内部出处分层）→ 中转站复制 → 草稿箱。"
+    },
+    {
+      "number": 121,
+      "text": "3. 每期数据回流后在本文件该周下补一行\"发布：阅读/点赞/在看\"——选题权重靠它迭代。"
+    }
+  ],
+  "totalLines": 121
+}

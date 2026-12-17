@@ -1,0 +1,5 @@
+[du-archive] 2026-12-10T155154+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+有的 —— **Antigravity 桌面版**(Google 官方的 GUI,agy 就是它的命令行形态)，而且它和 agy 读**同一份配置文件**，所以给 agy 配好的 packy 网关对桌面版直接生效，装完即用。
+
+我看一下官方下载页拿 Windows 安装包：

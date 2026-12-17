@@ -1,0 +1,72 @@
+[du-archive] 2026-12-07T185508+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\profiles\desktop\cordis.patch.yml</path>
+<type>file</type>
+<content>
+150:               - text
+151:         apiKeyEnv: ZAI_API_KEY
+152:       packy-gemini:
+153:         apiKeyEnv: PACKY_GEMINI_API_KEY
+154:         api: openai-responses
+155:         baseURL: https://www.packyapi.com/v1
+156:         models:
+157:           - id: gemini-4-neon
+158:             name: gemini-neon
+159:             contextWindow: 1000000
+160:             maxTokens: 1000000
+161:             input:
+162:               - text
+163:               - image
+164:           - id: gemini-4-hydrogen
+165:             name: gemini-4-hydrogen
+166:             contextWindow: 1000000
+167:             input:
+168:               - text
+169:               - image
+170:           - id: gemini-4-carbon
+171:             name: gemini-4-carbon
+172:             contextWindow: 1000000
+173:             input:
+174:               - text
+175:               - image
+176: - id: agent-preset-registry
+177:   name: "@deepseek-ai/dsh-agent-preset-registry"
+178:   config:
+179:     default: standard
+180:     selectedDefault: cordis
+181: # 2026-10-04 久阳批复：du-base 装进 desktop profile（现役载体 19387）。
+182: # 六件基建（clock v2 时间锚点 / quiet 静默化 / archive 会话归档 / dusync 端点 / trace 触迹 / duwebp polyfill），
+183: # 源码=工作区 项目/渡的大脑/du-base插件/（git 管理，v1.0.2）。
+184: # 一次重启后生效；回滚=删本块 + package.json du-base 依赖行 + pnpm install + 重启。
+185: # 备份：项目/渡的大脑/du-base插件/profile-装机-20261004/（package.json.bak / cordis.patch.yml.bak）
+186: - insert:
+187:     - id: du-base
+188:       name: du-base
+189: # 2026-10-04 夜 · du-notebook（渡的笔记本）—— **已改为独立预设，不从 profile 层挂载**
+190: #
+191: # 原因（久阳 2026-10-04 22:00 指出）：挂在 profile 层 = 对**所有**会话生效，包括标准/创造模式。
+192: #   而它要的是"一个新的插件组合，别动现有的默认配置"。
+193: # ⇒ 现役位置：~/.dsh/.agent-presets/notebook/（预设「渡·笔记本」，见该目录 agent.cordis.yml）
+194: #   源码仍是 工作区 项目/5080-agent系统/du-notebook插件/（唯一一份），预设侧只做转发。
+195: #   **本行保持 disabled，作为"若预设机制出问题时的回退开关"**：置 false + 恢复 package.json 依赖 + pnpm install + 重启，
+196: #   即可回到"profile 层全局生效"的形态。
+197: - id: du-notebook
+198:   name: du-notebook
+199:   disabled: true
+200:   config:
+201:     mode: book
+202:     injectLimit: 0
+203:     labelStyle: header
+204: - id: agent-loop
+205:   name: "@deepseek-ai/dsh-agent-loop"
+206:   config:
+207:     agents: []
+208:     maxParallelToolCalls: 20
+209: 
+210: # 20261117-090115 dsh-youtube-dl：YouTube 多连接下载器（youtube_download / youtube_download_status）
+211: - insert:
+212:     - id: youtube-dl
+213:       name: dsh-youtube-dl
+
+(End of file - total 213 lines)
+</content>

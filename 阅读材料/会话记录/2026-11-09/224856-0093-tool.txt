@@ -1,0 +1,11 @@
+[du-archive] 2026-11-09T224856+08:00 | role=tool | blocks=text
+────────────
+pdftoppm -> C:\Users\31617\AppData\Local\Programs\MiKTeX\miktex\bin\x64\pdftoppm.exe
+pdftocairo -> C:\Users\31617\AppData\Local\Programs\MiKTeX\miktex\bin\x64\pdftocairo.exe
+magick -> 
+gswin64c -> 
+mutool -> 
+pymupdf PyMuPDF 1.28.0: Python bindings for the MuPDF 1.29.0 library.
+Python 3.11 running on win32 (64-bit).
+
+[exit code: 1]

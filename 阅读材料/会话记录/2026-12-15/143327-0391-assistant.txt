@@ -1,0 +1,3 @@
+[du-archive] 2026-12-15T143327+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+新域名验证通过:key 在 `www.packyapi.net` 上有效,模型列表一致(那个 403 还是之前说过的 agy 指纹校验,对 agy 客户端不会出现)。旧域名 cf.api.fan 目前也还活着,但按你的要求切到新域名。只改 `url` 一个字段:

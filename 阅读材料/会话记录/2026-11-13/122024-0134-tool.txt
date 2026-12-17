@@ -1,0 +1,22 @@
+[du-archive] 2026-11-13T122024+08:00 | role=tool | blocks=text
+────────────
+wrote C:\Users\31617\AppData\Local\Temp\m-song.html
+
+>   pre.id = 'MEASURE'
+    pre.textContent = lines.join('\n')
+    document.body.appendChild(pre)
+  })
+> </script><pre id="MEASURE">viewport=526
+  docScrollWidth=526 ok
+  imgs=A dirt road through fields under dramatic dark clouds:1200x900|350 ; A lighthouse casting light on a calm sea 
+at twilight:1200x800|350
+  wrap bg=rgb(246, 240, 226) pad=16px/16px w=420
+  pOverflowCount=0
+  maxParaLines=8 @后来发生的事，比歌本身更像一个“也许”：单曲在英
+  samples=USTB ENGLISH=rgb(242, 166, 90)/12px/400 ; 也许明天，就找到回家的路=rgb(255, 255, 255)/27px/700 ; Stereophonic=rgb(232, 
+217, 181)/13px/400 ; 它只说“也许”，没说一定=rgb(232, 217, 181)/13px/400 ; ♪ 点歌人 · crys=rgb(242, 166, 90)/12px/400 ; ♪ 歌曲组件插入位 ｜ 
+=rgb(46, 74, 98)/13px/400 ; 你点我播 ｜ 文字丨小编=rgb(78, 100, 116)/12px/400 ; 歌词丨Maybe Tom=rgb(78, 100, 116)/12px/400 ; 
+点歌丨crysalism=rgb(78, 100, 116)/12px/400</pre></body></html>
+
+
+[exit code: 1]

@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T180921+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+版式无 Overfull，原理/步骤字数也符合 800 字限制。目前第 3 页只有“注意事项”一段，我压缩几处措辞让全文收在 2 页内：

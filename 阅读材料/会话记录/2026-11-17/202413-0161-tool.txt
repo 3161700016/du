@@ -1,0 +1,7 @@
+[du-archive] 2026-11-17T202413+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\物理效应：低温物理\plugins\dsh-youtube-dl\install.ps1</path>
+<type>file</type>
+<content>
+Created file
+</content>

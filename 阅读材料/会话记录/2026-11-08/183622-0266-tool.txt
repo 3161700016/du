@@ -1,0 +1,12 @@
+[du-archive] 2026-11-08T183622+08:00 | role=tool | blocks=text
+────────────
+removed temp
+
+Name                                Length
+----                                ------
+2026-11-08-great-wave-v1.html        29661
+2026-11-08-one-day-v0.html           24711
+2026-11-08-psychology-james-v1.html  31371
+
+
+

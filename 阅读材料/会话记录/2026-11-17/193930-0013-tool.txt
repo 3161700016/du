@@ -1,0 +1,22 @@
+[du-archive] 2026-11-17T193930+08:00 | role=tool | blocks=text
+────────────
+[stderr]
+python : Traceback (most recent call last):
+At line:1 char:129
++ ... ew($false); python -c "import yt_dlp; print('yt_dlp', yt_dlp.version. ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'yt_dlp'
+python : Traceback (most recent call last):
+At line:1 char:206
++ ... n__)" 2>&1; python -c "import imageio_ffmpeg; print('ffmpeg', imageio ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'imageio_ffmpeg'
+[exit code: 1]

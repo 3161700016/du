@@ -1,0 +1,3 @@
+[du-archive] 2026-11-02T232459+08:00 | role=tool | blocks=text
+────────────
+04 written 14128

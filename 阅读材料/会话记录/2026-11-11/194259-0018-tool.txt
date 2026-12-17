@@ -1,0 +1,37 @@
+[du-archive] 2026-11-11T194259+08:00 | role=tool | blocks=text
+────────────
+=== 0xC000009E 含义 ===
+3221225630
+=== 蓝牙相关策略(组策略禁用会隐藏按钮) ===
+--- HKLM:\SOFTWARE\Policies\Microsoft\Windows\Bluetooth ---
+不存在
+--- HKLM:\SOFTWARE\Microsoft\PolicyManager\default\Connectivity\AllowBluetooth ---
+
+
+allowedValues  : 0,2
+Behavior       : 32
+mergealgorithm : 1
+policytype     : 4
+value          : 2
+wnfStateName1  : 2747062389
+wnfStateName2  : 328335400
+
+
+
+--- HKLM:\SYSTEM\CurrentControlSet\Services\bthserv ---
+
+
+Description        : @%SystemRoot%\System32\bthserv.dll,-102
+DisplayName        : @%SystemRoot%\System32\bthserv.dll,-101
+ErrorControl       : 1
+FailureActions     : {132, 3, 0, 0...}
+ImagePath          : C:\Windows\system32\svchost.exe -k LocalService -p
+ObjectName         : NT AUTHORITY\LocalService
+RequiredPrivileges : {SeChangeNotifyPrivilege, SeCreateGlobalPrivilege, SeImpersonatePrivilege}
+ServiceSidType     : 1
+Start              : 3
+Type               : 32
+
+
+
+

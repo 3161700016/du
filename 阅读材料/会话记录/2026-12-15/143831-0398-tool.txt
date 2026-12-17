@@ -1,0 +1,5 @@
+[du-archive] 2026-12-15T143831+08:00 | role=tool | blocks=text
+────────────
+Antigravity GUI 正在运行 (PID: 14524 等共 2 个进程) —— 需重启才会加载新域名
+scratch cleaned
+

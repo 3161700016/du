@@ -1,0 +1,13 @@
+[du-archive] 2026-11-11T194603+08:00 | role=tool | blocks=text
+────────────
+语法OK
+退出码: 0
+
+SelectiveSuspendEnabled        : 0
+EnhancedPowerManagementEnabled : 0
+PnPCapabilities                : 24
+
+
+
+
+

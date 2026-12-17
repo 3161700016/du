@@ -1,0 +1,10 @@
+[du-archive] 2026-12-07T143726+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call,tool-call
+────────────
+有硬结论了：
+
+- **7877 代理活着**(PID 16760 在监听)✅
+- **packyapi.com 直连 20 秒 TCP 超时** —— 完全连不上，这就是 DSH“接不了”的直接原因(DSH 主进程没配代理，走的是直连)❌
+- **packyapi.ai 走代理 200 OK**,模型列表正常返回 ✅
+- packyapi.com 走代理时 curl 报 TLS 吊销检查失败，这是 Windows curl(schannel)特有的毛病，加 `--ssl-no-revoke` 再验证；Node/Electron 不做吊销检查，不受此影响
+
+另外发现两件事：checkout 实际在 `D:\DeepSeekHarness`(restart 脚本指向那里)，而 restart-dsh.cmd 用的还是 3080 端口的旧脚本，和现在跑着的 19387 不是一套。继续验证端点 + 找当前 DSH 主进程的启动方式 + 查 DSH 源码是否认代理环境变量：

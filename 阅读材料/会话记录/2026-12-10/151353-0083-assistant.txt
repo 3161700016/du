@@ -1,0 +1,3 @@
+[du-archive] 2026-12-10T151353+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+120 秒没跑完，turn 一直挂着。先看这个 shell 的代理环境变量，再带日志排查：

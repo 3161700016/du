@@ -1,0 +1,16 @@
+[du-archive] 2026-12-07T185508+08:00 | role=tool | blocks=text
+────────────
+== HKCU Environment
+
+Name     Value                                                                                                                                                                                                                                                                                            
+----     -----                                                                                                                                                                                                                                                                                            
+OneDrive C:\Users\31617\OneDrive                                                                                                                                                                                                                                                                          
+Path     C:\Users\31617\AppData\Local\agy\bin;C:\Users\31617\.cargo\bin;C:\Users\31617\AppData\Local\Microsoft\WindowsApps;C:\Users\31617\.lmstudio\bin;C:\Users\31617\AppData\Local\Programs\MiKTeX\miktex\bin\x64\;C:\Users\31617\AppData\Roaming\npm;D:\MySQL\bin;C:\Users\31617\.bun\bin;D:\eigenflux;
+TEMP     C:\Users\31617\AppData\Local\Temp                                                                                                                                                                                                                                                                
+TMP      C:\Users\31617\AppData\Local\Temp                                                                                                                                                                                                                                                                
+
+
+
+== HKLM Environment (packy/zai/deepseek)
+
+

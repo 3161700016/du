@@ -1,0 +1,70 @@
+[du-archive] 2026-11-11T194213+08:00 | role=tool | blocks=text
+────────────
+
+Status  Class     FriendlyName                           InstanceId                                                    
+------  -----     ------------                           ----------                                                    
+Unknown Bluetooth IQOO neo3                              BTHLE\DEV_708F4760643A\8&3357632B&1&708F4760643A              
+Unknown Bluetooth picun anc-05l Avrcp Transport          BTHENUM\{0000110C-0000-1000-8000-00805F9B34FB}_VID&000105D6_PI
+                                                         D&000A\8&1CA219C3&1&D80BA891966C_C00000000                    
+Unknown Bluetooth Bluetooth music                        BTHENUM\DEV_045791F2D680\8&1CA219C3&1&BLUETOOTHDEVICE_045791F2
+                                                         D680                                                          
+Unknown Bluetooth picun anc-05l Avrcp Transport          BTHENUM\{0000110E-0000-1000-8000-00805F9B34FB}_VID&000105D6_PI
+                                                         D&000A\8&1CA219C3&1&D80BA891966C_C00000000                    
+Unknown Bluetooth Headset Audio Gateway Service          BTHENUM\{00001112-0000-1000-8000-00805F9B34FB}_VID&0001001D_PI
+                                                         D&1200\8&1CA219C3&1&708F4760643A_C00000000                    
+Unknown Bluetooth Generic Attribute Profile              BTHLEDEVICE\{00001801-0000-1000-8000-00805F9B34FB}_7C5758F799D
+                                                         7\9&394631CA&0&0006                                           
+Unknown Bluetooth Microsoft Bluetooth Enumerator         BTH\MS_BTHBRB\7&219F23CA&0&1                                  
+Unknown Bluetooth Generic Attribute Profile              BTHLEDEVICE\{00001801-0000-1000-8000-00805F9B34FB}_708F4760643
+                                                         A\9&364A343A&0&0001                                           
+Unknown Bluetooth Generic Access Profile                 BTHLEDEVICE\{00001800-0000-1000-8000-00805F9B34FB}_7C5758F799D
+                                                         7\9&394631CA&0&0001                                           
+Unknown Bluetooth Generic Access Profile                 BTHLEDEVICE\{00001800-0000-1000-8000-00805F9B34FB}_708F4760643
+                                                         A\9&364A343A&0&0014                                           
+Unknown Bluetooth Bluetooth Device (RFCOMM Protocol TDI) BTH\MS_RFCOMM\7&219F23CA&0&0                                  
+Unknown Bluetooth 小爱音箱-3871 Avrcp Transport              BTHENUM\{0000110C-0000-1000-8000-00805F9B34FB}_VID&000100E0_PI
+                                                         D&1200\8&1CA219C3&1&A439B36B306F_C00000000                    
+Unknown Bluetooth IQOO neo3                              BTHENUM\DEV_708F4760643A\8&1CA219C3&1&BLUETOOTHDEVICE_708F4760
+                                                         643A                                                          
+Unknown Bluetooth GT12                                   BTHENUM\DEV_E283A087113D\8&1CA219C3&1&BLUETOOTHDEVICE_E283A087
+                                                         113D                                                          
+Unknown Bluetooth DeskJet 4800 series                    BTHLE\DEV_7C5758F799D7\8&3357632B&1&7C5758F799D7              
+Unknown Bluetooth Personal Area Network NAP Service      BTHENUM\{00001116-0000-1000-8000-00805F9B34FB}_VID&0001001D_PI
+                                                         D&1200\8&1CA219C3&1&708F4760643A_C00000000                    
+Unknown Bluetooth 小爱音箱-3871 Avrcp Transport              BTHENUM\{0000110E-0000-1000-8000-00805F9B34FB}_VID&000100E0_PI
+                                                         D&1200\8&1CA219C3&1&A439B36B306F_C00000000                    
+Unknown Bluetooth RB-S1                                  BTHENUM\DEV_8D2DF8C02AFD\8&1CA219C3&1&BLUETOOTHDEVICE_8D2DF8C0
+                                                         2AFD                                                          
+Unknown Bluetooth Bluetooth LE Generic Attribute Service BTHLEDEVICE\{0000FE78-0000-1000-8000-00805F9B34FB}_7C5758F799D
+                                                         7\9&394631CA&0&0009                                           
+Unknown Bluetooth IQOO neo3 Avrcp Transport              BTHENUM\{0000110C-0000-1000-8000-00805F9B34FB}_VID&0001001D_PI
+                                                         D&1200\8&1CA219C3&1&708F4760643A_C00000000                    
+Unknown Bluetooth 小爱音箱-3871                              BTHENUM\DEV_A439B36B306F\8&1CA219C3&1&BLUETOOTHDEVICE_A439B36B
+                                                         306F                                                          
+Unknown Bluetooth Object Push Service                    BTHENUM\{00001105-0000-1000-8000-00805F9B34FB}_VID&0001001D_PI
+                                                         D&1200\8&1CA219C3&1&708F4760643A_C00000000                    
+Unknown Bluetooth Sim Access Service                     BTHENUM\{0000112D-0000-1000-8000-00805F9B34FB}_VID&0001001D_PI
+                                                         D&1200\8&1CA219C3&1&708F4760643A_C00000000                    
+Unknown Bluetooth RB-S1 Avrcp Transport                  BTHENUM\{0000110C-0000-1000-8000-00805F9B34FB}_VID&000105D6_PI
+                                                         D&000A\8&1CA219C3&1&8D2DF8C02AFD_C00000000                    
+Unknown Bluetooth GT12 Avrcp Transport                   BTHENUM\{0000110C-0000-1000-8000-00805F9B34FB}_VID&000105D6_PI
+                                                         D&000A\8&1CA219C3&1&E283A087113D_C00000000                    
+Unknown Bluetooth IQOO neo3 Avrcp Transport              BTHENUM\{0000110E-0000-1000-8000-00805F9B34FB}_VID&0001001D_PI
+                                                         D&1200\8&1CA219C3&1&708F4760643A_C00000000                    
+Unknown Bluetooth Phonebook Access Pse Service           BTHENUM\{0000112F-0000-1000-8000-00805F9B34FB}_VID&0001001D_PI
+                                                         D&1200\8&1CA219C3&1&708F4760643A_C00000000                    
+Unknown Bluetooth RB-S1 Avrcp Transport                  BTHENUM\{0000110E-0000-1000-8000-00805F9B34FB}_VID&000105D6_PI
+                                                         D&000A\8&1CA219C3&1&8D2DF8C02AFD_C00000000                    
+Unknown Bluetooth picun anc-05l                          BTHENUM\DEV_D80BA891966C\8&1CA219C3&1&BLUETOOTHDEVICE_D80BA891
+                                                         966C                                                          
+Unknown Bluetooth Microsoft Bluetooth LE Enumerator      BTH\MS_BTHLE\7&219F23CA&0&3                                   
+Unknown Bluetooth Personal Area Network Service          BTHENUM\{00001115-0000-1000-8000-00805F9B34FB}_VID&0001001D_PI
+                                                         D&1200\8&1CA219C3&1&708F4760643A_C00000000                    
+Unknown Bluetooth Bluetooth music Avrcp Transport        BTHENUM\{0000110E-0000-1000-8000-00805F9B34FB}_LOCALMFG&0002\8
+                                                         &1CA219C3&1&045791F2D680_C00000000                            
+Error   Bluetooth 英特尔(R) 无线 Bluetooth(R)                 USB\VID_8087&PID_0AA7\6&3AF0F9CE&0&12                         
+Unknown Bluetooth GT12 Avrcp Transport                   BTHENUM\{0000110E-0000-1000-8000-00805F9B34FB}_VID&000105D6_PI
+                                                         D&000A\8&1CA219C3&1&E283A087113D_C00000000                    
+
+
+

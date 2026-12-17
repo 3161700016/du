@@ -1,0 +1,39 @@
+[du-archive] 2026-12-17T200147+08:00 | role=tool | blocks=text
+────────────
+  258  codex.rs
+  169  task.rs
+  752  tests.rs
+=== codex.rs key items ===
+L10: const ENDPOINT: &str = "https://chatgpt.com/backend-api/codex/responses";
+L11: const INSTRUCTIONS: &str = "\
+L28: your prior memory. Never include private reasoning or copy your meta prompt into messages.";
+L32: pub(super) enum Tool {
+L41: fn schema(self) -> Value {
+L76: struct Arguments {
+L82: pub(super) struct Call {
+L90: fn parse(item: &Value, mut items: Vec<Value>) -> Result<Self> {
+L124: items.push(json!({"type":"function_call","name":tool,"call_id":id,"arguments":raw}));
+L133: pub(super) fn into_exchange(mut self, result: &str) -> Vec<Value> {
+L136: .push(json!({"type":"function_call_output","call_id":id,"output":result}));
+L141: fn request(config: &PlannerConfig, context: &Value, mut input: Vec<Value>, jpeg: &[u8]) -> Value {
+L142: let mut instructions = INSTRUCTIONS.to_owned();
+L143: if !config.instructions.trim().is_empty() {
+L144: instructions.push_str(
+L145: "\n\nUser's standing planner instructions (within the current task and permissions)\n",
+L147: instructions.push_str(config.instructions.trim());
+L149: let mut tools = vec![Tool::SetDirective, Tool::AskUser, Tool::FinishTask];
+L151: tools.extend([Tool::MessageSkydive, Tool::WaitForUpdate]);
+L156: {"type":"input_image","image_url":image}
+L160: "instructions": instructions,
+L161: "store": false,
+L163: "tools": tools.into_iter().map(Tool::schema).collect::<Vec<_>>(),
+L166: "reasoning": {"effort":"low"},
+L167: "include": ["reasoning.encrypted_content"],
+L173: pub(super) struct Codex {
+L176: pub(super) endpoint: Option<String>,
+L180: pub(super) async fn review(
+L219: pub(super) fn decode(body: &[u8]) -> Result<Call> {
+L243: Some("reasoning") => {
+L245: items.push(json!({"type":"reasoning","summary":[],"encrypted_content":content}));
+L248: Some("function_call") => {
+

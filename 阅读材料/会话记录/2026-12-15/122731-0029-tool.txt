@@ -1,0 +1,19 @@
+[du-archive] 2026-12-15T122731+08:00 | role=tool | blocks=text
+────────────
+{
+  "operation": "render",
+  "path": "C:\\Users\\31617\\Desktop\\光学实验\\实验六-光电探测器应用技术实验\\实验报告模板-实验六.docx",
+  "pageCount": 1,
+  "dpi": 120,
+  "missingFonts": [],
+  "images": [
+    {
+      "page": 1,
+      "attachmentId": "sha256:ff82de35ccaa25a0238376c0fc86378e9876ec0fb664f959b6309cff73a04308",
+      "mediaType": "image/png",
+      "bytes": 56131,
+      "width": 993,
+      "height": 1404
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+[du-archive] 2026-12-07T143726+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\boot\app-boot\src\index.ts</path>
+<type>file</type>
+<content>
+80:   warn: (line: string) => void = line => void process.stderr.write(line),
+81: ): void {
+82:   try {
+83:     process.loadEnvFile(resolve(dir, '.env'))
+84:   } catch (error) {
+85:     if ((error as NodeJS.ErrnoException | null)?.code !== 'ENOENT') {
+86:       warn(`${binName}: failed to load .env: ${String(error)}\n`)
+87:     }
+88:     // ENOENT (no .env) is fine — rely on the ambient environment.
+89:   }
+90: }
+91: 
+92: /** Exact names no discovered file may set. */
+93: const BOOTSTRAP_NAMES = new Set([
+94:   // Process launch and module resolution.
+95:   'PATH', 'HOME', 'USERPROFILE', 'SHELL',
+96:   'NODE_OPTIONS', 'NODE_PATH', 'NODE_EXTRA_CA_CERTS',
+97:   'LD_PRELOAD', 'LD_LIBRARY_PATH', 'LD_AUDIT',
+98:   // Interpreter startup hooks.
+99:   'BASH_ENV', 'ENV', 'SHELLOPTS', 'BASHOPTS',
+100:   'PERL5OPT', 'PERL5LIB', 'PYTHONSTARTUP', 'PYTHONPATH', 'RUBYOPT', 'RUBYLIB',
+101:   'JAVA_TOOL_OPTIONS', '_JAVA_OPTIONS', 'JDK_JAVA_OPTIONS',
+102:   'PYTHONHOME',
+103:   // Version-control hooks, config redirects, and ambient command selectors.
+104:   'GIT_SSH', 'GIT_SSH_COMMAND', 'GIT_EXTERNAL_DIFF', 'GIT_PAGER', 'GIT_EDITOR',
+105:   'GIT_ASKPASS', 'SSH_ASKPASS',
+106:   'GIT_CONFIG_GLOBAL', 'GIT_CONFIG_SYSTEM', 'GIT_CONFIG_COUNT',
+107:   'EDITOR', 'VISUAL', 'PAGER', 'BROWSER',
+108:   // Network reach and trust.
+109:   'DEEPSEEK_BASE_URL', 'DEEPSEEK_SEARCH_BASE_URL',
+110:   'SSL_CERT_FILE', 'SSL_CERT_DIR',
+111:   'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'NO_PROXY',
+112:   'REQUESTS_CA_BUNDLE', 'CURL_CA_BUNDLE',
+113:   'NODE_TLS_REJECT_UNAUTHORIZED',
+114: ])
+115: 
+116: /** Name prefixes no discovered file may set. */
+117: const BOOTSTRAP_PREFIXES = ['DSH_', 'XDG_', 'DYLD_', 'BASH_FUNC_']
+118: 
+119: /**
+120:  * Whether a variable may come only from the inherited process environment
+121:  * because it changes process, runtime, VCS, or network bootstrap.
+122:  * @param name - the variable name.
+123:  * @returns true when only the inherited environment may supply it.
+124:  */
+125: function isBootstrapOnly(name: string): boolean {
+126:   const upper = name.toUpperCase()
+127:   return BOOTSTRAP_NAMES.has(upper) || BOOTSTRAP_PREFIXES.some(prefix => upper.startsWith(prefix))
+128: }
+129: 
+130: /**
+131:  * Parse one directory's `.env` without applying it, rejecting bootstrap-only
+132:  * names before any value is materialized.
+133:  * @param binName - the diagnostic prefix on the thrown error.
+134:  * @param dir - the directory whose `.env` to read.
+135:  * @param warn - sink for the one-line unreadable-file diagnostic.
+136:  * @returns the parsed entries, or `undefined` when the file is absent or unreadable.
+137:  * @throws when the file declares a name {@link isBootstrapOnly} rejects.
+138:  */
+139: function readEnvLayer(
+140:   binName: string, dir: string, warn: (line: string) => void,
+141: ): { path: string; values: Record<string, string> } | undefined {
+142:   const path = resolve(dir, '.env')
+143:   let content: string
+144:   try {
+145:     content = readFileSync(path, 'utf8')
+146:   } catch (error) {
+147:     if ((error as NodeJS.ErrnoException | null)?.code !== 'ENOENT') {
+148:       warn(`${binName}: failed to load .env: ${String(error)}\n`)
+149:     }
+150:     // ENOENT (no .env) is fine — rely on the ambient environment.
+151:     return undefined
+152:   }
+153:   // Parse once so validation and materialization use exactly the same entries.
+154:   const values = parseEnv(content) as Record<string, string>
+155:   for (const name of Object.keys(values)) {
+156:     if (!isBootstrapOnly(name)) continue
+157:     throw new Error(
+158:       `${binName}: ${path} sets "${name}", which only the launching environment may set`
+159:       + ' (it decides how this process starts, where its code and instructions load from, or how it'
+
+(Showing lines 80-159 of 829. Use offset=160 to continue.)
+</content>

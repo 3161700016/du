@@ -1,0 +1,78 @@
+[du-archive] 2026-11-13T122255+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\大学英语公众号 - Copy\稿件\2026-11-13_你点我播_MaybeTomorrow_D₀.md</path>
+<type>file</type>
+<content>
+140: · 2024 年重发引言："Maybe Tomorrow connects to a lot of people. It offers a lot of hope."——官方站 2024-10-13 原文 ✓
+141: · 中译：小编自译，无官方译本可引 ✓
+142: · 未写：乐队其他成员变动、Stuart Cable 2010 年去世、Kelly 个人专辑、其他影视使用——与本期无关，避免拉长
+143: · 期号：本期起不标期号（11-08 口径延续）；周次一并略去；W10 只是内部台账
+144: 
+145: 【已定】
+146: · 选播：Stereophonics《Maybe Tomorrow》（久阳 2026-11-13 指定；crysalism 同学点歌）
+147: · 点歌人：crysalism（正文首句＋页脚署名）
+148: · 期号：不标
+149: · 结语：按 10-30 口径，只留"最后，回到今天"＋点歌口播，不留教学点段落
+150: · 配色：night-harbor（久阳 11-13 给定七色 #1B2A41 #2E4A62 #5C7A8A #A8BFC9 #E8D9B5 #F2A65A #C1543A）——深海军蓝＋钢蓝＋沙色＋琥珀＋铁锈红，对应"黑云、路灯、海、回家的路"
+151: 
+152: 【待裁定】
+153: ① 标题：主推"也许明天，就找到回家的路了"；备选见下。
+154: ② 歌词两处口径（均从 AZLyrics 主源，ovh 第二源作 "But be free"／"Been the upperside of down"）：
+155:    · "But they're free"（AZ）vs "But be free"（ovh）——请对录音确认；
+156:    · "I've been the upper side of down"（AZ）vs "Been the upperside of down"（ovh）。
+157:    若改，我同步改译。
+158: ③ 图片：封面（夜路路灯）、body-1（乌云下的乡间路）、body-2（暮色灯塔）三张已下载到 素材/图片/07-maybe-tomorrow/，请目检构图与亮度。
+159: ④ "I'd rather be high" 一句是否需要在译注里点明（已写；若觉得多余可删，不影响正文）。
+160: ⑤ 标题卡 27px 在手机端是否偏大（沿用 One Day 口径）。
+161: 
+162: 【标题候选】
+163: 1. 也许明天，就找到回家的路了 ← 主推（直译副歌，稳）
+164: 2. 几朵小黑云，一直跟着我走 （画面前置，最像学生自己的话）
+165: 3. 他生日前一天，写下了这首歌 （故事钩子，适合转发文案）
+166: 4. 一句"也许"，唱了二十三年 （数字＋反差；2003→2026）
+167: 5. I'll find my way home （英文直出，最贴副歌）
+168: 
+169: 【教学点备忘】（不进推送）
+170: · find one's way home：way home 前不加 to；find one's way = 摸索着找到路（find my way home / find your way around）
+171: · maybe：句首 Maybe + 逗号，口语"也许吧"；比 perhaps 随意，比 probably 不确定
+172: · so 句首：口语连接词，"那……"，不总等于"所以"（So maybe tomorrow = 那，也许明天）
+173: · keep walking around：keep + doing，"一直……"
+174: · I'd rather be high：would rather + 动词原形；high 口语指"飘、上头"
+175: · walk me outside：口语里 me 代替 myself
+176: · I've been down：现在完成＋down 作形容词，"一直低落"
+177: · the upper side of down / the inside of out：反义搭配（oxymoron 式文字游戏），可迁移句型 I've been the ___ of ___
+178: · take my time：不着急、慢慢来
+179: · wanna / 'cause：口语省音，与前面各期口径一致
+180: 
+181: 【设计规格 · night-harbor（新增，已注册 配色模板.json）】
+182: · deep 深海蓝 #1B2A41（题头卡底／正文／标题／图注）
+183: · slate 钢青 #2E4A62（副题、段标签、中文歌词行；白/米底 8:1 以上）
+184: · steel 钢蓝 #5C7A8A（PART 下划线、装饰点；浅底 4.2:1，只作 15px 以上或线）
+185: · mist 雾蓝 #A8BFC9（歌词卡竖线、组件虚线框、装饰；浅底只作线，深底可作字）
+186: · sand 沙色 #E8D9B5（题头副题与摘要行、副歌卡底、引语卡浅底）
+187: · amber 琥珀 #F2A65A（题头细线、深底小字、三点珠）
+188: · rust 铁锈 #C1543A（引语块竖条、重点字、点歌人符号）
+189: · cream 米底 #F6F0E2（页面底）／cream2 暖白 #FBF6EA（引语卡、歌曲组件位）
+190: · gray 灰蓝 #4E6474（图注、出处行、页脚；白底 5.6:1）
+191: · white 卡白 #FFFFFF（正文卡、歌词卡）
+192: · 结构色：border #E6DCC3（白卡描边）／line #E3D6B8（页脚细线）
+193: · 红线：steel 4.2:1 不承担 13px 以下小字；amber 在浅底只作线与点（1.9:1）；rust 在浅底只作 ≥15px 粗体、竖条与符号（4.2:1）；12px 说明字一律 gray/slate
+194: · 组件：题头（deep 圆角卡＋27px 标题＋沙色细线＋导语摘要＋点歌人行）／歌曲组件插入位（steel 虚线框）／引语块（cream2 底＋左竖条 rust＋EN 粗体 deep＋CN slate＋出处 gray）／两段歌词卡（白底 radius 12，段标签居中 gray，逐行左竖条 3px mist，EN 15px deep＋CN 14px slate，行距 1.8）／**副歌卡中段**（沙色浅底 #F7EFDD＋左竖条 rust＋EN 15px 粗）——副歌是这首歌的钩子，给它一层色；／正文图（width 100%，radius 8，图注 gray 12px）／文末（三点 amber–rust–sand＋30% 细线＋三行署名）
+195: · 微信清洗：只用 section 嵌套＋内联样式＋img，无 flex/position/class；直链只用 images.pexels.com
+196: 
+197: 【图片位】
+198: · hero 封面 2.35:1：夜路上的两排路灯（Pexels 9313773 · Alexey Demidov）→ 素材/图片/07-maybe-tomorrow/封面-2.35x1.jpg
+199: · body-1 4:3：乌云下穿过田野的土路（Pexels 708188 · Onanini），放在 PART 01 第 3 段后
+200: · body-2 3:2：暮色里亮着的灯塔（Pexels 39430572 · Susanne Jutzeler），放在 PART 03 第二段副歌后
+201: · 配图红线：不用乐队成员肖像、专辑封面、MV 截图；不用带可读文字的素材
+202: 
+203: 【封面 · 2.35:1】
+204: · 已下载：素材/图片/07-maybe-tomorrow/封面-2.35x1.jpg（1200×511；Pexels 9313773 · Alexey Demidov，可商用）
+205: · 画面：夜里的空路，两排路灯向远处收束，湿润路面反光，天空压得很低
+206: · 备选：Pexels 396310 · wu changhui（暮色路灯的街道）
+207: · 生图 Prompt（备用，2.35:1 横版）：
+208: Ultra-wide 2.35:1 editorial photograph of an empty road at night after rain, two rows of amber street lamps receding toward a low horizon, wet asphalt reflecting warm light, deep navy sky with heavy clouds, one distant lit window, quiet and hopeful mood, no text, no watermark, no people in focus
+209: （负向提示词：text, watermark, close-up faces, cartoon, oversaturated, stock-photo smile, indoor studio）
+
+(End of file - total 209 lines)
+</content>

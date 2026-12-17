@@ -1,0 +1,36 @@
+[du-archive] 2026-11-09T224232+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\塞曼效应\预习实验报告\main.tex</path>
+<type>file</type>
+<content>
+1: \documentclass[nohints]{ustbphyslab}
+2: % 非 Windows 系统或没有 Windows 字体时，改用：
+3: % \documentclass[nohints,fontset=fandol]{ustbphyslab}
+4: 
+5: % 预习实验报告：姓名、学号等基本信息暂不填写
+6: \ustbset{
+7:   college = {},
+8:   class   = {},
+9:   id      = {},
+10:   name    = {},
+11:   partner = {},
+12:   date    = {},
+13: }
+14: 
+15: \begin{document}
+16: 
+17: \maketitle
+18: 
+19: \input{sections/01-objectives}
+20: \input{sections/02-principle}
+21: \input{sections/03-procedure}
+22: % 预习报告只写前三部分，以下部分待实验完成后再补写：
+23: % \input{sections/04-data}
+24: % \input{sections/05-discussion}
+25: % \input{sections/06-conclusion}
+26: % \input{sections/07-raw-data}
+27: 
+28: \end{document}
+
+(End of file - total 28 lines)
+</content>

@@ -1,0 +1,3 @@
+[du-archive] 2026-11-11T194316+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+我已经定位到根因了。现在把修复脚本准备好（需要管理员权限），先确认一下执行方式。

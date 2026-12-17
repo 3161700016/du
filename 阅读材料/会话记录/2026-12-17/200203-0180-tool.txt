@@ -1,0 +1,198 @@
+[du-archive] 2026-12-17T200203+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\session.rs</path>
+<type>file</type>
+<content>
+1074:                             .await?;
+1075:                         self.cancel_speech(&mut speech);
+1076:                         self.notify(SessionEvent::Cleared);
+1077:                     }
+1078:                 }
+1079:                 Command::AudioClear => {
+1080:                     let mut speech = self.speech.lock().await;
+1081:                     self.cancel_speech(&mut speech);
+1082:                 }
+1083:                 Command::RemoteBatch {
+1084:                     seq,
+1085:                     event,
+1086:                     ingress,
+1087:                     directive,
+1088:                 } => {
+1089:                     let mut results = Vec::new();
+1090:                     let mut stop = false;
+1091:                     let mut batch_denied = false;
+1092:                     let updates = event["updates"]
+1093:                         .as_array()
+1094:                         .context("Missing command updates")?;
+1095:                     for (idx, update) in updates.iter().enumerate() {
+1096:                         if update["op"] != "ready" {
+1097:                             // A streamed command can span a change of directive.
+1098:                             // Deltas may omit the command type, including for waits.
+1099:                             if (self.planner.is_some() || self.opts.idle_timeout.is_some())
+1100:                                 && matches!(update["op"].as_str(), Some("begin" | "delta"))
+1101:                                 && let Some(id) = update["command_id"].as_str()
+1102:                                 && !executed.contains(id)
+1103:                             {
+1104:                                 let (_, active) = streaming
+1105:                                     .entry(id.to_owned())
+1106:                                     .or_insert_with(|| (directive.clone(), false));
+1107:                                 if let Some(kind) = update["command"]["type"].as_str() {
+1108:                                     *active = !matches!(kind, "computer.wait" | "computer.sleep");
+1109:                                 }
+1110:                                 if *active {
+1111:                                     self.touch();
+1112:                                 }
+1113:                             }
+1114:                             continue;
+1115:                         }
+1116:                         let id = update["command_id"]
+1117:                             .as_str()
+1118:                             .context("Missing command id")?;
+1119:                         if !executed.insert(id.to_owned()) {
+1120:                             continue;
+1121:                         }
+1122:                         let superseded = streaming
+1123:                             .remove(id)
+1124:                             .is_some_and(|(start, _)| start != directive);
+1125:                         let cmd = &update["command"];
+1126:                         let kind = cmd["type"].as_str().unwrap_or_default();
+1127:                         let working = self.opts.idle_timeout.is_some()
+1128:                             && !matches!(kind, "computer.wait" | "computer.sleep");
+1129:                         if working {
+1130:                             self.set_working(true);
+1131:                         }
+1132:                         stop |= matches!(kind, "computer.stop" | "computer.hangup");
+1133:                         let reply = ink::is_reply(cmd);
+1134:                         let speech = if ink::is_drawing(kind) {
+1135:                             Some(self.speech.lock().await)
+1136:                         } else {
+1137:                             None
+1138:                         };
+1139:                         let authorized = self.freshness.authorize(ingress);
+1140:                         if authorized.is_err() {
+1141:                             backend.discard_pending_gesture();
+1142:                         }
+1143:                         let action = backend.action_request(cmd);
+1144:                         let always_allowed = matches!(
+1145:                             kind,
+1146:                             "computer.release"
+1147:                                 | "computer.hangup"
+1148:                                 | "computer.stop"
+1149:                                 | "computer.confirm.cancel"
+1150:                         );
+1151:                         let held = self
+1152:                             .planner
+1153:                             .as_ref()
+1154:                             .is_some_and(|p| !p.permits(directive.as_deref()));
+1155:                         if held {
+1156:                             backend.release_inputs().await?;
+1157:                         }
+1158:                         let result = if (held || superseded)
+1159:                             && !always_allowed
+1160:                             && !matches!(kind, "computer.wait" | "computer.sleep")
+1161:                         {
+1162:                             Err(anyhow!("Waiting for an accepted planner directive"))
+1163:                         } else if batch_denied && !always_allowed {
+1164:                             Err(anyhow!("Skipped after unapproved confirmation"))
+1165:                         } else if kind == "computer.confirm" {
+1166:                             if let Some(planner) = &self.planner {
+1167:                                 planner.confirmation_started();
+1168:                             }
+1169:                             let res = if authorized.is_ok() {
+1170:                                 if interactive_confirm {
+1171:                                     self.confirm_command(backend, id, (seq, idx), cmd).await
+1172:                                 } else {
+1173:                                     backend.execute_command(cmd).await
+1174:                                 }
+1175:                             } else {
+1176:                                 authorized.map(|_| false)
+1177:                             };
+1178:                             if res.is_err() {
+1179:                                 batch_denied = true;
+1180:                             }
+1181:                             if let Some(planner) = &self.planner
+1182:                                 && planner.confirmation_finished(res.is_ok())
+1183:                             {
+1184:                                 self.planner_notice(
+1185:                                     "Confirmation was not granted. Type a new goal to continue.",
+1186:                                 )
+1187:                                 .await?;
+1188:                             }
+1189:                             res
+1190:                         } else if authorized.is_ok() || always_allowed {
+1191:                             backend.execute_command(cmd).await
+1192:                         } else {
+1193:                             authorized.map(|_| false)
+1194:                         };
+1195:                         if working {
+1196:                             self.set_working(false);
+1197:                         }
+1198:                         results.push(protocol::result(id, self.start, result.is_ok()));
+1199:                         let reply_text = if reply {
+1200:                             // Keep X11 placement instructions out of the planner, bar, logs, and speech.
+1201:                             #[cfg(target_os = "linux")]
+1202:                             {
+1203:                                 let strip_x11 = self.opts.replies.is_some()
+1204:                                     || (self.opts.bar && backend.capture.is_x11());
+1205:                                 cmd["text"].as_str().map(|text| {
+1206:                                     if strip_x11 {
+1207:                                         ink::x11_caption_text(text)
+1208:                                     } else {
+1209:                                         text
+1210:                                     }
+1211:                                 })
+1212:                             }
+1213:                             #[cfg(not(target_os = "linux"))]
+1214:                             {
+1215:                                 cmd["text"].as_str()
+1216:                             }
+1217:                         } else {
+1218:                             None
+1219:                         };
+1220:                         if !superseded
+1221:                             && let Some(planner) = &self.planner
+1222:                             && planner.command(
+1223:                                 directive.as_deref(),
+1224:                                 kind,
+1225:                                 result.is_ok(),
+1226:                                 reply_text,
+1227:                             )
+1228:                         {
+1229:                             self.refresh_planner_activity(planner).await?;
+1230:                         }
+1231:                         match (result, action) {
+1232:                             (Err(e), _) => {
+1233:                                 let message = format!("{kind}: {e:#}");
+1234:                                 eprintln!("[COMMAND FAILED] {message}");
+1235:                                 self.trace
+1236:                                     .record("failure", &json!({"command_id":id,"message":message}));
+1237:                                 self.notify(SessionEvent::Log(format!(
+1238:                                     "Command failed: {message}"
+1239:                                 )));
+1240:                                 if self.opts.transport() == Transport::Chrome {
+1241:                                     self.send(json!({"kind":"failed","message":message}))
+1242:                                         .await?;
+1243:                                 }
+1244:                             }
+1245:                             (Ok(true), _) => {
+1246:                                 if let Some(mut readback) = speech {
+1247:                                     self.cancel_speech(&mut readback);
+1248:                                 }
+1249:                             }
+1250:                             (Ok(false), Some(action)) => {
+1251:                                 let has_output = backend.capture.has_banner();
+1252:                                 self.trace.record(
+1253:                                     "action",
+1254:                                     &json!({"name":action,"has_output":has_output}),
+1255:                                 );
+1256:                                 let summary = if has_output {
+1257:                                     format!("Ran @ff {action} (output in video)")
+1258:                                 } else {
+1259:                                     format!("Ran @ff {action}")
+1260:                                 };
+1261:                                 self.notify(SessionEvent::Log(summary.clone()));
+1262:                                 if self.opts.transport() == Transport::Chrome {
+1263:                                     self.send(
+
+(Showing lines 1074-1263 of 3711. Use offset=1264 to continue.)
+</content>

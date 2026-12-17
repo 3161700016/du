@@ -1,0 +1,12 @@
+[du-archive] 2026-11-08T183155+08:00 | role=tool | blocks=text
+────────────
+P(zh(src) count 0
+const quoteCard = (en, cn, src) => `<section style="background-color: ${C.pale2}; border-left: 3px solid ${C.orange}; border-radius: 0px 10px 10px 0px; padding: 16px 18px; margin: 6px 0px 20px; box-sizing: border-box;">`
+  + P(rich(en, C.main), `margin: 0px; font-size: 15px; font-weight: bold; line-height: 1.9; letter-spacing: 0.3px; color: ${C.deep};`)
+  + P(zh(cn), `margin: 6px 0px 0px; font-size: 13px; line-height: 1.9; color: ${C.main};`)
+  + P(plain(src), `margin: 8px 0px 0px; font-size: 12px; line-height: 1.8; color: ${C.main};`)
+  + `</section>`
+
+const imgBlock = (url, cap, width = '100%') => `<section style="margin: 18px 0px 6px; text-align: center;">`
+  + `<img src="${url}" alt="" s
+

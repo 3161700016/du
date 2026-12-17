@@ -1,0 +1,17 @@
+[du-archive] 2026-12-10T150748+08:00 | role=tool | blocks=text
+────────────
+=== agy/antigravity in PATH ===
+
+Name          Source                                      
+----          ------                                      
+agy.exe       C:\Users\31617\AppData\Local\agy\bin\agy.exe
+=== .cc-switch ===
+backups                                                   
+logs                                                      
+skills                                                    
+cc-switch.db                                              
+settings.json                                             
+=== local appdata programs ===
+
+
+

@@ -1,0 +1,3 @@
+[du-archive] 2026-12-10T155539+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+GUI 已经启动成功了 —— 你桌面上现在应该已经弹出了 Antigravity 窗口(10 个进程正常拉起)。最后清掉安装包：

@@ -1,0 +1,57 @@
+[du-archive] 2026-11-09T225116+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\figures\make_figs.py</path>
+<type>file</type>
+<content>
+129: wire(ax, [(14, 32), (14, 26)])            # SINE OUT -> V_IN
+130: wire(ax, [(14, 26), (14, 14)])            # V_IN -> Atten
+131: wire(ax, [(18, 11), (32, 11), (32, 9), (40, 9)])
+132: wire(ax, [(38, 21), (39, 21), (39, 17), (40, 17)])
+133: wire(ax, [(50, 13), (52, 13), (52, 22)])
+134: term(ax, 52, 22)
+135: label(ax, 53.4, 19.6, "V$_{\\mathrm{OUT}}$", fs=14, ha="left")
+136: wire(ax, [(52, 22), (52, 32)])            # V_OUT -> SIGNAL IN
+137: 
+138: label(ax, 16.2, 29.4, "1 kHz 正弦\n1 V$_{\\mathrm{rms}}$", fs=13, ha="left")
+139: label(ax, 34, 29.4, "（内部参考，不接线）", fs=12, ha="left")
+140: 
+141: box(ax, 66, 4, 84, 20, "示波器", fs=18)
+142: wire(ax, [(52, 22), (62, 22), (62, 16), (66, 16)], ls=(0, (4, 3)))
+143: label(ax, 57, 24.2, "对比观察", fs=12)
+144: 
+145: fig.savefig("fig3-1.png", dpi=400)
+146: plt.close(fig)
+147: 
+148: # --------------------------------------------------------- 图 3-2 多谐波分析
+149: fig, ax = new_ax((2, 66), (0, 48))
+150: 
+151: box(ax, 6, 28, 58, 46, "")
+152: ax.text(32, 42, "OE1022 型锁相放大器", ha="center", va="center", fontsize=19,
+153:         color=GREY, zorder=3)
+154: label(ax, 16, 36.4, "TTL OUT\n（后面板）", fs=14)
+155: label(ax, 44, 36.4, "SIGNAL IN\n（A/I，前面板）", fs=13)
+156: term(ax, 16, 28)
+157: term(ax, 44, 28)
+158: 
+159: box(ax, 6, 4, 58, 22, "", dashed=True)
+160: label(ax, 7.8, 20, "实验箱", fs=14, ha="left")
+161: term(ax, 16, 22)
+162: label(ax, 17.8, 20, "TTL$_{\\mathrm{IN}}$", fs=14, ha="left")
+163: box(ax, 24, 9, 40, 15, "ATEN\n$-$80 dB", fs=15)
+164: term(ax, 44, 22)
+165: label(ax, 42.2, 20, "TTL$_{\\mathrm{OUT}}$", fs=14, ha="right")
+166: 
+167: wire(ax, [(16, 28), (16, 22)])
+168: wire(ax, [(16, 22), (16, 12), (24, 12)])
+169: wire(ax, [(40, 12), (44, 12), (44, 22)])
+170: wire(ax, [(44, 22), (44, 28)])
+171: 
+172: label(ax, 17.8, 25.4, "1 kHz 方波\n5 V$_{\\mathrm{pp}}$", fs=13, ha="left")
+173: label(ax, 42.2, 25.4, "500 $\\mu$V$_{\\mathrm{pp}}$\n方波", fs=13, ha="right")
+174: 
+175: fig.savefig("fig3-2.png", dpi=400)
+176: plt.close(fig)
+177: print("ok")
+
+(End of file - total 177 lines)
+</content>

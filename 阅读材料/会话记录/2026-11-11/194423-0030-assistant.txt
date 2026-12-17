@@ -1,0 +1,3 @@
+[du-archive] 2026-11-11T194423+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+收到，开始执行。**屏幕上会弹出一个 UAC 窗口，请点“是”**（期间蓝牙设备会断开几秒，属正常）。

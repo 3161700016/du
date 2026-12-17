@@ -1,0 +1,35 @@
+[du-archive] 2026-12-07T203844+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\srtp\结题\研究报告\latex-template\sections\07-references.tex</path>
+<type>file</type>
+<content>
+1: \referenceheading
+2: 
+3: \begin{srtpreferences}
+4: \refitem{1}强十涌，乔德庸，李曼云．高速轧机线材生产（第 2 版）［M］．北京：冶金工业出版社，2009．
+5: 
+6: \refitem{2}杨建春，李祥才，于同仁．70 钢氧化铁皮测定分析［J］．钢铁研究，2003，(6)：55-58．
+7: 
+8: \refitem{3}李玉华，陈少慧，朱希圣，等．80 钢盘条氧化皮形貌及其厚度的计算［J］．物理测试，2006，24(5)：42-43.
+9: 
+10: \refitem{4}王勇，杭乃勤，张细菊，等．帘线钢线材表面质量分析［J］．特殊钢，2007，28(1)：57-58．
+11: 
+12: \refitem{5}潘燕．冷却工艺对普碳线材氧化铁皮生成的影响［J］．轧钢，1990，(5)：21-25.
+13: 
+14: \refitem{6}李玉华，陈少慧，朱希圣，等．热轧盘条表面氧化皮的研究与控制［J］．金属制品，2008，34(1)：28-29．
+15: 
+16: \refitem{7}D. H. Rowland, Clair Upthegrove. Grain-size and its influence on surface \mbox{decarburization} of steel [J]. Transaction of American Society of Metals, 1936, 24: 96-132.
+17: 
+18: \refitem{8}J. Baud, A. Ferrier, J. Manenc, et al. The oxidation and decarburizing of Fe-C alloys in air and the influence of relative humidity [J]. Oxidation of Metals, 1975, 9(1): 69-97.
+19: 
+20: \refitem{9}颜钟得，黄惠平．表面高碳钢全脱碳温度与金相组织的关系［J］．理化检验-物理分册，1995，31(6)：13-15．
+21: 
+22: \refitem{10}Y. Prawoto, N. Sato, I. Otani, et al. Carbon restoration for decarburized layer in spring steel [J]. Journal of Materials Engineering and Performance, 2004, 13(5): 627-636.
+23: 
+24: \refitem{11}Dejun Li, D. Anghelina, D. Burzic, et al. Investigation of decarburization in spring steel production process-Part I: Experiments [J]. Steel Research International, 2009, 80(4): 298-303.
+25: 
+26: \refitem{12}富永治朗，村田亘．Si-Cr 系ばね鋼のフエライト脱炭［J］．Tetsu-to-Hagane，1980，66(11)：S1278-1280．
+27: \end{srtpreferences}
+
+(End of file - total 27 lines)
+</content>

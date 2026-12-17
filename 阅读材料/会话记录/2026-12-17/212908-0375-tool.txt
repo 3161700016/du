@@ -1,0 +1,19 @@
+[du-archive] 2026-12-17T212908+08:00 | role=tool | blocks=text
+────────────
+
+Name                  Length
+----                  ------
+fig1-lambda.jpg        22822
+fig3-second-sound.jpg 178007
+
+
+
+--- package check ---
+ctexart.cls: C:/Users/31617/AppData/Local/Programs/MiKTeX/tex/latex/ctex/ctexart.cls
+booktabs.sty: C:/Users/31617/AppData/Local/Programs/MiKTeX/tex/latex/booktabs/booktabs.sty
+enumitem.sty: C:/Users/31617/AppData/Local/Programs/MiKTeX/tex/latex/enumitem/enumitem.sty
+xurl.sty: C:/Users/31617/AppData/Local/Programs/MiKTeX/tex/latex/xurl/xurl.sty
+caption.sty: C:/Users/31617/AppData/Local/Programs/MiKTeX/tex/latex/caption/caption.sty
+mathtools.sty: C:/Users/31617/AppData/Local/Programs/MiKTeX/tex/latex/mathtools/mathtools.sty
+indentfirst.sty: C:/Users/31617/AppData/Local/Programs/MiKTeX/tex/latex/tools/indentfirst.sty
+

@@ -1,0 +1,3 @@
+[du-archive] 2026-11-02T202538+08:00 | role=tool | blocks=text
+────────────
+lines: 96

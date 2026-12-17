@@ -1,0 +1,8 @@
+[du-archive] 2026-11-17T202400+08:00 | role=tool | blocks=text
+────────────
+python = D:\Programs\Python\Python311\python.exe
+       8.3 KB  index.js
+       0.1 KB  local.json
+       0.4 KB  package.json
+      18.5 KB  ytdl.py
+

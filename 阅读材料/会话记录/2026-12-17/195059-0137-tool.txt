@@ -1,0 +1,68 @@
+[du-archive] 2026-12-17T195059+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\protocol.rs</path>
+<type>file</type>
+<content>
+1118: pub async fn signal(
+1119:     opts: &Options,
+1120:     screen: Screen,
+1121:     capture: &Capture,
+1122:     trace: &Trace,
+1123:     sdp: &str,
+1124: ) -> Result<(StatusCode, String)> {
+1125:     signal_with_planner(opts, screen, capture, trace, sdp, None).await
+1126: }
+1127: 
+1128: // Bind reviews to the account that successfully opened this connection.
+1129: pub(crate) type PlannerClient = Arc<std::sync::OnceLock<Client>>;
+1130: 
+1131: pub(crate) async fn signal_with_planner(
+1132:     opts: &Options,
+1133:     screen: Screen,
+1134:     capture: &Capture,
+1135:     trace: &Trace,
+1136:     sdp: &str,
+1137:     planner: Option<PlannerClient>,
+1138: ) -> Result<(StatusCode, String)> {
+1139:     let creds = auth::resolve_for(&opts.accounts).await?;
+1140:     let http = creds.client()?;
+1141:     let session = screen.prepare_session(opts, capture).await?;
+1142:     trace.record("start", &json!({"mode":opts.mode, "transport":opts.transport(), "prompt":opts.prompt(), "ink":screen.ink}));
+1143:     let reply = http
+1144:         .post("https://chatgpt.com/realtime/sd")
+1145:         .json(&json!({"session":session,"transport":{"type":"webrtc","dcid":0,"sdp":sdp}}))
+1146:         .send()
+1147:         .await
+1148:         .map_err(|e| {
+1149:             anyhow!(
+1150:                 "Submitting the WebRTC offer: {}",
+1151:                 creds.redact(&e.to_string())
+1152:             )
+1153:         })?;
+1154:     let status = reply.status();
+1155:     if !status.is_success() {
+1156:         return Ok((status, String::new()));
+1157:     }
+1158:     let body: Value = reply
+1159:         .json()
+1160:         .await
+1161:         .map_err(|e| anyhow!("Reading WebRTC answer: {}", creds.redact(&e.to_string())))?;
+1162:     let sdp = body["transport"]["sdp"]
+1163:         .as_str()
+1164:         .context("Missing SDP answer")?;
+1165:     let media = directions(sdp);
+1166:     println!("[RTC] Server directions {media}");
+1167:     trace.record("media", &media);
+1168:     if let Some(planner) = planner {
+1169:         let _ = planner.set(http);
+1170:     }
+1171:     Ok((status, sdp.to_owned()))
+1172: }
+1173: 
+1174: fn directions(answer: &str) -> Value {
+1175:     let mut media = json!({});
+1176:     let mut kind = "";
+1177:     let mut saw_audio = false;
+
+(Showing lines 1118-1177 of 1947. Use offset=1178 to continue.)
+</content>

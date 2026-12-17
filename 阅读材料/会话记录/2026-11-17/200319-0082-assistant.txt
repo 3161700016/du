@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T200319+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+带宽瓶颈已确认：单连接 0.12 MB/s，8 连接 0.55 MB/s。yt-dlp 自带下载是单连接，所以我写一个多连接分段下载器 + ffmpeg 合并，这正好就是可复用的下载工具本体。

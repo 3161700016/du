@@ -1,0 +1,21 @@
+[du-archive] 2026-11-08T183619+08:00 | role=tool | blocks=text
+────────────
+ok
+OK C:\Users\31617\Desktop\大学英语公众号 - Copy\成品\2026-11-08-great-wave-v1.html 23531 chars
+title: 它不叫"巨浪"，主角也不是浪
+kicker: USTB ENGLISH · 文史哲艺 · 第 9 期 · W10 | subtitle: UNDER THE WAVE OFF KANAGAWA · KATSUSHIKA HOKUSAI · ca. 1830–32
+intro 3 | nameRank 3 | fast 5 | flow 6 | ending 4
+figs: ok,ok,ok
+muse: 2p 2p 2p
+=== 成品\2026-11-08-great-wave-v1.html （23531 字符）
+   section 50/50 ✓
+   p 77/77 ✓
+   span 3/3 ✓
+   strong 33/33 ✓
+   em 0/0 ✓
+   img 3（自闭/空标签，无需配对）
+   br 0（自闭/空标签，无需配对）
+   色值：hex 11 种，零 rgb()
+   判定：全部通过 ✓
+你肯定见过这朵浪——可能不是在美术馆，而是在杯子、帆布包、手机壳上。三只小船被压在浪爪底下，远处一个小白尖。可它在日本的原名不叫“巨浪”，写作「神奈川沖浪裏」，意思是“神奈川外海的浪之下”——名字里当主角的，是浪底下那点人和那座山。</p><p style="margin: 0px 0px 16px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #0B3C5D; text-align: justify;">把它叫成 “The Grea
+

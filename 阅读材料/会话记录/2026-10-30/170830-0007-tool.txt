@@ -1,0 +1,962 @@
+[du-archive] 2026-10-30T170830+08:00 | role=tool | blocks=text
+────────────
+{
+  "d0": {
+    "path": "C:\\Users\\31617\\Desktop\\大学英语公众号 - Copy\\稿件\\2026-10-23_你点我播_GardenSong_D₀.md",
+    "offset": 1,
+    "lines": [
+      {
+        "number": 1,
+        "text": "《你点我播》第 3 期 · John Denver《Garden Song》· D₀ 稿（轻量版 · W7）"
+      },
+      {
+        "number": 2,
+        "text": "撰稿：小编 · 栏目：你点我播（贝壳英语）· 2026-10-23"
+      },
+      {
+        "number": 3,
+        "text": "规格：项目摘要【3.5】——导语（歌曲背景一笔带过）＋中英歌词全量（自译，按段分）＋结语。骨架沿用 blue v0；配色 garden-earth 已按久阳 10-23 确认注册。"
+      },
+      {
+        "number": 4,
+        "text": "歌词源：api.lyrics.ovh/v1/John Denver/Garden Song，已存 素材/歌词/garden-song-lyrics.txt；中译为渡自译（非官方译本，声明见文末）。"
+      },
+      {
+        "number": 5,
+        "text": "============================================================"
+      },
+      {
+        "number": 6,
+        "text": ""
+      },
+      {
+        "number": 7,
+        "text": "【主标题】"
+      },
+      {
+        "number": 8,
+        "text": "你没法催一棵苗长大"
+      },
+      {
+        "number": 9,
+        "text": ""
+      },
+      {
+        "number": 10,
+        "text": "【副标题（栏目标识行）】"
+      },
+      {
+        "number": 11,
+        "text": "你点我播 ｜ 第 3 期：John Denver — Garden Song"
+      },
+      {
+        "number": 12,
+        "text": ""
+      },
+      {
+        "number": 13,
+        "text": "【引语块】"
+      },
+      {
+        "number": 14,
+        "text": "\"Inch by inch, row by row / Gonna make this garden grow\""
+      },
+      {
+        "number": 15,
+        "text": "一寸一寸，一行一行，我要让这座园子长起来"
+      },
+      {
+        "number": 16,
+        "text": "——种地没有捷径，长大也是"
+      },
+      {
+        "number": 17,
+        "text": ""
+      },
+      {
+        "number": 18,
+        "text": "【导语】"
+      },
+      {
+        "number": 19,
+        "text": "十月下旬，期中作业、考研倒计时、实习简历一起压过来。我们太熟悉那种感觉了：进度条不动，人就慌；一天没做成什么，就觉得自己在退步。我们被训练成用结果看自己——绩点、排名、offer，还有各种\"已完成\"。"
+      },
+      {
+        "number": 20,
+        "text": ""
+      },
+      {
+        "number": 21,
+        "text": "所以今天想放一首关于种地的老歌。"
+      },
+      {
+        "number": 22,
+        "text": ""
+      },
+      {
+        "number": 23,
+        "text": "《Garden Song》常被记在 John Denver 名下，其实是 David Mallett 22 岁那年和父亲一起下地干活时哼出来的。1979 年，John Denver 把它收进同名专辑，同年还在《布偶秀》里唱了它。歌不长，也不喊口号，只反复说一件事：一寸一寸，一行一行。"
+      },
+      {
+        "number": 24,
+        "text": ""
+      },
+      {
+        "number": 25,
+        "text": "种地可能是最诚实的长期主义。你翻土、播种、除草、等雨，大部分时间看不到变化。种子在土里做的事，不给你即时反馈。可它确实在长。这和我们熟悉的评价体系正好相反：花园不认排名，只认你今天有没有来。你也没法催一棵苗——拔一拔，它就死了。"
+      },
+      {
+        "number": 26,
+        "text": ""
+      },
+      {
+        "number": 27,
+        "text": "歌里还有一句很妙：\"In my garden I'm as free / As that feathered thief up there.\" 老乌鸦在树上盯着我的种子，我在自己的地里，和它一样自由。自由不是拥有一大片地，而是有一小块地方，规则由你定：种什么、什么时候浇水、要不要留一行给鸟。"
+      },
+      {
+        "number": 28,
+        "text": ""
+      },
+      {
+        "number": 29,
+        "text": "所以今天值得听，不是因为它励志，而是因为它不催你。它不提供加速方法，只提供一种节奏：把手上的这一行种完，再去下一行。"
+      },
+      {
+        "number": 30,
+        "text": ""
+      },
+      {
+        "number": 31,
+        "text": "如果你最近也在赶一件看不见进度的事，这首歌可能比任何\"加油\"都管用。它不催你，只陪你把手上的这一行种完。"
+      },
+      {
+        "number": 32,
+        "text": ""
+      },
+      {
+        "number": 33,
+        "text": "────────────────"
+      },
+      {
+        "number": 34,
+        "text": "【中英歌词 ｜ Garden Song — John Denver（自译版）】"
+      },
+      {
+        "number": 35,
+        "text": "────────────────"
+      },
+      {
+        "number": 36,
+        "text": "**[Verse 1]**"
+      },
+      {
+        "number": 37,
+        "text": "Inch by inch, row by row"
+      },
+      {
+        "number": 38,
+        "text": "一寸一寸，一行一行"
+      },
+      {
+        "number": 39,
+        "text": "Gonna make this garden grow"
+      },
+      {
+        "number": 40,
+        "text": "我要让这座园子长起来"
+      },
+      {
+        "number": 41,
+        "text": "All it takes is a rake and a hoe"
+      },
+      {
+        "number": 42,
+        "text": "需要的不过一把耙子、一把锄头"
+      },
+      {
+        "number": 43,
+        "text": "And a piece of fertile ground"
+      },
+      {
+        "number": 44,
+        "text": "和一块肥沃的土地"
+      },
+      {
+        "number": 45,
+        "text": ""
+      },
+      {
+        "number": 46,
+        "text": "**[Verse 2]**"
+      },
+      {
+        "number": 47,
+        "text": "Inch by inch, row by row"
+      },
+      {
+        "number": 48,
+        "text": "一寸一寸，一行一行"
+      },
+      {
+        "number": 49,
+        "text": "Someone bless these seeds I sow"
+      },
+      {
+        "number": 50,
+        "text": "愿有人保佑我播下的种子"
+      },
+      {
+        "number": 51,
+        "text": "Someone warm them from below"
+      },
+      {
+        "number": 52,
+        "text": "愿有人从泥土下面把它们暖醒"
+      },
+      {
+        "number": 53,
+        "text": "Till the rain comes tumblin' down"
+      },
+      {
+        "number": 54,
+        "text": "直到雨水哗啦啦地落下来"
+      },
+      {
+        "number": 55,
+        "text": ""
+      },
+      {
+        "number": 56,
+        "text": "**[Verse 3]**"
+      },
+      {
+        "number": 57,
+        "text": "Pullin' weeds and pickin' stones"
+      },
+      {
+        "number": 58,
+        "text": "拔野草，捡石子"
+      },
+      {
+        "number": 59,
+        "text": "Man is made of dreams and bones"
+      },
+      {
+        "number": 60,
+        "text": "人是用梦想和骨头做的"
+      },
+      {
+        "number": 61,
+        "text": "Feel the need to grow my own"
+      },
+      {
+        "number": 62,
+        "text": "总想种出一点自己的东西"
+      },
+      {
+        "number": 63,
+        "text": "'Cause the time is close at hand"
+      },
+      {
+        "number": 64,
+        "text": "因为时候已经近了"
+      },
+      {
+        "number": 65,
+        "text": ""
+      },
+      {
+        "number": 66,
+        "text": "**[Verse 4]**"
+      },
+      {
+        "number": 67,
+        "text": "Grain for grain, sun and rain"
+      },
+      {
+        "number": 68,
+        "text": "一粒一粒，日晒雨淋"
+      },
+      {
+        "number": 69,
+        "text": "Find my way in nature's chain"
+      },
+      {
+        "number": 70,
+        "text": "在自然的链条里，找到自己的路"
+      },
+      {
+        "number": 71,
+        "text": "Tune my body and my brain"
+      },
+      {
+        "number": 72,
+        "text": "把我的身体和头脑"
+      },
+      {
+        "number": 73,
+        "text": "To the music from the land"
+      },
+      {
+        "number": 74,
+        "text": "调到土地奏出的音乐上"
+      },
+      {
+        "number": 75,
+        "text": ""
+      },
+      {
+        "number": 76,
+        "text": "**[Verse 5]**"
+      },
+      {
+        "number": 77,
+        "text": "Plant your rows straight and long"
+      },
+      {
+        "number": 78,
+        "text": "把每一行种得又直又长"
+      },
+      {
+        "number": 79,
+        "text": "Temper them with prayer and song"
+      },
+      {
+        "number": 80,
+        "text": "用祈祷和歌声慢慢调和"
+      },
+      {
+        "number": 81,
+        "text": "Mother Earth will make you strong"
+      },
+      {
+        "number": 82,
+        "text": "大地母亲会让你变得强壮"
+      },
+      {
+        "number": 83,
+        "text": "If you give her love and care"
+      },
+      {
+        "number": 84,
+        "text": "只要你给她爱与照料"
+      },
+      {
+        "number": 85,
+        "text": ""
+      },
+      {
+        "number": 86,
+        "text": "**[Verse 6]**"
+      },
+      {
+        "number": 87,
+        "text": "Old crow watchin' hungrily"
+      },
+      {
+        "number": 88,
+        "text": "老乌鸦饿着肚子张望"
+      },
+      {
+        "number": 89,
+        "text": "From his perch in yonder tree"
+      },
+      {
+        "number": 90,
+        "text": "停在远处那棵树的枝头"
+      },
+      {
+        "number": 91,
+        "text": "In my garden I'm as free"
+      },
+      {
+        "number": 92,
+        "text": "在我的园子里，我自由得"
+      },
+      {
+        "number": 93,
+        "text": "As that feathered thief up there"
+      },
+      {
+        "number": 94,
+        "text": "就像树上那个长羽毛的小偷"
+      },
+      {
+        "number": 95,
+        "text": ""
+      },
+      {
+        "number": 96,
+        "text": "（歌词到此结束；本稿未删行。分段标签为编者所加，原曲无。）"
+      },
+      {
+        "number": 97,
+        "text": ""
+      },
+      {
+        "number": 98,
+        "text": "────────────────"
+      },
+      {
+        "number": 99,
+        "text": "【结语】"
+      },
+      {
+        "number": 100,
+        "text": "────────────────"
+      },
+      {
+        "number": 101,
+        "text": "先把最值得抄走的两句拿走。"
+      },
+      {
+        "number": 102,
+        "text": ""
+      },
+      {
+        "number": 103,
+        "text": "第一句就是开头那四个词：**inch by inch, row by row**。英语里表示\"慢慢来\"的说法很多，这一句好在它不抽象——一寸，一行，都是能看见的单位。翻译时也不用舍近求远，中文的叠词正好接得住：\"一寸一寸，一行一行。\"写作文时，它可以放在任何\"长期目标\"的段落里：*Inch by inch, row by row, I'm getting closer to the life I want.* 比 \"I will try my best\" 具体得多。"
+      },
+      {
+        "number": 104,
+        "text": ""
+      },
+      {
+        "number": 105,
+        "text": "第二句是 **All it takes is a rake and a hoe and a piece of fertile ground.** 句型 **All it takes is + 名词**，意思是\"所需要的不过是……\"。它天然带一种\"别把它想复杂\"的语气，很适合写建议、写方法：*All it takes is twenty minutes a day and a quiet corner.* 当然，歌里真正说的不是工具，而是：开始一件事，门槛可能比你想象的低。"
+      },
+      {
+        "number": 106,
+        "text": ""
+      },
+      {
+        "number": 107,
+        "text": "顺带记住三个口语记号：**gonna** 是 going to 的口语形式，**'til** 是 until，**tumblin'** 是 tumbling 的省音。歌词里的省音不是错，是民谣的口气。"
+      },
+      {
+        "number": 108,
+        "text": ""
+      },
+      {
+        "number": 109,
+        "text": "最后，回到今天。我们很难让绩点、offer、论文进度\"一寸一寸\"地长给我们看，但可以决定今天种哪一行。哪怕只是背二十个词、改一段摘要、给窗台那盆快死的绿萝浇水。"
+      },
+      {
+        "number": 110,
+        "text": ""
+      },
+      {
+        "number": 111,
+        "text": "下期《你点我播》继续等你点歌——点歌时写一句\"为什么是这首歌\"，你的理由可能就是下一期的开头。"
+      },
+      {
+        "number": 112,
+        "text": ""
+      },
+      {
+        "number": 113,
+        "text": "（图片：Pexels 可商用图库；《Garden Song》词曲版权归 David Mallett 及原版权方所有，仅作教学使用；中译为小编自译，非官方译本）"
+      },
+      {
+        "number": 114,
+        "text": ""
+      },
+      {
+        "number": 115,
+        "text": "═══════════ 以下为编辑内部资料，不进推送 ═════════════"
+      },
+      {
+        "number": 116,
+        "text": ""
+      },
+      {
+        "number": 117,
+        "text": "【出处与诚实分层】"
+      },
+      {
+        "number": 118,
+        "text": "· 词曲作者：David Mallett；1975 年发表（多源一致）。Maine Farmland Trust 2014 年专访：他 22 岁时与父亲一起种地，一边干活一边哼出这首歌 ✓"
+      },
+      {
+        "number": 119,
+        "text": "· 时间口径：Mallett 生于 1951 年（2024 年 12 月去世，73 岁）；若 22 岁写作，约在 1973 年，1975 年正式发表。正文只写\"22 岁\"与\"1979 年录制\"，不写创作年份，避免口径冲突 ⚠"
+      },
+      {
+        "number": 120,
+        "text": "· John Denver 版：1979 年专辑《John Denver》收录，credits 含 Mallett（johndenver.com 专辑页 tracklist/credits）；同年 RCA 发 promo 单曲（eBay 唱片条目，待更权威源）✓/⚠"
+      },
+      {
+        "number": 121,
+        "text": "· 《布偶秀》：第 4 季第 1 集（Episode 401，1979）演唱 ✓（Muppet Wiki、ToughPigs、多个视频源）；正文未写\"菜园\"等舞台细节 ✕"
+      },
+      {
+        "number": 122,
+        "text": "· 歌词源：api.lyrics.ovh/v1/John Denver/Garden Song；已存 素材/歌词/garden-song-lyrics.txt。第二源未能取到（Genius/Musixmatch/AZLyrics 在本环境不可达），已用 Arlo Guthrie、Peter, Paul and Mary 两个版本交叉核对共有句 ⚠ 发布前请对照 John Denver 实际录音逐句确认"
+      },
+      {
+        "number": 123,
+        "text": "· 编辑改动：① ovh 版 \"Rainful rain, sun and rain\" 应为 \"Grain for grain, sun and rain\"（Arlo/PPM 版均作 Grain for grain；\"rainful rain\" 不成词）；② 保留 \"Till\"（ovh 原文；亦常见 \"'Til\" 写法）；③ \"tumblin'\" 保留口语拼写。其余按 ovh 原样：**Man is made...**（Arlo/PPM 作 We are made...）、**Temper them...**（Arlo/PPM 作 Season with...）——这两处请重点核 ⚠"
+      },
+      {
+        "number": 124,
+        "text": "· 分段标签 [Verse 1]–[Verse 6] 为编者所加，原曲无"
+      },
+      {
+        "number": 125,
+        "text": "· 中译：渡自译（偏直译，保留\"梦想和骨头\"的硬质感），无官方译本可引"
+      },
+      {
+        "number": 126,
+        "text": "· \"常被记在 John Denver 名下\"：来自久阳本次选题口径（\"John Denver 的 Garden Song\"），不是文献结论；正文措辞已弱化为\"常被记在……名下\" ✓"
+      },
+      {
+        "number": 127,
+        "text": "· 未写：榜单成绩、销量、翻唱史、John Denver 生平细节——避免无源数字"
+      },
+      {
+        "number": 128,
+        "text": ""
+      },
+      {
+        "number": 129,
+        "text": "【已定（2026-10-23 久阳）】"
+      },
+      {
+        "number": 130,
+        "text": "· 期号/周次：第 3 期 · W7"
+      },
+      {
+        "number": 131,
+        "text": "· 点播来源：非同学点播，按\"小编选播\"写，不加署名"
+      },
+      {
+        "number": 132,
+        "text": "· 配色：garden-earth，已注册进 配色模板.json"
+      },
+      {
+        "number": 133,
+        "text": ""
+      },
+      {
+        "number": 134,
+        "text": "【待裁定】"
+      },
+      {
+        "number": 135,
+        "text": "① 标题：主推\"你没法催一棵苗长大\"；备选见下。"
+      },
+      {
+        "number": 136,
+        "text": "② 歌词两处口径（Man is made / Temper them）请对照录音确认；若按其他版本改，我同步改译。"
+      },
+      {
+        "number": 137,
+        "text": "③ 图片已选：封面 Alfo Medeiros（手/幼苗/土壤）、body-1 Sayeed Chowdhury（菜畦透视线）、body-2 Alexas Fotos（树上的乌鸦）；请目检是否满意，不满意我换候选。"
+      },
+      {
+        "number": 138,
+        "text": "④ HTML 已按本 MD 规格产出 `成品/2026-10-23-garden-song-v0.html`，请重点看：标题卡 26px 是否过小、菜畦图是否过亮、乌鸦图是否过暗。"
+      },
+      {
+        "number": 139,
+        "text": ""
+      },
+      {
+        "number": 140,
+        "text": "【标题候选】"
+      },
+      {
+        "number": 141,
+        "text": "1. 你没法催一棵苗长大 ← 主推（把\"为什么今天听\"直接说破）"
+      },
+      {
+        "number": 142,
+        "text": "2. 焦虑的时候，听一首种地的歌（更直白，适合期中档）"
+      },
+      {
+        "number": 143,
+        "text": "3. 一寸一寸，一行一行：允许自己慢慢长（最贴歌词，偏文艺）"
+      },
+      {
+        "number": 144,
+        "text": "4. 这首歌不是 John Denver 写的，但他唱红了它（反差，适合做二条/转发文案）"
+      },
+      {
+        "number": 145,
+        "text": "5. 十月的花园：把\"来不及\"种进土里（季节感，稍抽象）"
+      },
+      {
+        "number": 146,
+        "text": ""
+      },
+      {
+        "number": 147,
+        "text": "【封面 · 2.35:1】"
+      },
+      {
+        "number": 148,
+        "text": "· 已下载：素材/图片/03-garden-song/封面-2.35x1.jpg（1200×511，Pexels 11573790 · Alfo Medeiros，可商用）"
+      },
+      {
+        "number": 149,
+        "text": "· 画面：深色土壤、双手扶苗、棕色滴灌带，暖光，中心裁切后手与幼苗完整"
+      },
+      {
+        "number": 150,
+        "text": "· 备选：Helena Lopes 27176769（戴手套俯拍）／Greta Hoffman 7728874（生菜苗）"
+      },
+      {
+        "number": 151,
+        "text": ""
+      },
+      {
+        "number": 152,
+        "text": "【设计规格 · garden-earth（已注册）】"
+      },
+      {
+        "number": 153,
+        "text": "· deep 深土 #2F2A20（题头卡底／标题墨色）"
+      },
+      {
+        "number": 154,
+        "text": "· main 芽绿 #4F7A3A（PART 编号、竖线、强调）"
+      },
+      {
+        "number": 155,
+        "text": "· slate 深叶 #3F6B4A（英文小标、辅助深色）"
+      },
+      {
+        "number": 156,
+        "text": "· brown 土褐 #6B4A2F（中文歌词行、图注）"
+      },
+      {
+        "number": 157,
+        "text": "· gray 弱化 #5F6657（段标签、出处行）"
+      },
+      {
+        "number": 158,
+        "text": "· mist 麦金 #8FA968（装饰点/线；不承担文字）"
+      },
+      {
+        "number": 159,
+        "text": "· soft 嫩芽 #C9D8A8（细线、边框、装饰点）"
+      },
+      {
+        "number": 160,
+        "text": "· cream 纸米 #FAF7EC（页面底）"
+      },
+      {
+        "number": 161,
+        "text": "· cream2 浅米 #F2ECD9（卡内浅底）"
+      },
+      {
+        "number": 162,
+        "text": "· card 卡白 #FFFFFF"
+      },
+      {
+        "number": 163,
+        "text": "· 红线：soft/mist 在 cream 上对比不足，不承担文字；小字弱色用 brown/gray，英文小标用 slate"
+      },
+      {
+        "number": 164,
+        "text": "· 组件：题头（deep 圆角卡＋26px 标题＋1px 细线＋导语摘要）／音乐组件插入位（dashed 边框占位）／两段歌词卡（共六段；白底 radius 12，段标签居中，逐行左竖条 3px soft，EN 15px deep＋CN 14px brown，行距 1.8）／引语块（左竖条 3px main＋EN 粗体＋CN 说明行）／两句语法卡（cream2 底＋左竖条 main）／文末（三颗装饰点＋30% 细线＋两行署名）"
+      },
+      {
+        "number": 165,
+        "text": "· 微信清洗：只用 section 嵌套＋内联样式＋img，无 flex/position/class；直链只用 images.pexels.com"
+      },
+      {
+        "number": 166,
+        "text": ""
+      },
+      {
+        "number": 167,
+        "text": "【图片位】"
+      },
+      {
+        "number": 168,
+        "text": "· hero：封面 2.35:1（手/幼苗/土壤）→ 封面-2.35x1.jpg"
+      },
+      {
+        "number": 169,
+        "text": "· body-1（4:3）：菜畦透视线，放在 PART 01 导语第三段后（Pexels 35252801 · Sayeed Chowdhury）"
+      },
+      {
+        "number": 170,
+        "text": "· body-2（3:2）：老乌鸦停在树枝，放在 PART 03 末段歌词后（Pexels 32452718 · Alexas Fotos）"
+      },
+      {
+        "number": 171,
+        "text": "· 每期内容图 1–2 张，符合图片策略；不用 John Denver 肖像、专辑封面、布偶秀剧照（版权敏感）"
+      },
+      {
+        "number": 172,
+        "text": ""
+      },
+      {
+        "number": 173,
+        "text": "【生图 Prompt · 封面备选】（2.35:1 横版）"
+      },
+      {
+        "number": 174,
+        "text": "Ultra-wide 2.35:1 editorial photograph of two hands pressing a young green seedling into dark, rich garden soil, soft late-afternoon sunlight raking across the soil, visible crumbs and roots, blurred rows of vegetables in the background, warm earthy palette of moss green, umber and cream, shallow depth of field, calm and hopeful mood, no text, no face, no tools, no watermark"
+      },
+      {
+        "number": 175,
+        "text": "（负向提示词：text, watermark, face, people, cartoon, oversaturated, plastic plants, indoor studio）"
+      }
+    ],
+    "totalLines": 175
+  },
+  "list": {
+    "path": "C:\\Users\\31617\\Desktop\\大学英语公众号 - Copy\\选题-你点我播-备选歌单.md",
+    "offset": 1,
+    "lines": [
+      {
+        "number": 1,
+        "text": "# 备选歌单 · 你点我播 · 2026 秋季学期"
+      },
+      {
+        "number": 2,
+        "text": ""
+      },
+      {
+        "number": 3,
+        "text": "建立：2026-09-18（渡，久阳指令\"想一些合适的歌备选着，有同学点歌就随时换\"）。"
+      },
+      {
+        "number": 4,
+        "text": "栏目规格：`项目摘要.txt`【3.5】——导语（歌曲背景/歌手故事选加）＋**中英歌词全量**（直译意译均可，按 verse/chorus/outro 分段，重复段可留可删）＋结语；**同学投稿优先**，无投稿从本单顶上。"
+      },
+      {
+        "number": 5,
+        "text": "第 1 期（已产待检）：Madonna《Rebel Heart》——D₁ 轻量版＋排版 v0 在 `成品/`，五件待办见总账（粘贴实测/投稿同学一句话/Avicii 署名核对/歌词逐句核对/原文链接）。"
+      },
+      {
+        "number": 6,
+        "text": "第 2 期（已产待检 · W4）：yung kai《blue》——久阳 09-24 指定，不在 A 组（新歌，2025 年起才爆）。钩子＝加拿大华裔男生看中国剧《当我飞奔向你》写出全球循环的英文歌；教学点＝would you mind if I + 过去式（虚拟）／let + 人 + 原形。产物：`稿件/2026-09-24_你点我播_blue_D₀.md`＋`成品/2026-09-24-blue-v0.html`（配色改用蓝色梯度 blue-ocean，承 03 期）。**本期待办**：① 歌词第二源逐句核对（Genius/Musixmatch/AZLyrics 本环境取不到，只对齐了 lyrics.ovh 与曲端文本）；② \"Spotify 6 亿\"发布前复核数字；③ 确认是否真是同学点播（是则加署名一句话）；④ 两处歌词口径裁定（ocean's 撇号／分行）见 MD 内部段。"
+      },
+      {
+        "number": 7,
+        "text": "第 3 期（已产 · W7）：John Denver《Garden Song》——久阳 10-23 指定，**非同学点播**，按小编选播写。钩子＝David Mallett 22 岁与父亲种地时哼出、1979 年 John Denver 收进同名专辑并在《布偶秀》演唱；教学点＝inch by inch 对仗／All it takes is + 名词。产物：`稿件/2026-10-23_你点我播_GardenSong_D₀.md`＋`成品/2026-10-23-garden-song-v0.html`（新配色 garden-earth）。**本期待办**：① 歌词两处口径（Man is made／Temper them）对照录音复核；② 封面与两张正文图目检；③ 标题卡 26px 观感。"
+      },
+      {
+        "number": 8,
+        "text": ""
+      },
+      {
+        "number": 9,
+        "text": "## 选歌五标准"
+      },
+      {
+        "number": 10,
+        "text": ""
+      },
+      {
+        "number": 11,
+        "text": "1. 学生认知度高（旋律一响能跟着哼者优先）；"
+      },
+      {
+        "number": 12,
+        "text": "2. 歌词全量可翻：长度适中、重复段多、无大段生僻俚语墙；"
+      },
+      {
+        "number": 13,
+        "text": "3. 有故事钩子（创作背景/翻红史/误读史，够写导语与结语）；"
+      },
+      {
+        "number": 14,
+        "text": "4. 校园号基调安全：**无 explicit 版风险**，不选内容灰歌；"
+      },
+      {
+        "number": 15,
+        "text": "5. 有教学点：至少一处可搬进作文的表达或一组可讲的语言现象。"
+      },
+      {
+        "number": 16,
+        "text": ""
+      },
+      {
+        "number": 17,
+        "text": "歌词获取：lyrics.ovh 抓取（W1 先例）→ **逐句人工核对**（总账在册步骤不可省）→ 中英按段排。"
+      },
+      {
+        "number": 18,
+        "text": ""
+      },
+      {
+        "number": 19,
+        "text": "---"
+      },
+      {
+        "number": 20,
+        "text": ""
+      },
+      {
+        "number": 21,
+        "text": "## A 组 · 随时可发（结构友好、产稿快，无投稿时按序轮换）"
+      },
+      {
+        "number": 22,
+        "text": ""
+      },
+      {
+        "number": 23,
+        "text": "| # | 歌曲 | 钩子 | 教学点 |"
+      },
+      {
+        "number": 24,
+        "text": "|---|------|------|--------|"
+      },
+      {
+        "number": 25,
+        "text": "| A1 | The Beatles — Let It Be | Paul 梦见亡母写下 \"Mother Mary\"——圣母与母亲双关 | let 祈使句 / 静态动词 |"
+      },
+      {
+        "number": 26,
+        "text": "| A2 | Simon & Garfunkel — The Sound of Silence | 首发扑街 → 制片人擅自加电吉他 remix → 翻红，乐队本人都不知情 | \"hearing without listening\" 对仗修辞 |"
+      },
+      {
+        "number": 27,
+        "text": "| A3 | Coldplay — Viva La Vida | 专辑封面=《自由引导人民》（文史哲艺 08 期联动）；歌词塞满罗马军团/法国大革命/圣彼得 | used to + 虚拟语气 / 宗教历史意象 |"
+      },
+      {
+        "number": 28,
+        "text": "| A4 | John Lennon — Imagine | 整首歌是一部虚拟语气教科书 | if 从句 / 祈使+共情修辞 |"
+      },
+      {
+        "number": 29,
+        "text": "| A5 | Louis Armstrong — What a Wonderful World | 美国发行被厂牌老板摁住，20 年后《早安越南》翻红 | 色彩词与感官词堆叠 |"
+      },
+      {
+        "number": 30,
+        "text": "| A6 | Adele — Someone Like You | 极简钢琴+人声冲冠军（一说近数十年首例，待核） | would/could 虚拟 / never mind 口语 |"
+      },
+      {
+        "number": 31,
+        "text": "| A7 | Avicii — The Nights | 接第 1 期 Avicii 署名梗：\"live a life you will remember\" | 比较级 / 父辈口吻祈使 |"
+      },
+      {
+        "number": 32,
+        "text": "| A8 | Taylor Swift — Love Story | 罗密欧朱丽叶改写成 happy ending；2021 重录版=艺人版权自赎课 | 叙事时态切换 / marry 口语用法 |"
+      },
+      {
+        "number": 33,
+        "text": "| A9 | Oasis — Wonderwall | \"wonderwall\" 词义成谜＋兄弟互撕史 | 口语连读 / maybe 的让步用法 |"
+      },
+      {
+        "number": 34,
+        "text": "| A10 | Ed Sheeran — Perfect | 写给中学暗恋对象后来真结婚（待核） | dancing in the dark 意象 / 分词状语 |"
+      },
+      {
+        "number": 35,
+        "text": ""
+      },
+      {
+        "number": 36,
+        "text": "## B 组 · 话题特款（篇幅长/结构怪/自带争议，想冲流量时用）"
+      },
+      {
+        "number": 37,
+        "text": ""
+      },
+      {
+        "number": 38,
+        "text": "| # | 歌曲 | 钩子 | 注意 |"
+      },
+      {
+        "number": 39,
+        "text": "|---|------|------|------|"
+      },
+      {
+        "number": 40,
+        "text": "| B1 | Queen — Bohemian Rhapsody | 无副歌六段式；1975 宣传片≈MV 元年（待核） | 歌词全量最长，重复段处理要狠 |"
+      },
+      {
+        "number": 41,
+        "text": "| B2 | Eagles — Hotel California | \"You can check out any time you like, but you can never leave\" 已成英语俗语；加州旅馆是否存在吵了几十年 | 习语讲解含量最高 |"
+      },
+      {
+        "number": 42,
+        "text": "| B3 | Leonard Cohen — Hallelujah | 写作数年数十稿（一说 80 稿）；三次翻红史 | 圣经意象群需注释 |"
+      },
+      {
+        "number": 43,
+        "text": "| B4 | The Police — Every Breath You Take | 被当情歌其实是\"监视\"之歌，Sting 自己都吐槽婚礼上被唱 | 与文史哲艺 13「图像如何被误解」同母题，可互相导流 |"
+      },
+      {
+        "number": 44,
+        "text": "| B5 | Frank Sinatra — My Way | 原曲是法语《Comme d'habitude》；Bowie 给同曲写过落选词 | 毕业季档 |"
+      },
+      {
+        "number": 45,
+        "text": ""
+      },
+      {
+        "number": 46,
+        "text": "## C 组 · 联动与节令"
+      },
+      {
+        "number": 47,
+        "text": ""
+      },
+      {
+        "number": 48,
+        "text": "| # | 歌曲 | 联动点 |"
+      },
+      {
+        "number": 49,
+        "text": "|---|------|--------|"
+      },
+      {
+        "number": 50,
+        "text": "| C1 | Joni Mitchell — Big Yellow Taxi | \"paved paradise\" 俗语化；环保主题 → 悦读乐谈 W13 联动款 |"
+      },
+      {
+        "number": 51,
+        "text": "| C2 | Billie Eilish — What Was I Made For? | Barbie，奥斯卡+格莱美年度歌曲 → 悦读乐谈 W4「灵魂之问」联动 |"
+      },
+      {
+        "number": 52,
+        "text": "| C3 | Elton John — Your Song | 朴素情歌天花板 → 表白季 |"
+      },
+      {
+        "number": 53,
+        "text": "| C4 | Mariah Carey — Hero | 本为电影所写被她拦下（待核）→ 期末激励档 |"
+      },
+      {
+        "number": 54,
+        "text": "| C5 | Whitney Houston — I Wanna Dance with Somebody | 节令欢款兜底（A 组偏静时的对冲） |"
+      },
+      {
+        "number": 55,
+        "text": ""
+      },
+      {
+        "number": 56,
+        "text": "## 每期开产流程"
+      },
+      {
+        "number": 57,
+        "text": ""
+      },
+      {
+        "number": 58,
+        "text": "1. 投稿有无 → 有：按规格做投稿（署名同学一句话）；无：A 组按序轮换，发过的划掉。"
+      },
+      {
+        "number": 59,
+        "text": "2. 特殊节点（期中/期末/毕业/表白季）看 C 组与 B5。"
+      },
+      {
+        "number": 60,
+        "text": "3. 歌词抓取 → 逐句核对 → 导语/结语按\"网感\"写 → 排版（沿用上学期你点我播模板与 Rebel Heart v0 骨架）→ 中转站复制 → 草稿箱。"
+      },
+      {
+        "number": 61,
+        "text": "4. 翻译纪律：直译意译均可，但**一句对一个**；找不到官方译本时自译并声明（沿用项目红线：不冒认）。"
+      }
+    ],
+    "totalLines": 61
+  }
+}

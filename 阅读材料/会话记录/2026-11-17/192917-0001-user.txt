@@ -1,0 +1,4 @@
+[du-archive] 2026-11-17T192917+08:00 | role=user | blocks=text,text
+────────────
+我需要你帮我爬取这个视频https://www.youtube.com/watch?v=KfODG5REyss，要1080p，英文字幕也一并下载。如果可以，写个专门下载YouTube视频的插件我一后可能会复用。
+[时间锚点] 当前本地时间：2026-11-17 19:29:10 (+08:00 星期二)

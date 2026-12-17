@@ -1,0 +1,6 @@
+[du-archive] 2026-12-07T145754+08:00 | role=tool | blocks=text
+────────────
+Found 1 match
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\tests\discovery.spec.ts
+Line 263:   it.each(['anthropic-messages', 'azure-openai-responses', 'openai-codex-responses', 'google-generative-ai'])(

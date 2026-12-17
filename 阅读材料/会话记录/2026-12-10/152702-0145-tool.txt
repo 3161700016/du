@@ -1,0 +1,59 @@
+[du-archive] 2026-12-10T152702+08:00 | role=tool | blocks=text
+────────────
+
+==== loginOrigin @47915397
+function loginOrigin(value) {
+	let url;
+	try {
+		url = new URL(value);
+	} catch {
+		throw new PlatformAuthError("protocol");
+	}
+	const explicitPort = /^http:\/\/(?:localhost|127\.0\.0\.1|\[::1\]):([0-9]+)\/?$/i.exec(value)?.[1];
+	if (explicitPort === void 0 || Number(explicitPort) === 0 || url.protocol !== "http:" || ![
+		"localhost",
+		"127.0.0.1",
+		"[::1]"
+	].includes(url.hostname) || url.username || url.password || url.pathname !== "/" || url.search || url.hash) throw new PlatformAuthError("protocol");
+	return `${url.protocol}//${url.hostname}:${Number(explicitPort)}`;
+}
+//#endregion
+//#region lib/types/details.js
+/** Platform Web profile and wallet queries projected for account UI consumers. */
+const user = z.object({
+	id: z.string().nullish(),
+	email: z.string(),
+	mobile: z.string().optional(),
+	mobile_number: z.string().optional(),
+	id_profile: z.object({
+		name: z.string().nullab
+
+==== waiting-browser @14948514
+waiting-browser"), z.literal("exchanging"), z.literal("committing"), z.literal("succeeded"), z.literal("cancelled"), z.literal("expired"), z.literal("failed")]).readonly(),
+  'authorizeUrl': z.string().readonly().optional(),
+  'expiresAt': z.number().readonly().optional(),
+  'errorCode': z.union([z.literal("expired"), z.literal("network"), z.literal("protocol"), z.literal("storage")]).readonly().optional(),
+})]).readonly(),
+}))
+let _deepseek_ai_dsh_api_account_controller_account_getBalance_parameter_0$schema$value
+const _deepseek_ai_dsh_api_account_controller_account_getBalance_parameter_0$schema = () => (_deepseek_ai_dsh_api_account_controller_account_getBalance_parameter_0$schema$value ??= z.object({
+  'version': z.string().readonly(),
+  'locale': z.string().readonly(),
+  'timezoneOffsetSeconds': z.number().readonly(),
+}))
+let _deepseek_ai_dsh_api_account_controller_account_getBalance_result$schema$value
+const _deepseek_ai_dsh_api_account_controller_account_getBalance_result$schema = () => (_deepseek_ai_dsh_api_account_controller_account_getBalance_result$schema$value ??= z.union([z.literal(null), z.object({
+  'status': z.literal("ready").readonly(),
+  'value': z.array(z.object({
+  'currency': z.union([z.literal("CNY"), z.literal("USD")]).readonly(),
+  'balance': z.string().readonly(),
+})).readonly(),
+  'bonusWallets': z.array(z.object({
+  'currency': z.union([z.literal("CNY"), z.literal("USD")]).readonly(),
+  'balance': z.string().readonly(),
+})).readonly(),
+}), z.object({
+  'status': z.literal("failed").readonly(),
+})]))
+let _deepseek_ai_dsh_api_account_controller_accou
+

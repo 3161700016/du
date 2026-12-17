@@ -1,0 +1,12 @@
+[du-archive] 2026-11-02T232745+08:00 | role=tool | blocks=text
+────────────
+ok
+ok
+ok
+
+Underfull \hbox (badness 10000) in alignment at lines 51--51
+Underfull \hbox (badness 1158) in paragraph at lines 256--256
+Output written on main.pdf (21 pages).
+
+
+

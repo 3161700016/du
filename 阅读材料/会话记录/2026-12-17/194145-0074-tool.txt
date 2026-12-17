@@ -1,0 +1,73 @@
+[du-archive] 2026-12-17T194145+08:00 | role=tool | blocks=text
+────────────
+
+Mode   LastWriteTime          Length Name                  
+----   -------------          ------ ----                  
+d----- 10/4/2026 10:01:33 PM         .agent-presets        
+d----- 10/9/2026 9:17:53 PM          attachments           
+d----- 10/18/2026 5:28:04 PM         cache                 
+d----- 12/15/2026 12:26:31 PM        dsh-runtimes          
+d----- 12/17/2026 1:27:16 PM         llm-deepseek          
+d----- 11/17/2026 8:16:44 PM         logs                  
+d----- 10/6/2026 1:05:09 AM          mobile-remote         
+d----- 9/30/2026 1:11:10 PM          profiles              
+d----- 12/15/2026 12:22:32 PM        sessions              
+d----- 12/15/2026 12:22:32 PM        storages              
+d----- 8/27/2026 11:42:42 PM         synapse               
+-a---- 8/24/2026 6:57:06 PM   37     .anonymous-user-id    
+-a---- 12/10/2026 2:56:33 PM  1142   .credentials.yaml     
+-a---- 12/7/2026 3:02:00 PM   575    .env                  
+-a---- 9/15/2026 2:49:34 PM   61     pexels-key.txt        
+-a---- 9/4/2026 9:32:30 PM    564    pgy-mcp.json          
+-a---- 9/4/2026 9:04:09 PM    519    restart-dsh.cmd       
+-a---- 9/4/2026 9:05:44 PM    105    restart-dsh.log       
+-a---- 10/5/2026 10:48:22 PM  409    settings.yaml.imported
+
+
+
+--- profiles ---
+
+LastWriteTime         Name        
+-------------         ----        
+12/17/2026 7:38:04 PM desktop     
+8/24/2026 12:51:38 AM node_modules
+9/17/2026 8:02:03 PM  web         
+
+
+
+--- config files (name only, depth 2) ---
+
+FullName                                                          LastWriteTime           Length
+--------                                                          -------------           ------
+C:\Users\31617\.dsh\.credentials.yaml                             12/10/2026 2:56:33 PM     1142
+C:\Users\31617\.dsh\pgy-mcp.json                                  9/4/2026 9:32:30 PM        564
+C:\Users\31617\.dsh\settings.yaml.imported                        10/5/2026 10:48:22 PM      409
+C:\Users\31617\.dsh\.agent-presets\du\agent.cordis.yml            9/4/2026 10:15:22 PM     13949
+C:\Users\31617\.dsh\.agent-presets\du\preset.yml                  8/29/2026 4:51:25 PM       310
+C:\Users\31617\.dsh\.agent-presets\im\agent.cordis.yml            9/1/2026 6:28:21 PM      66454
+C:\Users\31617\.dsh\.agent-presets\im\preset.yml                  9/1/2026 6:28:21 PM        167
+C:\Users\31617\.dsh\.agent-presets\notebook\agent.cordis.yml      10/5/2026 1:39:26 PM      6933
+C:\Users\31617\.dsh\.agent-presets\notebook\preset.yml            10/5/2026 1:39:12 PM       313
+C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\runtime.json 11/18/2026 6:14:42 PM      598
+C:\Users\31617\.dsh\llm-deepseek\files-v3.json                    12/17/2026 1:27:16 PM    16397
+C:\Users\31617\.dsh\mobile-remote\held-queue.json                 10/6/2026 1:05:09 AM        11
+C:\Users\31617\.dsh\mobile-remote\read-notifs.json                9/14/2026 3:15:10 PM       172
+C:\Users\31617\.dsh\mobile-remote\send-receipts.json              9/4/2026 9:07:57 PM        282
+C:\Users\31617\.dsh\mobile-remote\session-activity.json           10/5/2026 11:04:45 PM      611
+C:\Users\31617\.dsh\profiles\desktop\cordis.patch.yml             12/17/2026 1:25:43 PM     7439
+C:\Users\31617\.dsh\profiles\desktop\cordis.yml                   12/17/2026 7:38:04 PM      223
+C:\Users\31617\.dsh\profiles\desktop\package.json                 10/4/2026 10:02:28 PM      291
+C:\Users\31617\.dsh\profiles\desktop\pnpm-lock.yaml               10/4/2026 10:02:47 PM      572
+C:\Users\31617\.dsh\profiles\desktop\pnpm-workspace.yaml          9/30/2026 1:11:10 PM        61
+C:\Users\31617\.dsh\profiles\web\cordis.patch.yml                 9/4/2026 10:12:20 PM      1967
+C:\Users\31617\.dsh\profiles\web\cordis.yml                       10/5/2026 5:47:18 PM       223
+C:\Users\31617\.dsh\profiles\web\package.json                     9/4/2026 10:12:20 PM       492
+C:\Users\31617\.dsh\profiles\web\pnpm-lock.yaml                   9/4/2026 10:12:51 PM     11870
+C:\Users\31617\.dsh\profiles\web\pnpm-workspace.yaml              8/25/2026 1:14:42 AM       108
+C:\Users\31617\.dsh\storages\session_projcache.json               10/5/2026 11:04:41 PM   468466
+C:\Users\31617\.dsh\storages\workspace.json                       12/15/2026 12:22:32 PM   13462
+C:\Users\31617\.dsh\synapse\workspaces.json                       8/27/2026 11:42:42 PM  3632512
+
+
+
+

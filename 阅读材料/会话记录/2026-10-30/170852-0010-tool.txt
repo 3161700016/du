@@ -1,0 +1,39 @@
+[du-archive] 2026-10-30T170852+08:00 | role=tool | blocks=text
+────────────
+{
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/api/rest_v1/page/mobile-html/The_Idiot_(song)#1",
+      "title": "The Idiot (song) - The Idiot (song)"
+    },
+    {
+      "url": "https://web.media.mit.edu/~lieber/Misc/Music-Night/New%20Caz%20Music/Found%20Collection%20Big.pdf#63#160#63",
+      "title": "Didit didit didit didit didit didit didda"
+    },
+    {
+      "url": "https://musicbrainz.org/release/3ebcb31c-5074-4d16-9914-2bdec0fc7965?unset_beta=1",
+      "title": "Working Folk"
+    },
+    {
+      "url": "https://songmeanings.com/songs/view/3530822107858591274/?specific_com=73015538345",
+      "title": "Stan Rogers - The Idiot Lyrics & Meanings | SongMeanings"
+    },
+    {
+      "url": "https://mudcat.org/@displaysong-print.cfm?SongID=6478",
+      "title": "DigiTrad: THE IDIOT"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/The_Idiot_%28song%29#1",
+      "title": "The Idiot (song) - Wikipedia - The Idiot (song)"
+    },
+    {
+      "url": "https://www.fimfiction.net/blog/436496/stan-rogers-part-2-the-idiot",
+      "title": "Stan Rogers, Part 2 (The Idiot)"
+    },
+    {
+      "url": "https://www.vagalume.com.br/stan-rogers/the-idiot.html#play:all#1",
+      "title": "The Idiot - Stan Rogers - VAGALUME - 0:00/ 0:00"
+    }
+  ],
+  "truncated": true
+}

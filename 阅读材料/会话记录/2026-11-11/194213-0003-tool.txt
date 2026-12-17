@@ -1,0 +1,12 @@
+[du-archive] 2026-11-11T194213+08:00 | role=tool | blocks=text
+────────────
+
+Name                         Status StartType
+----                         ------ ---------
+BluetoothUserService_19cc49 Stopped    Manual
+BTAGService                 Stopped    Manual
+BthAvctpSvc                 Running    Manual
+bthserv                     Stopped    Manual
+
+
+

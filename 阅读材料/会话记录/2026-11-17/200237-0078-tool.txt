@@ -1,0 +1,128 @@
+[du-archive] 2026-11-17T200237+08:00 | role=tool | blocks=text
+────────────
+<path>D:\Programs\Python\Python311\Lib\site-packages\yt_dlp\downloader\external.py</path>
+<type>file</type>
+<content>
+30: 
+31: 
+32: class Features(enum.Enum):
+33:     TO_STDOUT = enum.auto()
+34:     MULTIPLE_FORMATS = enum.auto()
+35: 
+36: 
+37: class ExternalFD(FragmentFD):
+38:     SUPPORTED_PROTOCOLS = ('http', 'https', 'ftp', 'ftps')
+39:     SUPPORTED_FEATURES = ()
+40:     _CAPTURE_STDERR = True
+41: 
+42:     def real_download(self, filename, info_dict):
+43:         self.report_destination(filename)
+44:         tmpfilename = self.temp_name(filename)
+45:         self._cookies_tempfile = None
+46: 
+47:         try:
+48:             started = time.time()
+49:             retval = self._call_downloader(tmpfilename, info_dict)
+50:         except KeyboardInterrupt:
+51:             if not info_dict.get('is_live'):
+52:                 raise
+53:             # Live stream downloading cancellation should be considered as
+54:             # correct and expected termination thus all postprocessing
+55:             # should take place
+56:             retval = 0
+57:             self.to_screen(f'[{self.get_basename()}] Interrupted by user')
+58:         finally:
+59:             if self._cookies_tempfile:
+60:                 self.try_remove(self._cookies_tempfile)
+61: 
+62:         if retval == 0:
+63:             status = {
+64:                 'filename': filename,
+65:                 'status': 'finished',
+66:                 'elapsed': time.time() - started,
+67:             }
+68:             if filename != '-':
+69:                 fsize = os.path.getsize(tmpfilename)
+70:                 self.try_rename(tmpfilename, filename)
+71:                 status.update({
+72:                     'downloaded_bytes': fsize,
+73:                     'total_bytes': fsize,
+74:                 })
+75:             self._hook_progress(status, info_dict)
+76:             return True
+77:         else:
+78:             self.to_stderr('\n')
+79:             self.report_error('%s exited with code %d' % (
+80:                 self.get_basename(), retval))
+81:             return False
+82: 
+83:     @classmethod
+84:     def get_basename(cls):
+85:         return cls.__name__[:-2].lower()
+86: 
+87:     @classproperty
+88:     def EXE_NAME(cls):
+89:         return cls.get_basename()
+90: 
+91:     @functools.cached_property
+92:     def exe(self):
+93:         return self.EXE_NAME
+94: 
+95:     @classmethod
+96:     def available(cls, path=None):
+97:         path = check_executable(
+98:             cls.EXE_NAME if path in (None, cls.get_basename()) else path,
+99:             [cls.AVAILABLE_OPT])
+100:         if not path:
+101:             return False
+102:         cls.exe = path
+103:         return path
+104: 
+105:     @classmethod
+106:     def supports(cls, info_dict):
+107:         return all((
+108:             not info_dict.get('to_stdout') or Features.TO_STDOUT in cls.SUPPORTED_FEATURES,
+109:             '+' not in info_dict['protocol'] or Features.MULTIPLE_FORMATS in cls.SUPPORTED_FEATURES,
+110:             not traverse_obj(info_dict, ('hls_aes', ...), 'extra_param_to_segment_url', 'extra_param_to_key_url'),
+111:             all(proto in cls.SUPPORTED_PROTOCOLS for proto in info_dict['protocol'].split('+')),
+112:         ))
+113: 
+114:     @classmethod
+115:     def can_download(cls, info_dict, path=None):
+116:         return cls.available(path) and cls.supports(info_dict)
+117: 
+118:     def _option(self, command_option, param):
+119:         return cli_option(self.params, command_option, param)
+120: 
+121:     def _bool_option(self, command_option, param, true_value='true', false_value='false', separator=None):
+122:         return cli_bool_option(self.params, command_option, param, true_value, false_value, separator)
+123: 
+124:     def _valueless_option(self, command_option, param, expected_value=True):
+125:         return cli_valueless_option(self.params, command_option, param, expected_value)
+126: 
+127:     def _configuration_args(self, keys=None, *args, **kwargs):
+128:         return _configuration_args(
+129:             self.get_basename(), self.params.get('external_downloader_args'), self.EXE_NAME,
+130:             keys, *args, **kwargs)
+131: 
+132:     def _write_cookies(self):
+133:         if not self.ydl.cookiejar.filename:
+134:             tmp_cookies = tempfile.NamedTemporaryFile(suffix='.cookies', delete=False)
+135:             tmp_cookies.close()
+136:             self._cookies_tempfile = tmp_cookies.name
+137:             self.to_screen(f'[download] Writing temporary cookies file to "{self._cookies_tempfile}"')
+138:         # real_download resets _cookies_tempfile; if it's None then save() will write to cookiejar.filename
+139:         self.ydl.cookiejar.save(self._cookies_tempfile, True, True)
+140:         return self.ydl.cookiejar.filename or self._cookies_tempfile
+141: 
+142:     def _call_downloader(self, tmpfilename, info_dict):
+143:         """ Either overwrite this or implement _make_cmd """
+144:         cmd = [encodeArgument(a) for a in self._make_cmd(tmpfilename, info_dict)]
+145: 
+146:         self._debug_cmd(cmd)
+147: 
+148:         if 'fragments' not in info_dict:
+149:             _, stderr, returncode = self._call_process(cmd, info_dict)
+
+(Showing lines 30-149 of 595. Use offset=150 to continue.)
+</content>

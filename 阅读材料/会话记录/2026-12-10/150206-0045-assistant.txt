@@ -1,0 +1,3 @@
+[du-archive] 2026-12-10T150206+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+文档里已经出现两个重要线索:packy 的 **Gemini 模型预期用法是 Antigravity CLI(agy)**,而且 **www.packyapi.ai/com 网页域名"不能当 API 端点用"**,真正的 API 端点是 `https://cf.api.fan` 或 `https://slb-v1.api.fan`。继续看 Gemini 专门FAQ和 Antigravity 配置页:

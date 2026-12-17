@@ -1,0 +1,10 @@
+[du-archive] 2026-12-07T143920+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call,tool-call
+────────────
+重大发现！asar 二进制扫描显示打包版代码里**有一整套代理机制**，而且文档字符串写得很明白：
+
+- “Node 的 `NODE_USE_ENV_PROXY`(22.21+, 24+)” —— DSH 明确支持通过该标志让子进程认代理
+- 有一段真实的 undici `setGlobalDispatcher` 策略代码(`applyPolicyEnv(policy)`)
+- 最关键的文案：**"四个代理名(`HTTP_PROXY/HTTPS_PROXY/ALL_PROXY/NO_PROXY`)只从 Harness-home 的文件接受”** —— 说明官方途径是往 **`~/.dsh` 的某个文件**里写代理配置！
+- Electron 版本 44.0.0(Node 应该 ≥24,机制可用)
+
+现在找出这个"Harness-home 文件"到底是哪个、代理策略挂在哪个配置项上：

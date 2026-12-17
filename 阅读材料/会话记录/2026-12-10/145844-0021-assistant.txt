@@ -1,0 +1,3 @@
+[du-archive] 2026-12-10T145844+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+日志目录是空的。直接实测这个 key —— 先确认本地代理状态，再分别用 Gemini 原生协议和 OpenAI 兼容协议打中转站：

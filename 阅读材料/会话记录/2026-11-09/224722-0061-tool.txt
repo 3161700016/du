@@ -1,0 +1,7 @@
+[du-archive] 2026-11-09T224722+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\实验2.29_锁相放大器的使用.md</path>
+<type>file</type>
+<content>
+Created file
+</content>

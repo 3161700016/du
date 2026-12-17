@@ -1,0 +1,24 @@
+[du-archive] 2026-11-17T200839+08:00 | role=tool | blocks=text
+────────────
+
+
+=== https://www.youtube.com/watch?v=KfODG5REyss
+  I finally saw quantum physics with my own eyes... (It's spookier than I expected)
+  Veritasium · 65:55 · KfODG5REyss
+  (探测大小失败，重试 1/3: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not 
+properly respond after a period of time, or established connection failed because connected host has failed to 
+respond>)
+  (探测大小失败，重试 2/3: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not 
+properly respond after a period of time, or established connection failed because connected host has failed to 
+respond>)
+  (探测大小失败，重试 3/3: <urlopen error [WinError 10060] A connection attempt failed because the connected party did not 
+properly respond after a period of time, or established connection failed because connected host has failed to 
+respond>)
+  !! 失败：无法访问媒体地址: URLError(TimeoutError(10060, 'A connection attempt failed because the connected party did not 
+properly respond after a period of time, or established connection failed because connected host has failed to 
+respond', None, 10060, None))
+
+=== 完成
+
+
+[exit code: 1]

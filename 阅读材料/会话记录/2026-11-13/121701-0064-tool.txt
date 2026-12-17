@@ -1,0 +1,38 @@
+[du-archive] 2026-11-13T121701+08:00 | role=tool | blocks=text
+────────────
+### dark storm clouds over field
+  12248016 | 2500x1875 | #7B746A | Keith Proven | Dramatic storm clouds roll over golden wheat fields under a tumultuous sky. | https://images.pexels.com/photos/12248016/pexels-photo-12248016.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  8738464 | 7100x3994 | #676B6C | Marek Piwnicki | Dark storm clouds loom over the green fields of Poland, capturing nature's power. | https://images.pexels.com/photos/8738464/pexels-photo-8738464.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  15211447 | 5600x2846 | #686659 | Péter Kövesi | Photograph of storm clouds brewing over an expansive rural field, capturing the essence of weather dynamics. | https://images.pexels.com/photos/15211447/pexels-photo-15211447.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  10393545 | 3000x2250 | #9B9A86 | Tat'yana Aleksandrovna | Wide expanse of farmland under a dramatic cloudy sky, showcasing a rural setting. | https://images.pexels.com/photos/10393545/pexels-photo-10393545.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  28830829 | 7952x5304 | #74785D | Vladimir Srajber | A picturesque rural landscape with dramatic storm clouds gathering over green fields and farmland. | https://images.pexels.com/photos/28830829/pexels-photo-28830829.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  708188 | 4965x2793 | #5B5B5F | Onanini | A dirt road stretches through lush green fields under a dramatic cloudy sky. | https://images.pexels.com/photos/708188/pexels-photo-708188.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+### rain drops on window night
+  722149 | 4592x3448 | #2B375A | Maxim Forster | Macro view of raindrops on glass highlighting nature blurred in the background during twilight. | https://images.pexels.com/photos/722149/pexels-photo-722149.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  3728298 | 3000x2000 | #82453B | Madison Inouye | Blurred city lights through raindrop-covered car window at night. | https://images.pexels.com/photos/3728298/pexels-photo-3728298.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  9807244 | 5184x3456 | #222222 | Plato Terentev | Moody black and white image of rain and trees seen through a window. | https://images.pexels.com/photos/9807244/pexels-photo-9807244.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  9712656 | 5853x3292 | #1D1916 | Sidde | Raindrops on a window at night creating a bokeh effect with colorful city lights. | https://images.pexels.com/photos/9712656/pexels-photo-9712656.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  13568432 | 3872x2592 | #4F4840 | Olga Kovalski | Close-up of raindrops on a window capturing blurred city lights at night, creating a moody ambiance. | https://images.pexels.com/photos/13568432/pexels-photo-13568432.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  2068411 | 6470x4313 | #45341E | Aleksandar Pasaric | Raindrops on window with vibrant bokeh lights creating an abstract nighttime view. | https://images.pexels.com/photos/2068411/pexels-photo-2068411.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+### lighthouse dusk sea
+  845254 | 5148x3432 | #2C3542 | Denis Yudin | A tranquil twilight scene with a lighthouse reflecting on calm ocean waters, framed by a dock. | https://images.pexels.com/photos/845254/pexels-photo-845254.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  1105382 | 6000x3375 | #6F3325 | Johannes Plenio | A stunning lighthouse silhouette during sunset reflecting in calm ocean waters. | https://images.pexels.com/photos/1105382/pexels-photo-1105382.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  22937659 | 4000x2472 | #59301C | Ray Bilcliff | Dramatic sunset view of St Mary's Lighthouse, a prominent UK landmark near the sea shore. | https://images.pexels.com/photos/22937659/pexels-photo-22937659.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  4094023 | 5294x5009 | #75624C | Tom Fisk | A breathtaking view of two lighthouses at sunrise over the calm sea near Jakarta, Indonesia. | https://images.pexels.com/photos/4094023/pexels-photo-4094023.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  1110669 | 6000x3375 | #635B54 | Johannes Plenio | A serene lighthouse mirrors on calm water during a vibrant dusk sky. | https://images.pexels.com/photos/1110669/pexels-photo-1110669.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  39430572 | 6417x4280 | #515D6B | Susanne Jutzeler, suju-foto | A serene lighthouse casting light on the calm sea during twilight. Ideal for coastal themes and seascapes. | https://images.pexels.com/photos/39430572/pexels-photo-39430572.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+### empty road dusk street lamp
+  11488907 | 5184x3456 | #454545 | Iso | A desolate city road in monochrome, capturing the stillness of urban twilight. | https://images.pexels.com/photos/11488907/pexels-photo-11488907.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  35599877 | 6000x4000 | #424651 | Jerson Martins | Evening view of city street and skyline in Belo Horizonte, Brazil. | https://images.pexels.com/photos/35599877/pexels-photo-35599877.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  9313773 | 4032x2688 | #1B1213 | Alexey Demidov | A serene nighttime street scene with glowing street lamps along an empty road. | https://images.pexels.com/photos/9313773/pexels-photo-9313773.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  36392526 | 5568x3712 | #827C7C | wal_ 172619 | A serene bridge with lamp posts during sunset creating a peaceful silhouette. | https://images.pexels.com/photos/36392526/pexels-photo-36392526.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  396310 | 4160x2336 | #525B61 | wu changhui | A serene urban road with glowing street lamps under a colorful twilight sky. | https://images.pexels.com/photos/396310/pexels-photo-396310.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  6985473 | 4928x3264 | #7D6055 | Nika Benedictova | A serene empty road leading to the city with industrial chimneys at sunset. | https://images.pexels.com/photos/6985473/pexels-photo-6985473.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+### calm sea horizon twilight
+  13168697 | 7846x5233 | #A48AA5 | Valeria Boltneva | Tranquil sunset over the ocean, with a moody sky reflecting stunning colors on the water. | https://images.pexels.com/photos/13168697/pexels-photo-13168697.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  30923401 | 3188x2448 | #9C9E9D | Marianna Sigov | A serene sunset over a calm ocean, with vibrant pastel colors in the sky. | https://images.pexels.com/photos/30923401/pexels-photo-30923401.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  35425402 | 5424x3616 | #383E4A | Alexander Popadin | Peaceful ocean view at sunset with beautiful reflections creating a calming mood. | https://images.pexels.com/photos/35425402/pexels-photo-35425402.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  10878673 | 6240x2907 | #4B6683 | Mathias Reding | A tranquil ocean view under a twilight sky with calm waters and subtle waves. | https://images.pexels.com/photos/10878673/pexels-photo-10878673.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  37097737 | 4239x2825 | #83777B | Cara Denison | Captivating sunset over tranquil sea with soft pastel skies reflecting on the water. | https://images.pexels.com/photos/37097737/pexels-photo-37097737.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+  19909967 | 5738x3825 | #303C4A | Ozan Tabakoğlu | A serene view of the sea with dramatic storm clouds and a hint of sunset. | https://images.pexels.com/photos/19909967/pexels-photo-19909967.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940
+

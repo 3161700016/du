@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T210056+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+视频就绪（首尾解码无误）。现在按你的确认装插件。

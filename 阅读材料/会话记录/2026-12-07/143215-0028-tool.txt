@@ -1,0 +1,7 @@
+[du-archive] 2026-12-07T143215+08:00 | role=tool | blocks=text
+────────────
+== who listens on 19387
+PID=24596
+CMD: "D:\dsh-desktop\app\DeepSeek Harness.exe" --expose-internals D:\dsh-desktop\app\resources\app.asar\dsh\node_modules\@deepseek-ai\dsh-desktop-host\lib\index.js D:\dsh-desktop\app\resources\app.asar\dsh C:\Users\31617\.dsh\profiles\desktop D:\dsh-desktop\app\resources\runtime\primary-runtime D:\dsh-desktop\app\resources\runtime\pnpm\bin\pnpm.mjs D:\dsh-desktop\app\resources\runtime\bin
+PARENT PID=24300 CMD: "D:\dsh-desktop\app\DeepSeek Harness.exe" 
+

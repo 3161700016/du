@@ -1,0 +1,19 @@
+[du-archive] 2026-12-15T131511+08:00 | role=tool | blocks=text
+────────────
+single $ 0 $$ count 28
+inline $$ lines []
+control []
+images: [('figures/fig1_photoresistor.png', True), ('figures/fig2_solar_load.png', True), ('figures/fig3_solar_power.png', True), ('figures/fig4_solar_iv.png', True), ('figures/fig5_time_full.png', True), ('figures/fig6_time_zoom.png', True), ('figures/fig7_pmt.png', True)]
+图 3(c) 1
+审阅说明 0
+需要您 0
+P=VI 0
+小约 6–8 0
+表 9 3
+表 8 2
+表 7 3
+表 6 3
+表 5 2
+chars 25440 lines 402
+
+

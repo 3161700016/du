@@ -1,0 +1,13 @@
+[du-archive] 2026-10-18T232308+08:00 | role=tool | blocks=text
+────────────
+=== remote ===
+ae329d7d 收束后补记：du-base v1.0.2 已随 20:33 重启生效（回执OK六件全绿）·总账口径同步
+[stderr]
+git : fatal: unable to access 'https://github.com/3161700016/du.git/': Recv failure: Connection was reset
+At line:3 char:1
++ git push origin master 2>&1 | Select-Object -Last 6
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: unable t...ction was reset:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+

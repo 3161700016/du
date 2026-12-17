@@ -1,0 +1,74 @@
+[du-archive] 2026-12-10T152702+08:00 | role=tool | blocks=text
+────────────
+Found 45 matches
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\tests\catalog.spec.ts
+Line 526:     expect(models.every(model => model.baseUrl.length > 0)).toBe(true)
+Line 527:     expect(resolved.get('opencode')?.piProvider.baseUrl).toBeUndefined()
+Line 536:     expect(models.every(model => model.baseUrl === 'https://api.openai.com/v1')).toBe(true)
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\tests\discovery.spec.ts
+Line 317:     await expect(ctx.llm.discoverModels('llm-deepseek', { baseURL: 'https://api.deepseek.com' }))
+
+D:\DeepSeekHarness\packages\llm\llm-deepseek\tests\upload-index.spec.ts
+Line 14:     expect(deepSeekFileScope('https://api.deepseek.com///', 'key'))
+Line 15:       .toBe(deepSeekFileScope('https://api.deepseek.com', 'key'))
+Line 21:     const first = deepSeekFileScope('https://api.deepseek.com', 'first-key')
+Line 22:     const second = deepSeekFileScope('https://api.deepseek.com', 'second-key')
+Line 42:     const scope = deepSeekFileScope('https://api.deepseek.com', 'key')
+Line 62:     const scope = deepSeekFileScope('https://api.deepseek.com', 'key')
+Line 135:       deepSeekFileScope('https://api.deepseek.com', 'key'), VARIANT, 1, 1,
+Line 142:     const scope = deepSeekFileScope('https://api.deepseek.com', 'key')
+Line 155:     const first = deepSeekFileScope('https://api.deepseek.com', 'first')
+Line 156:     const second = deepSeekFileScope('https://api.deepseek.com', 'second')
+Line 178:       deepSeekFileScope('https://api.deepseek.com', 'key'), VARIANT, 1, 1,
+
+D:\DeepSeekHarness\packages\llm\llm-retry\tests\loader-composition.spec.ts
+Line 57:   context.baseUrl = pathToFileURL(root).href + '/'
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\tests\loader-composition.spec.ts
+Line 75:   ctx.baseUrl = pathToFileURL(root).href + '/'
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\provider.ts
+Line 145:   // Provider-level `baseUrl` is display metadata: pi-ai routes every request
+Line 146:   // through `Model.baseUrl`, which model resolution has already overridden.
+Line 147:   const baseUrl = spec.baseURL ?? base.baseUrl
+Line 151:     ...baseUrl === undefined ? {} : { baseUrl },
+Line 187:     ...spec.baseURL === undefined ? {} : { baseUrl: spec.baseURL },
+
+D:\DeepSeekHarness\packages\llm\llm-deepseek\src\index.ts
+Line 182: export const PUBLIC_BASE_URL = 'https://api.deepseek.com'
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\tests\sdk-options.spec.ts
+Line 70:       baseUrl: 'http://127.0.0.1:9/v1',
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\catalog.ts
+Line 785:   const providerBaseUrl = catalogProvider(provider)?.baseUrl
+Line 843:     const baseUrl = request.baseURL ?? base?.baseUrl ?? providerBaseUrl
+Line 844:     if (baseUrl === undefined) {
+Line 873:       baseUrl,
+
+D:\DeepSeekHarness\packages\llm\llm-deepseek\tests\file-store.spec.ts
+Line 30: const CONNECTION = { baseURL: 'https://api.deepseek.com', apiKey: 'key' }
+
+D:\DeepSeekHarness\packages\llm\llm-deepseek\tests\loader-composition.spec.ts
+Line 86:   ctx.baseUrl = pathToFileURL(root).href + '/'
+
+D:\DeepSeekHarness\packages\llm\llm-deepseek\tests\adapter.spec.ts
+Line 1983:     // Registration succeeds; no call is made (would hit api.deepseek.com).
+
+D:\DeepSeekHarness\packages\llm\llm-deepseek\tests\files-api.spec.ts
+Line 32:       expect(requestUrl(url)).toBe('https://api.deepseek.com/files')
+Line 48:     const client = new DeepSeekFilesClient({ baseURL: 'https://api.deepseek.com/', apiKey: 'key', fetch: fetchImpl })
+Line 78:     const client = new DeepSeekFilesClient({ baseURL: 'https://api.deepseek.com', apiKey: 'key', fetch: fetchImpl })
+Line 92:     const client = new DeepSeekFilesClient({ baseURL: 'https://api.deepseek.com', apiKey: 'key', fetch: fetchImpl })
+Line 103:     const client = new DeepSeekFilesClient({ baseURL: 'https://api.deepseek.com', apiKey: 'key', fetch: fetchImpl })
+Line 120:       baseURL: 'https://api.deepseek.com',
+Line 140:       baseURL: 'https://api.deepseek.com',
+Line 152:       baseURL: 'https://api.deepseek.com',
+Line 184:       baseURL: 'https://api.deepseek.com',
+Line 197:     const client = new DeepSeekFilesClient({ baseURL: 'https://api.deepseek.com', apiKey: 'key', fetch: fetchImpl })
+Line 206:     const client = new DeepSeekFilesClient({ baseURL: 'https://api.deepseek.com', apiKey: 'key', fetch: fetchImpl })
+Line 225:       baseURL: 'https://api.deepseek.com',
+Line 238:       const client = new DeepSeekFilesClient({ baseURL: 'https://api.deepseek.com///', apiKey: 'key' })
+Line 254:       baseURL: 'https://api.deepseek.com',

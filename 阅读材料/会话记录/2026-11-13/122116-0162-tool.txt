@@ -1,0 +1,6 @@
+[du-archive] 2026-11-13T122116+08:00 | role=tool | blocks=text
+────────────
+封面-2.35x1.jpg OK 1200x511 24971 bytes
+body-1-4x3.jpg OK 1200x900 226298 bytes
+body-2-3x2.jpg OK 1200x800 60043 bytes
+

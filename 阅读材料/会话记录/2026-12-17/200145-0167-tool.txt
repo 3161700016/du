@@ -1,0 +1,95 @@
+[du-archive] 2026-12-17T200145+08:00 | role=tool | blocks=text
+────────────
+=== linux execute match ===
+L1566: "computer.move" => self.move_to(self.pointer_target(cmd)?).await?,
+L1567: "computer.click" => {
+L1591: "computer.drag" => self.drag(cmd, button).await?,
+L1592: "computer.scroll" => {
+L1650: "computer.hold" | "computer.release" => {
+L1651: let down = kind == "computer.hold";
+L1668: "computer.press" => {
+L1675: "computer.hotkey" => self.hotkey(cmd).await?,
+L1676: "computer.text" => {
+L1680: "computer.inspect" => println!("[COMMAND OUTPUT] {}", self.inspect().await),
+L1686: pub async fn execute(&mut self, kind: &str, cmd: &Value) -> Result<()> {
+L1705: "computer.move"
+L1706: | "computer.click"
+L1707: | "computer.scroll"
+L1708: | "computer.drag"
+L1709: | "computer.hold"
+L1814: let hold = json!({"type":"computer.hold","key":"ctrl"});
+L1822: .execute(&json!({"type":"computer.text","text":"@ff next"}))
+L1833: desktop.execute(&json!({"type":"computer.click"})).await?;
+L1862: let motion = json!({"type":"computer.move","x":41,"y":67});
+L1863: let action = json!({"type":"computer.text","text":"@ff next"});
+L1871: desktop.execute(&json!({"type":"computer.click"})).await?;
+L1916: desktop.execute(&json!({"type":"computer.drag"})).await?;
+L1923: .execute(&json!({"type":"computer.move","x":41,"y":67}))
+L2039: ("computer.move", json!({"x": 100, "y": 200})),
+L2040: ("computer.click", json!({"x": 100, "y": 200})),
+L2041: ("computer.click", json!({})),
+L2043: "computer.drag",
+L2046: ("computer.scroll", json!({"delta_y": -120})),
+L2047: ("computer.scroll", json!({"delta_x": 0, "delta_y": 0})),
+L2048: ("computer.hold", json!({"button": "left"})),
+L2049: ("computer.release", json!({"button": "left"})),
+L2050: ("computer.hold", json!({"key": "ctrl"})),
+L2051: ("computer.hold", json!({"key": "a"})),
+L2052: ("computer.release", json!({"key": "ctrl"})),
+L2053: ("computer.release", json!({"key": "a"})),
+L2054: ("computer.press", json!({"key": "return"})),
+L2055: ("computer.press", json!({"key": "a"})),
+L2056: ("computer.hotkey", json!({"keys": ["ctrl", "c"]})),
+L2057: ("computer.hotkey", json!({"name": "spotlight"})),
+=== windows execute match ===
+L484: "computer.move" => {
+L488: "computer.click" => {
+L507: "computer.drag" => self.drag(cmd, button).await?,
+L508: "computer.scroll" => {
+L546: "computer.hold" | "computer.release" => {
+L547: let down = kind == "computer.hold";
+L564: "computer.press" => {
+L571: "computer.hotkey" => self.hotkey(cmd).await?,
+L572: "computer.text" => {
+L576: "computer.inspect" => println!("[COMMAND OUTPUT] {}", self.inspect()),
+L593: pub async fn execute(&mut self, kind: &str, cmd: &Value) -> Result<()> {
+L793: win.execute("computer.hold", &json!({"key": "ctrl"}))
+L795: win.execute("computer.hold", &json!({"key": "shift"}))
+L800: win.execute("computer.release", &json!({"key": "ctrl"}))
+L804: win.execute("computer.release", &json!({})).await?;
+L808: .execute("computer.hotkey", &json!({"name": "nonexistent"}))
+L833: win.execute("computer.hold", &key).await?;
+L834: win.execute("computer.hold", &alias).await?;
+L835: win.execute("computer.hold", &digit).await?;
+L837: win.execute("computer.release", &alias).await?;
+L838: win.execute("computer.release", &key).await?;
+L842: win.execute("computer.release", &Value::Null).await?;
+L855: win.execute("computer.hold", &arrow).await?;
+L856: win.execute("computer.hold", &button).await?;
+L858: win.execute("computer.release", &button).await?;
+L892: assert!(win.execute("computer.hold", &invalid).await.is_err());
+L903: assert!(win.execute("computer.hold", &hold).await.is_err());
+L906: win.execute("computer.hold", &hold).await?;
+L926: win.execute("computer.hotkey", &json!({"keys": ["ctrl", "c"]}))
+L929: win.execute("computer.hotkey", &json!({"keys": ["ctrl", "+"]}))
+L932: win.execute("computer.press", &json!({"character": " "}))
+L935: win.execute("computer.press", &json!({"character": "k"}))
+L938: win.execute("computer.press", &json!({"character": "é"}))
+L968: win.execute("computer.hold", &json!({"character": "-"}))
+L970: win.execute("computer.hold", &json!({"key": "bracketleft"}))
+L976: win.execute("computer.release", &json!({"key": "minus"}))
+L979: win.execute("computer.release", &json!({})).await?;
+L984: win.execute("computer.hold", &json!({"character": "é"}))
+L1006: .execute("computer.move", &json!({"x": 25, "y": 50}))
+L1019: win.execute("computer.scroll", &json!({"y": -120})).await?;
+=== android execute match ===
+L74: pub async fn execute(&mut self, kind: &str, cmd: &Value) -> Result<()> {
+L78: pending.is_none() || matches!(kind, "computer.move" | "computer.release"),
+L82: "computer.move" => {
+L86: "computer.click" | "computer.drag" => {
+L91: if kind == "computer.click" {
+L113: "computer.release" => {
+L118: "computer.scroll" => {
+L127: "computer.press" if cmd["key"].is_string() && cmd["character"].is_null() => {
+L142: "computer.text" | "computer.press" => {
+

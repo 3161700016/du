@@ -1,0 +1,23 @@
+[du-archive] 2026-12-17T200305+08:00 | role=tool | blocks=text
+────────────
+options.rs:L377: /// Session limit in seconds. Defaults to 35, unlimited with --ui.
+options.rs:L379: timeout: Option<f64>,
+options.rs:L382: pub(crate) idle_timeout: Option<u32>,
+options.rs:L955: pub fn limit(&self) -> Option<Duration> {
+options.rs:L960: .then_some(Duration::from_secs(35))
+options.rs:L1280: assert_eq!(task.limit(), Some(Duration::from_secs(35)));
+options.rs:L1547: "threshold": 0.35,
+options.rs:L1562: assert!((cfg.threshold - 0.35).abs() < 1e-6);
+options.rs:L1630: threshold = 0.35
+options.rs:L1796: timeout: Some(180.0),
+config.rs:L209: pub timeout: Option<f64>,
+config.rs:L568: timeout: Some(120.0),
+config.rs:L582: threshold: 0.35,
+config.rs:L609: assert!(raw_toml.contains("threshold = 0.35"));
+config.rs:L636: timeout: Some(-5.0),
+=== idle timeout docs/def ===
+L382: pub(crate) idle_timeout: Option<u32>,
+L1380: fn idle_timeout_is_opt_in_and_independent_of_the_session_limit() {
+L1383: .idle_timeout
+L1396: assert_eq!(opts.idle_timeout, Some(180));
+

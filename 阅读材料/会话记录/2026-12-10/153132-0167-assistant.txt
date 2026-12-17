@@ -1,0 +1,3 @@
+[du-archive] 2026-12-10T153132+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+旧安装占了 C 盘约 566 MB(新版 285 MB + 自更新残留 281 MB)。现在跑官方安装脚本装到 `D:\agy\bin`:

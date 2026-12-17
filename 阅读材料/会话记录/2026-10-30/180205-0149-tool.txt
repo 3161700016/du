@@ -1,0 +1,20 @@
+[du-archive] 2026-10-30T180205+08:00 | role=tool | blocks=text
+────────────
+exit 1 timedOut false
+
+--- STDERR ---
+
+Sorry, but latexmk.exe did not succeed for the following reason:
+
+  MiKTeX could not find the script engine 'perl' which is required to execute 'latexmk'.
+
+Remedy:
+
+  Make sure 'perl' is installed on your system.
+
+The log file hopefully contains the information to get MiKTeX going again:
+
+  C:\Users\31617\AppData\Local\MiKTeX\miktex\log\latexmk.log
+
+For more information, visit: https://miktex.org/kb/fix-script-engine-not-found
+

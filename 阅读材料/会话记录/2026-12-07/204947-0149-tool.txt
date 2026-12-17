@@ -1,0 +1,38 @@
+[du-archive] 2026-12-07T204947+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\srtp\结题\研究报告\latex\srtpreport.cls</path>
+<type>file</type>
+<content>
+148: \ExplSyntaxOff
+149: 
+150: \newlength{\srtp@labelwd}
+151: \newcommand{\srtp@coverfield}[2]{%
+152:   \par\noindent\hspace*{0.95cm}%
+153:   \settowidth{\srtp@labelwd}{\songti\fontsize{16pt}{24pt}\selectfont #1}%
+154:   {\songti\fontsize{16pt}{24pt}\selectfont #1}%
+155:   \hspace{0.15em}%
+156:   \underline{\makebox[\dimexpr\linewidth-0.95cm-\srtp@labelwd-0.15em\relax][c]{%
+157:     \songti\fontsize{14pt}{24pt}\selectfont #2}}%
+158:   \par\vspace{14pt}%
+159: }
+160: 
+161: \RenewDocumentCommand{\maketitle}{}{}
+162: \NewDocumentCommand{\makesrtpcover}{}{%
+163:   \begin{titlepage}
+164:     \thispagestyle{empty}%
+165:     \centering
+166:     \vspace*{2.5cm}%
+167:     {\heiti\bfseries\fontsize{24pt}{36pt}\selectfont 北京市级本科生创新创业项目\par}%
+168:     \vspace{-4pt}%
+169:     \rule{0.70\textwidth}{1.6pt}\par
+170:     \vspace{14pt}%
+171:     {\heiti\bfseries\fontsize{24pt}{36pt}\selectfont 研究报告\par}%
+172:     \vspace{4.3cm}%
+173:     \begin{flushleft}
+174:       \srtp@coverfield{项目名称}{\srtpproject}\par
+175:       \srtp@coverfield{立项时间}{\srtpstart}\par
+176:       \srtp@coverfield{计划完成时间}{\srtpfinish}\par
+177:       \srtp@coverfield{项目负责人}{\srtpleader}\par
+
+(Showing lines 148-177 of 249. Use offset=178 to continue.)
+</content>

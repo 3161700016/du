@@ -1,0 +1,170 @@
+[du-archive] 2026-12-17T132550+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\latex-template\ustbphyslab.cls</path>
+<type>file</type>
+<content>
+1: \NeedsTeXFormat{LaTeX2e}
+2: \ProvidesClass{ustbphyslab}[2026/10/22 USTB physics lab report]
+3: 
+4: \newif\ifustb@hints
+5: \ustb@hintstrue
+6: \DeclareOption{nohints}{\ustb@hintsfalse}
+7: \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
+8: \ProcessOptions\relax
+9: 
+10: \LoadClass[a4paper,zihao=5]{ctexart}
+11: 
+12: \RequirePackage[a4paper,top=2.54cm,bottom=2.54cm,left=3.17cm,right=3.17cm,headheight=40pt,headsep=0pt]{geometry}
+13: \RequirePackage{mathtools}
+14: \RequirePackage{amssymb}
+15: \RequirePackage{bm}
+16: \RequirePackage{graphicx}
+17: \RequirePackage{booktabs}
+18: \RequirePackage{array}
+19: \RequirePackage{tabularx}
+20: \RequirePackage{longtable}
+21: \RequirePackage{multirow}
+22: \RequirePackage{siunitx}
+23: \RequirePackage{float}
+24: \RequirePackage[font=small,labelsep=quad,skip=6pt]{caption}
+25: \RequirePackage{subcaption}
+26: \RequirePackage{enumitem}
+27: \RequirePackage{xcolor}
+28: \RequirePackage{fancyhdr}
+29: \RequirePackage{hyperref}
+30: 
+31: \definecolor{ustbblue}{HTML}{2E74B5}
+32: \definecolor{ustbred}{HTML}{FF0000}
+33: 
+34: \ctexset{
+35:   section = {
+36:     format = \normalfont\raggedright,
+37:     name = {,、},
+38:     number = \chinese{section},
+39:     aftername = {},
+40:     beforeskip = 0.9\baselineskip,
+41:     afterskip = 0.2\baselineskip,
+42:   },
+43: }
+44: 
+45: \AtBeginDocument{\linespread{1.24}\selectfont}
+46: \setlength{\parindent}{0pt}
+47: \setlength{\parskip}{5pt plus 1pt}
+48: \setlist{itemsep=2pt,topsep=4pt,parsep=0pt,leftmargin=2.2em}
+49: \sisetup{
+50:   detect-all,
+51:   per-mode=symbol,
+52:   separate-uncertainty=true,
+53:   multi-part-units=single,
+54:   range-units=single,
+55:   group-digits=false,
+56:   range-phrase={～},
+57:   table-align-uncertainty=true,
+58: }
+59: \hypersetup{hidelinks}
+60: \graphicspath{{figures/}}
+61: 
+62: \pagestyle{fancy}
+63: \fancyhf{}
+64: \renewcommand{\headrulewidth}{0pt}
+65: \fancyhead[L]{%
+66:   \fontsize{12pt}{14.4pt}\selectfont
+67:   \color{ustbblue}北京科技大学\ 物理实验报告}
+68: \fancyhead[R]{%
+69:   \IfFileExists{figures/ustb-logo.jpg}%
+70:     {\includegraphics[height=35.25pt]{figures/ustb-logo.jpg}}%
+71:     {}}
+72: 
+73: \ExplSyntaxOn
+74: \tl_new:N \l__ustb_college_tl
+75: \tl_new:N \l__ustb_class_tl
+76: \tl_new:N \l__ustb_id_tl
+77: \tl_new:N \l__ustb_name_tl
+78: \tl_new:N \l__ustb_partner_tl
+79: \tl_new:N \l__ustb_date_tl
+80: 
+81: \msg_new:nnn { ustb } { unknown-key }
+82:   { Unknown~report~key~'#1'. }
+83: 
+84: \keys_define:nn { ustb / report }
+85:   {
+86:     college .tl_set:N = \l__ustb_college_tl,
+87:     class   .tl_set:N = \l__ustb_class_tl,
+88:     id      .tl_set:N = \l__ustb_id_tl,
+89:     name    .tl_set:N = \l__ustb_name_tl,
+90:     partner .tl_set:N = \l__ustb_partner_tl,
+91:     date    .tl_set:N = \l__ustb_date_tl,
+92:     unknown .code:n = { \msg_error:nnx { ustb } { unknown-key } { \l_keys_key_str } },
+93:   }
+94: 
+95: \NewDocumentCommand{\ustbset}{m}
+96:   { \keys_set:nn { ustb / report } {#1} }
+97: \NewDocumentCommand{\ustbcollege}{} { \tl_use:N \l__ustb_college_tl }
+98: \NewDocumentCommand{\ustbclass}{}   { \tl_use:N \l__ustb_class_tl }
+99: \NewDocumentCommand{\ustbid}{}      { \tl_use:N \l__ustb_id_tl }
+100: \NewDocumentCommand{\ustbname}{}    { \tl_use:N \l__ustb_name_tl }
+101: \NewDocumentCommand{\ustbpartner}{} { \tl_use:N \l__ustb_partner_tl }
+102: \NewDocumentCommand{\ustbdate}{}    { \tl_use:N \l__ustb_date_tl }
+103: \ExplSyntaxOff
+104: 
+105: \newcommand{\ustb@titlefont}{\bfseries\fontsize{15pt}{18pt}\selectfont}
+106: \newcommand{\ustb@infofont}{\bfseries\fontsize{12pt}{14.4pt}\selectfont}
+107: 
+108: % 下划线由 baseline 下方的 rule 绘制；内容较长时按内容加宽
+109: \newlength{\ustb@ulwidth}
+110: \newcommand{\ustb@blank}[3][2.5cm]{%
+111:   \settowidth{\ustb@ulwidth}{\bfseries #2}%
+112:   \ifdim\ustb@ulwidth=0pt
+113:     \setlength{\ustb@ulwidth}{#1}%
+114:   \else
+115:     \addtolength{\ustb@ulwidth}{6pt}%
+116:     \ifdim\ustb@ulwidth<1.2cm\setlength{\ustb@ulwidth}{1.2cm}\fi
+117:   \fi
+118:   \makebox[0pt][l]{\raisebox{-6pt}[0pt][0pt]{\rule{\ustb@ulwidth}{#3}}}%
+119:   \makebox[\ustb@ulwidth][c]{\bfseries #2}}
+120: \newcommand{\ustb@field}[2]{%
+121:   \makebox[1.05cm][l]{\bfseries #1}\ustb@blank[2.45cm]{#2}{2.25pt}}
+122: 
+123: \RenewDocumentCommand{\maketitle}{}{%
+124:   \begingroup
+125:   \linespread{1}\selectfont
+126:   \par\vspace*{1.19cm}%
+127:   \noindent\hspace*{1.55cm}%
+128:   \makebox[7.54cm][l]{%
+129:     \raisebox{-11pt}[0pt][0pt]{\rule{7.54cm}{2.16pt}}}%
+130:   \makebox[3.6cm][c]{\ustb@titlefont 实验报告}\par
+131:   \vspace{1.2cm}%
+132:   \noindent{\ustb@infofont
+133:     \hbox to \linewidth{%
+134:       \ustb@field{学院}{\ustbcollege}\hfill
+135:       \ustb@field{班级}{\ustbclass}\hfill
+136:       \ustb@field{学号}{\ustbid}\hfill
+137:       \ustb@field{姓名}{\ustbname}}\par}%
+138:   \vspace{0.2cm}%
+139:   \noindent{\ustb@infofont
+140:     \hbox{%
+141:       \hspace*{-0.25cm}%
+142:       \makebox[1.35cm][l]{同组人}%
+143:       \ustb@blank[6.15cm]{\ustbpartner}{1.5pt}%
+144:       \hspace*{0.2cm}%
+145:       \makebox[1.75cm][l]{实验日期}%
+146:       \ustb@blank[3.4cm]{\ustbdate}{1.5pt}}}\par%
+147:   \endgroup
+148: }
+149: 
+150: \NewDocumentCommand{\hint}{O{要求与提示} m}{%
+151:   \ifustb@hints
+152:     \par\vspace{-\parskip}\noindent（#1：#2）\par
+153:   \fi
+154: }
+155: \NewDocumentCommand{\key}{m}{\textcolor{ustbred}{\bfseries #1}}
+156: 
+157: \AtBeginDocument{%
+158:   \hypersetup{
+159:     pdftitle={物理实验报告},
+160:     pdfsubject={北京科技大学物理实验报告},
+161:   }%
+162: }
+
+(End of file - total 162 lines)
+</content>

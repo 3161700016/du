@@ -1,0 +1,22 @@
+[du-archive] 2026-11-17T210056+08:00 | role=tool | blocks=text
+────────────
+插件源：  C:\Users\31617\Desktop\物理效应：低温物理\plugins\dsh-youtube-dl
+目标 profile：C:\Users\31617\.dsh\profiles\desktop
+python：   D:\Programs\Python\Python311\python.exe
+[stderr]
+powershell : python.exe : D:\Programs\Python\Python311\Lib\site-packages\requests\__init__.py:109: 
+RequestsDependencyWarning: 
+At line:2 char:1
++ powershell -ExecutionPolicy Bypass -File "plugins\dsh-youtube-dl\inst ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (python.exe : D:...ndencyWarning: :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+urllib3 (1.26.16) or chardet (7.4.3)/charset_normalizer (3.2.0) doesn't match a supported version!
+At C:\Users\31617\Desktop\物理效应：低温物理\plugins\dsh-youtube-dl\install.ps1:36 char:10
++   $ver = & $py -m yt_dlp --version 2>&1 | Select-Object -Last 1
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\Programs\Pyt...ported version!:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[exit code: 1]

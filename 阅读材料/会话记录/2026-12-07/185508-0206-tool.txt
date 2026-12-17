@@ -1,0 +1,38 @@
+[du-archive] 2026-12-07T185508+08:00 | role=tool | blocks=text
+────────────
+== D:\DeepSeekHarness exists?
+True
+
+Mode   Name                 
+----   ----                 
+d----- .agents              
+d----- .claude              
+d----- .dsh-build           
+d--h-- .git                 
+d----- .github              
+d----- .tools               
+d----- apps                 
+d----- docs                 
+d----- examples             
+d----- native               
+d----- node_modules         
+d----- packages             
+d----- patches              
+d----- python               
+d----- scripts              
+d----- vendor               
+d----- website              
+d----- 阅读材料                 
+-a---- .editorconfig        
+-a---- .gitattributes       
+-a---- .gitignore           
+-a---- .gitlab-ci.yml       
+-a---- .jscpd.json          
+-a---- .oxlintrc.json       
+-a---- .oxlintrc.staged.json
+
+
+
+== D:\dsh-desktop exists?
+True
+

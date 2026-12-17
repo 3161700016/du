@@ -1,0 +1,18 @@
+[du-archive] 2026-12-15T123720+08:00 | role=tool | blocks=text
+────────────
+
+Name                     Length
+----                     ------
+fig1_photoresistor.png   206964
+fig2_solar_load.png      417198
+fig3_solar_iv.png        142983
+fig3_solar_linearity.png 180659
+fig4_solar_iv.png        142983
+fig4_solar_linearity.png 180659
+fig5_time_full.png       192785
+fig6_time_zoom.png       153734
+fig7_pmt.png             341003
+
+
+
+

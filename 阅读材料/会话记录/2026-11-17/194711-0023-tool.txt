@@ -1,0 +1,20 @@
+[du-archive] 2026-11-17T194711+08:00 | role=tool | blocks=text
+────────────
+exit=0
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[notice] A new release of pip is available: 26.1.2 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+2026.10.26
+[stderr]
+python : D:\Programs\Python\Python311\Lib\site-packages\requests\__init__.py:109: RequestsDependencyWarning: urllib3 
+(1.26.16) or chardet (7.4.3)/charset_normalizer (3.2.0) doesn't match a supported version!
+At line:1 char:345
++ ... TEXITCODE"; Get-Content $log -Tail 5; python -m yt_dlp --version 2>&1
++                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\Programs\Pyt...ported version!:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(
+[exit code: 1]

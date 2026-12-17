@@ -1,0 +1,63 @@
+[du-archive] 2026-12-07T204947+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\srtp\结题\研究报告\latex\srtpreport.cls</path>
+<type>file</type>
+<content>
+195: }
+196: 
+197: \NewDocumentCommand{\enabstract}{m+m}{%
+198:   \vspace*{1.0cm}%
+199:   {\centering\bfseries\fontsize{15pt}{24pt}\selectfont #1\par}%
+200:   \vspace{1.5cm}%
+201:   {\centering\bfseries\fontsize{15pt}{18pt}\selectfont Abstract\par}%
+202:   \vspace{17pt}%
+203:   \begingroup
+204:     \raggedright\linespread{1.5}\selectfont\setlength{\parindent}{0pt}%
+205:     #2\par
+206:   \endgroup
+207: }
+208: 
+209: % ---------- 目录 ----------
+210: \renewcommand{\contentsname}{目\hspace{1em}录}
+211: \makeatletter
+212: \renewcommand{\tableofcontents}{%
+213:   \par
+214:   {\centering\heiti\bfseries\fontsize{15pt}{18pt}\selectfont \contentsname\par}%
+215:   \vspace{20pt}%
+216:   \@starttoc{toc}%
+217: }
+218: \makeatother
+219: \renewcommand{\cfttoctitlefont}{\heiti\bfseries\fontsize{15pt}{18pt}\selectfont}
+220: \renewcommand{\cftaftertoctitle}{}
+221: \setlength{\cftbeforetoctitleskip}{0pt}
+222: \setlength{\cftaftertoctitleskip}{20pt}
+223: \renewcommand{\cftsecaftersnum}{\hspace{0.5em}}
+224: \renewcommand{\cftsubsecaftersnum}{\hspace{0.5em}}
+225: \renewcommand{\cftsubsubsecaftersnum}{\hspace{0.5em}}
+226: \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+227: \renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+228: \renewcommand{\cftsubsubsecleader}{\cftdotfill{\cftdotsep}}
+229: \setlength{\cftbeforesecskip}{3pt}
+230: \setlength{\cftbeforesubsecskip}{0pt}
+231: \setlength{\cftbeforesubsubsecskip}{0pt}
+232: 
+233: % ---------- 参考文献 ----------
+234: \NewDocumentCommand{\referenceheading}{}{%
+235:   \clearpage
+236:   \par\vspace{0pt}%
+237:   \phantomsection
+238:   \addcontentsline{toc}{section}{参\hspace{0.3em}考\hspace{0.3em}文\hspace{0.3em}献}%
+239:   {\centering\heiti\bfseries\fontsize{15pt}{18pt}\selectfont 参\hspace{0.35em}考\hspace{0.35em}文\hspace{0.35em}献\par}%
+240:   \vspace{13pt}%
+241: }
+242: 
+243: \newenvironment{srtpreferences}
+244:   {\par\begingroup\setstretch{1.3}\emergencystretch=3em
+245:    \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+246:    \newcommand{\refitem}[1]{\par\noindent [##1]\hspace{0.3em}}}
+247:   {\par\endgroup}
+248: 
+249: \endinput
+
+(End of file - total 249 lines)
+</content>

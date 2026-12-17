@@ -1,0 +1,22 @@
+[du-archive] 2026-11-08T183119+08:00 | role=tool | blocks=text
+────────────
+block? false undefined
+[stderr]
+[stdin]:7
+const line=b.lines.map(s=>s.trim()).find(Boolean);
+             ^
+
+TypeError: Cannot read properties of undefined (reading 'lines')
+    at [stdin]:7:14
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [stdin]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_stdin:51:5
+    at Socket.<anonymous> (node:internal/process/execution:205:5)
+    at Socket.emit (node:events:521:24)
+
+Node.js v24.18.0
+[exit code: 1]

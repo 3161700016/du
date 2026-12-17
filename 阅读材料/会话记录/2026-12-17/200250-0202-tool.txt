@@ -1,0 +1,9 @@
+[du-archive] 2026-12-17T200250+08:00 | role=tool | blocks=text
+────────────
+planner.rs:L555: pub(super) async fn submit_text(&self, text: &str) -> Result<()> {
+L758: "submit_text"
+L768: self.submit_text(text).await?;
+L1307: self.submit_text(&self.opts.steer_on_step2).await?;
+L1412: self.submit_text(text).await?;
+L1498: self.submit_text(trimmed).await?;
+

@@ -1,0 +1,21 @@
+[du-archive] 2026-12-10T154456+08:00 | role=tool | blocks=text
+────────────
+=== agy resolves to ===
+D:\agy\bin\agy.exe
+=== models ===
+gemini-4-carbon	Gemini 4 Carbon (Medium)
+gemini-4-hydrogen	Gemini 4 Hydrogen (Medium)
+gemini-4-neon	Gemini 4 Neon (High)
+=== smoke test (retry) ===
+agy : [agy] print timeout after 2m0s with turn in progress; returning partial output
+At line:4 char:31
++ ... t (retry) ==="; agy -p "请只回复两个字:成功" --print-timeout 120s 2>&1 | Out-S ...
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([agy] print tim... partial output:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+error: print timeout after 2m0s with the turn still in progress; the response is partial
+AGY_ERROR: {"short_error":"print timeout after 2m0s with the turn still in progress; the response is 
+partial","status":"DEADLINE_EXCEEDED","retryable":false,"reason":"print_timeout"}
+
+[exit code: 1]

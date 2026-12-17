@@ -1,0 +1,35 @@
+[du-archive] 2026-10-30T180324+08:00 | role=tool | blocks=text
+────────────
+Usage: C:\Users\31617\AppData\Local\Programs\MiKTeX\miktex\bin\x64\mpm.exe [OPTION...]
+      --admin                              Run in administrator mode.
+      --hhelp                              Show the manual page in an HTMLHelp
+                                           window and exit when the window is
+                                           closed.
+      --import=PACKAGE                     Import the specified package from
+                                           another MiKTeX installation.
+      --import-all                         Import all installed packages from
+                                           another MiKTeX installation.
+      --pick-repository-url                Pick a suitable package repository
+                                           URL and print it.
+      --quiet                              Suppress all output (except errors).
+      --register-components                Register COMponents.
+      --repository-release-state=STATE     Select the repository release state
+                                           (one of: stable, next).
+      --set-repository=LOCATION            Register the location of the
+                                           default package repository.  The
+                                           location can be either a fully
+                                           qualified path name (a local
+                                           package repository) or an URL (a
+                                           remote package repository).
+      --trace[=TRACESTREAMS]               Turn on tracing.  TRACESTREAMS, if
+                                           specified, is a comma-separated
+                                           list of trace stream names (see the
+                                           MiKTeX manual).
+      --unregister-components              Unregister COMponents.
+      --verbose                            Turn on verbose output mode.
+      --version                            Show version information and exit.
+
+Help options:
+  -?, --help                               Show this help message
+      --usage                              Display brief usage message
+

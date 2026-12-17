@@ -1,0 +1,10 @@
+[du-archive] 2026-12-10T145844+08:00 | role=tool | blocks=text
+────────────
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+127.0.0.1         7877         26276
+                                    
+
+
+

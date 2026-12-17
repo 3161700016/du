@@ -1,0 +1,34 @@
+[du-archive] 2026-12-10T145748+08:00 | role=tool | blocks=text
+────────────
+# 鍙湁 packy 璧版湰鍦颁唬鐞嗐€侱SH 鎸変富鏈哄悕鍒嗘祦锛氬懡涓?NO_PROXY 鐨勫煙鍚嶇洿杩烇紝鍏朵綑璧?7877銆?# packyapi.com / packyapi.ai 涓嶅湪缁曡繃鍚嶅崟閲岋紝鎵€浠ョ户缁蛋浠ｇ悊銆?# 浠ｇ悊瀹㈡埛绔紙127.0.0.1:7877锛夊繀椤诲紑鐫€锛屽惁鍒?packy 浼氬啀娆¤繛涓嶄笂銆?HTTP_PROXY=http://127.0.0.1:7877
+HTTPS_PROXY=http://127.0.0.1:7877
+# 鍚庣紑鍖归厤锛歞eepseek.com 瑕嗙洊 api.deepseek.com锛泎.ai 瑕嗙洊 api.z.ai锛?# bigmodel.cn 瑕嗙洊 open.bigmodel.cn銆俵oopback 鍗充娇涓嶅啓锛孌SH 涔熶細鑷姩鍔犱笂銆?NO_PROXY=localhost,127.0.0.1,::1,deepseek.com,z.ai,bigmodel.cn
+===CRED===
+version: 1
+refs:
+  DEEPSEEK_API_KEY: ***
+  ZAI_CODING_CN_API_KEY: ***
+  PACKY_GROK_API_KEY: ***
+  OPENROUTER_API_KEY: ***
+  PACKY_API_KEY: ***
+  PACKY_QWEN_API_KEY: ***
+  ZAI_API_KEY: ***
+  PACKY_GEMINI_API_KEY: ***
+  PACKY_GPT_API_KEY: ***
+records:
+  client-connection/browser-session:
+    kind: grant
+    payload:
+      version: 1
+      secret: 8vnrA6qW2277zUOQylztF6QB5LC-Mjpu8VKdWuzy1wY
+  deepseek-account-platform/device:
+    kind: grant
+    payload:
+      id: 35486a6b-dcce-4635-b6ea-9d6a7eb3d48a
+  deepseek-account-platform/default:
+    kind: grant
+    payload:
+      version: 1
+      token: PItzytbs0WhyokU25w+0YSyHEXwGVUsRNrM9hd7hgdCz3LGmN6BqsnwNNP+pkZ9c
+      issuer: https://platform.deepseek.com
+

@@ -1,0 +1,32 @@
+[du-archive] 2026-11-08T183250+08:00 | role=tool | blocks=text
+────────────
+lines 210
+<section style="background-color: #F7F4FB; padding: 20px 16px 26px; box-sizing: border-box;">
+
+  <!-- du-deco: 重复轨道——四条等宽线由浅入深，语义＝重复把路径走实；正文不作解释 -->
+
+  <section style="margin: 6px 0px 0px; padding: 16px 14px 14px; border: 1px solid #D1B3E3; background-color: #FBFAFD; text-align: center;">
+    <p style="margin: 0px 0px 12px; font-size: 12px; letter-spacing: 3px; color: #A393BD;">USTB ENGLISH · 悦读乐谈 · W9</p>
+    <p style="margin: 0px; font-size: 26px; font-weight: bold; letter-spacing: 2px; color: #480C52;">你不是意志力差<br>是还没装上自动挡</p>
+    <p style="margin: 10px 0px 0px; font-size: 13px; letter-spacing: 2px; color: #9C79D4; font-weight: bold;">HABIT ｜ WILLIAM JAMES · 1890/1914</p>
+  </section>
+
+  <section style="margin: 14px 0px 0px; text-align: center;">
+    <section style="width: 60%; height: 1px; background-color: #E7DCF1; margin: 0px auto 5px; box-sizing: border-box;"></section>
+    <section style="width: 60%; height: 1px; background-color: #D1B3E3; margin: 0px auto 5px; box-sizing: border-box;"></section>
+    <section style="width: 60%; height: 1px; background-color: #A393BD; margin: 0px auto 5px; box-sizing: border-box;"></section>
+    <section style="width: 60%; height: 2px; background-color: #9C79D4; margin: 0px auto 8px; box-sizing: border-box;"></section>
+    <p style="margin: 0px 0px 4px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">REPEAT <span style="color: #A393BD;">→</span> ROUTINE</p>
+  </section>
+
+  <section style="margin: 18px 0px; text-align: center; padding: 14px 12px; border-top: 2px solid #D1B3E3; border-bottom: 2px solid #D1B3E3;">
+    <p style="margin: 0px; font-size: 15px; line-height: 1.9; color: #480C52; font-weight: bold;">"It thus appears that habit covers a very large part of life."</p>
+    <p style="margin: 8px 0px 0px; font-size: 13px; letter-spacing: 1px; color: #A393BD;">习惯，覆盖了生活中非常大的一部分。</p>
+    <p style="margin: 6px 0px 0px; font-size: 12px; color: #9393BD;">——William James，1890</p>
+  </section>
+
+  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">"21 天养成一个习惯"——这句话你大概听过很多遍。它是假的。</p>
+  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">说这话的人不是科学家，是一位叫 Maltz 的整形外科医生。1960 年他写书时顺口提到，病人换了一张脸之后，大约要二十多天才能习惯镜子里的自己——这句观察被抄来抄去，就变成了"任何习惯都要 21 天"。后来英国 UCL 的一组研究者真的去测：<strong style="color: #480C52;">平均 66 天，最短 18 天，最长 254 天</strong>，全看这件事对你有多难。</p>
+  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">那"习惯"这件事，到底是谁先说清楚的？往前翻一百多年，有一本 1890 年出版的书，里面专门有一章就叫《习惯》（Habit）。作者是美国心理学家、哈佛教授 William James——心理学史上最重要的人之一，小说家 Henry James 的哥哥。</p>
+  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">这一期从那一章里挑了约 390 词。他说了一句很不客气的话：到三十岁，多数人的性格已经像灰泥一样凝固，再也不会软回来了。这话听着有点绝望，但他紧接着给了两条极其实用的操作建议。读完你大概会记住一个说法：习惯不是美德，也不是自律，它是<strong style="color: #480C52;">
+

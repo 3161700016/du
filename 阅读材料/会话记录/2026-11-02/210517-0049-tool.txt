@@ -1,0 +1,17 @@
+[du-archive] 2026-11-02T210517+08:00 | role=tool | blocks=text
+────────────
+no  C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\venv\scripts\nt\python.exe
+no  C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe
+no  C:\Users\31617\.workbuddy\binaries\python\envs\default\Scripts\python.exe
+no  C:\Users\31617\.workbuddy\binaries\python\versions\3.13.12\python.exe
+no  C:\Users\31617\AppData\Local\Microsoft\WindowsApps\python3.exe
+no  C:\Users\31617\Desktop\pythonProject1\Scripts\python.exe
+no  C:\Users\31617\env\Scripts\python.exe
+no  C:\Users\31617\PycharmProjects\pythonProject\venv\Scripts\python.exe
+no  C:\Users\31617\PycharmProjects\pythonProject1\venv\Scripts\python.exe
+no  C:\Users\31617\PycharmProjects\pythonProject2\venv\Scripts\python.exe
+no  C:\Users\31617\PycharmProjects\pythonProject3\venv\Scripts\python.exe
+OK  C:\Windows\py.exe  ->  3.11.4 3.10.3 2.2.1 1.17.1
+OK  D:\Programs\Python\Python311\python.exe  ->  3.11.4 3.10.3 2.2.1 1.17.1
+
+

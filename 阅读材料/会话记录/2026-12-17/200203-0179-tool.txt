@@ -1,0 +1,183 @@
+[du-archive] 2026-12-17T200203+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\session.rs</path>
+<type>file</type>
+<content>
+899:                                 planner.safety_started();
+900:                             }
+901:                             Command::Status {
+902:                                 text: "Safety check…".into(),
+903:                                 kind: StatusKind::SafetyCheck,
+904:                             }
+905:                         }
+906:                         "computer.safety.finished" => {
+907:                             let blocked = event["outcome"] == "blocked";
+908:                             if let Some(planner) = &self.planner {
+909:                                 planner.safety_finished(blocked);
+910:                                 if blocked {
+911:                                     self.confirm.resolve(None, false);
+912:                                     self.planner_notice(
+913:                                         "Safety check blocked work. Type a new goal to continue.",
+914:                                     )
+915:                                     .await?;
+916:                                 }
+917:                             }
+918:                             if blocked {
+919:                                 let why = event["explanation"].as_str().unwrap_or("Action blocked");
+920:                                 Command::Status {
+921:                                     text: format!("Blocked: {why}"),
+922:                                     kind: StatusKind::SafetyBlocked,
+923:                                 }
+924:                             } else {
+925:                                 Command::Status {
+926:                                     text: String::new(),
+927:                                     kind: StatusKind::SafetyFinished,
+928:                                 }
+929:                             }
+930:                         }
+931:                         _ => continue,
+932:                     };
+933:                     ensure!(
+934:                         *self.ready.borrow(),
+935:                         "Received a command before session.created"
+936:                     );
+937:                     commands
+938:                         .try_send(command)
+939:                         .context("Command backlog exceeded")?;
+940:                 }
+941:                 _ => {}
+942:             }
+943:         }
+944:         Ok(())
+945:     }
+946: 
+947:     async fn confirm_command(
+948:         &self,
+949:         backend: &mut Backend,
+950:         id: &str,
+951:         seq: (u64, usize),
+952:         cmd: &Value,
+953:     ) -> Result<bool> {
+954:         let request = ConfirmRequest::from_command(id, cmd);
+955:         let rx = match self.confirm.register(id, seq) {
+956:             Ok(rx) => rx,
+957:             Err(_) => {
+958:                 self.trace.record(
+959:                     "confirm_result",
+960:                     &json!({"command_id": id, "outcome": ConfirmOutcome::Canceled.as_str()}),
+961:                 );
+962:                 bail!("Confirmation canceled");
+963:             }
+964:         };
+965:         let mut guard = ConfirmGuard {
+966:             confirm: &self.confirm,
+967:             command_id: id.to_owned(),
+968:             observer: self.observer.as_ref(),
+969:             chrome_outgoing: self.is_chrome_ui().then_some(&self.outgoing),
+970:             active: true,
+971:         };
+972:         self.trace.record(
+973:             "confirm_prompt",
+974:             &json!({"command_id": id, "title": request.title, "detail": request.detail}),
+975:         );
+976:         backend
+977:             .status(&format!("Confirm: {}", request.title), Tone::Warning)
+978:             .await;
+979:         self.notify(SessionEvent::ConfirmPrompt(Some(request.clone())));
+980:         if self.opts.interactive {
+981:             println!("[CONFIRM] {}", marker_text(&request.title));
+982:             if let Some(detail) = &request.detail {
+983:                 for line in detail.lines() {
+984:                     println!("[CONFIRM] {}", marker_text(line));
+985:                 }
+986:             }
+987:             println!("[CONFIRM] Type /allow (or y) to allow, or /deny (or n) to deny.");
+988:         }
+989:         if self.is_chrome_ui() {
+990:             self.send(json!({
+991:                 "kind": "confirm_request",
+992:                 "command_id": request.command_id,
+993:                 "title": request.title,
+994:                 "detail": request.detail,
+995:             }))
+996:             .await?;
+997:         }
+998:         let outcome = match timeout(self.confirm_timeout, rx).await {
+999:             Ok(Ok(outcome)) => outcome,
+1000:             Ok(Err(_)) => ConfirmOutcome::Canceled,
+1001:             Err(_) => ConfirmOutcome::TimedOut,
+1002:         };
+1003:         guard.disarm();
+1004:         self.confirm.clear(id);
+1005:         self.notify(SessionEvent::ConfirmPrompt(None));
+1006:         if self.is_chrome_ui() {
+1007:             let _ = self
+1008:                 .send(json!({"kind": "confirm_clear", "command_id": id}))
+1009:                 .await;
+1010:         }
+1011:         backend.status("", Tone::Info).await;
+1012:         self.trace.record(
+1013:             "confirm_result",
+1014:             &json!({"command_id": id, "outcome": outcome.as_str()}),
+1015:         );
+1016:         match outcome {
+1017:             ConfirmOutcome::Approved => {
+1018:                 let summary = format!("Allowed: {}", request.title);
+1019:                 if self.opts.transport() == Transport::Rust {
+1020:                     println!("[CONFIRM] {}", marker_text(&summary));
+1021:                 }
+1022:                 self.notify(SessionEvent::Log(summary));
+1023:                 Ok(false)
+1024:             }
+1025:             ConfirmOutcome::Denied => bail!("Confirmation denied by user"),
+1026:             ConfirmOutcome::Canceled => bail!("Confirmation canceled"),
+1027:             ConfirmOutcome::TimedOut => bail!("Confirmation timed out"),
+1028:         }
+1029:     }
+1030: 
+1031:     async fn commands(
+1032:         &self,
+1033:         backend: &mut Backend,
+1034:         mut queue: mpsc::Receiver<Command>,
+1035:         interactive_confirm: bool,
+1036:     ) -> Result<()> {
+1037:         let mut executed = HashSet::new();
+1038:         let mut streaming = HashMap::new();
+1039:         let mut steered = false;
+1040:         loop {
+1041:             let command = if let Some(planner) = &self.planner {
+1042:                 tokio::select! {
+1043:                     biased;
+1044:                     _ = planner.release.notified() => {
+1045:                         backend.release_inputs().await?;
+1046:                         continue;
+1047:                     }
+1048:                     command = queue.recv() => command,
+1049:                 }
+1050:             } else {
+1051:                 queue.recv().await
+1052:             };
+1053:             let Some(command) = command else { break };
+1054:             match command {
+1055:                 Command::Status { text, kind } => {
+1056:                     let tone = kind.tone();
+1057:                     backend.display_status(&text, kind).await;
+1058:                     self.notify(SessionEvent::Status { text, tone });
+1059:                 }
+1060:                 Command::RemoteClear { .. } | Command::LocalClearOverlay => {
+1061:                     if let Command::RemoteClear { ingress } = command
+1062:                         && !self.freshness.is_current(0)
+1063:                         && let Err(error) = self.freshness.authorize(ingress)
+1064:                     {
+1065:                         let message = format!("Ignored annotations.clear: {error}");
+1066:                         log(self.trace, &message);
+1067:                         self.notify(SessionEvent::Log(message));
+1068:                         continue;
+1069:                     }
+1070:                     if backend.screen.ink {
+1071:                         let mut speech = self.speech.lock().await;
+1072:                         backend
+1073:                             .execute(&json!({"type":"annotations.clear"}))
+
+(Showing lines 899-1073 of 3711. Use offset=1074 to continue.)
+</content>

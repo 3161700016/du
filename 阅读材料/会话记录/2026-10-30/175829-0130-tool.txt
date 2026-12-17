@@ -1,0 +1,13 @@
+[du-archive] 2026-10-30T175829+08:00 | role=tool | blocks=text
+────────────
+v1 blocks: 9 v2 blocks: 9
+block1: ✓ 一致
+block2: ✓ 一致
+block3: ✓ 一致
+block4: ✓ 一致
+block5: ✓ 一致
+block6: ✓ 一致
+block7: ✓ 一致
+block8: ✓ 一致
+block9: ✓ 一致
+紫残留: 0

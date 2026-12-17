@@ -1,0 +1,19 @@
+[du-archive] 2026-11-02T202450+08:00 | role=tool | blocks=text
+────────────
+--- perl ---
+--- latexmk version ---
+--- miktex ---
+One MiKTeX Utility 1.12 (MiKTeX 26.5)
+
+--- xelatex ---
+MiKTeX-XeTeX 4.18 (MiKTeX 26.5)
+© 1994-2008 SIL International, © 2009-2026 Jonathan Kew, © 2010-2012 Hàn Thế Thành, © 2012-2013 Khaled Hosny
+latexmk : 
+At line:1 char:255
++ ... rite-Output '--- latexmk version ---'; latexmk --version 2>&1 | Selec ...
++                                            ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Sorry, but latexmk.exe did not succeed for the following reason:
+

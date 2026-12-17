@@ -1,0 +1,3 @@
+[du-archive] 2026-12-07T145858+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+中转站已经给了明确答案：这三个 Gemini 模型只认 Google 原生协议，OpenAI 和 Anthropic 都会被拒。我再确认 DSH 能不能把内置的 `google-generative-ai` 指到这个中转地址。

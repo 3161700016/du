@@ -1,0 +1,6 @@
+[du-archive] 2026-11-13T122451+08:00 | role=tool | blocks=text
+────────────
+OK C:\Users\31617\Desktop\大学英语公众号 - Copy\成品\2026-11-13-maybe-tomorrow-v0.html 19442 chars
+title: 也许明天，就找到回家的路了 | requester: crysalism 同学 | subtitle: Stereophonics《Maybe Tomorrow》｜ 你点我播
+maxLines=6 @但整首歌没有停在黑云里。副歌只有两句，翻 scrollW=526
+

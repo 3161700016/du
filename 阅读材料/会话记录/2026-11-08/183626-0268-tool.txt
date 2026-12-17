@@ -1,0 +1,36 @@
+[du-archive] 2026-11-08T183626+08:00 | role=tool | blocks=text
+────────────
+=== 成品\2026-11-08-one-day-v0.html （21704 字符）
+   section 71/71 ✓
+   p 120/120 ✓
+   span 0/0 ✓
+   strong 0/0 ✓
+   em 0/0 ✓
+   img 2（自闭/空标签，无需配对）
+   br 1（自闭/空标签，无需配对）
+   色值：hex 12 种，零 rgb()
+   判定：全部通过 ✓
+=== 成品\2026-11-08-great-wave-v1.html （23531 字符）
+   section 50/50 ✓
+   p 77/77 ✓
+   span 3/3 ✓
+   strong 33/33 ✓
+   em 0/0 ✓
+   img 3（自闭/空标签，无需配对）
+   br 0（自闭/空标签，无需配对）
+   色值：hex 11 种，零 rgb()
+   判定：全部通过 ✓
+=== 成品\2026-11-08-psychology-james-v1.html （27205 字符）
+   section 36/36 ✓
+   p 111/111 ✓
+   span 48/48 ✓
+   strong 24/24 ✓
+   em 0/0 ✓
+   img 2（自闭/空标签，无需配对）
+   br 1（自闭/空标签，无需配对）
+   色值：hex 10 种，零 rgb()
+   判定：全部通过 ✓
+成品/2026-11-08-one-day-v0.html | undefined: false | imgs: 2 | len: 21704
+成品/2026-11-08-great-wave-v1.html | undefined: false | imgs: 3 | len: 23531
+成品/2026-11-08-psychology-james-v1.html | undefined: false | imgs: 2 | len: 27205
+

@@ -1,0 +1,4 @@
+[du-archive] 2026-11-02T233046+08:00 | role=tool | blocks=text
+────────────
+LaTeX 中残留 ABC: 0
+引号数量(检查是否成对)： 50

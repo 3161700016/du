@@ -1,0 +1,126 @@
+[du-archive] 2026-12-17T200127+08:00 | role=tool | blocks=text
+────────────
+=== session.rs: receive/commands/freshness ===
+L339: struct Freshness {
+L345: impl Freshness {
+L357: fn fresh_epoch(&self) -> Option<u64> {
+L363: let epoch = ingress.context("Waiting for a fresh screen capture")?;
+L369: self.fresh_epoch() == ingress,
+L370: "Waiting for a fresh screen capture"
+L379: freshness: Arc<Freshness>,
+L387: self.freshness.capture.banner_revision() == self.revision
+L388: && self.freshness.is_current(self.epoch)
+L393: self.freshness.record_delivery(self.epoch);
+L411: freshness: Arc<Freshness>,
+L416: let ingress = self.freshness.fresh_epoch();
+L461: freshness: Arc<Freshness>,
+L479: let freshness = Arc::new(Freshness {
+L493: freshness: freshness.clone(),
+L505: incoming: Incoming { send, freshness },
+L642: async fn frames(&self) -> Result<()> {
+L643: let mut capture = self.freshness.capture.clone();
+L657: if !self.freshness.is_current(epoch) {
+L667: *self.freshness.delivered.lock().unwrap() = None;
+L682: if !self.freshness.is_current(epoch) || capture.banner_revision() != revision {
+L692: freshness: self.freshness.clone(),
+L709: async fn receive(
+L714: let mut batch_seq: u64 = 0;
+L785: self.freshness.capture.clear_banner();
+L848: self.refresh_planner_activity(planner).await?;
+L852: "computer.commands" => {
+L853: batch_seq += 1;
+L856: if update["op"] == "ready"
+L861: self.confirm.cancel((batch_seq, idx), target.as_deref());
+L866: seq: batch_seq,
+L873: batch_seq += 1;
+L875: self.confirm.cancel((batch_seq, 0), target.as_deref());
+L890: self.refresh_planner_activity(planner).await?;
+L1031: async fn commands(
+L1062: && !self.freshness.is_current(0)
+L1063: && let Err(error) = self.freshness.authorize(ingress)
+L1096: if update["op"] != "ready" {
+L1108: *active = !matches!(kind, "computer.wait" | "computer.sleep");
+L1128: && !matches!(kind, "computer.wait" | "computer.sleep");
+L1139: let authorized = self.freshness.authorize(ingress);
+L1160: && !matches!(kind, "computer.wait" | "computer.sleep")
+L1173: backend.execute_command(cmd).await
+L1191: backend.execute_command(cmd).await
+L1229: self.refresh_planner_activity(planner).await?;
+L1327: self.freshness.capture.clear_banner();
+L1546: freshness: self.freshness.clone(),
+L1586: return self.freshness.capture.x11_layout_changed().await;
+L1610: async fn receive(peer: &Peer, event: Value) -> Result<()> {
+L1779: session.freshness.record_delivery(0);
+L1788: json!({"type":"computer.commands","updates":[
+L1789: {"op":"ready","command_id":"hangup-once","command":{"type":"computer.hangup"}}
+L1818: session.freshness.record_delivery(0);
+L1822: tx.send(Command::RemoteBatch { directive: None, seq: 1, ingress: Some(0), event: json!({"type":"computer.commands","updates":[
+L1823: {"op":"ready","command_id":"invalid","command":{"type":"computer.ink","tool":"eraser","points":[]}},
+L1824: {"op":"ready","command_id":"pen","command":{"type":"computer.ink","tool":"pen","points":[[300,300],[360,300]]}},
+L1825: {"op":"ready","command_id":"erase-pen","command":{"type":"computer.ink","tool":"eraser","size":20,"points":[[300,300],[360,300]]}},
+L1826: {"op":"ready","command_id":"first","command":{"type":"computer.ink","tool":"text1","points":[[64,32]],"text":"first"}},
+L1827: {"op":"ready","command_id":"miss","command":{"type":"computer.ink","tool":"eraser","points":[[900,600]]}},
+L1828: {"op":"ready","command_id":"erase","command":{"type":"computer.ink","tool":"eraser","points":[[80,60]]}},
+=== options.rs fps default / prompt ===
+L15: ConfigFile, DEFAULT_FPS, DEFAULT_REASONING_EFFORT, PlannerConfig, ReviewChange,
+L373: reasoning_effort: Option<String>,
+L376: fps: Option<f64>,
+L692: pub fn reasoning_effort(&self) -> &str {
+L693: self.reasoning_effort
+L695: .or(self.loaded_config.reasoning_effort.as_deref())
+L696: .unwrap_or(DEFAULT_REASONING_EFFORT)
+L699: pub fn fps(&self) -> f64 {
+L700: self.fps.or(self.loaded_config.fps).unwrap_or(DEFAULT_FPS)
+L746: (self.reasoning_effort.is_some(), "--reasoning-effort"),
+L747: (self.fps.is_some(), "--fps"),
+L845: let fps = self.fps();
+L847: fps > 0.0 && fps <= 30.0 && Duration::try_from_secs_f64(1.0 / fps).is_ok(),
+L1335: &["--fps", "0"],
+L1336: &["--fps", "31"],
+L1621: reasoning_effort = "high"
+L1622: fps = 18.0
+L1670: assert_eq!(from_toml.reasoning_effort(), "high");
+L1671: assert!((from_toml.fps() - 18.0).abs() < 1e-6);
+L1687: "--fps",
+=== capture.rs fps/scale ===
+L12: use image::{ImageFormat, RgbImage, RgbaImage, codecs::jpeg::JpegEncoder, imageops::FilterType};
+L23: frame::{FrameEncoding, VideoFrame},
+L277: pub(crate) fn scale_screen(width: u32, height: u32) -> Result<Screen> {
+L282: let scaled_width = (f64::from(width) * 720.0 / f64::from(height)).round() as u32;
+L284: (2..=8192).contains(&scaled_width),
+L288: width: scaled_width.next_multiple_of(2),
+L306: scale_factor: f32,
+L307: scale_to_pixels: bool,
+L309: let scale = if scale_to_pixels && scale_factor.is_finite() && scale_factor > 0.0 {
+L310: f64::from(scale_factor)
+L314: let w = (f64::from(width) * scale).round() as u32;
+L315: let h = (f64::from(height) * scale).round() as u32;
+L317: (f64::from(x) * scale).round() as i32,
+L318: (f64::from(y) * scale).round() as i32,
+L320: let screen = scale_screen(w, h)?;
+L368: pub scale_percent: u32,
+L412: self.scale_percent
+L705: let scale_factor = m.scale_factor().unwrap_or(1.0);
+L706: let scale_percent = if scale_factor.is_finite() && scale_factor > 0.0 {
+L707: (f64::from(scale_factor) * 100.0).round() as u32
+L719: scale_percent,
+L752: let screen = scale_screen(w, h)?;
+L798: let screen = scale_screen(w, h)?;
+L884: let scale_factor = target.scale_factor().unwrap_or(1.0);
+L894: scale_factor,
+L940: let scale = target["scale"].as_f64().unwrap_or(1.0);
+L941: ensure!(scale.is_finite() && scale > 0.0, "Invalid monitor scale");
+L943: let d = (target[key].as_f64().context("Missing output size")? / scale).round() as u32;
+L971: screen: scale_screen(w, h)?,
+L988: screen: scale_screen(w, h)?,
+L1024: screen: scale_screen(*pw, *ph)?,
+L1097: screen: scale_screen(fw, fh)?,
+L1107: screen: scale_screen(fw, fh)?,
+L1142: screen: scale_screen(*pw, *ph)?,
+L1171: screen: scale_screen(w, h)?,
+L1334: screen: scale_screen(logical.width, logical.height)?,
+L1385: let (x, y) = cursor.scale(self.screen, *self.dimensions.read().unwrap());
+L1506: pub(crate) fn blend_rgb(&self, target: &mut RgbImage) {
+L1533: chip.blend_rgb(target);
+L1537: fn composite_jpeg(&self, jpeg: Vec<u8>) -> Result<Vec<u8>> {
+

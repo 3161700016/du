@@ -1,0 +1,17 @@
+[du-archive] 2026-11-17T200236+08:00 | role=tool | blocks=text
+────────────
+Found 12 matches
+
+D:\Programs\Python\Python311\Lib\site-packages\yt_dlp\downloader\external.py
+Line 37: class ExternalFD(FragmentFD):
+Line 142:     def _call_downloader(self, tmpfilename, info_dict):
+Line 143:         """ Either overwrite this or implement _make_cmd """
+Line 144:         cmd = [encodeArgument(a) for a in self._make_cmd(tmpfilename, info_dict)]
+Line 215:     def _make_cmd(self, tmpfilename, info_dict):
+Line 265:     def _make_cmd(self, tmpfilename, info_dict):
+Line 281:     def _make_cmd(self, tmpfilename, info_dict):
+Line 304: class Aria2cFD(ExternalFD):
+Line 312:     def _make_cmd(self, tmpfilename, info_dict):
+Line 356: class HttpieFD(ExternalFD):
+Line 360:     def _make_cmd(self, tmpfilename, info_dict):
+Line 400:     def _call_downloader(self, tmpfilename, info_dict):

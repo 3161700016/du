@@ -1,0 +1,37 @@
+[du-archive] 2026-12-17T213053+08:00 | role=tool | blocks=text
+────────────
+--- hyperref warning context ---
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd)
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\(' on input line 74.
+
+
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\lambda' on input line 74.
+
+
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\)' on input line 74.
+
+[1] [2] [3] [4] [5] [6] [7] [8]
+
+[1] [2] [3] [4] [5] [6] [7] [8]
+Missing character: There is no Ⅰ in font [lmroman10-regular]:mapping=tex-text;!
+[9] (lowtemp_report.aux) )
+Output written on lowtemp_report.pdf (9 pages).
+Transcript written on lowtemp_report.log.
+--- PDF tools ---
+pdfinfo: C:\Users\31617\AppData\Local\Programs\MiKTeX\miktex\bin\x64\pdfinfo.exe
+pdftotext: C:\Users\31617\AppData\Local\Programs\MiKTeX\miktex\bin\x64\pdftotext.exe
+pdftoppm: C:\Users\31617\AppData\Local\Programs\MiKTeX\miktex\bin\x64\pdftoppm.exe
+mutool: 
+gswin64c: 
+gs: 
+--- python pdf libs ---
+fitz False pypdf False pdf2image False
+

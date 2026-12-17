@@ -1,0 +1,63 @@
+[du-archive] 2026-11-17T201310+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\物理效应：低温物理\tools\ytdl.py</path>
+<type>file</type>
+<content>
+214:                             have += len(block)
+215:                             chunks[idx] = (start, end, have)
+216:                             speed.add(len(block))
+217:                             buf += len(block)
+218:                         if buf == 0:
+219:                             raise RuntimeError("连接未返回数据")
+220:                 except Exception as e:  # noqa: BLE001
+221:                     if stop_flag.is_set():
+222:                         break
+223:                     time.sleep(2)
+224:                     if str(e) not in errors:
+225:                         errors.append(str(e))
+226:         finally:
+227:             fh.close()
+228: 
+229:     threads = [threading.Thread(target=worker, args=(i,), daemon=True) for i in range(parts)]
+230:     for t in threads:
+231:         t.start()
+232:     try:
+233:         for t in threads:
+234:             t.join()
+235:     except KeyboardInterrupt:
+236:         stop_flag.set()
+237:         save_state()
+238:         speed.stop = True
+239:         print("\n  已中断，进度已保存；重新运行同一命令即可续传")
+240:         raise SystemExit(130)
+241:     speed.stop = True
+242:     save_state()
+243:     missing = [(i, c) for i, c in enumerate(chunks) if c[2] < c[1] - c[0] + 1]
+244:     if missing:
+245:         raise RuntimeError(f"{len(missing)} 个分段未完成（{errors[:1]}）")
+246:     state_path.unlink(missing_ok=True)
+247:     sys.stdout.write("\r" + " " * 78 + "\r")
+248:     avg = speed.done / max(time.time() - speed.t0, 1e-6) / MB
+249:     print(f"  {label}: 完成 {human(size)}（平均 {avg:.2f} MB/s）")
+250: 
+251: 
+252: # ─────────────────────── 选流 ───────────────────────
+253: 
+254: def pick_video(formats: list[dict], quality: int, codec: str) -> dict | None:
+255:     # 只要可直接 Range 的 https 分段流：m3u8/HLS 是播放列表，不能当文件下
+256:     cands = [f for f in formats
+257:              if f.get("vcodec") not in (None, "none") and f.get("acodec") in (None, "none")
+258:              and str(f.get("protocol", "https")).startswith("http")
+259:              and (f.get("height") or 0) <= quality and f.get("ext") in ("mp4", "webm")]
+260:     if not cands:
+261:         return None
+262:     best_h = max(f.get("height") or 0 for f in cands)
+263:     cands = [f for f in cands if (f.get("height") or 0) == best_h]
+264:     pref = {"h264": ("avc1",), "vp9": ("vp9", "vp09"), "av1": ("av01",),
+265:             "auto": ("avc1", "vp9", "vp09", "av01")}[codec]
+266:     for tag in pref:
+267:         hit = [f for f in cands if tag in (f.get("vcodec") or "")]
+268:         if hit:
+
+(Showing lines 214-268 of 449. Use offset=269 to continue.)
+</content>

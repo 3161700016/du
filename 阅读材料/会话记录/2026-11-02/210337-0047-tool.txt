@@ -1,0 +1,13 @@
+[du-archive] 2026-11-02T210337+08:00 | role=tool | blocks=text
+────────────
+
+ERR: C:\Users\31617\Desktop\��������ʵ��IV\��ԭ�ӹ���\analysis\report_figs.py:128: SyntaxWarning: invalid escape sequence '\l'
+  ax.text(0.02, 2.55, '�� 568/498 �ļ������ nd �ķ��ѣ�Ӧ������һ�߶ȣ�$\ll$ 1 cm$^{-1}$��',
+C:\Users\31617\Desktop\��������ʵ��IV\��ԭ�ӹ���\analysis\report_figs.py:135: SyntaxWarning: invalid escape sequence '\D'
+  ax.set_ylabel('˫�߲�����  $\Delta\tilde{\nu}$ / cm$^{-1}$', fontsize=10.5)
+Traceback (most recent call last):
+  File "C:\Users\31617\Desktop\��������ʵ��IV\��ԭ�ӹ���\analysis\report_figs.py", line 5, in <module>
+    import matplotlib
+ModuleNotFoundError: No module named 'matplotlib'
+
+exit 1

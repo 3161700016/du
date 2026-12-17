@@ -1,0 +1,4 @@
+[du-archive] 2026-11-08T183410+08:00 | role=tool | blocks=text
+────────────
+ok 12395 | 贝壳紫 refs: 3
+

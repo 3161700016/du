@@ -1,0 +1,36 @@
+[du-archive] 2026-11-17T194920+08:00 | role=tool | blocks=text
+────────────
+=== D:\dsh-desktop ===
+
+Mode   Name
+----   ----
+d----- app 
+
+
+=== resources ===
+
+Mode      MB Name             
+----      -- ----             
+d-----     0 app.asar.unpacked
+d-----     0 runtime          
+-a----     0 app-update.yml   
+-a---- 115.7 app.asar         
+-a----   0.1 default_app.asar 
+-a----   0.1 elevate.exe      
+-a----   0.1 icon.png         
+-a----     0 tray.ico         
+
+
+=== DSH env ===
+
+Name            Value                                       
+----            -----                                       
+DSH_HOME        C:\Users\31617\.dsh                         
+DSH_PROFILE     desktop                                     
+DSH_PROFILE_DIR C:\Users\31617\.dsh\profiles\desktop        
+DSH_SESSION_ID  session-704ecfac-7b41-498b-ac03-678c093fa618
+DSH_SHELL       1                                           
+DSH_WEB_URL     http://127.0.0.1:19387                      
+
+
+

@@ -1,0 +1,8 @@
+[du-archive] 2026-12-07T185508+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+**实测铁证**(本机 Node v24.18):
+
+- 只给 `HTTPS_PROXY/HTTP_PROXY` 变量 → `UND_ERR_CONNECT_TIMEOUT`(fetch 默认根本不理环境变量)❌
+- 加上 `NODE_USE_ENV_PROXY=1` → **HTTP_OK,拿到 grok 模型列表** ✅
+
+所以方案成立的前提是：DSH 的 Electron 主进程里跑的 Node ≥ 24。现在解析打包的 `app.asar` 确认版本信息，顺便看看 host Service 里有没有现成的系统信息接口：

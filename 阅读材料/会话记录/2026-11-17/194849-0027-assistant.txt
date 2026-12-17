@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T194849+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+视频是 Veritasium 的《I finally saw quantum physics with my own eyes...》，时长 1:05:55。查看格式和字幕列表。

@@ -1,0 +1,12 @@
+[du-archive] 2026-12-07T142848+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\profiles\desktop\cordis.yml</path>
+<type>file</type>
+<content>
+1: # dsh profile root — an empty entry list. The tree is composed as patches:
+2: # each bundle in package.json's dsh.profile.bundles, then cordis.patch.yml, then any
+3: # --patch overlays. Edit cordis.patch.yml, not this file.
+4: []
+
+(End of file - total 4 lines)
+</content>

@@ -1,0 +1,54 @@
+[du-archive] 2026-11-13T121330+08:00 | role=tool | blocks=text
+────────────
+
+Name                                        Length LastWriteTime         
+----                                        ------ -------------         
+2026-11-08-great-wave-v1.html                29661 11/8/2026 6:36:19 AM  
+_build-great-wave.mjs                        14023 11/8/2026 6:36:06 AM  
+2026-11-08-one-day-v0.html                   24711 11/8/2026 6:35:55 AM  
+_build-one-day.mjs                           10587 11/8/2026 6:35:55 AM  
+2026-11-08-psychology-james-v1.html          31371 11/8/2026 6:35:32 AM  
+2026-09-19-liberte-v2.html                   25231 10/30/2026 6:58:19 AM 
+2026-09-19-w8-solitude-thoreau-v1.html       20794 10/30/2026 6:38:53 AM 
+2026-10-30-the-idiot-v0.html                 16906 10/30/2026 6:20:14 AM 
+2026-10-23-last-supper-v1.html               23210 10/23/2026 2:23:44 AM 
+2026-09-19-behavior-franklin-v0.html         24447 10/23/2026 2:05:05 AM 
+2026-10-23-garden-song-v0.html               21017 10/23/2026 2:03:48 AM 
+2026-09-19-w5-system-thoreau-v0.html         20277 10/10/2026 11:01:32 AM
+2026-09-19-arnolfini-v0.html                 21402 10/10/2026 10:46:05 AM
+2026-09-19-song-of-the-soul-whitman-v0.html  15361 9/24/2026 5:59:12 AM  
+2026-09-24-blue-v0.html                      17538 9/24/2026 4:17:53 AM  
+2026-09-19-girl-with-pearl-v1.html           23588 9/24/2026 4:02:30 AM  
+_sync-w15.mjs                                 1916 9/19/2026 8:34:45 AM  
+2026-09-19-social-life-austen-v0.html        24327 9/19/2026 8:28:48 AM  
+2026-09-19-liberte-v1.html                   28867 9/19/2026 8:25:24 AM  
+_check-w15.js                                 2373 9/19/2026 8:24:25 AM  
+2026-09-19-grande-jatte-v0.html              28108 9/19/2026 8:21:17 AM  
+2026-09-19-liberte-v0.html                   29467 9/19/2026 8:21:05 AM  
+2026-09-19-devils-checkmate-v0.html          27035 9/19/2026 8:07:42 AM  
+2026-09-19-great-wave-v0.html                29019 9/19/2026 8:05:56 AM  
+2026-09-19-girl-with-pearl-v0.html           23588 9/19/2026 8:04:02 AM  
+2026-09-19-american-gothic-v0.html           21840 9/19/2026 8:01:55 AM  
+2026-09-19-starry-night-v0.html              18012 9/19/2026 7:57:28 AM  
+2026-09-19-plague-journal-v0.html            25713 9/19/2026 7:57:23 AM  
+2026-09-19-love-and-friendship-v0.html       21292 9/19/2026 7:52:03 AM  
+2026-09-19-last-supper-v0.html               19322 9/19/2026 6:45:29 AM  
+2026-09-19-death-of-marat-v0.html            19851 9/19/2026 6:43:46 AM  
+2026-09-19-psychology-james-v0.html          31462 9/19/2026 6:42:08 AM  
+2026-09-19-yuedu-w12-brain-attic-v0.html     18252 9/19/2026 6:41:45 AM  
+2026-09-19-ophelia-v0.html                   20012 9/19/2026 6:40:38 AM  
+_check-w12.js                                 1837 9/19/2026 6:38:26 AM  
+2026-09-19-environment-dickens-v0.html       19501 9/19/2026 6:35:52 AM  
+2026-09-19-tangled-bank-v0.html              13675 9/19/2026 6:32:46 AM  
+2026-09-19-w8-solitude-thoreau-v0.html       20795 9/19/2026 6:32:18 AM  
+2026-09-19-leisure-jerome-v0.html            18383 9/19/2026 6:31:13 AM  
+2026-09-18-night-watch-v1.html               15977 9/18/2026 10:23:02 AM 
+2026-09-15-rebel-heart-v0.html               20310 9/18/2026 9:49:14 AM  
+2026-09-18-education-douglass-v0.html        16263 9/18/2026 9:22:17 AM  
+2026-09-15-aiya-green-v0.html                43569 9/15/2026 5:12:33 AM  
+2026-09-15-mona-lisa-v0.html                 18347 9/15/2026 4:22:10 AM  
+2026-09-14-yellow-v0.html                    24920 9/14/2026 7:52:23 AM  
+2026-09-14-174047-1-v1.html                  61653 9/14/2026 6:42:03 AM  
+
+
+

@@ -1,0 +1,42 @@
+[du-archive] 2026-12-15T135437+08:00 | role=tool | blocks=text
+────────────
+wrote 01-photoresistor.tex 69 lines
+wrote 02-solar.tex 204 lines
+wrote 03-pmt.tex 89 lines
+wrote 04-reflection.tex 17 lines
+wrote 05-refs.tex 7 lines
+wrote 06-appendix.tex 36 lines
+EXIT1 0
+EXIT2 0
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc
+.sty)))
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hxetex.def
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfil
+echeck.sty
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquec
+ounter.sty)))) (main.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/translations/dicts\tran
+slations-basic-dictionary-english.trsl) (main.out) (main.out)
+(sections/01-photoresistor.tex
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd)
+[1]) (sections/02-solar.tex [2]
+Missing character: There is no 、 in font [lmroman12-regular]:mapping=tex-text;!
+Missing character: There is no 、 in font [lmroman12-regular]:mapping=tex-text;!
+Missing character: There is no 、 in font [lmroman12-regular]:mapping=tex-text;!
+[3] [4] [5] [6] [7] [8]
+Missing character: There is no 、 in font [lmroman12-regular]:mapping=tex-text;!
+Missing character: There is no 、 in font [lmroman12-regular]:mapping=tex-text;!
+Missing character: There is no 、 in font [lmroman12-regular]:mapping=tex-text;!
+Missing character: There is no 、 in font [lmroman12-regular]:mapping=tex-text;!
+[9]) (sections/03-pmt.tex [10] [11] [12]) (sections/04-reflection.tex [13]
+[14]) (sections/05-refs.tex [15]) (sections/06-appendix.tex) [16] (main.aux) )
+Output written on main.pdf (16 pages).
+Transcript written on main.log.
+
+

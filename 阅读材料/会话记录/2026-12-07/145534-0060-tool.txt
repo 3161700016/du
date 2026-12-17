@@ -1,0 +1,120 @@
+[du-archive] 2026-12-07T145534+08:00 | role=tool | blocks=text
+────────────
+
+Name                            Length
+----                            ------
+api                                   
+auth                                  
+compat                                
+providers                             
+utils                                 
+bedrock-provider.d.ts           354   
+bedrock-provider.d.ts.map       332   
+bedrock-provider.js             189   
+bedrock-provider.js.map         411   
+bun-oauth.d.ts                  172   
+bun-oauth.d.ts.map              1145  
+bun-oauth.js                    989   
+bun-oauth.js.map                1774  
+cli.d.ts                        64    
+cli.d.ts.map                    4774  
+cli.js                          4543  
+cli.js.map                      9552  
+compat.d.ts                     4399  
+compat.d.ts.map                 13808 
+compat.js                       8696  
+compat.js.map                   18382 
+env-api-keys.d.ts               1164  
+env-api-keys.d.ts.map           8765  
+env-api-keys.js                 7279  
+env-api-keys.js.map             12955 
+image-models.d.ts               907   
+image-models.d.ts.map           2628  
+image-models.generated.d.ts     18140 
+image-models.generated.d.ts.map 20386 
+image-models.generated.js       20119 
+image-models.generated.js.map   32538 
+image-models.js                 811   
+image-models.js.map             2780  
+images-api-registry.d.ts        890   
+images-api-registry.d.ts.map    2581  
+images-api-registry.js          764   
+images-api-registry.js.map      2604  
+images-models.d.ts              4671  
+images-models.d.ts.map          12258 
+images-models.js                5309  
+images-models.js.map            15169 
+images.d.ts                     372   
+images.d.ts.map                 1157  
+images.js                       544   
+images.js.map                   1369  
+index.d.ts                      1962  
+index.d.ts.map                  3758  
+index.js                        811   
+index.js.map                    3043  
+legacy-api-aliases.d.ts         4435  
+legacy-api-aliases.d.ts.map     7564  
+legacy-api-aliases.js           4329  
+legacy-api-aliases.js.map       8120  
+model-catalog.d.ts              902   
+model-catalog.d.ts.map          1979  
+model-catalog.js                156   
+model-catalog.js.map            1251  
+models-store.d.ts               1347  
+models-store.d.ts.map           2726  
+models-store.js                 431   
+models-store.js.map             2206  
+models.d.ts                     9769  
+models.d.ts.map                 32819 
+models.generated.d.ts           4847  
+models.generated.d.ts.map       10003 
+models.generated.js             4373  
+models.generated.js.map         9291  
+models.js                       17555 
+models.js.map                   44512 
+oauth.d.ts                      309   
+oauth.d.ts.map                  555   
+oauth.js                        44    
+oauth.js.map                    424   
+session-resources.d.ts          290   
+session-resources.d.ts.map      1060  
+session-resources.js            640   
+session-resources.js.map        1462  
+types.d.ts                      31709 
+types.d.ts.map                  48633 
+types.js                        44    
+types.js.map                    33707 
+
+
+
+== openai-responses fetch usage
+-- azure-openai-responses.d.ts
+-- azure-openai-responses.d.ts.map
+-- azure-openai-responses.js
+-- azure-openai-responses.js.map
+-- azure-openai-responses.lazy.d.ts
+-- azure-openai-responses.lazy.d.ts.map
+-- azure-openai-responses.lazy.js
+-- azure-openai-responses.lazy.js.map
+-- openai-responses-shared.d.ts
+-- openai-responses-shared.d.ts.map
+-- openai-responses-shared.js
+-- openai-responses-shared.js.map
+-- openai-responses.d.ts
+-- openai-responses.d.ts.map
+-- openai-responses.js
+-- openai-responses.js.map
+-- openai-responses.lazy.d.ts
+-- openai-responses.lazy.d.ts.map
+-- openai-responses.lazy.js
+-- openai-responses.lazy.js.map
+-- azure-openai-responses.d.ts
+-- azure-openai-responses.d.ts.map
+-- azure-openai-responses.js
+-- azure-openai-responses.js.map
+-- azure-openai-responses.models.d.ts
+-- azure-openai-responses.models.d.ts.map
+-- azure-openai-responses.models.js
+-- azure-openai-responses.models.js.map
+-- azure-openai-responses.json
+

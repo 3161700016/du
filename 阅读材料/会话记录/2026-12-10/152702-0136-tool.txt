@@ -1,0 +1,57 @@
+[du-archive] 2026-12-10T152702+08:00 | role=tool | blocks=text
+────────────
+=== platform.deepseek.com @47922057
+ct({ id: z.uuid() });
+/** Validated deployment choices. */
+const Config = Schema.object({
+	platformOrigin: Schema.string().default("https://platform.deepseek.com"),
+	desktopPlatform: Schema.union([
+		Schema.const("darwin"),
+		Schema.const("win32"),
+		Schema.const(null)
+	]).default(null),
+	embeddedPageDist: Schema.string().default(""),
+	inferenceOrigin: Schem
+
+=== platform.deepseek.com @47953724
+.uuid() });
+/** Validated deployment choices. */
+export const Config = Schema.object({
+    platformOrigin: Schema.string().default('https://platform.deepseek.com'),
+    desktopPlatform: Schema.union([Schema.const('darwin'), Schema.const('win32'), Schema.const(null)]).default(null),
+    embeddedPageDist: Schema.string().default(''),
+    inferenceOrigin: Schem
+
+platform.deepseek.com hits=2
+chat.deepseek.com hits=0
+=== api.deepseek.com @28407298
+ek card edits the `llm-deepseek` endpoint, credentials, and model catalog. It uses Messages, with the default endpoint placeholder `https://api.deepseek.com/anthropic`.
+
+Expand **Customized settings     Model options** to edit each model. Both provider families share the same row layout, labels, and icons: context window and max output tokens occupy two colu
+
+=== api.deepseek.com @28424864
+          
+
+`llm-deepseek`     DeepSeek                                                        Messages                            `https://api.deepseek.com/anthropic`   
+
+      **                                **                                                                                                                      token                   **  
+
+api.deepseek.com hits=20
+account.deepseek.com hits=0
+setProxy hits=0
+proxyBypassRules hits=0
+=== session.defaultSession @120815605
+= ready.injections;
+				welcomeBackend = await connectDesktopWelcome(ready.url, (input, init) => net.fetch(input, init), async () => (await session.defaultSession.cookies.get({ url: ready.url })).map((cookie) => `${cookie.name}=${cookie.value}`).join("; "));
+				analyticsEnabled = await welcomeBackend.analyticsEnabled().catch(() => false);
+				if (!reportedL
+
+=== session.defaultSession @120824919
+ Promise.resolve(new Response(null, { status: 404 }));
+	});
+	installDesktopDirectoryPicker(() => mainWindow);
+	installMicrophonePermissions(session.defaultSession, () => mainWindow?.webContents);
+	const shortcuts = installDesktopShortcuts(() => mainWindow, app.getPath("userData"), process.platform === "darwin" ? "macos" : process.platform === "win32" ? "wind
+
+session.defaultSession hits=3
+

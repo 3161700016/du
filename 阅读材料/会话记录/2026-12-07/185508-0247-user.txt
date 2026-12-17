@@ -1,0 +1,4 @@
+[du-archive] 2026-12-07T185508+08:00 | role=user | blocks=text,text
+────────────
+现在能获取模型，但还是不能用gemini，报错400: {"code":"protocol_not_supported","message":"模型 gemini-4-hydrogen 不支持 chat completions 协议 (request id: 01M97MDG3NCT0JERPFMSAB50AZ)","type":"packy_api_error"}。是不是因为gemini必须用自家的api格式？但是dsh里没有gemini native generative content选项，怎么办
+[时间锚点] 当前本地时间：2026-12-07 14:55:34 (+08:00 星期一)

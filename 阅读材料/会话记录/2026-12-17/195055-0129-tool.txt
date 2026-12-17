@@ -1,0 +1,88 @@
+[du-archive] 2026-12-17T195055+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\wake\mod.rs</path>
+<type>file</type>
+<content>
+1: //! Local always-listening wake-word and stop-word controller for hands-free control.
+2: mod audio;
+3: mod bpe;
+4: mod fbank;
+5: mod kws;
+6: pub mod model;
+7: 
+8: use std::{
+9:     sync::{
+10:         Arc,
+11:         atomic::{AtomicU8, Ordering},
+12:     },
+13:     time::{Duration, Instant},
+14: };
+15: 
+16: use anyhow::{Context, Result};
+17: use tokio::sync::mpsc;
+18: use tokio_util::sync::CancellationToken;
+19: 
+20: use crate::{
+21:     backend::Backend,
+22:     options::{Options, WakeConfig},
+23:     protocol::Trace,
+24:     session::{ConnectionState, ControlCommand, SessionEvent},
+25: };
+26: 
+27: pub use audio::{Chime, play_chime};
+28: pub use kws::{Detection, KeywordSpotter, WakeKind, WakePhase};
+29: 
+30: const TRIGGER_COOLDOWN: Duration = Duration::from_millis(1_500);
+31: 
+32: #[derive(Clone, Debug)]
+33: pub enum WakeEvent {
+34:     Status(String),
+35:     Listening,
+36:     MicLevel(f32),
+37:     Triggered(Detection),
+38:     Error(String),
+39: }
+40: 
+41: pub struct WakeHandle {
+42:     phase: Arc<AtomicU8>,
+43:     cancel: CancellationToken,
+44:     task: tokio::task::JoinHandle<()>,
+45: }
+46: 
+47: fn encode_phase(phase: WakePhase) -> u8 {
+48:     match phase {
+49:         WakePhase::Standby => 0,
+50:         WakePhase::Active => 1,
+51:     }
+52: }
+53: 
+54: fn decode_phase(value: u8) -> WakePhase {
+55:     if value == 0 {
+56:         WakePhase::Standby
+57:     } else {
+58:         WakePhase::Active
+59:     }
+60: }
+61: 
+62: impl WakeHandle {
+63:     pub fn start(
+64:         config: WakeConfig,
+65:         mic_device: Option<String>,
+66:         initial_phase: WakePhase,
+67:         events: mpsc::UnboundedSender<WakeEvent>,
+68:     ) -> Self {
+69:         let phase = Arc::new(AtomicU8::new(encode_phase(initial_phase)));
+70:         let cancel = CancellationToken::new();
+71:         let phase_bg = phase.clone();
+72:         let cancel_bg = cancel.clone();
+73: 
+74:         let task = tokio::spawn(async move {
+75:             if let Err(e) =
+76:                 run_listener(config, mic_device, phase_bg, cancel_bg, events.clone()).await
+77:             {
+78:                 let _ = events.send(WakeEvent::Error(format!("{e:#}")));
+79:             }
+80:         });
+
+(Showing lines 1-80 of 396. Use offset=81 to continue.)
+</content>

@@ -1,0 +1,10 @@
+[du-archive] 2026-11-13T122110+08:00 | role=tool | blocks=text
+────────────
+visible ASCII quotes: 0
+curly: 50
+head: 
+USTB ENGLISH · 你点我播也许明天，就找到回家的路了Stereophonics《Maybe Tomorrow》｜ 你点我播它只说“也许”，没说一定。今天，听一首关于回家的歌。♪ 点歌人 · crysalism 同学
+♪ 歌曲组件插入位 ｜ Maybe Tomorrow — Stereophonics
+“These little black clouds keep walking around with me”这些小小的黑云，一直跟着我走—— 有些日子，天是灰的，说不清为什么
+PART 01为什么是今天
+

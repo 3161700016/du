@@ -1,0 +1,11 @@
+[du-archive] 2026-12-15T135415+08:00 | role=tool | blocks=text
+────────────
+md fixed
+wrote 01-photoresistor.tex 69 lines
+wrote 02-solar.tex 204 lines
+wrote 03-pmt.tex 89 lines
+wrote 04-reflection.tex 17 lines
+wrote 05-refs.tex 7 lines
+wrote 06-appendix.tex 36 lines
+
+

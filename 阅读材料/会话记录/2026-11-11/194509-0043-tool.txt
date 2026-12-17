@@ -1,0 +1,4 @@
+[du-archive] 2026-11-11T194509+08:00 | role=tool | blocks=text
+────────────
+语法检查通过 (UTF-8 BOM)
+

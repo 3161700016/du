@@ -1,0 +1,14 @@
+[du-archive] 2026-12-07T143533+08:00 | role=tool | blocks=text
+────────────
+== children of DSH host (PID 24596)
+
+
+ProcessId   : 11828
+Name        : DeepSeek Harness.exe
+CommandLine : "D:\dsh-desktop\app\DeepSeek Harness.exe" D:\dsh-desktop\app\resources\app.asar\dsh\node_modules\@deepseek-ai\dsh-subprocess-local\lib\runner.js -- C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoLogo -NoProfile -NonInteractive -Command "[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); $OutputEncoding = [System.Text.UTF8Encoding]::new($false); 
+              Write-Output '== children of DSH host (PID 24596)'; Get-CimInstance Win32_Process -Filter \"ParentProcessId=24596\" | Select-Object ProcessId,Name,CommandLine | Format-List | Out-String -Width 400"
+
+
+
+
+

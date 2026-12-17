@@ -1,0 +1,12 @@
+[du-archive] 2026-12-10T153143+08:00 | role=tool | blocks=text
+────────────
+[stderr]
+pwsh : The term 'pwsh' is not recognized as the name of a cmdlet, function, script file, or operable program. Check 
+the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:129
++ ... utputEncoding = [System.Text.UTF8Encoding]::new($false); pwsh -NoProf ...
++                                                              ~~~~
+    + CategoryInfo          : ObjectNotFound: (pwsh:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+[exit code: 1]

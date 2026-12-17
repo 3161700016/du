@@ -1,0 +1,21 @@
+[du-archive] 2026-11-17T202429+08:00 | role=tool | blocks=text
+────────────
+=== resolve via junction ===
+exports: apply,inject,name
+inject: ["tools"]
+=== uninstall ===
+已移除挂载：C:\Users\31617\AppData\Local\Temp\dsh-test-profile\node_modules\dsh-youtube-dl
+已从 cordis.patch.yml 移除条目（备份 cordis.patch.yml.bak-20261117-082429）
+重启 DSH 桌面端后生效。
+=== patch after uninstall ===
+# test profile patch layer
+- id: locale
+  name: "@deepseek-ai/dsh-client-locale"
+  config:
+    preference: zh
+
+=== link exists? ===
+False
+=== source still alive? ===
+True
+

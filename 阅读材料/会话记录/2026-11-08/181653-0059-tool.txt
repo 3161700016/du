@@ -1,0 +1,16 @@
+[du-archive] 2026-11-08T181653+08:00 | role=tool | blocks=text
+────────────
+#B9761F on #FFFFFF = 3.70
+#B9761F on #FBF7EF = 3.46
+#5E6E78 on #FFFFFF = 5.28
+#5E6E78 on #FBF7EF = 4.94
+#8A5A2B on #FFFFFF = 5.87
+#2E6E8A on #FFFFFF = 5.65
+#1E3242 on #FBF7EF = 12.36
+#E0A54A on #12324E = 6.06
+#FFFFFF on #12324E = 13.19
+#F2DCB4 on #12324E = 9.84
+#2E5A7A on #12324E = 1.80
+#12324E on #FBF7EF = 12.34
+#B9761F on #F4EDDF = 3.18
+

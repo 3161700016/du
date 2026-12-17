@@ -1,0 +1,98 @@
+[du-archive] 2026-11-02T231746+08:00 | role=tool | blocks=text
+────────────
+===== 01-objectives.tex =====
+\section{实验目的与实验仪器}
+
+% 写作要点：
+% - 实验目的 3--5 条，动词开头，写明待测物理量、测量精度或要验证的规律；
+% - 仪器写清名称、型号、量程与分辨力/精度。
+===== 02-principle.tex =====
+\section{实验原理}
+\hint{限 800 字以内，\key{实验原理图可用手绘后贴图的方式，公式用 \LaTeX{} 排版}}
+
+% 写作要点：物理模型 → 基本关系 → 测量公式 → 不确定度传播。
+%
+% 行内公式：波长 $\lambda$ 与频率 $\nu$ 满足 $\lambda\nu=c$。
+% 编号公式：
+% \begin{equation}
+%   \frac{1}{\lambda}
+%     = R\left(\frac{1}{n_1^2}-\frac{1}{n_2^2}\right),
+%   \label{eq:rydberg}
+% \end{equation}
+% 引用：式~\eqref{eq:rydberg}。
+%
+% 多行对齐：
+% \begin{align}
+%   y_1 &= a + bx_1, \label{eq:line1}\\
+%   y_2 &= a + bx_2. \label{eq:line2}
+% \end{align}
+===== 04-data.tex =====
+\section{数据处理}
+\hint{对于必要的\key{数据处理过程可贴手算照片}}
+
+% 物理量带单位与不确定度：
+% \qty{589.3 \pm 0.1}{nm}，\qty{2.5e5}{Pa}，\num{6.63e-34}。
+%
+% 三线表示例：
+% \begin{table}[H]
+%   \centering
+%   \caption{钠原子光谱测量结果}
+%   \label{tab:results}
+%   \begin{tabular}{
+%       S[table-format=3.2]
+%       S[table-format=1.2]
+%       S[table-format=3.2]
+%     }
+%     \toprule
+%     {$\lambda/\unit{nm}$} & {强度/arb.} & {相对误差/\%} \\
+%     \midrule
+%     589.62 & 1.00 & 0.12 \\
+%     588.98 & 0.52 & 0.04 \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
+%
+% 用 \ref{tab:results} 引用表格。
+===== 05-discussion.tex =====
+\section{分析讨论}
+\hint[提示]{分析讨论不少于 1000 字}
+
+% 写作要点：结合理论预期定量讨论结果，分析误差来源（系统/随机）、
+% 异常数据及其判别依据，给出可操作的改进方案。
+%
+% 插图示例：
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.8\textwidth]{spectrum.png}
+%   \caption{钠原子光谱}
+%   \label{fig:spectrum}
+% \end{figure}
+% 用 \ref{fig:spectrum} 引用图片。
+===== 06-conclusion.tex =====
+\section{实验结论}
+
+% 用 2--4 条给出主要测量结果（含不确定度）及结论，不重复讨论过程。
+===== 07-raw-data.tex =====
+\section{原始数据}
+\hint{此处将原始数据拍成照片贴图即可}
+
+% 两张并排：
+% \begin{figure}[H]
+%   \centering
+%   \begin{subfigure}{0.48\textwidth}
+%     \centering
+%     \includegraphics[width=\linewidth]{raw-1.jpg}
+%     \caption{第 1 页}
+%   \end{subfigure}
+%   \hfill
+%   \begin{subfigure}{0.48\textwidth}
+%     \centering
+%     \includegraphics[width=\linewidth]{raw-2.jpg}
+%     \caption{第 2 页}
+%   \end{subfigure}
+%   \caption{原始数据记录}
+%   \label{fig:raw}
+% \end{figure}
+MiKTeX-XeTeX 4.18 (MiKTeX 26.5)
+© 1994-2008 SIL International, © 2009-2026 Jonathan Kew, © 2010-2012 Hàn Thế Thành, © 2012-2013 Khaled Hosny
+

@@ -1,0 +1,3 @@
+[du-archive] 2026-11-02T202450+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+先确认当前环境里 `latexmk` 是否可用（上次因缺 Perl 失败），再据此写 README 里的编译说明：

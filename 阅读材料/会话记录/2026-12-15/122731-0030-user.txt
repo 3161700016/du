@@ -1,0 +1,5 @@
+[du-archive] 2026-12-15T122731+08:00 | role=user | blocks=text,text,image,text
+────────────
+Rendered 1 image of C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\实验报告模板-实验六.docx (1 in the document) at 120 DPI.
+Page 1: 993x1404 px
+[时间锚点] 当前本地时间：2026-12-15 12:27:31 (+08:00 星期二)

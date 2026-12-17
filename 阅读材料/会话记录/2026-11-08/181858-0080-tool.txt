@@ -1,0 +1,9 @@
+[du-archive] 2026-11-08T181858+08:00 | role=tool | blocks=text
+────────────
+<p style="margin: 10px 0px 0px; font-size: 20px; font-weight: bold; letter-spacing: 1px; color: #12324E;">写在最后</p><p style="margin: 6px 0px 0px; font-size: 12px; letter-spacing: 2px; color: #2E6E8A;">AFTERWORD</p></section>
+<section style="background-color: #FFFFFF; border: 1px solid #F1E8D8; border-radius: 12px; padding: 16px 18px; margin: 12px 0px; box-sizing: border-box;"><p style="margin: 0px 0px 14px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #1E3242; text-align: justify;">最后，回到今天。《One Day》唱了三分半钟，把“总有一天”念了二十几遍，却始终没说清是哪一天。也许这正是它诚实的地方：希望本来就没有时间表。你等的那个结果，可能不会在你设想的那天到来；但“还在等”这件事本身，说明你还没有放弃。</p><p style="margin: 0px 0px 0px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #1E3242; text-align: justify;">下期《你点我播》继续等你点歌——点歌时写一句“为什么是这首歌”，你的理由可能就是下一期的开头。</p></section>
+<section style="text-align: center; margin: 22px 0px 0px;"><section style="display: inline-block; width: 6px; height: 6px; border-radius: 6px; background-color: #F0D9B0; margin: 0px 5px;"></section><section style="display: inline-block; width: 6px; height: 6px; border-radius: 6px; background-color: #9C6016; margin: 0px 5px;"></section><section style="display: inline-block; width: 6px; height: 6px; border-radius: 6px; background-color: #F0D9B0; margin: 0px 5px;"></section></section>
+<section style="width: 30%; height: 1px; background-color: #E2D3B8; margin: 14px auto; box-sizing: border-box;"></section><section style="text-align: center;"><p style="margin: 0px 0px 4px; font-size: 12px; line-height: 1.9; color: #5E6E78;">你点我播 ｜ 文字丨小编</p><p style="margin: 0px; font-size: 12px; line-height: 1.9; color: #5E6E78;">歌词丨One Day — Matisyahu，词曲版权归原版权方所有，仅作教学使用；中译为小编自译，非官方译本</p></section>
+</section>
+
+

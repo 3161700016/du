@@ -1,0 +1,5 @@
+[du-archive] 2026-11-17T202423+08:00 | role=tool | blocks=text
+────────────
+install.ps1  first3bytes=239,187,191
+uninstall.ps1  first3bytes=239,187,191
+

@@ -1,0 +1,21 @@
+[du-archive] 2026-12-10T153122+08:00 | role=tool | blocks=text
+────────────
+=== LOCALAPPDATA\agy ===
+
+FullName                                                             Length   
+--------                                                             ------   
+C:\Users\31617\AppData\Local\agy\bin                                          
+C:\Users\31617\AppData\Local\agy\bin\agy.exe                         285342472
+C:\Users\31617\AppData\Local\agy\bin\agy.exe.1796886678673892100.old 281153824
+
+
+=== LOCALAPPDATA\antigravity ===
+
+FullName                                         Length
+--------                                         ------
+C:\Users\31617\AppData\Local\antigravity\staging       
+
+
+=== user PATH snapshot ===
+C:\Users\31617\AppData\Local\agy\bin;C:\Users\31617\.cargo\bin;C:\Users\31617\AppData\Local\Microsoft\WindowsApps;C:\Users\31617\.lmstudio\bin;C:\Users\31617\AppData\Local\Programs\MiKTeX\miktex\bin\x64\;C:\Users\31617\AppData\Roaming\npm;D:\MySQL\bin;C:\Users\31617\.bun\bin;D:\eigenflux;
+

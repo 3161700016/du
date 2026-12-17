@@ -1,0 +1,10 @@
+[du-archive] 2026-11-09T224837+08:00 | role=tool | blocks=text
+────────────
+LaTeX Warning: Reference `eq:mix' on page 1 undefined on input line 24.
+LaTeX Warning: Reference `eq:vrms' on page 2 undefined on input line 56.
+Overfull \hbox (29.93246pt too wide) in paragraph at lines 19--20
+LaTeX Warning: Reference `fig:setup-harmonic' on page 3 undefined on input line
+LaTeX Warning: Reference `eq:vrms' on page 4 undefined on input line 30.
+LaTeX Warning: There were undefined references.
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+

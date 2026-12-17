@@ -1,0 +1,21 @@
+[du-archive] 2026-11-17T210112+08:00 | role=tool | blocks=text
+────────────
+BOM: 239,187,191
+=== install (with deps) ===
+插件源：  C:\Users\31617\Desktop\物理效应：低温物理\plugins\dsh-youtube-dl
+目标 profile：C:\Users\31617\AppData\Local\Temp\dsh-test-profile2
+python：   D:\Programs\Python\Python311\python.exe
+yt-dlp：   2026.10.26
+ffmpeg：   D:\Programs\Python\Python311\Lib\site-packages\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v9.0.2.exe
+已写 local.json（python 绝对路径 + 默认输出目录）
+已挂载：  C:\Users\31617\AppData\Local\Temp\dsh-test-profile2\node_modules\dsh-youtube-dl -> C:\Users\31617\Desktop\物理效应：低温物理\plugins\dsh-youtube-dl
+已追加 insert 条目到：C:\Users\31617\AppData\Local\Temp\dsh-test-profile2\cordis.patch.yml（备份 cordis.patch.yml.bak-20261117-090112）
+
+安装完成。下一步：重启 DSH 桌面端，然后在会话里直接说「用 youtube_download 下载 <链接>」。
+卸载：powershell -ExecutionPolicy Bypass -File uninstall.ps1
+=== local.json ===
+{
+    "python":  "D:\\Programs\\Python\\Python311\\python.exe",
+    "defaultOut":  "C:\\Users\\31617\\Downloads\\YouTube"
+}
+

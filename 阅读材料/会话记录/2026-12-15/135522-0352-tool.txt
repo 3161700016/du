@@ -1,0 +1,43 @@
+[du-archive] 2026-12-15T135522+08:00 | role=tool | blocks=text
+────────────
+{
+  "operation": "render",
+  "path": "C:\\Users\\31617\\Desktop\\光学实验\\实验六-光电探测器应用技术实验\\实验报告LaTeX\\main.pdf",
+  "pageCount": 16,
+  "dpi": 100,
+  "missingFonts": [],
+  "images": [
+    {
+      "page": 1,
+      "attachmentId": "sha256:725effd9f6520fd6be539edaea43009cf663d5785785b19ce6969d729766d349",
+      "mediaType": "image/png",
+      "bytes": 223666,
+      "width": 827,
+      "height": 1170
+    },
+    {
+      "page": 2,
+      "attachmentId": "sha256:6124de93f78f5e7fc356905903d43d6c91ec3e3543e4db033a6ff30a3593ff00",
+      "mediaType": "image/png",
+      "bytes": 209513,
+      "width": 827,
+      "height": 1170
+    },
+    {
+      "page": 3,
+      "attachmentId": "sha256:168b050fc8b6e06f0701ce270a57e72831e1292c5b6a3d5b22a85f27de10fe98",
+      "mediaType": "image/png",
+      "bytes": 250280,
+      "width": 827,
+      "height": 1170
+    },
+    {
+      "page": 4,
+      "attachmentId": "sha256:78c263176bc7d67b0a883e05ce5d46ec82ed38bf6695e686e8ccec95f909b2b0",
+      "mediaType": "image/png",
+      "bytes": 248360,
+      "width": 827,
+      "height": 1170
+    }
+  ]
+}

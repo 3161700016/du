@@ -1,0 +1,21 @@
+[du-archive] 2026-11-02T210547+08:00 | role=tool | blocks=text
+────────────
+
+ERR: Traceback (most recent call last):
+  File "C:\Users\31617\Desktop\��������ʵ��IV\��ԭ�ӹ���\analysis\report_figs.py", line 244, in <module>
+    ax.text(xx, yy, '%.4f' % yy, fontsize=7.2, va='bottom', ha='center',
+  File "D:\Programs\Python\Python311\Lib\site-packages\matplotlib\axes\_axes.py", line 710, in text
+    t = mtext.Text(x, y, text=s, **effective_kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Programs\Python\Python311\Lib\site-packages\matplotlib\text.py", line 155, in __init__
+    self.update(kwargs)
+  File "D:\Programs\Python\Python311\Lib\site-packages\matplotlib\text.py", line 205, in update
+    ret.extend(super().update(kwargs))
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Programs\Python\Python311\Lib\site-packages\matplotlib\artist.py", line 1223, in update
+    return self._update_props(
+           ^^^^^^^^^^^^^^^^^^^
+  File "D:\Programs\Python\Python311\Lib\site-packages\matplotlib\artist.py", line 1206, in _update_props
+    raise AttributeError(
+AttributeError: 'Text' object has no property 'xytext'
+

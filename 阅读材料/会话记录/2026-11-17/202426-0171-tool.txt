@@ -1,0 +1,29 @@
+[du-archive] 2026-11-17T202426+08:00 | role=tool | blocks=text
+────────────
+插件源：  C:\Users\31617\Desktop\物理效应：低温物理\plugins\dsh-youtube-dl
+目标 profile：C:\Users\31617\AppData\Local\Temp\dsh-test-profile
+已挂载：  C:\Users\31617\AppData\Local\Temp\dsh-test-profile\node_modules\dsh-youtube-dl -> C:\Users\31617\Desktop\物理效应：低温物理\plugins\dsh-youtube-dl
+已追加 insert 条目到：C:\Users\31617\AppData\Local\Temp\dsh-test-profile\cordis.patch.yml（备份 cordis.patch.yml.bak-20261117-082426）
+
+安装完成。下一步：重启 DSH 桌面端，然后在会话里直接说「用 youtube_download 下载 <链接>」。
+卸载：powershell -ExecutionPolicy Bypass -File uninstall.ps1
+=== link ===
+
+
+Name     : dsh-youtube-dl
+LinkType : Junction
+Target   : {C:\Users\31617\Desktop\物理效应：低温物理\plugins\dsh-youtube-dl}
+
+
+
+=== patch ===
+# test profile patch layer
+- id: locale
+  name: "@deepseek-ai/dsh-client-locale"
+  config:
+    preference: zh
+# 20261117-082426 dsh-youtube-dl：YouTube 多连接下载器（youtube_download / youtube_download_status）
+- insert:
+    - id: youtube-dl
+      name: dsh-youtube-dl
+

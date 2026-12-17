@@ -1,0 +1,14 @@
+[du-archive] 2026-11-17T194930+08:00 | role=tool | blocks=text
+────────────
+Target: 
+FullName: C:\Users\31617\.dsh\profiles\desktop\node_modules\du-base
+=== resolved dir tree ===
+
+Mode     KB Name               
+----     -- ----               
+d-----    0 profile-装机-20261004
+-a---- 16.1 index.js           
+-a----  0.5 package.json       
+
+
+

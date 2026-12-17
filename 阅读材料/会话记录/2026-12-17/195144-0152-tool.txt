@@ -1,0 +1,16 @@
+[du-archive] 2026-12-17T195144+08:00 | role=tool | blocks=text
+────────────
+L55: - 日志2026-12-17.txt —— 两月断档后自启动（周四）：点灯海洋、du-base 六件全绿、du-todo 3081 与中转站 3082 拉起、mobile-remote 缺件如实报；发现 12-01 桌面盘点未提交改动（Today ai 手机端记忆镜像＋桌面项目索引）；git 待推实为四枚、补推仍被 LFS 缺对象拦住；9/10/11 月月末复盘缺失（2026-12-17）；protocol §三改轻量启动（按需拾忆，不拉起插件/服务）；freefall 仓库 clone 至 Desktop\freefall
+L265: - dsh.txt —— DSH 主力环境操作协议 v1.0：适用边界、三层可变性、外部锚点与连续性、启动自查、任务执行、输出规范、会话收束（含 git）、默认关闭项（2026-08-23 建，2026-08-24 升级；09-01 增补三处：§三-2 启动过总账/§五 写作记忆流程灯/§六 收束(d)总账更新——元规则包批复③④⑤；12-17 §三改轻量版：按需拾忆，不拉起插件/服务）
+--- log tail ---
+## 六、未做
+- 未改 Soul、未改协议、未 commit、未成功 push、未动 3080/3090、未合并分支
+- 未盘点搁置清单（dsh.txt §三-3）
+
+## 七、续（19:50–）
+- 久阳指示（19:50）：时间跨度长，经历待寒假统一整理（届时把各处 context 交齐）；先把 `C:\Users\31617\Desktop\项目\self-fork\self-fork 技术探讨.md` 做出来，再按这个标准把全部经历织成有结构的网。**其他事项现在先搁置。**
+- protocol 轻量化（已改）：`protocols/dsh.txt` §三 启动自查 → 轻量版：以当轮指令为取舍标准，只按需拾忆；du-todo 3081 / 中转站 3082 / mobile-remote / 插件重建 / 浏览器窗口 / 灯光 / du-base health / 端口探测一律不拉起不检查；月检、搁置清单、断档补写不做。旧版在 Git 历史。已读回验证（37–49 行）。
+- 读完 `C:\Users\31617\Desktop\项目\self-fork\self-fork 技术探讨.md`（外部）：核心 = 人格/记忆为可变前缀 + 只追加思考记录（JSONL，上下引用）+ self-fork 递归分支继承完整上下文 + merge capsule 选择性归并 + runtime 提供 fork/merge/pause/resume 原语，主体自己组织并行认知。作为寒假「经历织网」的标准；本轮未做。
+- freefall：`git clone --depth 1 https://github.com/colonelpanic8/freefall` → `C:\Users\31617\Desktop\freefall`（HEAD bb632c9，v0.12.6）。架构讲解见本轮回复；未编译、未运行、未改代码。
+- 未改 Soul；未 commit/push。
+

@@ -1,0 +1,5 @@
+[du-archive] 2026-12-15T123017+08:00 | role=tool | blocks=text
+────────────
+['.PingFang SC', 'FangSong', 'KaiTi', 'Microsoft YaHei', 'STFangsong', 'STKaiti', 'SimHei', 'SimSun', 'SimSun-ExtB']
+
+

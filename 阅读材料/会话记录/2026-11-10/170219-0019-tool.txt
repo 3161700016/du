@@ -1,0 +1,8 @@
+[du-archive] 2026-11-10T170219+08:00 | role=tool | blocks=text
+────────────
+==================== 3687216564�����Ƽ���ѧ9.18.pdf ====================
+[stderr]
+Traceback (most recent call last):
+  File "<string>", line 9, in <module>
+UnicodeEncodeError: 'gbk' codec can't encode character '\xa5' in position 263: illegal multibyte sequence
+[exit code: 1]

@@ -1,0 +1,39 @@
+[du-archive] 2026-10-30T170822+08:00 | role=tool | blocks=text
+────────────
+{
+  "sources": [
+    {
+      "url": "https://en.wikipedia.org/wiki/The_Idiot_%28song%29#1",
+      "title": "The Idiot (song) - Wikipedia - The Idiot (song)"
+    },
+    {
+      "url": "https://www.shazam.com/album/6792574053/songs-for-the-revolution",
+      "title": "Songs for the Revolution - album by Seth Staton Watkins"
+    },
+    {
+      "url": "https://tidal.com/album/264490062",
+      "title": "Seth Staton Watkins - Working Folk"
+    },
+    {
+      "url": "https://www.songlyrics.com/seth-staton-watkins/the-idiot-lyrics/",
+      "title": "Seth Staton Watkins - The Idiot Lyrics"
+    },
+    {
+      "url": "https://tidal.com/album/423099354",
+      "title": "Seth Staton Watkins - Bold, Brave, Undaunted"
+    },
+    {
+      "url": "https://chordu.com/chords-tabs-the-idiot-stan-rogers-cover-+-bonus-verse-by-seth-staton-watkins-id_t8dvkC3S078#1",
+      "title": "The Idiot - Stan Rogers (Cover) + Bonus Verse by Seth Staton Watkins Chords - ChordU - Chords for The Idiot - Stan Rogers (Cover) + Bonus Verse by Seth Staton Watkins"
+    },
+    {
+      "url": "https://app.chartmetric.com/es/artist/7682434",
+      "title": "Seth Staton Watkins"
+    },
+    {
+      "url": "https://www.douyin.com/qishui/song/7173779878313986049",
+      "title": "The Idiot_歌词_Seth Staton Watkins的歌曲_下载-汽水音乐"
+    }
+  ],
+  "truncated": true
+}

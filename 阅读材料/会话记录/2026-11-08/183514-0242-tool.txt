@@ -1,0 +1,22 @@
+[du-archive] 2026-11-08T183514+08:00 | role=tool | blocks=text
+────────────
+ok 北斋十八岁进胜川春章的门，1785 年因
+ok "（金泽海上浪下望见富士山——北斋那幅有
+ok 欧洲的东西先经他手进江户，再流到北斋的笔
+OK C:\Users\31617\Desktop\大学英语公众号 - Copy\成品\2026-11-08-great-wave-v1.html 23547 chars
+title: 它不叫"巨浪"，主角也不是浪
+kicker: USTB ENGLISH · 文史哲艺 · 第 9 期 · W10 | subtitle: UNDER THE WAVE OFF KANAGAWA · KATSUSHIKA HOKUSAI · ca. 1830–32
+intro 3 | nameRank 3 | fast 5 | flow 6 | ending 4
+figs: ok,ok,ok
+muse: 2p 2p 2p
+=== 成品\2026-11-08-great-wave-v1.html （23547 字符）
+   section 50/50 ✓
+   p 77/77 ✓
+   span 3/3 ✓
+   strong 33/33 ✓
+   em 0/0 ✓
+   img 3（自闭/空标签，无需配对）
+   br 0（自闭/空标签，无需配对）
+   色值：hex 11 种，零 rgb()
+   判定：全部通过 ✓
+

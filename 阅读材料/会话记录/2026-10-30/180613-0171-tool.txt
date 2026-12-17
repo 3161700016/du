@@ -1,0 +1,11 @@
+[du-archive] 2026-10-30T180613+08:00 | role=tool | blocks=text
+────────────
+[
+ {
+  "id": "pwsh-12",
+  "kind": "pwsh",
+  "label": "miktex --help 2>&1 | Select-Object -First 40; Write-Output '=== mpm test ==='; mpm --update 2>&1 | Select-Object -First 10",
+  "status": "running",
+  "startedAt": 1793354694216
+ }
+]

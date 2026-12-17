@@ -1,0 +1,5 @@
+[du-archive] 2026-11-03T193129+08:00 | role=tool | blocks=text
+────────────
+VERIFY 日志: true | 补档页: true | 结尾: true
+VERIFY 目录: true | 回信条目: true | 11-03行更新: true
+VERIFY 回信: 1231 字符 | 末句传灯: true

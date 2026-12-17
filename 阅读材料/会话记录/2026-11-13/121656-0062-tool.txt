@@ -1,0 +1,20 @@
+[du-archive] 2026-11-13T121656+08:00 | role=tool | blocks=text
+────────────
+True
+58
+// Pexels 候选检索（临时件）· 渡 · 2026-09-19
+// 口径：只读检索，key 在 ~/.dsh/pexels-key.txt（仓库外不进 git）；输出候选直链+尺寸+作者，供久阳点选
+import fs from 'node:fs'
+const key = fs.readFileSync('C:/Users/31617/.dsh/pexels-key.txt', 'utf8').trim()
+const queries = process.argv.slice(2)
+for (const q of queries) {
+  const url = 'https://api.pexels.com/v1/search?per_page=6&orientation=landscape&query=' + encodeURIComponent(q)
+  const r = await fetch(url, { headers: { Authorization: key } })
+  if (!r.ok) { console.log('FAIL', q, r.status); continue }
+  const j = await r.json()
+  console.log('### ' + q)
+  for (const p of j.photos || []) {
+    console.log(`  ${p.id} | ${p.width}x${p.height} | ${p.avg_color} | ${p.photographer} | ${p.alt} | ${p.src.large2x || p.src.large}`)
+  }
+}
+

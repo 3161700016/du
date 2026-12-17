@@ -1,0 +1,12 @@
+[du-archive] 2026-12-15T123836+08:00 | role=tool | blocks=text
+────────────
+images:
+figures/fig1_photoresistor.png True 206964
+figures/fig2_solar_load.png True 417198
+figures/fig3_solar_linearity.png True 180659
+figures/fig4_solar_iv.png True 142983
+figures/fig5_time_full.png True 192785
+figures/fig6_time_zoom.png True 153734
+figures/fig7_pmt.png True 341003
+lines 345 chars 20753
+

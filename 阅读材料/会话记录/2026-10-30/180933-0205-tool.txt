@@ -1,0 +1,23 @@
+[du-archive] 2026-10-30T180933+08:00 | role=tool | blocks=text
+────────────
+Title:           物理实验报告
+Subject:         北京科技大学物理实验报告
+Creator:         LaTeX with hyperref
+Producer:        MiKTeX-dvipdfmx (20260404)
+CreationDate:    Fri Oct 30 06:09:29 2026 Eastern Daylight Time
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           3
+Encrypted:       no
+Page size:       595.28 x 841.89 pts (A4)
+Page rot:        0
+File size:       264166 bytes
+Optimized:       no
+PDF version:     1.7
+
+

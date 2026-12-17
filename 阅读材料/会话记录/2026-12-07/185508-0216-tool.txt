@@ -1,0 +1,36 @@
+[du-archive] 2026-12-07T185508+08:00 | role=tool | blocks=text
+────────────
+Found 19 matches
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\tests\provider-apis.e2e.ts
+Line 21:   api: 'openai-responses' | 'anthropic-messages'
+Line 38:     api: 'openai-responses',
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\provider.ts
+Line 26: import { openAIResponsesApi } from '@earendil-works/pi-ai/api/openai-responses.lazy'
+Line 49:   'openai-responses': openAIResponsesApi,
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\tests\discovery.spec.ts
+Line 263:   it.each(['anthropic-messages', 'azure-openai-responses', 'openai-codex-responses', 'google-generative-ai'])(
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\tests\convert.spec.ts
+Line 369:       api: 'openai-responses',
+Line 400:       api: 'openai-responses',
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\discovery.ts
+Line 40:   'openai-responses',
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\tests\catalog.spec.ts
+Line 315:   it.each(['bedrock-converse-stream', 'google-vertex', 'azure-openai-responses', 'openai-codex-responses'])(
+Line 803:     const responses = catalog.find(model => model.api === 'openai-responses')
+Line 850:   it('carries a switch both OpenAI protocols declare onto an openai-responses route', () => {
+Line 853:         api: 'openai-responses',
+Line 882:     const responses = catalog.find(model => model.api === 'openai-responses')
+Line 1019:     // pi-ai types azure-openai-responses and openai-codex-responses with the
+Line 1021:     for (const route of ['azure-openai-responses', 'openai-codex']) {
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\catalog.ts
+Line 283:  * `azure-openai-responses` and `openai-codex-responses` the fields their own
+Line 288:   'openai-responses': RESPONSES_COMPAT_GATE,
+Line 289:   'azure-openai-responses': RESPONSES_COMPAT_GATE,
+Line 330:  * protocols" below means `openai-responses`, `azure-openai-responses`, and

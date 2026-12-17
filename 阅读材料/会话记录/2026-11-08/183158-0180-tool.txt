@@ -1,0 +1,21 @@
+[du-archive] 2026-11-08T183158+08:00 | role=tool | blocks=text
+────────────
+OK C:\Users\31617\Desktop\大学英语公众号 - Copy\成品\2026-11-08-great-wave-v1.html 23307 chars
+title: 它不叫"巨浪"，主角也不是浪
+kicker: USTB ENGLISH · 文史哲艺 · 第 9 期 · W10 | subtitle: UNDER THE WAVE OFF KANAGAWA · KATSUSHIKA HOKUSAI · ca. 1830–32
+intro 3 | nameRank 3 | fast 4 | flow 5 | ending 4
+figs: ok,ok,ok
+muse: 2p 2p 2p
+=== 成品\2026-11-08-great-wave-v1.html （23307 字符）
+   section 50/50 ✓
+   p 75/75 ✓
+   span 3/3 ✓
+   strong 33/33 ✓
+   em 0/0 ✓
+   img 3（自闭/空标签，无需配对）
+   br 0（自闭/空标签，无需配对）
+   色值：hex 11 种，零 rgb()
+   判定：全部通过 ✓
+stars: 0 single: 0
+先看那句判决。日本评论界不把他列进第一流；紧接着半句：这个判断，欧洲人从来没有接受过。两份评价分不出谁对谁错，它们是<strong style="color: #1D6A96; font-weight: bold;">两套坐标系</strong>。</p><p style="margin: 0px 0px 16px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #0B3C5D; text-align: justify; ">北斋十八岁进胜川春章的门，1785 年因为“不尊重老师的艺术原则”被逐出师门（上面那个 expulsion 就是这件事）。他一辈子
+

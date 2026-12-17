@@ -1,0 +1,10 @@
+[du-archive] 2026-10-30T180607+08:00 | role=tool | blocks=text
+────────────
+Error: code run failed (exception): ToolCallError: binding arguments must be lossless JSON
+    at bindingFailure (file:///D:/dsh-desktop/app/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-ptc-runtime-node/lib/process.js:902:22)
+    at Object.value [as job_list] (file:///D:/dsh-desktop/app/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-ptc-runtime-node/lib/process.js:962:52)
+    at eval (eval at runProgram (file:///D:/dsh-desktop/app/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-ptc-runtime-node/lib/process.js:1030:31), <anonymous>:4:26)
+    at runProgram (file:///D:/dsh-desktop/app/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-ptc-runtime-node/lib/process.js:1030:172)
+    at runNodeMain (file:///D:/dsh-desktop/app/resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-ptc-runtime-node/lib/process.js:1113:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+File sandbox: danger-full-access.

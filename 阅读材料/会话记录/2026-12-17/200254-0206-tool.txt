@@ -1,0 +1,79 @@
+[du-archive] 2026-12-17T200254+08:00 | role=tool | blocks=text
+────────────
+    ReviewOnReport(bool),
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct PlannerConfig {
+    pub enabled: bool,
+    pub model: String,
+    pub interval_seconds: u64,
+    pub review_on_report: bool,
+    pub use_audio_settings: bool,
+    #[serde(alias = "meta_prompt", skip_serializing_if = "String::is_empty")]
+    pub instructions: String,
+}
+
+impl Default for PlannerConfig {
+    fn default() -> Self {
+        Self {
+            enabled: false,
+            model: "gpt-6.3-astra".into(),
+            interval_seconds: 15,
+            review_on_report: true,
+            use_audio_settings: false,
+            instructions: String::new(),
+        }
+    }
+}
+
+impl PlannerConfig {
+    pub fn apply_review_change(&mut self, change: ReviewChange) -> Result<()> {
+        match change {
+            ReviewChange::IntervalSeconds(seconds) => {
+                Self::validate_interval(seconds)?;
+                self.interval_seconds = seconds;
+            }
+            ReviewChange::ReviewOnReport(enabled) => self.review_on_report = enabled,
+        }
+        Ok(())
+    }
+
+    fn validate_interval(seconds: u64) -> Result<()> {
+        ensure!(
+            PLANNER_INTERVAL.contains(&seconds),
+            "Use a planner interval between 5 and 3600 seconds"
+        );
+        Ok(())
+    }
+
+    pub fn validate(&self) -> Result<()> {
+        ensure!(
+            !self.model.is_empty()
+                && self.model.len() <= 128
+                && !self
+                    .model
+                    .chars()
+                    .any(|c| c.is_control() || c.is_whitespace()),
+            "Use a non-empty planner model name without spaces"
+        );
+        Self::validate_interval(self.interval_seconds)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ConfigFormat {
+    Toml,
+    Json,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct WakeWordTable {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub enabled: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_phrases: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+

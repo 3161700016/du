@@ -1,0 +1,98 @@
+[du-archive] 2026-11-08T183256+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\大学英语公众号 - Copy\成品\2026-09-19-psychology-james-v0.html</path>
+<type>file</type>
+<content>
+40: 
+41:   <section style="background-color: #FFFFFF; border-radius: 12px; padding: 16px 18px; margin: 12px 0px; box-sizing: border-box;">
+42:     <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.3px; color: #3A3442; text-align: left;">Habit is thus the enormous <strong style="color: #9C79D4;">fly-wheel</strong> of society, its most precious <strong style="color: #9C79D4;">conservative agent</strong>. It alone is what keeps us all within the bounds of ordinance, and saves the children of fortune from the envious uprisings of the poor.</p>
+43:     <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.3px; color: #3A3442; text-align: left;">It keeps the fisherman and the deck-hand at sea through the winter; it holds the miner in his darkness, and <strong style="color: #9C79D4;">nails</strong> the countryman to his log cabin and his lonely farm through all the months of snow; it protects us from invasion by the natives of the desert and the frozen zone.</p>
+44:     <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; color: #9393BD; text-align: center;">……</p>
+45:     <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.3px; color: #3A3442; text-align: left;">It is well for the world that in most of us, by the age of thirty, the character has <strong style="color: #9C79D4;">set like plaster</strong>, and will never soften again.</p>
+46:     <p style="margin: 0px; font-size: 12px; line-height: 1.8; color: #9393BD; text-align: center;">出处丨William James, "Habit", The Principles of Psychology（1890），1914 年单行本 · 一手公版 · 原文未改一字</p>
+47:   </section>
+48:   <p style="margin: 0px 0px 12px; font-size: 13px; line-height: 1.9; color: #6B5A7E; text-align: justify;"><span style="font-size: 12px; letter-spacing: 2px; color: #9C79D4;">词注 · ONE</span>　conservative agent 维系现状的因素——注意这里 conservative 不是政治立场，是"维持"；within the bounds of ordinance 在规矩的范围之内；nail sb. to sth. 把人钉在某处；set like plaster 像灰泥一样凝固（set 是"凝固、定形"，水泥也用它）。</p>
+49: 
+50:   <section style="text-align: center; margin: 14px 0px;">
+51:     <p style="margin: 0px; font-size: 13px; letter-spacing: 2px; color: #A393BD;">重复 <span style="color: #9C79D4; font-weight: bold;">→</span> 自动</p>
+52:   </section>
+53: 
+54:   <section style="margin: 26px 0px 12px; text-align: center;">
+55:     <p style="margin: 0px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">— READING · PART TWO —</p>
+56:     <p style="margin: 8px 0px 0px; font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #480C52;">把神经系统收编成盟友</p>
+57:   </section>
+58: 
+59:   <section style="background-color: #FFFFFF; border-radius: 12px; padding: 16px 18px; margin: 12px 0px; box-sizing: border-box;">
+60:     <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.3px; color: #3A3442; text-align: left;">The great thing, then, in all education, is to make our nervous system our <strong style="color: #9C79D4;">ally</strong> instead of our <strong style="color: #9C79D4;">enemy</strong>. The more of the details of our daily life we can hand over to the effortless custody of <strong style="color: #9C79D4;">automatism</strong>, the more our higher powers of mind will be set free for their own proper work.</p>
+61:     <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.3px; color: #3A3442; text-align: left;">There is no more miserable human being than one in whom nothing is habitual but <strong style="color: #9C79D4;">indecision</strong>, ……</p>
+62:     <p style="margin: 0px; font-size: 15px; line-height: 2; letter-spacing: 0.3px; color: #3A3442; text-align: left;">Full half the time of such a man goes to the deciding, or regretting, of matters which ought to be so <strong style="color: #9C79D4;">ingrained</strong> in him as practically not to exist for his consciousness at all. If there be such daily duties not yet ingrained in any one of my readers, let him begin this very hour to set the matter right.</p>
+63:   </section>
+64:   <p style="margin: 0px 0px 12px; font-size: 13px; line-height: 1.9; color: #6B5A7E; text-align: justify;"><span style="font-size: 12px; letter-spacing: 2px; color: #9C79D4;">词注 · TWO</span>　ally / enemy 盟友、敌人——他故意把神经系统写成"站队问题"；the effortless custody of automatism 交给"自动挡"去轻松看管（custody 是"保管"，法律词借用）；set free 释放；nothing is habitual <strong>but</strong> indecision 里的 but 等于 except；set the matter right 把这件事摆正。</p>
+65: 
+66:   <section style="background-color: #FBFAFD; border-left: 3px solid #9C79D4; padding: 14px 16px; margin: 16px 0px; box-sizing: border-box;">
+67:     <p style="margin: 0px 0px 8px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">— FUN FACT —</p>
+68:     <p style="margin: 0px 0px 8px; font-size: 15px; line-height: 1.9; color: #480C52; font-weight: bold;">"21 天"来自一位整形外科医生</p>
+69:     <p style="margin: 0px 0px 8px; font-size: 13px; line-height: 1.9; color: #6B5A7E; text-align: justify;">Maxwell Maltz 在 1960 年的自助书里写：病人做完鼻子，大约要 21 天才"习惯新脸"——这句关于<strong>照镜子</strong>的观察，被后人搬到了<strong>一切习惯</strong>上。后来英国 UCL 的一组研究者（Phillippa Lally 等人）真去跑了实验：平均 66 天，范围 18 到 254 天。（这组数字小编从别处转来）</p>
+70:     <p style="margin: 0px; font-size: 13px; line-height: 1.9; color: #3A3442; text-align: justify;">顺带一提：James 在 1890 年就没给天数。他给的是两条操作，见下一段。</p>
+71:   </section>
+72: 
+73:   <section style="text-align: center; margin: 14px 0px;">
+74:     <p style="margin: 0px; font-size: 13px; letter-spacing: 2px; color: #A393BD;">破例一次 <span style="color: #9C79D4; font-weight: bold;">→</span> 前功尽弃</p>
+75:   </section>
+76: 
+77:   <section style="margin: 26px 0px 12px; text-align: center;">
+78:     <p style="margin: 0px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">— READING · PART THREE —</p>
+79:     <p style="margin: 8px 0px 0px; font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #480C52;">两条箴言</p>
+80:   </section>
+81: 
+82:   <section style="background-color: #FFFFFF; border-radius: 12px; padding: 16px 18px; margin: 12px 0px; box-sizing: border-box;">
+83:     <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.3px; color: #3A3442; text-align: left;">The first is that in the <strong style="color: #9C79D4;">acquisition</strong> of a new habit, or the leaving off of an old one, we must take care to <strong style="color: #9C79D4;">launch</strong> ourselves with as strong and decided an initiative as possible. Accumulate all the possible circumstances which shall re-enforce the right motives; put yourself assiduously in conditions that encourage the new way; make engagements <strong style="color: #9C79D4;">incompatible with</strong> the old; take a public pledge, if the case allows; in short, envelop your resolution with every aid you know.</p>
+84:     <p style="margin: 0px; font-size: 15px; line-height: 2; letter-spacing: 0.3px; color: #3A3442; text-align: left;">The second maxim is: Never suffer an <strong style="color: #9C79D4;">exception</strong> to occur till the new habit is securely rooted in your life. Each <strong style="color: #9C79D4;">lapse</strong> is like the letting fall of a ball of string which one is carefully winding up; a single slip undoes more than a great many turns will wind again. Continuity of training is the great means of making the nervous system act infallibly right.</p>
+85:   </section>
+86:   <p style="margin: 0px 0px 12px; font-size: 13px; line-height: 1.9; color: #6B5A7E; text-align: justify;"><span style="font-size: 12px; letter-spacing: 2px; color: #9C79D4;">词注 · THREE</span>　launch ourselves with … an initiative 出手就把声势拉满（launch 是"下水、发射"）；re-enforce 强化（今天写作 re-enforce / reinforce 都常见，考场写 reinforce）；assiduously 勤奋地、刻意地；make engagements incompatible with the old 约一些"与旧习惯冲突"的场子；take a public pledge 公开立个约；envelop 把……包裹起来；a single slip <strong>undoes</strong> … 一次失手抵掉许多圈（undo 抵消）；infallibly 万无一失地。</p>
+87: 
+88:   <section style="margin: 16px 0px; padding: 18px 14px; border: 1px dashed #A393BD; text-align: center; box-sizing: border-box;">
+89:     <p style="margin: 0px 0px 6px; font-size: 13px; color: #9C79D4; font-weight: bold;">【内容图位 ②｜16:9｜把图放在这里】</p>
+90:     <p style="margin: 0px 0px 6px; font-size: 12px; line-height: 1.8; color: #6B5A7E;">建议画面：一卷线掉在地上、线散开（呼应上段那个比喻）；或老式飞轮／齿轮特写</p>
+91:     <p style="margin: 0px; font-size: 12px; line-height: 1.8; color: #A393BD;">关键词：ball of string undone ／ spool of thread macro ／ vintage flywheel machine</p>
+92:   </section>
+93: 
+94:   <section style="margin: 26px 0px 12px; text-align: center;">
+95:     <p style="margin: 0px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">— NOTES —</p>
+96:     <p style="margin: 8px 0px 0px; font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #480C52;">读这篇，带走这五点</p>
+97:   </section>
+98: 
+99:   <section style="margin: 12px 0px;">
+100:     <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;"><span style="color: #9C79D4; font-weight: bold;">01</span>&nbsp;&nbsp;习惯不是"个人美德"，是<strong style="color: #480C52;">结构</strong>。James 说它是社会最珍贵的"保守装置"：它让渔民整个冬天待在海上、让矿工待在黑里、让乡下人被钉在雪中的农场上。读到这里你应该有点不舒服——它同时也把每个人钉在原地。</p>
+101:     <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;"><span style="color: #9C79D4; font-weight: bold;">02</span>&nbsp;&nbsp;他特别点出二十到三十岁：职业习惯在这个阶段凝固，"二十五岁起你就能看出年轻推销员、年轻医生身上那股职业腔"。所以大学的价值不是多知道点东西，是<strong style="color: #480C52;">趁性格还没硬，把手感装进去</strong>。</p>
+102:     <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;"><span style="color: #9C79D4; font-weight: bold;">03</span>&nbsp;&nbsp;全篇的操作核心只有一句：把神经系统变成盟友，而不是敌人。能交给自动化的细节越多，你用来思考的高阶马力就越多——你的意志力不该花在"几点起床、先写哪一科"这种事上。</p>
+103:     <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;"><span style="color: #9C79D4; font-weight: bold;">04</span>&nbsp;&nbsp;两条箴言（他在文里明确说这是从贝恩教授的章节里归纳出来的）：第一，装新习惯要一次性下重手——把所有有利条件堆上去，公开立约，把退路堵死；第二，在新习惯扎根之前，<strong style="color: #480C52;">一次例外都不要有</strong>。他那个比喻很准：每破一次例，就像卷到一半的线团掉在地上，掉一次要卷很多圈才补得回来。</p>
+104:     <p style="margin: 0px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;"><span style="color: #9C79D4; font-weight: bold;">05</span>&nbsp;&nbsp;所以他根本不屑于给天数。天数问的是"要熬多久"，他问的是"要不要给破例开口子"。</p>
+105:   </section>
+106: 
+107:   <section style="margin: 26px 0px 12px; text-align: center;">
+108:     <p style="margin: 0px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">— WORD BANK —</p>
+109:     <p style="margin: 8px 0px 0px; font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #480C52;">日积月累 · 五张卡</p>
+110:   </section>
+111: 
+112:   <section style="background-color: #FFFFFF; border-radius: 12px; padding: 16px 18px; margin: 12px 0px; box-sizing: border-box;">
+113:     <p style="margin: 0px 0px 4px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">01</p>
+114:     <p style="margin: 0px 0px 4px; font-size: 17px; font-weight: bold; color: #480C52;">fly-wheel</p>
+115:     <p style="margin: 0px 0px 10px; font-size: 12px; color: #A393BD;">/ˈflaɪ ˌwiːl/</p>
+116:     <p style="margin: 0px 0px 6px; font-size: 13px; line-height: 1.9; color: #3A3442;"><span style="font-size: 12px; letter-spacing: 1px; color: #9393BD;">释义</span>　n. 飞轮；（喻）让整个系统稳定运转的推动装置</p>
+117:     <p style="margin: 0px 0px 6px; font-size: 13px; line-height: 1.9; color: #3A3442;"><span style="font-size: 12px; letter-spacing: 1px; color: #9393BD;">英英</span>　a heavy wheel whose stored momentum keeps a machine running evenly; James uses it for whatever keeps society on an even course</p>
+118:     <p style="margin: 0px 0px 6px; font-size: 13px; line-height: 1.9; color: #3A3442;"><span style="font-size: 12px; letter-spacing: 1px; color: #9393BD;">词根</span>　fly + wheel，蒸汽机时代的机械词，19 世纪常用来打社会比喻</p>
+119:     <p style="margin: 0px 0px 6px; font-size: 13px; line-height: 1.9; color: #3A3442;"><span style="font-size: 12px; letter-spacing: 1px; color: #9393BD;">近义</span>　driving force ／ engine（比喻义）</p>
+120:     <p style="margin: 0px 0px 6px; font-size: 13px; line-height: 1.9; color: #3A3442; text-align: left;"><span style="font-size: 12px; letter-spacing: 1px; color: #9393BD;">例句</span>　Habit is thus the enormous fly-wheel of society.</p>
+121:     <p style="margin: 0px 0px 6px; font-size: 13px; line-height: 1.9; color: #6B5A7E;"><span style="font-size: 12px; letter-spacing: 1px; color: #9393BD;">译文</span>　习惯，是社会的巨型飞轮。</p>
+122:     <p style="margin: 0px; font-size: 13px; line-height: 1.9; color: #6B5A7E;"><span style="font-size: 12px; letter-spacing: 1px; color: #9393BD;">提示</span>　作文里想写"某事物起了稳定推动作用"，别只会写 important：X is the fly-wheel of Y.</p>
+123:   </section>
+124: 
+125:   <section style="background-color: #FFFFFF; border-radius: 12px; padding: 16px 18px; margin: 12px 0px; box-sizing: border-box;">
+126:     <p style="margin: 0px 0px 4px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">02</p>
+127:     <p style="margin: 0px 0px 4px; font-size: 17px; font-weight: bold; color: #480C52;">automatism</p>
+128:     <p style="margin: 0px 0px 10px; font-size: 12px; color: #A393BD;">/ˌɔːtəˈtɒmɪzəm/</p>
+129:     <p style="margin: 0px 0px 6px; font-size: 13px; line-height: 1.9; color: #3A3442;"><span style="font-size: 12px; letter-spacing: 1px; color: #9393BD;">释义</span>　n. 自动作用；不假思索就完成的行为</p>
+
+(Showing lines 40-129 of 209. Use offset=130 to continue.)
+</content>

@@ -1,0 +1,72 @@
+[du-archive] 2026-12-10T152702+08:00 | role=tool | blocks=text
+────────────
+startSignIn yes @14929772
+signInUrl no
+/auth/ yes @3583232
+oauth yes @55781
+login? no
+
+==== startSignIn 47935670
+async startSignIn(client, callbackOrigin, loginSource) {
+		if (this.removing !== void 0) await this.removing;
+		const origin = loginOrigin(callbackOrigin);
+		if (this.closed) throw new PlatformAuthError("protocol");
+		if (this.attempt !== void 0 && [
+			"initializing",
+			"waiting-browser",
+			"exchanging",
+			"committing"
+		].includes(this.attempt.view.phase)) return this.getState();
+		const previous = this.attempt;
+		if (previous !== void 0) {
+			await previous.done;
+			if (this.closed) throw new PlatformAuthError("protocol");
+			if (this.attempt !== previous) return this.getState();
+		}
+		const attempt = {
+			origin,
+			loginSource,
+			locale: platformWireLocale(client.locale),
+			clientHeaders: platformClientHeaders(this.platform, client),
+			view: {
+				id: randomUUID(),
+				phase: "initializing"
+			},
+			controller: new AbortController(),
+			done: Promise.resolve(),
+			running: Promise.resolve()
+		};
+		this.attempt = attempt;
+		attempt.done = this.ctx.authorization.begin({
+			key: KEY,
+			signal: attempt.controller.signal,
+			interaction: {
+				notify: () => void 0,
+				prompt: () => Promise.reject(new PlatformAuthError("protocol"))
+			}
+		}).then((outcome) => {
+			this.update(attempt, { phase: outcome.status === "authorized" ? "succeeded" : "cancelled" });
+			if (outcome.status === "authorized" && attempt.completionUrl !== void 0) attempt.callback?.writeHead(302, {
+				location: attempt.completionUrl,
+				"cache-control": "no-store"
+			}).end();
+			else attempt.callback?.writeHead(204, { "cache-control": "no-store" }).end();
+		}).catch((error) => {
+			const code = error instanceof PlatformAuthError ? error.code : "protocol";
+			console.info("[deepseek-account] sign-in failed", { errorCode: code });
+			this.update(attempt, {
+				phase: code === "expired" ? "expired" : "failed",
+				errorCode: code
+			});
+			this.finishFailedCallback(attempt);
+		}).then(async () => {
+			await attempt.running.catch(() => void 0);
+			if (attempt.callback !== void 0) await promises.finished(attempt.callback, { cleanup: true }).catch(() => void 0);
+			await attempt.disposeCallback?.();
+		});
+		this.changed();
+		return this.getState();
+	}
+	async cancelSignIn(id) {
+		const attemp
+

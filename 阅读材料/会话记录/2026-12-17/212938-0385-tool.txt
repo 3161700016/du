@@ -1,0 +1,9 @@
+[du-archive] 2026-12-17T212938+08:00 | role=tool | blocks=text
+────────────
+page 21.00086111111111 29.70036111111111 margins 3.175 3.175 2.54 2.54
+Normal None None
+[stderr]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AttributeError: 'ParagraphStyle' object has no attribute 'startswith'
+[exit code: 1]

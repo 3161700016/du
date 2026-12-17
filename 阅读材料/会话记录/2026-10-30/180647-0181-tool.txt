@@ -1,0 +1,16 @@
+[du-archive] 2026-10-30T180647+08:00 | role=tool | blocks=text
+────────────
+exit 1 timedOut false
+Package "l3kernel" is up to date.
+Package "l3packages" is up to date.
+miktex : 
+At line:1 char:129
++ ... ew($false); miktex packages update l3kernel l3packages l3backend 2>&1 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Sorry, but: The requested package is unknown.
+
+
+ERR: 

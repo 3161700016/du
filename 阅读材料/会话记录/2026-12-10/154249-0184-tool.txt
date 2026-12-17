@@ -1,0 +1,9 @@
+[du-archive] 2026-12-10T154249+08:00 | role=tool | blocks=text
+────────────
+=== verify targets ===
+C:\Users\31617\AppData\Local\agy exists=True
+C:\Users\31617\AppData\Local\antigravity exists=True
+=== agy processes ===
+deleted.
+post-check: agy dir exists=False antigravity dir exists=False
+

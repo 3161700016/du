@@ -1,0 +1,14 @@
+[du-archive] 2026-11-13T122042+08:00 | role=tool | blocks=text
+────────────
+0
+0
+no maxParaLines
+[stderr]
+You cannot call a method on a null-valued expression.
+At line:1 char:283
++ ...  "viewport $($matches[1])" }; $i = $h.IndexOf('maxParaLines'); if ($i ...
++                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+

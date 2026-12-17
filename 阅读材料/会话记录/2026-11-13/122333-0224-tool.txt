@@ -1,0 +1,9 @@
+[du-archive] 2026-11-13T122333+08:00 | role=tool | blocks=text
+────────────
+4px double #F5C518 => 1
+background-color: #16213E => 1
+color: #F5C518 => 2
+background-color: #E94560 => 2
+border-top: 2px solid #8B8BA7 => 1
+background-color: #EFEFF6 => 2
+

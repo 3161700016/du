@@ -1,0 +1,7 @@
+[du-archive] 2026-12-07T191958+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\srtp\结题\_extract_images.py</path>
+<type>file</type>
+<content>
+Created file
+</content>

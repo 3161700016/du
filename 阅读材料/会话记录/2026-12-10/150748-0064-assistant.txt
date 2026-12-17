@@ -1,0 +1,5 @@
+[du-archive] 2026-12-10T150748+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+全貌已经清楚了。你的 key 对应的是 packy 的 **`gemini` 分组**(只有 gemini-4-neon/hydrogen/carbon 三个模型)——这个分组是 Antigravity(agv 号)池,packy 对它做了**真实 agy 客户端指纹强校验**,而且整个目录里**所有 Gemini 模型都只支持 gemini 原生协议**,没有一个支持 OpenAI 兼容协议(DSH 那种接法)。
+
+我再确认一下 Antigravity 的正确接法,以及你本机有没有装 agy:

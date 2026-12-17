@@ -1,0 +1,26 @@
+[du-archive] 2026-12-07T185508+08:00 | role=assistant | blocks=reasoning,text
+────────────
+是的。这三个 Gemini 模型在中转站上只认 Google 自家的 `generateContent`，不认 OpenAI，也不认 Anthropic。DSH 的自定义路由里确实没有「Gemini native」这个选项，但不用改程序，把内置的 `google` 路由指过去就能用。
+
+我拿 `gemini-4-hydrogen` 对 `https://www.packyapi.com` 实测过：
+
+| 协议 | 结果 |
+|---|---|
+| `POST /v1/chat/completions` | 400，不支持 chat completions（就是你看到的那条） |
+| `POST /v1/responses` | 400，不支持 responses |
+| `POST /v1/messages`（Anthropic） | 400，不支持 messages |
+| `POST /v1beta/models/gemini-4-hydrogen:generateContent` | 200，模型回了 `pong` |
+
+模型列表里这三个的 `supported_endpoint_types` 也只有 `["gemini"]`。所以把 `packy-gemini` 写成 `openai-responses` 没用，换 Anthropic 也没用。
+
+DSH 自定义 provider 只能选 `openai-completions`、`openai-responses`、`anthropic-messages`。`google-generative-ai` 只挂在目录里那个名叫 `google` 的路由上，而且不能再写 `api` 字段，否则就会被当成自定义协议拒掉。
+
+我已经改了 [cordis.patch.yml](C:\Users\31617\.dsh\profiles\desktop\cordis.patch.yml)：删掉 `packy-gemini`，改成
+
+- 路由名：`google`（显示名仍是 packy-gemini）
+- 不写 `api`
+- `baseURL: https://www.packyapi.com/v1beta`
+- 密钥还是 `PACKY_GEMINI_API_KEY`
+- 三个模型 id 不变
+
+请在模型选择器里改选 **google / gemini-4-hydrogen**（不要再选旧的 packy-gemini）。如果列表没刷新，完全退出 DeepSeek Harness 再打开一次。

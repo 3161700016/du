@@ -1,0 +1,5 @@
+[du-archive] 2026-12-07T215634+08:00 | role=tool | blocks=text
+────────────
+Total chars (with newlines): 972
+Total chars (no whitespace): 954
+

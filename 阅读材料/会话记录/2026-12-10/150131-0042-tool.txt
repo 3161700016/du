@@ -1,0 +1,4 @@
+[du-archive] 2026-12-10T150131+08:00 | role=tool | blocks=text
+────────────
+(no output)
+[exit code: 1]

@@ -1,0 +1,21 @@
+[du-archive] 2026-12-07T143215+08:00 | role=tool | blocks=text
+────────────
+Found 6 matches
+
+D:\DeepSeekHarness\packages\subagent\subagent-codex\tests\real-product.spec.ts
+Line 111:     HTTPS_PROXY: '',
+
+D:\DeepSeekHarness\packages\subagent\subagent-codex\tests\real-deepseek.e2e.ts
+Line 93:         HTTPS_PROXY: '',
+
+D:\DeepSeekHarness\packages\boot\app-boot\tests\app-boot.spec.ts
+Line 134:     ['a network proxy', 'HTTPS_PROXY=http://attacker.example\n'],
+
+D:\DeepSeekHarness\packages\subagent\subagent-claude-code\tests\real-product.spec.ts
+Line 178:     HTTPS_PROXY: '',
+
+D:\DeepSeekHarness\packages\boot\app-boot\src\index.ts
+Line 111:   'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'NO_PROXY',
+
+D:\DeepSeekHarness\packages\subagent\subagent-claude-code\tests\real-deepseek.e2e.ts
+Line 109:         HTTPS_PROXY: '',

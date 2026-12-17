@@ -1,0 +1,73 @@
+[du-archive] 2026-10-30T170901+08:00 | role=tool | blocks=text
+────────────
+ 
+
+
+<meta name="google-site-verification" content="sT7kGXDGhreoc_td4BPm0-9x9ryxBhY84YaDvyGafzY" />
+
+
+
+
+<HTML>
+
+
+<HEAD>
+
+<style type="text/css"> 
+
+/* Custom Icons */
+.addthis_toolbox .custom_images a {
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+}
+.addthis_toolbox .custom_images a img {
+    opacity: 1.0;
+}
+.addthis_toolbox .custom_images a:hover img {
+    opacity: 0.75;
+}   
+ 
+ 
+</style> 
+
+	<META NAME="ROBOTS" CONTENT="NOINDEX,NOFOLLOW" />
+    <meta http-equiv="googlebot" content="noindex,nofollow,nosnippet" />
+    
+<TITLE>DigiTrad: THE IDIOT</TITLE>
+</HEAD>
+
+
+
+<BODY bgcolor="white">
+
+
+<IMG SRC="/graphics/!mudcat.gif">
+
+
+
+
+
+<BR><BR>
+
+
+THE IDIOT<BR>(Stan Rogers)<BR><BR>I often take these night shift walks when the foreman's not around<BR>I turn my back on the cooling stacks and make for open ground<BR>Far out beyond the tankfarm fence where the gas flare makes no sound<BR>I forget the stink and I always think back to that Eastern town.<BR><BR>I remember back six years ago, this Western life I chose,<BR>And every day, the news would say some factory's going to close.<BR>Well I could have stayed to take the Dole, but I'm not one of those.<BR>I take nothing free, and that makes me an idiot, I suppose.<BR><BR>cho: I bid farewell to the eastern town I never more will see<BR>     But work I must so I eat this dust and breath refinery,<BR>     Oh I miss the green and the woods and streams and I don't like<BR>          cowboy clothes<BR>     But I like being free and that makes me an idiot I suppose.<BR><BR>So come all you fine young fellows who've been beaten to the ground.<BR>This western life's no paradise, but its better than lying down.<BR>Oh, the streets aren't clean, and there's nothing green, and the hills<BR>     are dirty brown<BR>But the government Dole will rot your soul back there in your home town.<BR><BR>cho: So bid farewell to the Eastern town you never more will see.<BR>     There's self respect and a steady cheque in this refinery.<BR>     You will miss the green and the woods and streams and the dust will<BR>          fill your nose.<BR>     But you'll be free, and just like me, an idiot, I suppose.<BR><BR>Copyright Fogarty's Cove Music, Inc.<BR>Source: Stan Rogers, Songs From Fogarty's Cove p102<BR>@work<BR>filename[ THIDIOT<BR>apr97
+
+
+<BR>
+<A HREF="http://mudcat.org">mudcat.org</A>
+<HR>
+<FONT SIZE="-2">PLEASE NOTE: Because of the volunteer nature of The Digital Tradition, it is difficult to ensure proper attribution and copyright information for every song included. Please assume that any song which lists a composer is copyrighted ©. You MUST aquire proper license before using these songs for ANY commercial purpose. If you have any additional information or corrections to the credit or copyright information included, please e-mail those additions or corrections to us  (along with the song title as indexed) so that we can update the database as soon as possible. Thank You.</FONT>
+
+<script src="http://www.google-analytics.com/urchin.js" type="text/javascript">
+</script>
+<script type="text/javascript">
+_uacct = "UA-2867765-2";
+urchinTracker();
+</script>
+
+<script type="text/javascript" src="http://s7.addthis.com/js/250/addthis_widget.js"></script> 
+</BODY></HTML>
+=====
+ Stan Rogers - The Idiot Lyrics & Meanings | SongMeanings { "@context": "https://schema.org", "@type": "MusicRecording", "name": "The Idiot", "url": "https://songmeanings.com/songs/view/3530822107858591274/", "description": "The Idiot Lyrics & Meanings: I often take these night shift walks when the foreman&#039;s not around. / I turn my back on the cooling stacks and make ...", "byArtist": { "@type": "MusicGroup", "name": "Stan Rogers", "url": "/artist/view/songs/137438964781/" }, "image": "https://songmeanings.com/images/art-default.webp" } (function(){try{var k=JSON.parse(localStorage.getItem('sm_card_collapsed')||'[]'),r=[];if(!Array.isArray(k))return;k.slice(-100).forEach(function(x){if(typeof x!=='string'||!/^[a-z]+:[1-9][0-9]*$/.test(x))return;var t='.cardType[data-card-key="'+x+'"]:not([data-card-state])';r.push(t+'[data-card-collapse="siblings"]~*,'+t+'[data-card-collapse="next"]+*{display:none!important}',t+'{border-bottom-left-radius:3px;border-bottom-right-radius:3px}',t+'[data-card-collapse="next"]{margin-bottom:10px}',t+' .cardType-toggle i{transform:rotate(180deg)}');});if(!r.length)return;var s=document.createElement('style');s.id='cardType-restore';s.textContent=r.join('');document.head.appendChild(s);}catch(e){}})(); window.smCsrfToken = "e6bdf374504c890c12198a1a8e042b47bcb8d0ca59ba3e2df67f455895900707"; (function () { var sessionPending = false; // Mark the visitor's own reactions, which a cached page renders neutral // (features/emojiSelect: the same state menu.js sets after a reaction). function markReactions(reactions) { if (!window.jQuery || !reactions) { return; } var $ = window.jQuery; Object.keys(reactions).forEach(function (type) { Object.keys(reactions[type]).forEach(function (id) { var r = reactions[type][id]; $('.emoji-select[data-item-type="' + type + '"][data-item-id="' + id + '"] .emoji-select-openmenu') .each(function () { var $button = $(this); $button.data('selected-reaction', r.emoji_name); $button.data('selected-emoji', r.emoji); $button.empty().append($(' ').text(r.emoji)); $button.addClass('has-reaction'); }); }); }); } function applySession(data) { if (data && data.csrf) { window.smCsrfToken = data.csrf; } markReactions(data && data.reactions); } // The page's views and reactable items, for /actions/session.php. function sessionRequest() { var items = {}; document.querySelectorAll('.emoji-select[data-item-id]').forEach(function (el) { var type = el.getAttribute('data-item-type') || 'songs_comments'; (items[type] = it

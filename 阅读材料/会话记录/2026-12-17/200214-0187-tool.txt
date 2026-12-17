@@ -1,0 +1,63 @@
+[du-archive] 2026-12-17T200214+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\backend\capture.rs</path>
+<type>file</type>
+<content>
+2115:     let mut rgb = Vec::with_capacity((width as usize) * (height as usize) * 3);
+2116:     for &[r, g, b, _] in image.as_raw().as_chunks::<4>().0 {
+2117:         rgb.extend_from_slice(&[r, g, b]);
+2118:     }
+2119:     RgbImage::from_raw(width, height, rgb).expect("RGB buffer matches RGBA dimensions")
+2120: }
+2121: 
+2122: fn encode_rgb_jpeg(rgb: &RgbImage, quality: u8) -> Result<Vec<u8>> {
+2123:     let mut jpeg = Vec::new();
+2124:     JpegEncoder::new_with_quality(&mut jpeg, quality).encode_image(rgb)?;
+2125:     Ok(jpeg)
+2126: }
+2127: 
+2128: pub(super) fn resize_rgba_to_rgb(image: &RgbaImage, screen: Screen) -> Result<RgbImage> {
+2129:     let source = image.dimensions();
+2130:     ensure!(
+2131:         source.0 > 0
+2132:             && source.1 > 0
+2133:             && u64::from(source.0) * u64::from(source.1) <= 64 * 1024 * 1024,
+2134:         "Invalid capture dimensions"
+2135:     );
+2136:     Ok(if source == (screen.width, screen.height) {
+2137:         rgba_to_rgb(image)
+2138:     } else {
+2139:         let resized =
+2140:             image::imageops::resize(image, screen.width, screen.height, FilterType::Triangle);
+2141:         rgba_to_rgb(&resized)
+2142:     })
+2143: }
+2144: 
+2145: fn finish_rgb_frame(
+2146:     mut rgb: RgbImage,
+2147:     banner: Option<&ActionBanner>,
+2148:     encoding: FrameEncoding,
+2149: ) -> Result<VideoFrame> {
+2150:     if let Some(banner) = banner {
+2151:         banner.blend_rgb(&mut rgb);
+2152:     }
+2153:     match encoding {
+2154:         FrameEncoding::NativeRaw => VideoFrame::from_rgb_image(rgb),
+2155:         FrameEncoding::Jpeg => Ok(VideoFrame::jpeg(encode_rgb_jpeg(&rgb, 80)?)),
+2156:     }
+2157: }
+2158: 
+2159: #[cfg(any(not(windows), test))]
+2160: pub(crate) fn prepare_frame_from_rgba(
+2161:     image: &RgbaImage,
+2162:     screen: Screen,
+2163:     dimensions: Option<Dimensions>,
+2164:     banner: Option<&ActionBanner>,
+2165:     encoding: FrameEncoding,
+2166: ) -> Result<VideoFrame> {
+2167:     let frame = finish_rgb_frame(resize_rgba_to_rgb(image, screen)?, banner, encoding)?;
+2168:     if let Some(size) = dimensions {
+2169:         *size.write().unwrap() = image.dimensions();
+
+(Showing lines 2115-2169 of 3344. Use offset=2170 to continue.)
+</content>

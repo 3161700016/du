@@ -1,0 +1,6 @@
+[du-archive] 2026-12-07T185508+08:00 | role=tool | blocks=text
+────────────
+HTTP 200 len 685
+parts [{"text":"pong","thoughtSignature":"EpsCCpgCAVjVB3tLi9FsjwfA1t4s/GiJmg4dSPUBwFunDXecAUjqDKO+VTekLAmCDWHijZA20nHfzbKhxc3/GNkw5afKTjagVK+Dmr/gSE7HNCzQOmXC57IhedcEABMtPQpyLslbB/tRkb/hsS/dsJKJLCGiTKl4AE6S7JYYGtkBOXns8R/mSPC3Or54AWNxO4u/akieNXognJjeKN8mjkntx1im02xpqaqukHt8t4ZYk+sYOT3pggTG82JP51cPYu5GQBXNcNJ+G38IGEYnX2P/GqBLHG5H6Pko3B6DIoNIzXwTf9OboaInmjP6cUlkX9Sydhetud0q5Q6XZ9q82RZ4l2KK3kscqlxsfbLlDea3
+finish STOP
+

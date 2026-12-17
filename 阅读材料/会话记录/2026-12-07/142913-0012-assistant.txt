@@ -1,0 +1,9 @@
+[du-archive] 2026-12-07T142913+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+配置找到了，关键信息在 `llm-pi-ai` 插件这一段:
+
+- `packy` → `https://www.packyapi.ai/v1`(**.ai** 域名)，api 模式 `openai-completions`,密钥变量 `PACKY_API_KEY`
+- `packy-grok` → `https://www.packyapi.com/v1`(**.com**,你说的这个)，api 模式 **`openai-responses`**,密钥变量 `PACKY_GROK_API_KEY`
+- `packy-qwen` → `https://www.packyapi.ai/v1`,api 模式 `openai-responses`
+
+而刚才列环境变量时，`PACKY_*`、`ZAI_API_KEY` 一个都没出现在 shell 环境里。先看密钥存哪、再看端点本身通不通、再翻日志找报错：

@@ -1,0 +1,40 @@
+[du-archive] 2026-12-15T123846+08:00 | role=tool | blocks=text
+────────────
+
+Path                                                                         Hash                                                            
+----                                                                         ----                                                            
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\figures\fig3_solar_iv.png        B99EC29A974812EE753F6C97EA16B5FF34C4C62DBFFF8F2C047E8A95B41F820D
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\figures\fig4_solar_iv.png        B99EC29A974812EE753F6C97EA16B5FF34C4C62DBFFF8F2C047E8A95B41F820D
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\figures\fig3_solar_linearity.png B6B544E037E1C4C3485E7B8E82D17D6AC7D2A0767487882AB94132FED492D9B3
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\figures\fig4_solar_linearity.png B6B544E037E1C4C3485E7B8E82D17D6AC7D2A0767487882AB94132FED492D9B3
+
+
+
+
+FullName                                                
+--------                                                
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_appendix.py
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_csv.py     
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_csv2.py    
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_docxfmt.py 
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_fixmd.py   
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_fixmd2.py  
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_fixmd3.py  
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_fixmd4.py  
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_fixmd5.py  
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_guide.txt  
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_inspect.py 
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_links.py   
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_pmt.py     
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_pmt2.py    
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_scan.py    
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_scan2.py   
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_tables.py  
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_time.py    
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_time2.py   
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_time3.py   
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_time4.py   
+
+
+
+

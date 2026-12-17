@@ -1,0 +1,10 @@
+[du-archive] 2026-11-08T183125+08:00 | role=tool | blocks=text
+────────────
+true
+OK C:\Users\31617\Desktop\大学英语公众号 - Copy\成品\2026-11-08-great-wave-v1.html 23073 chars
+title: 它不叫"巨浪"，主角也不是浪
+kicker: USTB ENGLISH · 文史哲艺 · 第 9 期 · W10 | subtitle: UNDER THE WAVE OFF KANAGAWA · KATSUSHIKA HOKUSAI · ca. 1830–32
+intro 3 | nameRank 3 | fast 4 | flow 5 | ending 4
+figs: ok,ok,ok
+muse: 2p 2p 2p
+

@@ -1,0 +1,4 @@
+[du-archive] 2026-11-02T202450+08:00 | role=tool | blocks=text
+────────────
+exit 1
+

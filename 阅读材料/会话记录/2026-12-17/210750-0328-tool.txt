@@ -1,0 +1,20 @@
+[du-archive] 2026-12-17T210750+08:00 | role=tool | blocks=text
+────────────
+chars: 11179 lines: 276
+lines containing $$ but not exactly $$: []
+display delimiter lines: 44
+inline open: 44 inline close: 44
+remaining $: 0
+image: ../��ҳ�ʲ�/media/thermal/lambda-precise.jpg EXISTS
+image: ../��ҳ�ʲ�/media/two-fluid-components.svg EXISTS
+image: ../��ҳ�ʲ�/media/quantum/counterflow.svg EXISTS
+--- report file ---
+
+
+FullName      : E:\New folder\物理效应：低温物理\物理效应报告\液氦-从低温到宏观量子世界-报告.md
+Length        : 22138
+LastWriteTime : 12/17/2026 9:07:45 PM
+
+
+
+

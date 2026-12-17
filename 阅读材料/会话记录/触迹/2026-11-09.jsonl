@@ -1,0 +1,62 @@
+{"ts":"2026-11-09T22:42:11+08:00","name":"pwsh","key":"sh:List all files recursively in workspace","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:42:11+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\实验报告模板.txt","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:42:13+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\latex-template\\AGENTS.md","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:42:13+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\latex-template\\README.md","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:42:13+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\latex-template\\main.tex","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:42:13+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\latex-template\\ustbphyslab.cls","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:42:17+08:00","name":"read_image","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\实验书\\IMG_20261109_223635.jpg","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:42:17+08:00","name":"read_image","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\实验书\\IMG_20261109_223655.jpg","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:42:21+08:00","name":"read_image","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\实验书\\IMG_20261109_223703.jpg","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:42:21+08:00","name":"read_image","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\实验书\\IMG_20261109_223712.jpg","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:42:24+08:00","name":"read_image","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\实验书\\IMG_20261109_223720.jpg","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:42:24+08:00","name":"read_image","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\实验书\\IMG_20261109_223728.jpg","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:42:32+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\塞曼效应\\预习实验报告\\main.tex","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:42:32+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\塞曼效应\\预习实验报告\\sections\\01-objectives.tex","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:42:32+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\塞曼效应\\预习实验报告\\sections\\02-principle.tex","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:42:32+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\塞曼效应\\预习实验报告\\sections\\03-procedure.tex","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:42:47+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\塞曼效应\\实验1.7_塞曼效应.md","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:42:52+08:00","name":"pwsh","key":"sh:Check python matplotlib and xelatex availability","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:42:52+08:00","name":"pwsh","key":"sh:List markdown headings of Zeeman report","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:43:47+08:00","name":"pwsh","key":"sh:Create preview report dir and copy template","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:44:32+08:00","name":"pwsh","key":"sh:List available Chinese fonts for matplotlib","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:45:07+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\预习实验报告\\figures\\make_figs.py","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:45:13+08:00","name":"pwsh","key":"sh:Run figure script and list outputs","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:45:15+08:00","name":"read_image","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\预习实验报告\\figures\\fig2-1.png","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:45:15+08:00","name":"read_image","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\预习实验报告\\figures\\fig3-1.png","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:45:25+08:00","name":"read_image","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\预习实验报告\\figures\\fig3-2.png","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:46:25+08:00","name":"pwsh","key":"sh:Regenerate figures and report sizes","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:47:22+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\实验2.29_锁相放大器的使用.md","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:47:43+08:00","name":"pwsh","key":"sh:Re-render figures with tighter framing","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:47:47+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\预习实验报告\\sections\\01-objectives.tex","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:47:50+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\预习实验报告\\sections\\02-principle.tex","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:47:50+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\预习实验报告\\sections\\03-procedure.tex","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:48:21+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\预习实验报告\\main.tex","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:48:33+08:00","name":"pwsh","key":"sh:First XeLaTeX compile pass","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:48:37+08:00","name":"pwsh","key":"sh:Inspect overfull and warning lines in log","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:48:50+08:00","name":"pwsh","key":"sh:Compile twice and list remaining warnings","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:48:56+08:00","name":"pwsh","key":"sh:Check PDF rasterization tools","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:49:00+08:00","name":"pwsh","key":"sh:Rasterize PDF pages for inspection","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:49:03+08:00","name":"read_image","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\预习实验报告\\_preview\\p-1.png","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:49:03+08:00","name":"read_image","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\预习实验报告\\_preview\\p-2.png","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:49:10+08:00","name":"read_image","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\预习实验报告\\_preview\\p-3.png","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:49:10+08:00","name":"read_image","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\预习实验报告\\_preview\\p-4.png","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:49:22+08:00","name":"pwsh","key":"sh:Crop high-res figure region from page 3","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:49:25+08:00","name":"read_image","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\预习实验报告\\_preview\\crop-fig2.png","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:49:42+08:00","name":"pwsh","key":"sh:Crop page 4 figure region","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:49:43+08:00","name":"read_image","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\预习实验报告\\_preview\\crop-fig3.png","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:50:01+08:00","name":"pwsh","key":"sh:Re-render figures after layout fixes","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:50:20+08:00","name":"pwsh","key":"sh:Recompile and count Chinese characters per section","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:50:47+08:00","name":"pwsh","key":"sh:Recompile and recount characters","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:50:55+08:00","name":"pwsh","key":"sh:Re-rasterize and crop figure regions","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:51:11+08:00","name":"pwsh","key":"sh:Nudge figure labels and re-render","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:51:38+08:00","name":"pwsh","key":"sh:Re-render figures, recompile, crop","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:51:58+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\_fix_md_quotes.py","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:52:01+08:00","name":"pwsh","key":"sh:Normalize quotes in markdown and clean up script","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:52:03+08:00","name":"pwsh","key":"sh:Verify quote substitution","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:52:06+08:00","name":"pwsh","key":"sh:Count quotes in markdown via python","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:52:21+08:00","name":"pwsh","key":"sh:Final compile and rasterize","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:52:24+08:00","name":"read_image","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\预习实验报告\\_preview\\f-3.png","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:52:24+08:00","name":"read_image","key":"C:\\Users\\31617\\Desktop\\理科物理实验IV\\锁相放大器\\预习实验报告\\_preview\\f-1.png","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:52:31+08:00","name":"pwsh","key":"sh:Clean temp folder and list deliverables","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:52:35+08:00","name":"pwsh","key":"sh:Render final page 4 to temp","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}
+{"ts":"2026-11-09T22:52:37+08:00","name":"read_image","key":"C:\\Users\\31617\\AppData\\Local\\Temp\\lockin-p-4.png","session":"session-65200d4a-2be6-4461-9cc5-89a928d4a702"}

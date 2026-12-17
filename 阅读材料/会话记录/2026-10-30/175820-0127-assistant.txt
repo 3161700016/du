@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T175820+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+问题定位在嵌套模板。改为全部用辅助函数＋数组拼接：

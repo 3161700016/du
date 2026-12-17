@@ -1,0 +1,71 @@
+[du-archive] 2026-12-10T152702+08:00 | role=tool | blocks=text
+────────────
+--- @47884408
+inferenceOrigin` configuration.
+
+`requestHeaders` adds Host-only headers to authorization, profile, balance, and logout requests on `platformOrigin`. Header values are secret configuration; they are excluded from account UI state. Authorization, X-DSH-Auth-Token, Host, Content-Type and connection/framing headers are reserved. Client identity headers override same-named deployment headers. Redirects fail without forwarding headers. Store deployment cookies in private configuration or environment 
+
+--- @47886844
+inferenceOrigin defaults to `https://api.deepseek.com`. A private deployment patch may replace it with one exact HTTP(S) origin, including its port, for inference and file authentication through x-dsh-auth-token. Paths, URL credentials, queries and fragments are invalid configuration. Alternate origins require a grant issued by the configured platformOrigin; mock tokens remain excluded. Loopback grants cannot authenticate the official production API. Deployment addresses belong in private patche
+
+--- @47898139
+inferenceOrigin`                
+
+`requestHeaders`     `platformOrigin`                                                        Host                                                                          UI             Authorization   X-DSH-Auth-Token   Host   Content-Type                                                                                                                                                                                   Cookie                                         
+
+--- @47900322
+inferenceOrigin           `https://api.deepseek.com`                patch                                   HTTP(S)                                                        x-dsh-auth-token                                     URL                                                                 platformOrigin                    Mock token                                        API                               patch                                  
+
+                                                 
+
+--- @47922255
+inferenceOrigin: Schema.string().default("https://api.deepseek.com"),
+	allowLoopbackHttp: Schema.boolean().default(false),
+	rewriteBrowserOrigin: Schema.boolean().default(false),
+	requestHeaders: Schema.dict(Schema.string().role("secret")).default({}),
+	accountRequestHeaders: Schema.dict(Schema.string().role("secret")).default({}),
+	requestTimeoutMs: Schema.number().min(1).max(12e4).default(3e4),
+	balanceTimeoutMs: Schema.number().min(1).max(12e4).default(3e4),
+	logoutMaxRetries: Schema.number()
+
+--- @47923166
+inferenceOrigin;
+	rewriteBrowserOrigin;
+	platform;
+	requestHeaders;
+	accountRequestHeaders;
+	requestTimeout;
+	balanceTimeout;
+	attemptTimeout;
+	logoutPolicy;
+	logoutLifetime = new AbortController();
+	revocations = /* @__PURE__ */ new Set();
+	attempt;
+	listeners = /* @__PURE__ */ new Set();
+	/**
+	* Latest ready profile read and the grant token it was read with. Binding the token keeps a
+	* cached identity from answering for a credential that has since changed.
+	*/
+	lastProfile;
+	detailsLifetime =
+
+DEEPSEEK URLS:
+https://api.deepseek.com
+https://api.deepseek.com/anthropic
+https://api.deepseek.com/anthropic/v1
+https://api.deepseek.com/anthropic/v1`
+https://api.deepseek.com/anthropic/v1`,
+https://api.deepseek.com/anthropic/v1`ï¼å¹¶è¿½å
+https://api.deepseek.com/anthropic`
+https://api.deepseek.com/anthropic`.
+https://api.deepseek.com/anthropic`ã
+https://api.deepseek.com/anthropic`ãæ¾å¼
+https://api.deepseek.com`
+https://api.deepseek.com`.
+https://api.deepseek.com`ãä¸¤æ¡è·¯ç±åä¸åéå°å¦ä¸å­è¯ãéåºç»å½å
+https://api.deepseek.com`ãç§æé¨ç½²
+https://api.deepseek.com`ï¼è§£æ
+https://harness.deepseek.com
+https://platform.deepseek.com
+https://www.deepseek.com/)
+

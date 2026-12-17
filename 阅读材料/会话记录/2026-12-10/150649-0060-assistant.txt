@@ -1,0 +1,3 @@
+[du-archive] 2026-12-10T150649+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+pricing API 可以访问。分析一下所有 Gemini 系模型的分组和协议支持情况:

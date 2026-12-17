@@ -1,0 +1,32 @@
+[du-archive] 2026-12-15T131458+08:00 | role=tool | blocks=text
+────────────
+
+Name                     Length
+----                     ------
+fig1_photoresistor.png   206964
+fig2_solar_load.png      417198
+fig3_solar_linearity.png 180659
+fig3_solar_power.png     618771
+fig4_solar_iv.png        142983
+fig5_time_full.png       192785
+fig6_time_zoom.png       153734
+fig7_pmt.png             341003
+
+
+
+
+Name             
+----             
+_check_math.py   
+_convert_math.py 
+_links2.py       
+_mod2.py         
+_mod3.py         
+_patch_analyze.py
+_power.py        
+_power2.py       
+_rewrite_solar.py
+
+
+
+

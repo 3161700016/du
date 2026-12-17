@@ -1,0 +1,13 @@
+[du-archive] 2026-12-07T204808+08:00 | role=tool | blocks=text
+────────────
+Pass1 exit=0, Pass2 exit=0
+
+build2.log:148:Overfull \hbox (4.62491pt too wide) in paragraph at lines 38--68
+build2.log:153:Overfull \hbox (3.53326pt too wide) in paragraph at lines 7--8
+build2.log:158:Overfull \hbox (1.2593pt too wide) in paragraph at lines 77--77
+build2.log:161:Overfull \hbox (1.2593pt too wide) in paragraph at lines 102--102
+build2.log:164:Overfull \hbox (1.2593pt too wide) in paragraph at lines 127--127
+build2.log:173:Output written on main.pdf (33 pages).
+
+
+

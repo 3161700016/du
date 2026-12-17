@@ -1,0 +1,12 @@
+[du-archive] 2026-12-17T194127+08:00 | role=tool | blocks=text
+────────────
+Found 3 matches
+
+阅读材料/会话记录\2026-12-17\132547-0002-user.txt
+Line 6: Current working directory: "C:\\Users\\31617\\Desktop\\理科物理实验IV".
+
+阅读材料/会话记录\2026-12-17\193847-0002-user.txt
+Line 6: Current working directory: "C:\\Users\\31617\\Desktop\\渡".
+
+阅读材料/会话记录\2026-12-15\122620-0002-user.txt
+Line 6: Current working directory: "C:\\Users\\31617\\Desktop\\光学实验".

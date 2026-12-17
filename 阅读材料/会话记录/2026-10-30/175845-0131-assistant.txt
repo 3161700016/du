@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T175845+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+语料逐字一致、紫残留 0。更新 MD 的交付状态与设计规格：

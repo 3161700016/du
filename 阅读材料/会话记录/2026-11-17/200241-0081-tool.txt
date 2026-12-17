@@ -1,0 +1,22 @@
+[du-archive] 2026-11-17T200241+08:00 | role=tool | blocks=text
+────────────
+<path>D:\Programs\Python\Python311\Lib\site-packages\yt_dlp\downloader\external.py</path>
+<type>file</type>
+<content>
+344:             cmd += ['--dir', self._aria2c_filename(dn) + os.path.sep]
+345: 
+346:         cmd += [
+347:             '--out',
+348:             self._aria2c_filename(os.path.basename(tmpfilename)),
+349:             '--',
+350:             info_dict['url'],
+351:         ]
+352: 
+353:         return cmd
+354: 
+355: 
+356: class HttpieFD(ExternalFD):
+357:     AVAILABLE_OPT = '--version'
+
+(Showing lines 344-357 of 595. Use offset=358 to continue.)
+</content>

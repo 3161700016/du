@@ -1,0 +1,32 @@
+[du-archive] 2026-10-30T180618+08:00 | role=tool | blocks=text
+────────────
+Commands:
+  build [--engine <engine>] [<key>]
+    Build TeX format files
+  list [--template <template>]
+    List TeX formats
+=== packages help ===
+Commands:
+  check-update [--repository <repository>]
+    Check for MiKTeX updates
+  check-upgrade [--repository <repository>] <package-level>
+    Check for MiKTeX upgrades
+  info [--template <template>] <package-id>
+    Show information about a MiKTeX package
+  install [--package-id-file <file>] [--repository <repository>] <package-id>...
+    Install MiKTeX packages
+  list [--template <template>]
+    List MiKTeX packages
+  remove [--package-id-file <file>] <package-id>...
+    Remove installed MiKTeX packages
+  require [--package-id-file <file>] [--repository <repository>] <package-id>...
+    Make sure required MiKTeX packages are installed
+  update [--package-id-file <file>] [--repository <repository>] [<package-id>...]
+    Update MiKTeX packages
+  update-package-database [--repository <repository>]
+    Update the MiKTeX package database
+  upgrade [--repository <repository>] <package-level>
+    Upgrade the MiKTeX setup to a package level
+  verify [--package-id-file=FILE] [<package-id>...]
+    Verify MiKTeX packages
+

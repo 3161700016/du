@@ -1,0 +1,48 @@
+[du-archive] 2026-12-17T193946+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\项目\大学英语公众号\中转站-server.js</path>
+<type>file</type>
+<content>
+1: // 公众号排版中转站 · 独立脚本版 v2 · 渡 · 2026-09-15
+2: // v2 变更（久阳反馈）：①原始采集件可预览（成品/原始合并 optgroup 下拉）②复制按钮重造——
+3: //   主路径=自动化"预览框全选"（iframe selectAll+execCommand copy，久阳手动验证过最可靠），
+4: //   备选=navigator.clipboard；状态就近反馈 ③保存后自动载入预览。
+5: // 用途：①采集秀米/微信富文本（paste → 落盘 原始/）②预览任意件 ③复制回剪贴板 → 公众号草稿箱
+6: // 运行：node 中转站-server.js （端口 3082 已持久排除 winnat）
+7: // 教训继承：无 URL/URLSearchParams → 手写 query 解析；页面脚本禁转义双引号；paste 挂 document；
+8: //   onerror 显形；readBody 用 Buffer 拼接；交付前页面脚本过 new Function 解析。
+9: import fs from 'node:fs'
+10: import path from 'node:path'
+11: import http from 'node:http'
+12: import { fileURLToPath } from 'node:url'
+13: 
+14: const HERE = path.dirname(fileURLToPath(import.meta.url))
+15: const ORIG = path.join(HERE, '秀米模板', '原始')
+16: const DONE = path.join(HERE, '成品')
+17: const NEWS = path.join(HERE, '新闻听力', 'html')
+18: for (const d of [ORIG, DONE, NEWS]) fs.mkdirSync(d, { recursive: true })
+19: 
+20: const PAGE = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+21: <title>公众号排版中转站</title></head>
+22: <body style="font-family:system-ui;margin:0;background:#f5f1e8;color:#3c3832">
+23: <div style="max-width:900px;margin:0 auto;padding:18px">
+24: <h2 style="margin:6px 0 2px">公众号排版中转站 <span style="font-size:12px;color:#9e743a">v2</span></h2>
+25: <p id="err" style="color:#b3261e;margin:2px 0;font-size:13px"></p>
+26: <p style="margin:2px 0 14px;color:#8a8578;font-size:13px">任意位置 Ctrl+V = 采集富文本（自动进预览）；下拉可选「成品」或「原始」→ 载入预览 → 复制富文本 → 公众号草稿箱 Ctrl+V。</p>
+27: <div style="background:#fff;border:1px dashed #d8c9a5;border-radius:10px;padding:12px;margin-bottom:14px">
+28: <b>① 采集区</b> <span style="color:#8a8578;font-size:13px">（粘贴即存）</span>
+29: <div id="pl" style="margin-top:8px;font-size:13px;color:#6e5437">还没有收到粘贴。</div>
+30: </div>
+31: <div style="background:#fff;border-radius:10px;padding:12px;margin-bottom:14px">
+32: <b>② 预览与复制</b>
+33: <div style="margin:8px 0"><select id="sel" style="max-width:70%;padding:6px"></select>
+34: <button id="ld" style="padding:6px 12px;margin-left:6px">载入预览</button>
+35: <button id="cp" style="padding:6px 12px;margin-left:6px;background:#9e743a;color:#fff;border:0;border-radius:6px">复制富文本</button>
+36: <span id="cpst" style="margin-left:8px;font-size:13px;color:#2e6b34"></span></div>
+37: <div id="pv" style="border:1px solid #eee;border-radius:8px;min-height:60px;background:#fafaf8">（未载入）</div>
+38: </div>
+39: <div style="background:#fff;border-radius:10px;padding:12px">
+40: <b>③ 账目</b> <span id="cnt" style="color:#8a8578;font-size:13px"></span>
+
+(Showing lines 1-40 of 187. Use offset=41 to continue.)
+</content>

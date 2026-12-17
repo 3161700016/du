@@ -1,0 +1,26 @@
+[du-archive] 2026-10-30T175820+08:00 | role=tool | blocks=text
+────────────
+{
+  "root": ".",
+  "paths": [
+    "秀米模板\\原始\\悦读乐谈模板1.html",
+    "秀米模板\\原始\\悦读乐谈模板1.txt",
+    "秀米模板\\原始\\悦读乐谈模板2.html",
+    "秀米模板\\原始\\悦读乐谈模板2.txt",
+    "本学期悦读乐谈话题.txt",
+    "稿件\\2026-09-15_悦读乐谈_Education_Douglass_D₀.md",
+    "稿件\\2026-09-19_悦读乐谈_独处_Thoreau_D₀.md",
+    "稿件\\2026-09-19_悦读乐谈_Nature_Darwin_D₀.md",
+    "稿件\\2026-09-19_悦读乐谈_Leisure_Jerome_D₀.md",
+    "稿件\\2026-09-19_悦读乐谈_Environment_Dickens_D₀.md",
+    "稿件\\2026-09-19_悦读乐谈_W12_LearningStrategies_大脑阁楼_D₀.md",
+    "稿件\\2026-09-19_悦读乐谈_W9_Psychology_James_D₀.md",
+    "稿件\\2026-09-19_悦读乐谈_LoveAndFriendship_D₀.md",
+    "稿件\\2026-09-19_悦读乐谈_SourcesInfo_Defoe_D₀.md",
+    "稿件\\2026-09-19_悦读乐谈_W15_SocialLife_Austen_D₀.md",
+    "稿件\\2026-09-19_悦读乐谈_SongOfTheSoul_Whitman_D₀.md",
+    "稿件\\2026-09-19_悦读乐谈_System_Thoreau_D₀.md",
+    "选题-悦读乐谈-2026秋季学期提纲.md",
+    "稿件\\2026-09-19_悦读乐谈_Behavior_Franklin_D₀.md"
+  ]
+}

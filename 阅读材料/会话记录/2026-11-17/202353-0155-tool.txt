@@ -1,0 +1,12 @@
+[du-archive] 2026-11-17T202353+08:00 | role=tool | blocks=text
+────────────
+
+
+=== https://www.youtube.com/watch?v=KfODG5REyss
+  I finally saw quantum physics with my own eyes... (It's spookier than I expected)
+  Veritasium · 65:55 · KfODG5REyss
+  选定视频流: 1080p avc1.640 mp4  ~832.6MB   音频: m4a 61.0MB
+  视频:   0.4%  3.5MB/832.6MB  358.4KB/s  ETA 39:29
+  视频:   1.1%  9.5MB/832.6MB  486.4KB/s  ETA 28:53
+  视频:   1.6%  13.0MB/832.6MB  443.7KB/s  ETA 31:31
+[status: running]

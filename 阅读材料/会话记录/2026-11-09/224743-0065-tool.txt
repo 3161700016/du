@@ -1,0 +1,4 @@
+[du-archive] 2026-11-09T224743+08:00 | role=tool | blocks=text
+────────────
+ok
+

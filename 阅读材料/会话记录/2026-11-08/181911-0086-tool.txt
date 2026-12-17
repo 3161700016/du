@@ -1,0 +1,18 @@
+[du-archive] 2026-11-08T181911+08:00 | role=tool | blocks=text
+────────────
+_说明 | default-orange | mona-gold | rebel-pink | shell-purple | blue-ocean | midnight-coral | cenacolo-plaster | shell-sienna | shell-teal | walden-green | garden-earth | solitude-clay | liberation-blue
+{
+ "_注": "09-19 久阳定海洋青五色 #3F8887 #50C5C3 #FBF5C4 #C3E332 #AAC32F，渡扩展中性阶；首期用于悦读乐谈 W4 惠特曼（本期替换贝壳紫）；青柠只做装饰件（框线/圆点），正文强调统一 deep",
+ "deep": "#3F8887",
+ "main": "#50C5C3",
+ "soft": "#C3E332",
+ "mist": "#AAC32F",
+ "cream": "#FBF5C4",
+ "cream2": "#FFFDF2",
+ "ink": "#2F3B3B",
+ "slate": "#5E7F87",
+ "brown": "#4F7A75",
+ "gray": "#6E7F7A",
+ "white": "#FFFFFF"
+}
+

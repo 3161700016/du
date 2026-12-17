@@ -1,0 +1,42 @@
+[du-archive] 2026-12-07T150137+08:00 | role=tool | blocks=text
+────────────
+
+==== function bypassesProxy 51756582
+function bypassesProxy(noProxy, url) {
+	const host = url.hostname.replace(/^\[|\]$/g, "").replace(/\.$/, "").toLowerCase();
+	const port = url.port !== "" ? url.port : url.protocol === "https:" ? "443" : "80";
+	for (const raw of noProxy.split(/[,\s]+/)) {
+		const entry = raw.trim().toLowerCase();
+		if (entry === "") continue;
+		if (entry === "*") return true;
+		const split = splitHostPort(entry);
+		if (split.port !== void 0 && split.port !== port) continue;
+		const candidate = split.host.replace(/^\*?\./, "").replace(/\.$/, "");
+		if (candidate === "") continue;
+		if (host === candidate || host.endsWith(`.${candidate}`)) return true;
+	}
+	return false;
+}
+/**
+* Resolve the outbound proxy policy for this process.
+*
+* A scheme's own variable wins, then `ALL_PROXY`, then     for HTTPS only     the HTTP proxy, matching
+* undici so this function and the installed dispatcher never disagree about one URL.
+*
+* @param env - the launch environment, whose own layering already prefers real variables over `.env` files.
+* @returns the policy to install plus every rejected candidate.
+*/
+function resolveProxyPolicy(env) {
+	const diagnostics = [];
+	const all = acceptProxyUrl(readEnv(env, "all_proxy"), diagnostics);
+	const allValue = all.kind === "accepted" ? all.value : void 0;
+	const envHttp = acceptProxyUrl(readEnv(env, "http_proxy"), diagnostics);
+	const envHttps = acceptProxyUrl(readEnv(env, "https_proxy"), diagnostics);
+	const httpProxy = resolveScheme(envHttp, allValue);
+	const httpsProxy = resolveScheme(envHttps, allValue, httpProxy);
+	if (httpProxy === void 0 && httpsProxy === void 0) 
+
+==== function hostMatches -1
+
+==== function entryMatches -1
+

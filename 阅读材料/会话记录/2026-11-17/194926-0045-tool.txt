@@ -1,0 +1,196 @@
+[du-archive] 2026-11-17T194926+08:00 | role=tool | blocks=text
+────────────
+=== package.json ===
+{
+  "name": "dsh-profile-desktop",
+  "private": true,
+  "dependencies": {
+    "du-base": "file:../../../Desktop/娓?椤圭洰/娓＄殑澶ц剳/du-base鎻掍欢"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app"
+      ]
+    }
+  }
+}
+=== cordis.patch.yml ===
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+- id: ui-settings-general
+  name: "@deepseek-ai/dsh-client-ui-settings-general"
+  config:
+    welcomeNoticeVersion: 2026-08-13.1
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: deepseek-official
+    model: deepseek-flash
+    reasoningEffort: high
+- id: locale
+  name: "@deepseek-ai/dsh-client-locale"
+  config:
+    preference: zh
+- id: ui-conversation
+  name: "@deepseek-ai/dsh-client-ui-conversation"
+  config:
+    busyEnter: steer
+- id: permission
+  name: "@deepseek-ai/dsh-permission-presets"
+  config:
+    presets:
+      read-only:
+        sandbox: read-only
+        approval: ask
+      workspace-write:
+        sandbox: workspace-write
+        approval: ask
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
+    defaultPreset: danger-full-access
+- id: ui-theme
+  name: "@deepseek-ai/dsh-client-ui-theme"
+  config:
+    preference: system
+    fontSize: 16
+- id: llm-deepseek
+  name: "@deepseek-ai/dsh-llm-deepseek-api-key"
+  config:
+    models:
+      - id: deepseek-flash
+        name: DeepSeek-Flash
+        contextWindow: 1000000
+        inputModalities:
+          - text
+- id: ui-chat
+  name: "@deepseek-ai/dsh-client-ui-chat"
+  config:
+    transcriptView: standard
+    performanceUsage: detailed
+    linkOpening: new-tab
+- id: ui-settings
+  name: "@deepseek-ai/dsh-client-ui-settings"
+  config:
+    enabled: true
+- id: ui-settings-account
+  name: "@deepseek-ai/dsh-client-ui-settings-account"
+  config:
+    version: 1
+    step: done
+    usage: detailed
+    developerTools: true
+    purpose: null
+    process: standard
+    completion: api-key
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      packy:
+        displayName: packy-mimo
+        apiKeyEnv: PACKY_API_KEY
+        api: openai-completions
+        baseURL: https://www.packyapi.ai/v1
+        models:
+          - id: mimo-v2.5
+          - id: mimo-v2.6-pro
+            contextWindow: 1000000
+          - id: mimo-v2.6-pro-ultraspeed
+          - id: mimo-v2.6-flash
+          - id: mimo-v2.5-pro
+      packy-grok:
+        displayName: packy-grok
+        apiKeyEnv: PACKY_GROK_API_KEY
+        api: openai-responses
+        baseURL: https://www.packyapi.com/v1
+        models:
+          - id: grok-4.5
+            name: grok-4.5
+          - id: grok-4.6
+            name: grok-4.6
+          - id: grok-4.7
+            name: grok-4.7
+            contextWindow: 1000000
+      packy-qwen:
+        apiKeyEnv: PACKY_QWEN_API_KEY
+        api: openai-responses
+        baseURL: https://www.packyapi.ai/v1
+        models:
+          - id: qwen3.8-flash
+            contextWindow: 1000000
+            name: qwen3.8-flash
+      zai:
+        models:
+          - id: glm-4.7
+            name: GLM-4.7
+            contextWindow: 204800
+            maxTokens: 131072
+            input:
+              - text
+          - id: glm-5-turbo
+            name: GLM-5-Turbo
+            contextWindow: 200000
+            maxTokens: 131072
+            input:
+              - text
+          - id: glm-5.2
+            name: GLM-5.2
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+          - id: glm-5.2-highspeed
+            name: GLM-5.2 Highspeed
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+          - id: glm-5.3
+            name: GLM-5.3
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+          - id: glm-5.3-flash
+            name: GLM-5.3-Flash
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+              - image
+          - id: glm-5.3-highspeed
+            name: GLM-5.3 Highspeed
+            contextWindow: 1000000
+            maxTokens: 131072
+            input:
+              - text
+        apiKeyEnv: ZAI_API_KEY
+- id: agent-preset-registry
+  name: "@deepseek-ai/dsh-agent-preset-registry"
+  config:
+    default: standard
+    selectedDefault: cordis
+# 2026-10-04 涔呴槼鎵瑰锛歞u-base 瑁呰繘 desktop profile锛堢幇褰硅浇浣?19387锛夈€?# 鍏欢鍩哄缓锛坈lock v2 鏃堕棿閿氱偣 / quiet 闈欓粯鍖?/ archive 浼氳瘽褰掓。 / dusync 绔偣 / trace 瑙﹁抗 / duwebp polyfill锛夛紝
+# 婧愮爜=宸ヤ綔鍖?椤圭洰/娓＄殑澶ц剳/du-base鎻掍欢/锛坓it 绠＄悊锛寁1.0.2锛夈€?# 涓€娆￠噸鍚悗鐢熸晥锛涘洖婊?鍒犳湰鍧?+ package.json du-base 渚濊禆琛?+ pnpm install + 閲嶅惎銆?# 澶囦唤锛氶」鐩?娓＄殑澶ц剳/du-base鎻掍欢/profile-瑁呮満-20261004/锛坧ackage.json.bak / cordis.patch.yml.bak锛?- insert:
+    - id: du-base
+      name: du-base
+# 2026-10-04 澶?路 du-notebook锛堟浮鐨勭瑪璁版湰锛夆€斺€?**宸叉敼涓虹嫭绔嬮璁撅紝涓嶄粠 profile 灞傛寕杞?*
+#
+# 鍘熷洜锛堜箙闃?2026-10-04 22:00 鎸囧嚭锛夛細鎸傚湪 profile 灞?= 瀵?*鎵€鏈?*浼氳瘽鐢熸晥锛屽寘鎷爣鍑?鍒涢€犳ā寮忋€?#   鑰屽畠瑕佺殑鏄?涓€涓柊鐨勬彃浠剁粍鍚堬紝鍒姩鐜版湁鐨勯粯璁ら厤缃?銆?# 鈬?鐜板焦浣嶇疆锛殈/.dsh/.agent-presets/notebook/锛堥璁俱€屾浮路绗旇鏈€嶏紝瑙佽鐩綍 agent.cordis.yml锛?#   婧愮爜浠嶆槸 宸ヤ綔鍖?椤圭洰/5080-agent绯荤粺/du-notebook鎻掍欢/锛堝敮涓€涓€浠斤級锛岄璁句晶鍙仛杞彂銆?#   **鏈淇濇寔 disabled锛屼綔涓?鑻ラ璁炬満鍒跺嚭闂鏃剁殑鍥為€€寮€鍏?**锛氱疆 false + 鎭㈠ package.json 渚濊禆 + pnpm install + 閲嶅惎锛?#   鍗冲彲鍥炲埌"profile 灞傚叏灞€鐢熸晥"鐨勫舰鎬併€?- id: du-notebook
+  name: du-notebook
+  disabled: true
+  config:
+    mode: book
+    injectLimit: 0
+    labelStyle: header
+- id: agent-loop
+  name: "@deepseek-ai/dsh-agent-loop"
+  config:
+    agents: []
+    maxParallelToolCalls: 20
+=== downloads dir ===
+[exit code: 1]

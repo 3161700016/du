@@ -1,0 +1,15 @@
+[du-archive] 2026-12-17T212948+08:00 | role=tool | blocks=text
+────────────
+Normal None
+'Normal' [(152400, True), (152400, True)] ���͵�ЧӦ��Ӧ�ñ���
+'List Paragraph' [(None, True)] ��������
+'Normal' [(None, None)] ��һЩ��������ʱ���ھ������˽������������ȶ������෴�ĵ�ɣ����������ȱ仯����
+'Normal' [(None, None), (None, None)] ���͵���Ͽɴ��·�Ϊ�������ϡ��߷����л��ۺ��Ｐ���ϲ��ϡ������������մɼ���Ĥ��
+'Normal' [(None, None), (None, None)] �������ϰ������������ģ�TGS���������ȱ���SBN��������Ǧ��PGO�������ڵĵ�
+'Normal' [(None, None), (None, None)] �߷����л��ۺ��Ｐ���ϲ��ϰ����۷���ϩ ��PVF������ƫ������ϩ��PVDF����P
+'Normal' [(None, None), (None, None)] �����Ľ����������մɼ���Ĥ���͵������ BaTiO3�������ȱ���BaxSr1-x
+'List Paragraph' [] 
+'List Paragraph' [(None, True)] ����
+'Normal' [(None, None), (None, None)] �뱻�㷺�о����ȵ������ȣ����͵������ �ض��������һ�������ơ��ȵ������ͨ��
+styles [('Normal', None), ('Balloon Text', 114300), ('endnote text', None), ('annotation text', None), ('List Paragraph', None), ('annotation subject', None)]
+

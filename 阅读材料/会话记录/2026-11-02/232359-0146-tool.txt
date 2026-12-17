@@ -1,0 +1,3 @@
+[du-archive] 2026-11-02T232359+08:00 | role=tool | blocks=text
+────────────
+written 4 files

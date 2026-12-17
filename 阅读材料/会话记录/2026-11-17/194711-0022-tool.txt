@@ -1,0 +1,7 @@
+[du-archive] 2026-11-17T194711+08:00 | role=tool | blocks=text
+────────────
+D:\Programs\Python\Python311\Lib\site-packages\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v9.0.2.exe
+105.4 MB
+ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers
+built with gcc 16.2.0 (Rev3, Built by MSYS2 project)
+

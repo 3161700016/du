@@ -1,0 +1,22 @@
+[du-archive] 2026-12-17T193856+08:00 | role=tool | blocks=text
+────────────
+2026-12-17 19:38:53 Thursday
+
+--- listening ports ---
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+127.0.0.1         9285         33580
+
+
+
+--- pgy processes ---
+
+   Id ProcessName      
+   -- -----------      
+17144 PgyVisitorEntSafe
+ 6096 PgyVisitorEntSvr 
+
+
+
+

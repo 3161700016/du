@@ -1,0 +1,41 @@
+[du-archive] 2026-12-07T204429+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\srtp\结题\研究报告\初稿\07-参考文献.md</path>
+<type>file</type>
+<content>
+1: # 参考文献
+2: 
+3: *（按当前正文第 1–5 章首次引用顺序编号，遵循 GB/T 7714—2015 著录规范）*
+4: 
+5: [1] 吴琼, 刘聪志, 王建立, 等. 电解水析氢催化剂研究进展[J]. 低碳化学与化工, 2025, 50(6): 140-147.
+6: 
+7: [2] 常亚楠, 陆徐云, 马张玉, 等. Ru 纳米团簇/\(\mathrm{MoO}_{3-x}\) 纳米带双功能催化剂的合成及其肼辅助全解水性能[J]. 无机化学学报, 2022, 38(10): 2037-2046.
+8: 
+9: [3] IEA. Global hydrogen review 2025[R]. Paris: International Energy Agency, 2025.
+10: 
+11: [4] Yan W, Zhao Z, Xin Z, et al. Atomic-scale robust modulation of Pt on monolayer \(\mathrm{MoS_2}\) for enhanced on-chip hydrogen evolution reaction[J]. Advanced Functional Materials, 2025, 35: 2423262.
+12: 
+13: [5] Li C, Wang Z, Liu M, et al. Ultrafast self-heating synthesis of robust heterogeneous nanocarbides for high current density hydrogen evolution reaction[J]. Nature Communications, 2022, 13: 3338.
+14: 
+15: [6] Nørskov J K, Bligaard T, Logadottir A, et al. Trends in the exchange current for hydrogen evolution[J]. Journal of The Electrochemical Society, 2005, 152(2): J23-J26.
+16: 
+17: [7] Kang M, Zhang X, Wang J, et al. Asymmetric charge distribution boosts hydrogen evolution performance in two-dimensional \(\mathrm{MoO_2/MoS_2}\) step heterostructure[J]. Carbon Energy, 2025, 7: e663.
+18: 
+19: [8] Wang K, Shen Z, Qi F, et al. Recent advances in built-in electric field for efficient energy electrocatalysis[J]. Carbon Neutralization, 2025, 4: e70029.
+20: 
+21: [9] 郭小云, 周雨洁, 赵浩如, 等. 异质结的种类、制备方法及应用的研究进展[J]. 化工技术与开发, 2025, 54(11): 66-74.
+22: 
+23: [10] Sun Z, Lin L, Yuan M, et al. Mott–Schottky heterostructure induce the interfacial electron redistribution of \(\mathrm{MoS_2}\) for boosting pH-universal hydrogen evolution with Pt-like activity[J]. Nano Energy, 2022, 101: 107563.
+24: 
+25: [11] Garland B M, Fairley N, Strandwitz N C, et al. A study of in situ reduction of \(\mathrm{MoO_3}\) to \(\mathrm{MoO_2}\) by X-ray photoelectron spectroscopy[J]. Applied Surface Science, 2022, 598: 153827.
+26: 
+27: [12] Shaikh A A, Bhattacharjee J, Datta P, et al. A comprehensive review of the oxidation states of molybdenum oxides and their diverse applications[J]. Sustainable Chemistry for the Environment, 2024, 7: 100125.
+28: 
+29: [13] Cauduro A L F, dos Reis R, Chen G, et al. Crystalline molybdenum oxide thin-films for application as interfacial layers in optoelectronic devices[J]. ACS Applied Materials & Interfaces, 2017, 9: 7717-7724.
+30: 
+31: [14] Li T, Jiang W, Wu Y, et al. Controlled fabrication of metallic \(\mathrm{MoO_2}\) nanosheets towards high-performance p-type 2D transistors[J]. Small, 2024, 20(43): 2403118.
+32: 
+33: [15] Molina-Mendoza A J, Lado J L, Island J O, et al. Centimeter-scale synthesis of ultrathin layered \(\mathrm{MoO_3}\) by van der Waals epitaxy[J]. Chemistry of Materials, 2016, 28(11): 4042-4051.
+
+(End of file - total 33 lines)
+</content>

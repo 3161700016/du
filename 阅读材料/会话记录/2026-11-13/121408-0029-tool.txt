@@ -1,0 +1,77 @@
+[du-archive] 2026-11-13T121408+08:00 | role=tool | blocks=text
+────────────
+
+
+    Directory: C:\Users\31617\Desktop\大学英语公众号 - Copy\素材\歌词
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----         9/24/2026   4:06 AM            884 blue-lyrics-ovh.txt                                                  
+-a----        10/23/2026   1:51 AM           1069 garden-song-lyrics.txt                                               
+-a----         11/8/2026   6:17 AM           2021 one-day-lyrics.txt                                                   
+-a----         9/15/2026   3:49 AM           1385 RebelHeart-lyrics.txt                                                
+-a----        10/30/2026   6:11 AM           1643 the-idiot-lyrics.txt                                                 
+---图片---
+
+Name : 01-RebelHeart
+
+
+Name : 01-蒙娜丽莎
+
+
+Name : 02-blue
+
+
+Name : 03-garden-song
+
+
+Name : 05-one-day
+
+
+Name : 06-最后的晚餐
+
+
+Name : 08-自由引导人民
+
+
+Name : 12-恶魔的将死
+
+
+Name : 14-大碗岛
+
+
+Name : W9-psychology
+
+
+Name : 讲中国故事
+
+
+Name : commons-cand.mjs
+
+
+Name : _pexels-cand.mjs
+
+
+Name : _ref-illustration.png
+
+---话题---
+W1	无
+W2	自选
+W3	Education
+W4	Song of the Soul
+W5	System
+W6	Leisure Activities
+W7	Behavior
+W8	Living on Your Own
+W9	Psychology
+W10	Sources Information
+W11	Nature
+W12	Learning Strategies
+W13	Environment
+W14	Love and Friendship
+W15	Social Life
+W16	自选
+
+
+

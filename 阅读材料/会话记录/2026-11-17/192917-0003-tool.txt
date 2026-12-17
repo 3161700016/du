@@ -1,0 +1,25 @@
+[du-archive] 2026-11-17T192917+08:00 | role=tool | blocks=text
+────────────
+=== CWD ===
+
+Path                            
+----                            
+C:\Users\31617\Desktop\物理效应：低温物理
+=== yt-dlp ===
+=== ffmpeg ===
+=== python ===
+D:\Programs\Python\Python311\python.exe
+=== node ===
+D:\Program Files\nodejs\node.exe
+
+
+[stderr]
+yt-dlp : The term 'yt-dlp' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:261
++ ... -Command yt-dlp -ErrorAction SilentlyContinue).Source; yt-dlp --versi ...
++                                                            ~~~~~~
+    + CategoryInfo          : ObjectNotFound: (yt-dlp:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+

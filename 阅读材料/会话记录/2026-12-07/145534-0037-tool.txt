@@ -1,0 +1,21 @@
+[du-archive] 2026-12-07T145534+08:00 | role=tool | blocks=text
+────────────
+== primary-runtime
+
+Name        
+----        
+dependencies
+runtime.json
+
+
+
+== electron version
+
+
+ProductVersion : 0.2.0.0
+FileVersion    : 0.2.0-rc.2
+
+
+
+
+

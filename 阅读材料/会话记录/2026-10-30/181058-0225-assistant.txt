@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T181058+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+干净收尾：删除临时文件，确认工程结构：

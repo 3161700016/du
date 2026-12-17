@@ -1,0 +1,1045 @@
+[du-archive] 2026-10-30T175820+08:00 | role=tool | blocks=text
+────────────
+成品\2026-09-14-174047-1-v1.html
+成品\2026-09-14-yellow-v0.html
+成品\2026-09-15-mona-lisa-v0.html
+成品\2026-09-15-aiya-green-v0.html
+成品\2026-09-18-education-douglass-v0.html
+成品\2026-09-15-rebel-heart-v0.html
+成品\2026-09-18-night-watch-v1.html
+成品\2026-09-19-leisure-jerome-v0.html
+成品\2026-09-19-w8-solitude-thoreau-v0.html
+成品\2026-09-19-tangled-bank-v0.html
+成品\2026-09-19-environment-dickens-v0.html
+成品\_check-w12.js
+成品\2026-09-19-ophelia-v0.html
+成品\2026-09-19-yuedu-w12-brain-attic-v0.html
+成品\2026-09-19-psychology-james-v0.html
+成品\2026-09-19-death-of-marat-v0.html
+成品\2026-09-19-last-supper-v0.html
+成品\2026-09-19-love-and-friendship-v0.html
+成品\2026-09-19-plague-journal-v0.html
+成品\2026-09-19-starry-night-v0.html
+成品\2026-09-19-american-gothic-v0.html
+成品\2026-09-19-girl-with-pearl-v0.html
+成品\2026-09-19-great-wave-v0.html
+成品\2026-09-19-devils-checkmate-v0.html
+成品\2026-09-19-liberte-v0.html
+成品\2026-09-19-grande-jatte-v0.html
+成品\_check-w15.js
+成品\2026-09-19-liberte-v1.html
+成品\2026-09-19-social-life-austen-v0.html
+成品\_sync-w15.mjs
+成品\2026-09-19-girl-with-pearl-v1.html
+成品\2026-09-24-blue-v0.html
+成品\2026-09-19-song-of-the-soul-whitman-v0.html
+成品\2026-09-19-arnolfini-v0.html
+成品\2026-09-19-w5-system-thoreau-v0.html
+成品\2026-10-23-garden-song-v0.html
+成品\2026-09-19-behavior-franklin-v0.html
+成品\2026-10-23-last-supper-v1.html
+成品\2026-10-30-the-idiot-v0.html
+成品\2026-09-19-w8-solitude-thoreau-v1.html
+{
+  "path": "C:\\Users\\31617\\Desktop\\大学英语公众号 - Copy\\稿件\\2026-09-19_文史哲艺_自由引导人民_D₀.md",
+  "offset": 1,
+  "lines": [
+    {
+      "number": 1,
+      "text": "《文史哲艺》第 8 期 · W9 · 自由引导人民 · D₀ 稿"
+    },
+    {
+      "number": 2,
+      "text": "撰稿：小编 ｜ 栏目：文史哲艺（用英语看懂 16 件名作）｜ 2026-09-19"
+    },
+    {
+      "number": 3,
+      "text": "说明（内部）：09-18 规矩——稿件一律落 MD、文末必带封面生图提示词、期末尾无彩蛋；本文件＝内容＋板式规格的单一可信源，排版按 §设计规格执行，不直接产 HTML。"
+    },
+    {
+      "number": 4,
+      "text": "本期方法位：**看政治图像与象征**（系列脊柱第 8 站）。"
+    },
+    {
+      "number": 5,
+      "text": "说明（内部·撞车标注）：另一会话已为同一幅画建了 `语料/07-自由引导人民/`（编号 07，含 Konody 1905 与 EB1911「Paris」条）。两边目录各留各的，不删不合；本稿 09-19 二次修订直接引用了他们抓来的本地件 `konody-extract-28juillet.txt`，未向该目录写入。辅助脚本亦有两套（本会话 `体检.mjs`/`复核-08.mjs` vs 对方 `排版体检.mjs`/`图源验活.mjs`），同保留。"
+    },
+    {
+      "number": 6,
+      "text": "交付状态（09-19）：排版件＝`成品/2026-09-19-liberte-v1.html`（`node 体检.mjs 成品/2026-09-19-liberte-v1.html` ✓ 通过：标签全配对 ｜ 禁用属性 0 ｜ 旧橘 0 ｜ 12 色全在贝壳紫表 ｜ 加粗 22／上限 24 ｜ 英语 6 块 297 词 ｜ 2 图 HEAD 200）。逐字复核＝`node 核对-08.mjs`（HTML 英语块 → 本地公版件 → 回对 MD）OK 9／MISS 0，HTML 6 块与 MD 稿一致，含【经典一句】的弯引号与句末逗号写法（公版原文为 `…water and salt,”`，非句号收尾）。同目录 `-v0.html` 是 McCabe 撤回前的旧构建，已在文件顶部标注\"勿投放\"，保留对照不删。"
+    },
+    {
+      "number": 7,
+      "text": ""
+    },
+    {
+      "number": 8,
+      "text": "---"
+    },
+    {
+      "number": 9,
+      "text": ""
+    },
+    {
+      "number": 10,
+      "text": "【主标题】最有名的\"自由\"，在书里失踪了一百年"
+    },
+    {
+      "number": 11,
+      "text": ""
+    },
+    {
+      "number": 12,
+      "text": "【栏目标识行】USTB ENGLISH · 文史哲艺 · W9 ｜ LIBERTY LEADING THE PEOPLE · EUGÈNE DELACROIX · 1830"
+    },
+    {
+      "number": 13,
+      "text": ""
+    },
+    {
+      "number": 14,
+      "text": "【备选标题 ×5（供久阳挑）】"
+    },
+    {
+      "number": 15,
+      "text": "1. 最有名的\"自由\"，在书里失踪了一百年（问题式＋反差，现用：1911 年百科没记她）"
+    },
+    {
+      "number": 16,
+      "text": "2. 她叫什么名字？没人记得（象征没有姓名——本期论点最短版）"
+    },
+    {
+      "number": 17,
+      "text": "3. 一幅画的全名，日期排在\"自由\"前面（反常识，1905 年公版记载可查：旧名\"1830年7月28日／街垒\"）"
+    },
+    {
+      "number": 18,
+      "text": "4. 他被同行骂到\"连水都不给\"，然后自己给自己鼓掌（故事式，公版原话）"
+    },
+    {
+      "number": 19,
+      "text": "5. 看政治图像第一课：先别问画得好不好，问谁在叫它（方法式）"
+    },
+    {
+      "number": 20,
+      "text": ""
+    },
+    {
+      "number": 21,
+      "text": "【导语】"
+    },
+    {
+      "number": 22,
+      "text": "这幅画你八成见过：一个女人站在人群最前头，右手把旗子举过头顶。后来源源不断地有人用她——课本、海报、专辑封面（这几处小编没逐一坐实，先按\"见过\"记着）。"
+    },
+    {
+      "number": 23,
+      "text": ""
+    },
+    {
+      "number": 24,
+      "text": "但有一件怪事：**在 1911 年版《大英百科全书》的\"德拉克洛瓦\"词条里，这幅画一个字都没出现。**那不是一个漏字的空格——整条词条正文 832 个英文词，\"1830\"这个数字出现 0 次，画名出现 0 次。写他怎么被同行排挤、写他 1831 年带着六件作品回沙龙，就是不写这一件今天最出名的。"
+    },
+    {
+      "number": 25,
+      "text": ""
+    },
+    {
+      "number": 26,
+      "text": "所以这期不夸他伟大，带你做一件更实用的事：**看政治图像，第一课不是\"画得好不好\"，而是\"谁记下了它、谁在叫它、它被叫成了什么\"。**"
+    },
+    {
+      "number": 27,
+      "text": ""
+    },
+    {
+      "number": 28,
+      "text": "【图位① · 主图】"
+    },
+    {
+      "number": 29,
+      "text": "直链：https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Eug%C3%A8ne_Delacroix_-_La_libert%C3%A9_guidant_le_peuple.jpg/1280px-Eug%C3%A8ne_Delacroix_-_La_libert%C3%A9_guidant_le_peuple.jpg （HEAD 200 验活 09-19）"
+    },
+    {
+      "number": 30,
+      "text": "图注：《1830 年 7 月 28 日·自由引导人民》，德拉克洛瓦，1830，巴黎卢浮宫藏（图源：Wikimedia Commons，公版）"
+    },
+    {
+      "number": 31,
+      "text": ""
+    },
+    {
+      "number": 32,
+      "text": "【MUSE NEWS ① ｜ 先认识这个作者】"
+    },
+    {
+      "number": 33,
+      "text": "标注行：全期英语约 297 WORDS · 阅读需要 3 分钟（分五块穿插，此处为第①块）"
+    },
+    {
+      "number": 34,
+      "text": ""
+    },
+    {
+      "number": 35,
+      "text": "DELACROIX, FERDINAND VICTOR EUGÈNE (1798–1863), French historical painter, leader of the Romantic movement, was born at Charenton-St-Maurice, near Paris, on the 26th of April 1798. His father Charles Delacroix (1741–1805) was a partisan of the most violent faction during the time of the Revolution, and was foreign minister under the Directory."
+    },
+    {
+      "number": 36,
+      "text": ""
+    },
+    {
+      "number": 37,
+      "text": "出处行：出处丨\"Delacroix, Ferdinand Victor Eugène.\" *Encyclopædia Britannica*, 11th ed.（1911）· 一手公版 · 节选，原文未改一字"
+    },
+    {
+      "number": 38,
+      "text": ""
+    },
+    {
+      "number": 39,
+      "text": "【词注】"
+    },
+    {
+      "number": 40,
+      "text": "leader of the Romantic movement 浪漫主义运动的领袖；partisan 党徒、追随者；faction 派系；during the time of the Revolution 大革命时期；the Directory 督政府（1795–1799）。"
+    },
+    {
+      "number": 41,
+      "text": ""
+    },
+    {
+      "number": 42,
+      "text": "【革命在这个家里是家业】"
+    },
+    {
+      "number": 43,
+      "text": "第一段英文里的信息量值得捋一下：他 1798 年生，父亲查尔·德拉克洛瓦在大革命里属于\"最激进那一派\"，还在督政府当过外交部长。也就是说，\"革命\"对这家人不是街上发生的事，是家里干过的事。"
+    },
+    {
+      "number": 44,
+      "text": ""
+    },
+    {
+      "number": 45,
+      "text": "那么 1830 年七月，巴黎街头又打起来的时候，这个三十二岁的画家在做什么？1911 年的词条不答这个问题（它跳过整段），只留了一句话可以推：**他在沙龙里一直不被待见。**"
+    },
+    {
+      "number": 46,
+      "text": ""
+    },
+    {
+      "number": 47,
+      "text": "【MUSE NEWS ② ｜ 承认他的本事，不给他的成功】"
+    },
+    {
+      "number": 48,
+      "text": ""
+    },
+    {
+      "number": 49,
+      "text": "Delacroix’s acknowledged power and yet want of success with artists and critics—Thiers being his only advocate—perhaps mainly resulted from his bravura and rude dash in the use of the brush, at a time when smooth roundness of surface was general. His first important picture, “Dante and Virgil,” was painted in his own studio; and when Guérin went to see it he flew into a passion, and told him his picture was absurd, detestable, exaggerated. “Why ask me to come and see this? You knew what I must say.”"
+    },
+    {
+      "number": 50,
+      "text": ""
+    },
+    {
+      "number": 51,
+      "text": "出处行：出处丨同上（EB 11th ed.「Delacroix」条）· 一手公版 · 节选"
+    },
+    {
+      "number": 52,
+      "text": ""
+    },
+    {
+      "number": 53,
+      "text": "【词注】"
+    },
+    {
+      "number": 54,
+      "text": "acknowledged power 公认的实力；want of success 缺少成功（正式说法，want 在此是名词\"缺乏\"）；advocate 支持人、辩护者；bravura 炫技；rude dash 粗野的冲劲；smooth roundness of surface （当时流行的）光滑圆整的画面；fly into a passion 突然大发雷霆；absurd, detestable, exaggerated 荒谬、可恶、夸张过头。"
+    },
+    {
+      "number": 55,
+      "text": ""
+    },
+    {
+      "number": 56,
+      "text": "【老师看完他的画，发了脾气】"
+    },
+    {
+      "number": 57,
+      "text": "上面这段里有三个英文表达，都是作文里能直接搬的：**acknowledged power**（公认的实力）、**want of success**（却没有成功）、**flew into a passion**（发起脾气来）。"
+    },
+    {
+      "number": 58,
+      "text": ""
+    },
+    {
+      "number": 59,
+      "text": "写的是这么一件事：德拉克洛瓦的老师盖兰去看学生画室里那幅《但丁与维吉尔》，看完当场发火，说这画荒谬、可恶、夸张，还甩了一句\"你叫我来干什么？你早知道我会说什么。\""
+    },
+    {
+      "number": 60,
+      "text": ""
+    },
+    {
+      "number": 61,
+      "text": "1911 年的百科给出的原因是**笔法**：那时候大家以画面光滑圆整为体面，德拉克洛瓦偏要\"炫技加横冲直撞（bravura and rude dash）\"。这一条对看画很重要——**在符号被争论之前，先是被画法激怒。**政治图像的力量，一半来自它看起来不像当时的任何一幅画。"
+    },
+    {
+      "number": 62,
+      "text": ""
+    },
+    {
+      "number": 63,
+      "text": "【母题行】画法之争 → 名字之争"
+    },
+    {
+      "number": 64,
+      "text": ""
+    },
+    {
+      "number": 65,
+      "text": "【MUSE NEWS ③ ｜ 全期最想说的一句】"
+    },
+    {
+      "number": 66,
+      "text": ""
+    },
+    {
+      "number": 67,
+      "text": "After this, he says, “I became the abomination of painting, I was refused water and salt,”—but, he adds with singularly happy naïveté, “J’étais enchanté de moi-même!”"
+    },
+    {
+      "number": 68,
+      "text": ""
+    },
+    {
+      "number": 69,
+      "text": "出处行：出处丨同上（EB 11th ed.「Delacroix」条）· 一手公版"
+    },
+    {
+      "number": 70,
+      "text": ""
+    },
+    {
+      "number": 71,
+      "text": "【词注】"
+    },
+    {
+      "number": 72,
+      "text": "abomination 眼中钉、被厌恶之物；be refused water and salt 连水和盐都不给；singularly 出奇地；naïveté 天真（法语借词）；J'étais enchanté de moi-même 我为我自己着迷（法）；the Salon 官方沙龙展。"
+    },
+    {
+      "number": 73,
+      "text": ""
+    },
+    {
+      "number": 74,
+      "text": "【\"连水都不给，连盐都不给\"】"
+    },
+    {
+      "number": 75,
+      "text": "这句英文的写法值得单独讲。他没写\"批评家攻击我\"，他写的是**连水都不给、连盐都不给**——把一场艺术争论写成待客之道上的驱逐：你被逐出人群，连最少的那口吃喝都没有。"
+    },
+    {
+      "number": 76,
+      "text": ""
+    },
+    {
+      "number": 77,
+      "text": "然后紧接着那半句法语：\"我为我自己着迷。\"1911 年的作者管这叫 **singularly happy naïveté**（出奇地快活的天真）。被孤立的口气和自得的口气挤在同一句里，这就是浪漫主义者的自我介绍。"
+    },
+    {
+      "number": 78,
+      "text": ""
+    },
+    {
+      "number": 79,
+      "text": "1831 年他回到沙龙。至于带了几件，两份公版资料对不上：1911 年《大英百科全书》写\"six works\"，数了件数却没列名单；1905 年的一本画家专著写九件，并且把这幅画点了出来。请注意另一个顺序：画的是 1830 年，回沙龙是 1831 年，可写他生平的人不肯提它。**一幅画在文字记载里的位置，和它在展厅里的位置，是两回事。**"
+    },
+    {
+      "number": 80,
+      "text": ""
+    },
+    {
+      "number": 81,
+      "text": "【MUSE NEWS ④ ｜ 1830 年的那三天，街头最硬的符号是旗子】"
+    },
+    {
+      "number": 82,
+      "text": ""
+    },
+    {
+      "number": 83,
+      "text": "His opportunity came with the revolution of 1830. During the three “July days” the duke kept himself discreetly in the background, retiring first to Neuilly, then to Raincy. ……The next day, wrapped in a tricolour scarf and preceded by a drummer, he went on foot to the Hôtel de Ville—the headquarters of the republican party—where he was publicly embraced by Lafayette ……"
+    },
+    {
+      "number": 84,
+      "text": ""
+    },
+    {
+      "number": 85,
+      "text": "出处行：出处丨\"Louis Philippe I.\" *Encyclopædia Britannica*, 11th ed.（1911），W. A. Phillips 撰 · 一手公版 · 省略处以 …… 标出"
+    },
+    {
+      "number": 86,
+      "text": ""
+    },
+    {
+      "number": 87,
+      "text": "【词注】"
+    },
+    {
+      "number": 88,
+      "text": "discreetly 审慎地、不声张；in the background 待在幕后；tricolour 三色旗（三色布）；scarf 领巾、绶带；preceded by 由……在前面引路；Hôtel de Ville 巴黎市政厅；republican party 共和派；embrace 拥抱。"
+    },
+    {
+      "number": 89,
+      "text": ""
+    },
+    {
+      "number": 90,
+      "text": "【为什么\"旗\"在画面的最高处】"
+    },
+    {
+      "number": 91,
+      "text": "同一年、同一场街垒战，1911 年的词条是从另一头写起的——写谁捡了皇位。这段英文里有个细节特别值钱：七月三十一日，奥尔良公爵走进共和派的大本营市政厅时，**身上裹着一条三色旗围巾**，前面一个鼓手引路，拉法耶特当众抱了他一下。"
+    },
+    {
+      "number": 92,
+      "text": ""
+    },
+    {
+      "number": 93,
+      "text": "同一个词条里还有半句更妙的：这位公爵\"把三色旗带到过炮火之下（carried the tricolour under fire）\"，所以人们说他要当的是\"公民国王（citizen king）\"。"
+    },
+    {
+      "number": 94,
+      "text": ""
+    },
+    {
+      "number": 95,
+      "text": "把它和画摆在一起看：**德拉克洛瓦画面最高处那件东西，不是人，是旗。**三色旗在 1830 之后是政权承认的旗，而它当时在街头还是正在打仗的旗。一块布被同时按在国王的肩上和画布的顶端——这就是政治图像的做法：它不记录一件事，它把一个符号钉住。"
+    },
+    {
+      "number": 96,
+      "text": ""
+    },
+    {
+      "number": 97,
+      "text": "【图位② · 构图分析图 · 4:3】"
+    },
+    {
+      "number": 98,
+      "text": "直链：https://upload.wikimedia.org/wikipedia/commons/c/c2/Eug%C3%A8ne_Delacroix_-_La_libert%C3%A9_guidant_le_peuple%2C_pyramide.jpg （HEAD 200 验活 09-19 复验；本机遇 429 系本机限流非死链）"
+    },
+    {
+      "number": 99,
+      "text": "图注：这幅画的构图常被读成一个三角形：底边压在画面下缘的街垒与倒下的人身上，顶点正是自由手里那面旗（图中紫色线为后人所加的分析线，非原作所有）（图源：Wikimedia Commons，公版）"
+    },
+    {
+      "number": 100,
+      "text": ""
+    },
+    {
+      "number": 101,
+      "text": "【细节位③ · L3 占位（待久阳补图）】"
+    },
+    {
+      "number": 102,
+      "text": "【内容图位 ③｜竖幅 3:4｜请把图放在这里】"
+    },
+    {
+      "number": 103,
+      "text": "预判画面：自由的近景——握旗的手腕、裸露的胸、腰带上挂着的禽鸟爪饰（这三处小编均未见原件，按通说预判，以你手上的高清图为准）"
+    },
+    {
+      "number": 104,
+      "text": "搜图关键词：Liberty Leading the People detail ／ Delacroix Liberté détail drapeau ／ La Liberté guidant le peuple Louvre RF 129 detail"
+    },
+    {
+      "number": 105,
+      "text": "说明：公版库里有几张同一幅画的局部扫描（WGA 系列），但文件页没有一句文字说明能证明那张特写拍的是哪一块——**内容图不盲插**，所以这里留占位。你有高清图就丢进 `素材/图片/08-自由引导人民/`，我按 slot 贴。"
+    },
+    {
+      "number": 106,
+      "text": ""
+    },
+    {
+      "number": 107,
+      "text": "【名家点评 ｜ 两个声音】"
+    },
+    {
+      "number": 108,
+      "text": ""
+    },
+    {
+      "number": 109,
+      "text": "声音一 · 1905 年，一位评论家嫌这面旗画得不好："
+    },
+    {
+      "number": 110,
+      "text": ""
+    },
+    {
+      "number": 111,
+      "text": "\"The 28th July 1830,\" or \"The Barricade,\" one of the nine works by which he was represented at the Salon of 1831, was an unmistakable confession of his political faith. …… the introduction of that rather unfortunate allegorical figure of Liberty with her clumsy draperies and badly painted tricolour flag. …… Yet its success was immediate and final."
+    },
+    {
+      "number": 112,
+      "text": ""
+    },
+    {
+      "number": 113,
+      "text": "出处行：出处丨Paul G. Konody, *Delacroix*（Great Artists Series, Duckworth, 1905）· 一手公版 · Project Gutenberg #39943 · 省略处以 …… 标出"
+    },
+    {
+      "number": 114,
+      "text": ""
+    },
+    {
+      "number": 115,
+      "text": "中译：《1830 年 7 月 28 日》，或叫《街垒》——1831 年沙龙上他出场的那九件作品之一，是他政治信仰一次毫不遮掩的自白。……那位颇为不幸的寓意人物\"自由\"，带着笨拙的衣褶和一面画得不好的三色旗。然而它的成功来得又直接又彻底。"
+    },
+    {
+      "number": 116,
+      "text": ""
+    },
+    {
+      "number": 117,
+      "text": "声音二 · 1911 年，百科全书给了他一个席位："
+    },
+    {
+      "number": 118,
+      "text": ""
+    },
+    {
+      "number": 119,
+      "text": "As a colourist, and a romantic painter, he now ranks among the greatest of French artists."
+    },
+    {
+      "number": 120,
+      "text": ""
+    },
+    {
+      "number": 121,
+      "text": "出处行：出处丨EB 11th ed.「Delacroix」条结句 · 一手公版"
+    },
+    {
+      "number": 122,
+      "text": ""
+    },
+    {
+      "number": 123,
+      "text": "中译：作为色彩家，作为浪漫派画家，他现在位列法国最伟大艺术家之中。"
+    },
+    {
+      "number": 124,
+      "text": ""
+    },
+    {
+      "number": 125,
+      "text": "【词注】"
+    },
+    {
+      "number": 126,
+      "text": "be represented at the Salon 以……作品参展；confession of his political faith 政治信仰的自白；allegorical figure 寓意形象（把\"自由\"\"正义\"画成一个人的那种）；draperies （画中人物的）衣褶；immediate and final 即刻而定、一锤定音。"
+    },
+    {
+      "number": 127,
+      "text": ""
+    },
+    {
+      "number": 128,
+      "text": "【一句点评】（排版：作小标题 05「旗赢了名字，评价输了符号」）"
+    },
+    {
+      "number": 129,
+      "text": "先记下这个标题：**\"The 28th July 1830,\" or \"The Barricade\"**——1905 年写书的人记得的这两个名字，一个是一串日期，一个是那堆木头石头。我们今天叫的那个名字，\"自由引导人民\"，在这段 1905 年的记载里一个字都没出现。**画里最高处那面旗后来赢了：它把画的名字换掉了。**（按：命名史小编只能记到这儿——公版材料给的是这两个旧名，至于现用名哪一年定下，本轮没查到可引的出处。）"
+    },
+    {
+      "number": 130,
+      "text": ""
+    },
+    {
+      "number": 131,
+      "text": "再盯着声音二那个 **now（现在）**。活着的时候被骂到\"连水都不给\"，八十年后百科写下\"现在\"。而 1905 年那位评论家一边嫌旗子画得差、嫌\"自由\"的衣褶笨拙，一边承认它\"一锤定音\"地成了——**评价走一条路，符号走另一条路。**这正是\"象征\"的运作方式：先有一个符号，然后一代代人往里存钱，存到谁也嫌不动它。"
+    },
+    {
+      "number": 132,
+      "text": ""
+    },
+    {
+      "number": 133,
+      "text": "【经典一句】"
+    },
+    {
+      "number": 134,
+      "text": "“I became the abomination of painting, I was refused water and salt,”"
+    },
+    {
+      "number": 135,
+      "text": "我成了绘画的眼中钉，连水和盐都不给我。"
+    },
+    {
+      "number": 136,
+      "text": "—— 德拉克洛瓦自道，转见 *Encyclopædia Britannica*, 11th ed.（1911）· 公版 ｜ 经典一句：每期一句公版原文"
+    },
+    {
+      "number": 137,
+      "text": "注：这行字来自你刚读过的那段。加一句本期的用法：refuse somebody water and salt 不是字面的断水断盐，是**所有人都不与你往来**。写\"被排挤\"\"被抵制\"的时候，这一句比被动语态有力得多。"
+    },
+    {
+      "number": 138,
+      "text": ""
+    },
+    {
+      "number": 139,
+      "text": "【日积月累】"
+    },
+    {
+      "number": 140,
+      "text": "1. **want of success** —— 缺少成功（a want of 是正式说法：a want of evidence 证据不足；对照 acknowledge power 学一句\"有实力没运气\"的写法）"
+    },
+    {
+      "number": 141,
+      "text": "2. **fly into a passion** —— 突然大发雷霆（His teacher flew into a passion. 比 get angry 高一档，写人物反应好用）"
+    },
+    {
+      "number": 142,
+      "text": "3. **rank among the greatest** —— 跻身最伟大之列（he now ranks among the greatest of French artists. 评论类作文的万能收尾）"
+    },
+    {
+      "number": 143,
+      "text": ""
+    },
+    {
+      "number": 144,
+      "text": "【结语】"
+    },
+    {
+      "number": 145,
+      "text": "第 9 期《神奈川冲浪里》——浪那么大，画里真正不动的是富士山。一幅法国的\"自由\"，一幅日本的\"浪\"，两期连起来正好是一件事：**符号怎么跑出自己的画布，然后反过来占领世界。**"
+    },
+    {
+      "number": 146,
+      "text": "本期问大家：**如果你要给\"自由\"画一张像，你会让她手里拿什么？**评论区告诉小编。"
+    },
+    {
+      "number": 147,
+      "text": ""
+    },
+    {
+      "number": 148,
+      "text": "【署名行】"
+    },
+    {
+      "number": 149,
+      "text": "文史哲艺 · 用英语看懂 16 件名作 · 第 8 期 · W9 ｜ 文字丨小编"
+    },
+    {
+      "number": 150,
+      "text": "语料丨Encyclopædia Britannica, 11th ed.（1911）「Delacroix, Ferdinand Victor Eugène」「Louis Philippe I.」两条 · Konody, *Delacroix*（1905）（皆公版）"
+    },
+    {
+      "number": 151,
+      "text": "细节丨Wikimedia Commons 文件页题名与说明（转引，未核卢浮宫原标签）"
+    },
+    {
+      "number": 152,
+      "text": "图源丨Wikimedia Commons（公版）"
+    },
+    {
+      "number": 153,
+      "text": ""
+    },
+    {
+      "number": 154,
+      "text": "---"
+    },
+    {
+      "number": 155,
+      "text": ""
+    },
+    {
+      "number": 156,
+      "text": "## 设计规格（板式为内容服务 · 排版按此执行）"
+    },
+    {
+      "number": 157,
+      "text": ""
+    },
+    {
+      "number": 158,
+      "text": "### 配色 · 贝壳紫（09-18 久阳定五色 ＋ 渡扩展中性阶）"
+    },
+    {
+      "number": 159,
+      "text": ""
+    },
+    {
+      "number": 160,
+      "text": "| 角色 | 色 | 应用 |"
+    },
+    {
+      "number": 161,
+      "text": "|------|------|------|"
+    },
+    {
+      "number": 162,
+      "text": "| 深主 deep | #480C52 | 题头大字、经典一句引文、结语暗带底 |"
+    },
+    {
+      "number": 163,
+      "text": "| 亮主 main | #9C79D4 | 栏目小标、母题箭头、MUSE NEWS 编号、词表编号 |"
+    },
+    {
+      "number": 164,
+      "text": "| 浅紫 soft | #D1B3E3 | 分割线、卡片描边、占位框虚线 |"
+    },
+    {
+      "number": 165,
+      "text": "| 雾紫 mist | #A393BD | kicker、词注、图注 |"
+    },
+    {
+      "number": 166,
+      "text": "| 灰紫 slate | #9393BD | 出处行、弱化信息 |"
+    },
+    {
+      "number": 167,
+      "text": "| 底 cream | #F7F4FB | 全篇底色 |"
+    },
+    {
+      "number": 168,
+      "text": "| 浅底 cream2 | #FBFAFD | 卡内底 |"
+    },
+    {
+      "number": 169,
+      "text": "| 辅助深 brown | #6B5A7E | 词注强调、中译行 |"
+    },
+    {
+      "number": 170,
+      "text": "| 墨 ink | #3A3442 | 正文 |"
+    },
+    {
+      "number": 171,
+      "text": "| 弱灰 gray | #8F89A3 | 版权行 |"
+    },
+    {
+      "number": 172,
+      "text": "| 卡白 white | #FFFFFF | 英语卡、点评卡 |"
+    },
+    {
+      "number": 173,
+      "text": ""
+    },
+    {
+      "number": 174,
+      "text": "⚠ **橘色退役对照**：全篇不出现 rgb(255,129,0) 系任何一色；任何组件不得引入旧橘。"
+    },
+    {
+      "number": 175,
+      "text": "本期**不引入紫系以外色相**——三色旗的蓝白红只在文字里说，不做色条组件（理由见 §待裁定 ①）。"
+    },
+    {
+      "number": 176,
+      "text": ""
+    },
+    {
+      "number": 177,
+      "text": "### 组件"
+    },
+    {
+      "number": 178,
+      "text": "- **零计数条**（本期专属）：导语后一条居中窄卡，`正文 832 词 ／ 1830 → 0 次 ／ 画名 → 0 次`，浅底卡＋三行键值（每行一条 soft 细线相隔），数字下加 2px 亮主下划线。呼应\"她在记载里失踪\"这一主线，正文不再解释（原则 5：键值结构可视化）。"
+    },
+    {
+      "number": 179,
+      "text": "- **MUSE NEWS 卡**：卡白底、左侧 3px 亮紫竖条、内缩 14px；英文 15px／行高 1.8／字距 0.3px／墨色；块首冠 `— MUSE NEWS ① —` 12px 亮紫字距 2px 居中。"
+    },
+    {
+      "number": 180,
+      "text": "- **出处行**：12px 灰紫，紧接英文块之下，不留段间空白。"
+    },
+    {
+      "number": 181,
+      "text": "- **词注行**：13px 辅助深／行高 1.9，整行同色不套雾紫（雾紫留给图注与 kicker，两行撞色会分不清谁是注解）；不用\"译：\"这类标签。"
+    },
+    {
+      "number": 182,
+      "text": "- **小标题**：亮主序号（01／02／03…）＋中文 20px 粗体左对齐；下方通栏细线本版撤去（计数条与卡内已有多条 1px 线，再叠显碎），以 26px 节间空白分层。"
+    },
+    {
+      "number": 183,
+      "text": "- **母题行**：居中雾紫 13px ＋ 亮主箭头（→），全篇三处（本稿一处）。"
+    },
+    {
+      "number": 184,
+      "text": "- **双声点评卡（名家点评）**：卡白底、左侧 3px 辅助深竖条（与 MUSE NEWS 的亮紫竖条区分：那是语料，这是点评）；两张声音上下叠放（声音一 1905／声音二 1911），每张 = 小标签 12px 雾紫（\"声音一 · 1905 年\"）＋英文行＋中译行，两声之间一条 soft 细线——元层必须与正文分层，且两声同卡以示对照。"
+    },
+    {
+      "number": 185,
+      "text": "- **一句点评**：不套卡，走小标题 05 ＋两段正文（加粗上限已用满，两处判断句各保留一处加粗）。"
+    },
+    {
+      "number": 186,
+      "text": "- **经典一句**：深主底块，引文 18px 卡白居中，出处 12px 浅紫，注行放块外（13px 辅助深）。"
+    },
+    {
+      "number": 187,
+      "text": "- **图注**：12px 雾紫居中；分析图必须写\"紫色线为后人所加\"。"
+    },
+    {
+      "number": 188,
+      "text": "- **占位框**：仅细节位③一处，soft 虚线描边＋\"【内容图位 ③】\"＋预判＋关键词（L3 兜底，见图片策略 §3）。"
+    },
+    {
+      "number": 189,
+      "text": "- 装饰件全篇 ≤3 处，纯样式实现（细线／三点／计数条），不贴任何贴纸。"
+    },
+    {
+      "number": 190,
+      "text": ""
+    },
+    {
+      "number": 191,
+      "text": "### 字号与节奏"
+    },
+    {
+      "number": 192,
+      "text": "主标题 26px／字距 3px（长标题，40px 会挤三行）；小标题 20px；正文 15px／行高 2／字距 0.5px／两端对齐；英文正文行高 1.8；辅助 13px；kicker 与落款 12px。段间 12px，节间 26px。层级不过 3 层，一页字号种类 ≤4。"
+    },
+    {
+      "number": 193,
+      "text": ""
+    },
+    {
+      "number": 194,
+      "text": "### 微信安全子集（硬约束）"
+    },
+    {
+      "number": 195,
+      "text": "只用 `section / p / span / img / strong / em / br` ＋内联样式；零 class、零 `<style>`、零 position／transform／filter／伪元素；底色一律 `background-color`；图片一律 `<img>` 承载（不用 background-image 外链）；加粗 ≤10 处／千字；色字 ≤3 处；高亮底纹只加 `span`；斜体只给英文与作品名。"
+    },
+    {
+      "number": 196,
+      "text": ""
+    },
+    {
+      "number": 197,
+      "text": "---"
+    },
+    {
+      "number": 198,
+      "text": ""
+    },
+    {
+      "number": 199,
+      "text": "## 出处与诚实分层（内部，不进推送）"
+    },
+    {
+      "number": 200,
+      "text": ""
+    },
+    {
+      "number": 201,
+      "text": "**A · 一手公版，可直引**"
+    },
+    {
+      "number": 202,
+      "text": "- 生卒（1798-04-26 生于 Charenton-St-Maurice，1863-08-13 卒）、其父查尔·德拉克洛瓦（革命中最激进派／督政府外交部长）、\"acknowledged power and yet want of success\"、Thiers 为其唯一 advocate、bravura and rude dash、Guérin \"flew into a passion\"、\"I became the abomination of painting, I was refused water and salt\"、\"J'étais enchanté de moi-même\"、1831 年沙龙六件、1864 遗作展（174 幅画／303 张素描）、结句判词——EB 11th ed.「Delacroix, Ferdinand Victor Eugène」条，本地件 `语料/08-自由引导人民/1911 Encyclopædia Britannica_Delacroix.txt`。"
+    },
+    {
+      "number": 203,
+      "text": "- **\"该条正文本体 832 个英文词；1830／Liberty／Libert／guidant／peuple／Barricad／July 各 0 次，1831 仅 1 次，Salon 4 次\"**——同一文件实测于 2026-09-19，口径见 `复核-08.mjs`（只取 DELACROIX, FERDINAND… 到结尾书目行，不含抓取脚本头部与 Wikisource 翻页导航；按出现次数计，非按行计）。本期主论点的全部根据，可复现。"
+    },
+    {
+      "number": 204,
+      "text": "- 七月三日（\"the three 'July days'\"）、公爵先退 Neuilly 再退 Raincy、Thiers 文告、\"a prince devoted to the principles of the Revolution\"、\"carried the tricolour under fire\"、\"citizen king\"、次日裹三色旗围巾在鼓手引导下步行赴市政厅（共和派总部）、被拉法耶特当众拥抱——EB 11th ed.「Louis Philippe I.」条（W. A. Phillips 撰），同目录文件。"
+    },
+    {
+      "number": 205,
+      "text": "- 主图与构图分析图直链：Commons 文件页，Public domain；HEAD 与元数据见 `素材/图片/08-自由引导人民/图源清单.json`（09-19）。"
+    },
+    {
+      "number": 206,
+      "text": "- Konody 1905 段（\"The 28th July 1830,\" or \"The Barricade,\" one of the nine works by which he was represented at the Salon of 1831…／clumsy draperies and badly painted tricolour flag／its success was immediate and final／Legion of Honour 一节）——Paul G. Konody, *Delacroix*, Great Artists Series, Duckworth, **1905**，Project Gutenberg #39943，公版；本地件 `语料/07-自由引导人民/konody-extract-28juillet.txt`（260 词整段，另一会话抓取，本稿二次修订引用），全书件 `konody-delacroix-full.txt`。**正文只取其中三句**；\"九件\"与 EB\"六件\"并列呈现，不裁定谁对。"
+    },
+    {
+      "number": 207,
+      "text": ""
+    },
+    {
+      "number": 208,
+      "text": "**B · 二手／口径未核，正文一律以\"通说／按／小编没坐实\"明示**"
+    },
+    {
+      "number": 209,
+      "text": "- \"此画参加过 1831 年沙龙\"：Konody 1905 点名（在九件里）；EB 1911 只写\"six works\"不列名单——正文把两个件数并置，不判谁错。1831 年沙龙官方目录小编没见到，故\"这两个旧名哪一个是展厅上的写法\"不作断言。"
+    },
+    {
+      "number": 210,
+      "text": "- 图注里的\"1830 年 7 月 28 日\"日期与\"纪念七月革命\"：取 Commons 文件页 ImageDescription（\"Commemorates the French Revolution of 1830 (July Revolution) on 28 July 1830\"），未核卢浮宫原标签。"
+    },
+    {
+      "number": 211,
+      "text": "- 构图三角形（底边街垒／顶点是旗）：取 Commons 构图分析图的文件页说明（原文加泰罗尼亚语，紫线为后加），属\"后人的读法\"，正文写成\"常被读成\"。"
+    },
+    {
+      "number": 212,
+      "text": "- 复制传播三处（课本／海报／专辑封面）：以\"见过\"处置，未逐条核。Coldplay《Viva La Vida》封面即此画（你点我播歌单 A3 已同款标\"待核\"）。"
+    },
+    {
+      "number": 213,
+      "text": "- 细节位③的预判画面（握旗手腕／裸胸／腰带禽鸟爪饰）：通说，未见原件；久阳不补图则该块整块不排。"
+    },
+    {
+      "number": 214,
+      "text": ""
+    },
+    {
+      "number": 215,
+      "text": "**C · 本期主动删掉（授权或出处不过关，不进稿）**"
+    },
+    {
+      "number": 216,
+      "text": "- ~~McCabe《Freethinkers 词典》1875~~ **已撤**：本地抓到的那件 Wikisource 文本是 **Joseph McCabe 1945 年版**（文件页明确标注），1945 年版的版权状态小编查不实；且其中\"Liberty leading the people to the Barricades\"一语早先被误记为 1875 年——**两条引用连同\"名字被剪短一截\"这条主线全部删除**，本期主轴改为可复现的\"记载里 0 次\"。原文件保留在 `语料/08-自由引导人民/` 仅供追溯，不引。"
+    },
+    {
+      "number": 217,
+      "text": "- 政府以 3000 法郎购入、因\"太煽动\"被长期收起、1951 年才回到展厅——流传广但本轮未取到可核查出处，全删。"
+    },
+    {
+      "number": 218,
+      "text": "- 自由女神原型是\"街头卖鱼女\"／戴高礼帽男子＝画家自画像／持双枪少年启发雨果写加夫罗什——三条后世传闻全部不用；\"没有名字\"这一事实层反而成了本期的论点（象征无名）。"
+    },
+    {
+      "number": 219,
+      "text": "- 画的破损史与 2024 年修复：Commons 有\"après restauration 2024\"命名的文件，但缺可引说明，暂不使用。"
+    },
+    {
+      "number": 220,
+      "text": "- 关于命名史：撤回 McCabe 后本期只剩 Konody 一句（1905 年他记得的两个旧名都是\"日期／街垒\"）。正文据此只写\"1905 年写书的人记得的是这两个名字\"，**不写现用名哪一年定下、也不写\"名字被剪短\"**；图注仍按馆方题名写。"
+    },
+    {
+      "number": 221,
+      "text": ""
+    },
+    {
+      "number": 222,
+      "text": "**D · 待核动作（久阳放行后可补）**"
+    },
+    {
+      "number": 223,
+      "text": "- 卢浮宫官方作品页（Collections，编号 RF 129）核题名、购入年份与价格；"
+    },
+    {
+      "number": 224,
+      "text": "- Commons 上 WGA6178／6179 两张特写需人工看图确认内容后回填细节位③；"
+    },
+    {
+      "number": 225,
+      "text": "- ~~名家点评的第二声~~ ✅ 09-19 二次修订已补：Konody 1905（公版）作声音一，EB 1911 结句留作声音二。"
+    },
+    {
+      "number": 226,
+      "text": "- Konody 同段还有一句可用的（\"获颁荣誉军团十字，与其说是对他画技的承认，不如说是对他政治立场的承认\"）——本期为控字数未排入，若久阳要\"政治\"这条线再加权，可回填进【一句点评】。"
+    },
+    {
+      "number": 227,
+      "text": "- 1831 年沙龙官方目录（Librairie 出版物）能否取到公版扫描件，用以坐实展厅题名。"
+    },
+    {
+      "number": 228,
+      "text": ""
+    },
+    {
+      "number": 229,
+      "text": "---"
+    },
+    {
+      "number": 230,
+      "text": ""
+    },
+    {
+      "number": 231,
+      "text": "## 封面生图提示词（文末固定位）"
+    },
+    {
+      "number": 232,
+      "text": ""
+    },
+    {
+      "number": 233,
+      "text": "抽象象征位，不用真人肖像、不仿绘此画本身（红线：AI 图不得冒充真实作品／真实人物）。"
+    },
+    {
+      "number": 234,
+      "text": ""
+    },
+    {
+      "number": 235,
+      "text": "中文说明版：竖幅 2:3，深紫夜色底（#480C52→#2A0A33），下三分之一是一片几何化的街垒剪影（断裂木板、半截石柱、斜出的长杆），中央一面**无国籍、无纹章的抽象长条旗**被风拉向右上方，旗面只用紫与浅紫（#9C79D4／#D1B3E3），杆顶一点高光；上方大面积留白给标题呼吸；纸质颗粒感，版画气质；无人脸、无手部写实细节、无文字。"
+    },
+    {
+      "number": 236,
+      "text": ""
+    },
+    {
+      "number": 237,
+      "text": "English prompt:"
+    },
+    {
+      "number": 238,
+      "text": "\"2:3 vertical poster, deep purple night (#480C52 to #2A0A33), lower third filled with geometric barricade silhouettes — broken planks, a truncated stone column, a tilted pike; at the centre an abstract flag with no nation and no emblem stretched long to the upper right by the wind, rendered only in #9C79D4 and #D1B3E3 with a single highlight at the pole; large empty sky above for title breathing room; grainy paper texture, woodcut mood; no faces, no realistic hands, no text, no reproduction of any real painting.\""
+    },
+    {
+      "number": 239,
+      "text": ""
+    },
+    {
+      "number": 240,
+      "text": "---"
+    },
+    {
+      "number": 241,
+      "text": ""
+    },
+    {
+      "number": 242,
+      "text": "## 待久阳裁定"
+    },
+    {
+      "number": 243,
+      "text": "① 三色旗蓝白红要不要以\"三条 1px 细线\"进分隔件？会引入紫系以外色相、破\"一篇 4 色上限\"，默认**不做**。"
+    },
+    {
+      "number": 244,
+      "text": "② 细节位③：你补一张高清图，还是本期就两张图（主图＋分析图）收工？"
+    },
+    {
+      "number": 245,
+      "text": "③ 本期主轴是\"1911 年词条 0 次提及\"，这个反常识够不够撑标题？还是把\"她叫什么名字？没人记得\"提为主标题？（备选 1 与 2 的取舍）"
+    },
+    {
+      "number": 246,
+      "text": "④ 期号—周次：第 8 期按 09-18 口径对应 W9，是否照此排。"
+    },
+    {
+      "number": 247,
+      "text": "⑤ 构图分析图直链已复验 200（429 系本机限流）。要不要顺手把它下到 `图片本体/` 做备份，防外链日后失效？"
+    },
+    {
+      "number": 248,
+      "text": "⑥ 三条后世传闻（卖鱼女／高帽自画像／少年→加夫罗什）本期一律不用。若想保留话题度，需要你给可信出处，或授权我逐条再核一轮。"
+    },
+    {
+      "number": 249,
+      "text": "⑦ 09-19 二次修订新增：名家点评改为**双声**（1905 Konody 嫌旗画得差 ＋ 1911 百科给席位），并把 EB 的\"six works\"与 Konody 的\"nine works\"并置不裁定。两处都动在\"记载怎么写的\"这条主线上，若你觉得件数打架会让读者分神，可以只留双声、删掉件数那两句。"
+    }
+  ],
+  "totalLines": 249
+}

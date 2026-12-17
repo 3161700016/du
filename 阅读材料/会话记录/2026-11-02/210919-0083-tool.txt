@@ -1,0 +1,12 @@
+[du-archive] 2026-11-02T210919+08:00 | role=tool | blocks=text
+────────────
+00-封面与基本信息.md           353   figs:0  tables:0
+01-实验目的与仪器.md           293   figs:0  tables:0
+02-实验原理.md              502   figs:0  tables:0
+03-实验步骤.md              524   figs:0  tables:1
+04-数据处理.md             2795   figs:6  tables:8
+05-分析讨论.md             3902   figs:4  tables:2
+06-实验结论.md              499   figs:0  tables:0
+07-原始数据.md              241   figs:0  tables:0
+08-参考文献.md              271   figs:0  tables:0
+正文(01-06)合计: 8515

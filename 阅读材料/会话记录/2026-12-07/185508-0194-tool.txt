@@ -1,0 +1,23 @@
+[du-archive] 2026-12-07T185508+08:00 | role=tool | blocks=text
+────────────
+== A: packyapi.com/v1/models (grok key)
+
+== B: packyapi.ai/v1/models (packy key)
+[stderr]
+curl.exe : The term 'curl.exe' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:248
++ ... te-Output '== A: packyapi.com/v1/models (grok key)'; curl.exe -sS -m  ...
++                                                          ~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (curl.exe:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+curl.exe : The term 'curl.exe' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:619
++ ... k-P5LkhVuHGfTMYJh3zUuoVkY9GgMGENwq0cliACYcLVwEzsQm'; curl.exe -sS -m  ...
++                                                          ~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (curl.exe:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+[exit code: 1]

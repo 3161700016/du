@@ -1,0 +1,76 @@
+[du-archive] 2026-11-17T194849+08:00 | role=tool | blocks=text
+────────────
+
+[youtube] Extracting URL: https://www.youtube.com/watch?v=KfODG5REyss
+[youtube] KfODG5REyss: Downloading webpage
+[youtube] KfODG5REyss: Downloading visionos player API JSON
+[youtube] KfODG5REyss: Downloading m3u8 information
+[info] Available formats for KfODG5REyss:
+ID      EXT   RESOLUTION FPS CH |   FILESIZE    TBR PROTO | VCODEC           VBR ACODEC      ABR ASR MORE INFO
+-----------------------------------------------------------------------------------------------------------------------
+---------
+sb3     mhtml 48x27        0    |                   mhtml | images                                   storyboard
+sb2     mhtml 80x45        0    |                   mhtml | images                                   storyboard
+sb1     mhtml 160x90       0    |                   mhtml | images                                   storyboard
+sb0     mhtml 320x180      0    |                   mhtml | images                                   storyboard
+233     mp4   audio only        |                   m3u8  | audio only           unknown             [en] Default, low
+234     mp4   audio only        |                   m3u8  | audio only           unknown             [en] Default, high
+139-drc m4a   audio only      2 |   23.00MiB    49k https | audio only           mp4a.40.5   49k 22k [en] low, DRC, 
+m4a_dash
+249-drc webm  audio only      2 |   24.77MiB    53k https | audio only           opus        53k 48k [en] low, DRC, 
+webm_dash
+250-drc webm  audio only      2 |   32.42MiB    69k https | audio only           opus        69k 48k [en] low, DRC, 
+webm_dash
+139     m4a   audio only      2 |   23.00MiB    49k https | audio only           mp4a.40.5   49k 22k [en] low, m4a_dash
+249     webm  audio only      2 |   24.74MiB    52k https | audio only           opus        52k 48k [en] low, 
+webm_dash
+250     webm  audio only      2 |   32.41MiB    69k https | audio only           opus        69k 48k [en] low, 
+webm_dash
+140-drc m4a   audio only      2 |   61.04MiB   129k https | audio only           mp4a.40.2  129k 44k [en] medium, DRC, 
+m4a_dash
+251-drc webm  audio only      2 |   62.39MiB   132k https | audio only           opus       132k 48k [en] medium, DRC, 
+webm_dash
+140     m4a   audio only      2 |   61.04MiB   129k https | audio only           mp4a.40.2  129k 44k [en] medium, 
+m4a_dash
+251     webm  audio only      2 |   62.37MiB   132k https | audio only           opus       132k 48k [en] medium, 
+webm_dash
+602     mp4   256x144     12    | ~166.82MiB   354k m3u8  | vp09.00.10.08   354k video only
+269     mp4   256x144     24    | ~ 88.72MiB   188k m3u8  | avc1.4D400C     188k video only
+160     mp4   256x144     24    |   27.11MiB    58k https | avc1.4D400C      58k video only          144p, mp4_dash
+603     mp4   256x144     24    | ~206.00MiB   437k m3u8  | vp09.00.11.08   437k video only
+278     webm  256x144     24    |   36.54MiB    77k https | vp9              77k video only          144p, webm_dash
+394     mp4   256x144     24    |   18.60MiB    39k https | av01.0.00M.08    39k video only          144p, mp4_dash
+229     mp4   426x240     24    | ~171.78MiB   364k m3u8  | avc1.4D4015     364k video only
+133     mp4   426x240     24    |   59.12MiB   125k https | avc1.4D4015     125k video only          240p, mp4_dash
+604     mp4   426x240     24    | ~236.89MiB   502k m3u8  | vp09.00.20.08   502k video only
+242     webm  426x240     24    |   45.02MiB    95k https | vp9              95k video only          240p, webm_dash
+395     mp4   426x240     24    |   32.77MiB    70k https | av01.0.00M.08    70k video only          240p, mp4_dash
+230     mp4   640x360     24    | ~399.78MiB   848k m3u8  | avc1.4D401E     848k video only
+134     mp4   640x360     24    |  112.30MiB   238k https | avc1.4D401E     238k video only          360p, mp4_dash
+605     mp4   640x360     24    | ~409.23MiB   868k m3u8  | vp09.00.21.08   868k video only
+243     webm  640x360     24    |   79.18MiB   168k https | vp9             168k video only          360p, webm_dash
+396     mp4   640x360     24    |   61.29MiB   130k https | av01.0.01M.08   130k video only          360p, mp4_dash
+231     mp4   854x480     24    | ~728.63MiB  1545k m3u8  | avc1.4D401E    1545k video only
+135     mp4   854x480     24    |  221.38MiB   470k https | avc1.4D401E     470k video only          480p, mp4_dash
+606     mp4   854x480     24    | ~650.90MiB  1381k m3u8  | vp09.00.30.08  1381k video only
+244     webm  854x480     24    |  129.68MiB   275k https | vp9             275k video only          480p, webm_dash
+397     mp4   854x480     24    |   97.18MiB   206k https | av01.0.04M.08   206k video only          480p, mp4_dash
+232     mp4   1280x720    24    | ~  1.27GiB  2749k m3u8  | avc1.64001F    2749k video only
+136     mp4   1280x720    24    |  435.11MiB   923k https | avc1.64001F     923k video only          720p, mp4_dash
+609     mp4   1280x720    24    | ~  1.38GiB  3005k m3u8  | vp09.00.31.08  3005k video only
+247     webm  1280x720    24    |  254.29MiB   539k https | vp9             539k video only          720p, webm_dash
+398     mp4   1280x720    24    |  174.12MiB   369k https | av01.0.05M.08   369k video only          720p, mp4_dash
+270     mp4   1920x1080   24    | ~  2.30GiB  5005k m3u8  | avc1.640028    5005k video only
+137     mp4   1920x1080   24    |  832.62MiB  1766k https | avc1.640028    1766k video only          1080p, mp4_dash
+614     mp4   1920x1080   24    | ~  2.23GiB  4843k m3u8  | vp09.00.40.08  4843k video only
+248     webm  1920x1080   24    |  466.37MiB   989k https | vp9             989k video only          1080p, webm_dash
+399     mp4   1920x1080   24    |  303.20MiB   643k https | av01.0.08M.08   643k video only          1080p, mp4_dash
+620     mp4   2560x1440   24    | ~  6.63GiB 14400k m3u8  | vp09.00.50.08 14400k video only
+271     webm  2560x1440   24    |    1.60GiB  3465k https | vp9            3465k video only          1440p, webm_dash
+400     mp4   2560x1440   24    |  855.65MiB  1815k https | av01.0.12M.08  1815k video only          1440p, mp4_dash
+625     mp4   3840x2160   24    | ~ 14.07GiB 30565k m3u8  | vp09.00.50.08 30565k video only
+313     webm  3840x2160   24    |    3.67GiB  7980k https | vp9            7980k video only          2160p, webm_dash
+401     mp4   3840x2160   24    |    1.63GiB  3531k https | av01.0.12M.08  3531k video only          2160p, mp4_dash
+
+
+[exit code: 1]

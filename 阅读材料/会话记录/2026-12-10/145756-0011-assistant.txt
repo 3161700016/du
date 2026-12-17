@@ -1,0 +1,3 @@
+[du-archive] 2026-12-10T145756+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+我看到你这边配置了 packy 中转站(包括 `PACKY_GEMINI_API_KEY`)。让我查一下这个 key 在哪些地方被引用，以及报错的具体来源。

@@ -1,0 +1,4 @@
+[du-archive] 2026-12-07T145944+08:00 | role=tool | blocks=text
+────────────
+google-* api values seen: google-vertex, google-generative-ai scanned 43
+

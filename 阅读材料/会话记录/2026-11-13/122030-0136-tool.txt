@@ -1,0 +1,22 @@
+[du-archive] 2026-11-13T122030+08:00 | role=tool | blocks=text
+────────────
+wrote C:\Users\31617\AppData\Local\Temp\m-plague.html
+
+>   pre.id = 'MEASURE'
+    pre.textContent = lines.join('\n')
+    document.body.appendChild(pre)
+  })
+> </script><pre id="MEASURE">viewport=526
+  docScrollWidth=526 ok
+  imgs=Death cart in London, 1665:1280x2026|388 ; Bills of Mortality, August 1665:1280x1715|388 ; Title page, 
+1722:1280x2284|241
+  wrap bg=rgb(244, 244, 249) pad=16px/16px w=420
+  pOverflowCount=0
+  maxParaLines=10 @The Lord Mayor, a very s
+  samples=USTB ENGLISH=rgb(91, 91, 115)/12px/400 ; 1665 年，伦敦人也在=rgb(26, 26, 46)/26px/700 ; SOURCES INFO=rgb(15, 52, 
+96)/13px/700 ; "…they heard=rgb(26, 26, 46)/17px/700 ; 他们听见了从未开口的声音=rgb(15, 52, 96)/13px/400 ; —— Daniel De=rgb(91, 
+91, 115)/12px/400 ; 顺带一提：本期这段英文里=rgb(26, 26, 46)/15px/400 ; 悦读乐谈 · W10 ·=rgb(91, 91, 115)/12px/400 ; 
+图源丨Wikimedia=rgb(91, 91, 115)/12px/400</pre></body></html>
+
+
+[exit code: 1]

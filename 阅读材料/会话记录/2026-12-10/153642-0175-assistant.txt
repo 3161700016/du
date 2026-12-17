@@ -1,0 +1,5 @@
+[du-archive] 2026-12-10T153642+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+实际安装是成功的:`D:\agy\bin\agy.exe` 已就位(285 MB,与最新版一致),而且安装器已把 `D:\agy\bin` **加到了用户 PATH 最前面**。那条"C 盘"提示只是 `agy install` 子命令的冗余输出,旧文件并未被动过。
+
+现在验证 D 盘副本能不能正常工作(配置文件在 `~/.gemini`,与二进制位置无关):

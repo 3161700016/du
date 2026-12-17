@@ -1,0 +1,18 @@
+[du-archive] 2026-11-17T201658+08:00 | role=tool | blocks=text
+────────────
+[stderr]
+Get-Content : A parameter cannot be found that matches parameter name 'Raw'.
+At line:3 char:133
++ ... eyes... (It's spoo [KfODG5REyss].f137.part.chunks.json") -Raw | Conve ...
++                                                              ~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-Content], ParameterBindingException
+    + FullyQualifiedErrorId : NamedParameterNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 
+Attempted to divide by zero.
+At line:5 char:1
++ "{0:N1} MB / {1:N1} MB  ({2:N1}%)  分段 {3}" -f ($done/1MB), ($s.size/1 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], RuntimeException
+    + FullyQualifiedErrorId : RuntimeException
+ 
+[exit code: 1]

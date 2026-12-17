@@ -1,0 +1,98 @@
+[du-archive] 2026-12-17T195049+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\native.rs</path>
+<type>file</type>
+<content>
+1: //! The WebRTC child sees audio settings, SDP, frames and events only.
+2: use std::time::Duration;
+3: 
+4: use anyhow::{Context, Result, bail, ensure};
+5: use serde_json::{Value, json};
+6: use tokio::{
+7:     io::{AsyncWrite, AsyncWriteExt},
+8:     sync::mpsc,
+9:     time::timeout,
+10: };
+11: use tokio_util::sync::CancellationToken;
+12: 
+13: use crate::{
+14:     backend::Backend,
+15:     frame::{
+16:         FrameEncoding, MAX_MEDIA_PACKET_SIZE, RAW_FRAME_HEADER_LEN, REPEAT_FRAME_MAGIC, VideoFrame,
+17:         encode_raw_header,
+18:     },
+19:     options::{Mode, Options},
+20:     process::Worker,
+21:     protocol::{self, Trace},
+22:     session::{self, ConnectionState, ControlCommand, Packet, SessionEvent},
+23: };
+24: 
+25: async fn send<W: AsyncWrite + Unpin>(writer: &mut W, bytes: &[u8]) -> Result<()> {
+26:     ensure!(
+27:         (1..=MAX_MEDIA_PACKET_SIZE).contains(&bytes.len()),
+28:         "Invalid media packet size"
+29:     );
+30:     writer.write_u32(bytes.len() as u32).await?;
+31:     writer.write_all(bytes).await?;
+32:     Ok(())
+33: }
+34: 
+35: async fn send_frame<W: AsyncWrite + Unpin>(writer: &mut W, frame: &VideoFrame) -> Result<()> {
+36:     match frame {
+37:         VideoFrame::Jpeg(bytes) => send(writer, bytes).await,
+38:         VideoFrame::Raw {
+39:             format,
+40:             width,
+41:             height,
+42:             data,
+43:         } => {
+44:             let expected = format.payload_len(*width, *height)?;
+45:             ensure!(
+46:                 data.len() == expected,
+47:                 "Invalid raw frame payload size: got {}, expected {expected}",
+48:                 data.len()
+49:             );
+50:             let total = RAW_FRAME_HEADER_LEN + data.len();
+51:             ensure!(
+52:                 (1..=MAX_MEDIA_PACKET_SIZE).contains(&total),
+53:                 "Invalid media packet size"
+54:             );
+55:             let header = encode_raw_header(*format, *width, *height);
+56:             writer.write_u32(total as u32).await?;
+57:             writer.write_all(&header).await?;
+58:             writer.write_all(data).await?;
+59:             Ok(())
+60:         }
+61:     }
+62: }
+63: 
+64: async fn send_repeat<W: AsyncWrite + Unpin>(writer: &mut W) -> Result<()> {
+65:     send(writer, &REPEAT_FRAME_MAGIC).await
+66: }
+67: 
+68: async fn write<W: AsyncWrite + Unpin>(
+69:     mut writer: W,
+70:     mut packets: mpsc::Receiver<Packet>,
+71: ) -> Result<()> {
+72:     let mut last_sent: Option<VideoFrame> = None;
+73:     while let Some(packet) = packets.recv().await {
+74:         match packet {
+75:             Packet::Json(event) => send(&mut writer, &serde_json::to_vec(&event)?).await?,
+76:             Packet::Frame(frame, delivered) => {
+77:                 let repeat = last_sent
+78:                     .as_ref()
+79:                     .is_some_and(|prev| prev.same_content(&frame));
+80:                 let mut transmitted = false;
+81:                 delivered
+82:                     .transmit(async {
+83:                         if repeat {
+84:                             send_repeat(&mut writer).await?;
+85:                         } else {
+86:                             send_frame(&mut writer, &frame).await?;
+87:                         }
+88:                         transmitted = true;
+89:                         Ok::<_, anyhow::Error>(())
+90:                     })
+
+(Showing lines 1-90 of 510. Use offset=91 to continue.)
+</content>

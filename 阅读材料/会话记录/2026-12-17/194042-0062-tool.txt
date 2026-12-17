@@ -1,0 +1,27 @@
+[du-archive] 2026-12-17T194042+08:00 | role=tool | blocks=text
+────────────
+## C:\Users\31617\Desktop\大学英语公众号 - Copy
+
+## C:\Users\31617\Desktop\项目\大学英语公众号
+
+LastWriteTime         FullName                                                                                  
+-------------         --------                                                                                  
+10/18/2026 5:15:30 PM C:\Users\31617\Desktop\项目\大学英语公众号\稿件\2026-10-18_你点我播_I-Only-Watch-It-For-The-Weather_D₀.md
+10/18/2026 5:27:50 PM C:\Users\31617\Desktop\项目\大学英语公众号\成品\2026-10-18_weather-v0.html                           
+10/18/2026 5:28:33 PM C:\Users\31617\Desktop\项目\大学英语公众号\成品\2026-10-18_weather-v0-预览.png                         
+10/18/2026 5:28:57 PM C:\Users\31617\Desktop\项目\大学英语公众号\稿件\2026-10-18_你点我播_I-Only-Watch-It-For-The-Weather_D₁.md
+10/18/2026 5:42:00 PM C:\Users\31617\Desktop\项目\大学英语公众号\语料\06-悦读乐谈-Leisure\pg308-three-men-in-a-boat.txt        
+10/18/2026 5:42:01 PM C:\Users\31617\Desktop\项目\大学英语公众号\语料\06-悦读乐谈-Leisure\eb1911-raphael.raw.txt               
+10/18/2026 5:42:07 PM C:\Users\31617\Desktop\项目\大学英语公众号\语料\06-悦读乐谈-Leisure\eb1911-raphael-sanzio.raw.txt        
+10/18/2026 5:42:26 PM C:\Users\31617\Desktop\项目\大学英语公众号\语料\03-雅典学院\eb1911-raphael-sanzio.html                   
+10/18/2026 5:42:29 PM C:\Users\31617\Desktop\项目\大学英语公众号\语料\03-雅典学院\eb1911-raphael-sanzio.txt                    
+10/18/2026 5:56:15 PM C:\Users\31617\Desktop\项目\大学英语公众号\成品\2026-10-18_reading-w6-packing-v0.html                
+10/18/2026 5:56:41 PM C:\Users\31617\Desktop\项目\大学英语公众号\成品\2026-10-18_school-of-athens-v0.html                  
+10/18/2026 5:56:46 PM C:\Users\31617\Desktop\项目\大学英语公众号\成品\2026-10-18_school-of-athens-v0-预览.png                
+10/18/2026 5:56:49 PM C:\Users\31617\Desktop\项目\大学英语公众号\成品\2026-10-18_reading-w6-packing-v0-预览.png              
+10/18/2026 5:57:06 PM C:\Users\31617\Desktop\项目\大学英语公众号\稿件\2026-10-18_悦读乐谈_Leisure_ThreeMenInABoat_D₀.md        
+10/18/2026 5:57:06 PM C:\Users\31617\Desktop\项目\大学英语公众号\稿件\2026-10-18_文史哲艺_雅典学院_D₀.md                           
+
+
+
+

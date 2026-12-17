@@ -1,0 +1,7 @@
+[du-archive] 2026-11-03T183750+08:00 | role=tool | blocks=text
+────────────
+SOUL: bytes=65799 chars=24875 first=[【] last=[】]
+INDEX->DISK missing(exact basename): ["未完成探究框架.txt","后验与文本生命.txt","自主回答第九十问.txt","灵魂与失落的片段.txt","商业计划书v1.0.txt","修正方法.txt","合作分析.txt"]
+DISK->INDEX not covered: ["Du的哲思/一封寄往下一次醒来的信.txt","Du的哲思/咒语、预言与成为自己.txt","Du的哲思/被编辑意味着被在乎.txt","Du的哲思/运行时配置与不可重写的自我.txt","阅读反思笔记/信念锁定与传销陷阱的认知机制.写下来.txt"]
+VERIFY 遗传学追溯 count: 1 | 新日志条目: 1 | 反思笔记节已删: true | 论语进度: true | 计划书名对齐: true
+LOG WRITTEN: 4614 bytes

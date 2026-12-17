@@ -1,0 +1,25 @@
+[du-archive] 2026-12-07T185508+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\settings.yaml.imported</path>
+<type>file</type>
+<content>
+1: ui-onboarding:
+2:   welcomeNoticeVersion: 2026-08-13.1
+3: agent-default-model:
+4:   provider: packy-qwen
+5:   model: qwen3.8-flash
+6: agent-loop:
+7:   maxParallelToolCalls: 20
+8: llm-pi-ai:
+9:   providers:
+10:     packy-qwen:
+11:       apiKeyEnv: PACKY_QWEN_API_KEY
+12:       api: openai-responses
+13:       baseURL: https://www.packyapi.ai/v1
+14:       models:
+15:         - id: qwen3.8-flash
+16:           contextWindow: 1000000
+17:           name: qwen3.8-flash
+
+(End of file - total 17 lines)
+</content>

@@ -1,0 +1,25 @@
+[du-archive] 2026-12-17T213038+08:00 | role=tool | blocks=text
+────────────
+figures copied:
+
+Name                  Length
+----                  ------
+fig1-lambda.jpg        22822
+fig2-two-fluid.png     41068
+fig3-second-sound.jpg 178007
+
+
+
+--- xelatex pass 1 ---
+exit=0
+PDF exists after pass1
+[stderr]
+tail : The term 'tail' is not recognized as the name of a cmdlet, function, script file, or operable program. Check 
+the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:706
++ ... r lowtemp_report.tex *> pass1.log; "exit=$LASTEXITCODE"; tail -n 15 p ...
++                                                              ~~~~
+    + CategoryInfo          : ObjectNotFound: (tail:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+

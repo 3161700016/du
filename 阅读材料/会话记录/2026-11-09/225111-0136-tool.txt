@@ -1,0 +1,9 @@
+[du-archive] 2026-11-09T225111+08:00 | role=tool | blocks=text
+────────────
+ok
+[stderr]
+  File "<string>", line 8
+    s=s.replace('label(ax, 17.8, 20, "TTL\', 'label(ax, 18.9, 19.3, "TTL\')
+                                                                    ^
+SyntaxError: unterminated string literal (detected at line 8)
+

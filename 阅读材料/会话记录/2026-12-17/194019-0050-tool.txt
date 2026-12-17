@@ -1,0 +1,18 @@
+[du-archive] 2026-12-17T194019+08:00 | role=tool | blocks=text
+────────────
+master
+--- push ---
+Uploading LFS objects:   0% (0/46), 0 B | 0 B/s, done.
+Git LFS upload failed:
+  (missing) 项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/dallas_3s.gif (e9b9ed2c0bcee04186c9c20b006fc1b2feaebe1be1e69e53a5198ab6236a82dc)
+hint: Your push was rejected due to missing or corrupt local objects.
+hint: You can disable this check with: `git config lfs.allowincompletepush true`
+git : error: failed to push some refs to 'https://github.com/3161700016/du.git'
+At line:1 char:217
++ ... line origin/main..HEAD 2>$null; "--- push ---"; git push 2>&1 | Out-S ...
++                                                     ~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: failed t...1700016/du.git':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+[exit code: 1]

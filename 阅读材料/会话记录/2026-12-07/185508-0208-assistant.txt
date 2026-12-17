@@ -1,0 +1,7 @@
+[du-archive] 2026-12-07T185508+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call
+────────────
+三个关键确认：
+
+1. **packyapi.com 走代理完全正常**:`/v1/models` 返回 grok-4.5/4.6/4.7,且都标注 `supported_endpoint_types: ["openai-response"]` —— 说明配置里 `packy-grok` 用 `openai-responses` 模式是对的，端点和密钥都没问题，**纯粹是 DSH 没走代理、直连超时**。
+2. 当前 DSH 是打包版:`D:\dsh-desktop\app\DeepSeek Harness.exe` 启动，host 代码在 `app.asar\dsh\node_modules\@deepseek-ai\dsh-desktop-host`。
+3. DSH 源码 `packages\boot\app-boot` 里引用了 `HTTP_PROXY/HTTPS_PROXY/ALL_PROXY/NO_PROXY` —— 需要弄清它是"传给子进程”还是“host 自己的 fetch 也认”。看代码：

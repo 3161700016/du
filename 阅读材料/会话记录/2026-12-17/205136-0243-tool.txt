@@ -1,0 +1,11 @@
+[du-archive] 2026-12-17T205136+08:00 | role=tool | blocks=text
+────────────
+## 物理效应：低温物理 - Shortcut.lnk
+TargetPath=E:\New folder\物理效应：低温物理
+WorkingDirectory=
+## 毛概汇报 - Shortcut.lnk
+TargetPath=E:\New folder\毛概汇报
+WorkingDirectory=
+--- resolved target contents ---
+still missing C:\Users\31617\Desktop\物理效应：低温物理
+

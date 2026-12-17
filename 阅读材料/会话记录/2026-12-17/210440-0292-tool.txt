@@ -1,0 +1,207 @@
+[du-archive] 2026-12-17T210440+08:00 | role=tool | blocks=text
+────────────
+<path>E:\New folder\物理效应：低温物理\物理效应报告\第二部分及其他\Part II · Fluid Mechanics-v0.1.md</path>
+<type>file</type>
+<content>
+1: # Part II · Fluid Mechanics
+2: 
+3: *What can a superfluid actually do? Conversational speech draft. Stage cues are in italics.*
+4: 
+5: ## Opening: picking up from Part I
+6: 
+7: So, we’ve cooled helium down to 2.17 kelvin, the λ point. Something happened there: the specific heat spiked, and the boiling suddenly stopped. We called it a phase transition, but I never told you what the liquid turned into.
+8: 
+9: So let’s find out together. I’m going to show you a few things this liquid does below the λ point, and before each one I want you to guess what a normal fluid would do. Then we’ll see how helium differs.
+10: 
+11: ## First experiment: squeezing it through a tiny pipe
+12: 
+13: Imagine pushing water through two pipes, one wide and one narrow. What happens? The narrow one is slower, right? And if you push harder, you get more flow. That’s viscosity, the internal friction in the liquid.
+14: 
+15: Now here’s what Allen and Misener did in 1937. They pushed liquid helium at about 1 kelvin through a wide capillary and a narrow one, with a cross-section a thousand times smaller. And the flow speed was almost the same. Then they pushed harder, and the flow hardly changed.
+16: 
+17: Their paper says that no known formula could give a viscosity “which would have much meaning.” In other words, they couldn’t find a viscosity at all.
+18: 
+19: They spent three weeks checking for mistakes. On the very last day, a letter arrived from Pyotr Kapitsa in Moscow. He’d done the same experiment and had already sent it to *Nature*. Both papers came out side by side in January 1938, and Kapitsa gave the liquid a name, **superfluid**, by analogy with superconductors.
+20: 
+21: ## Second experiment: the leaky beaker
+22: 
+23: You may have seen this one in the video. A beaker with a base made of aerogel, which is full of channels only tens of nanometres wide.
+24: 
+25: Above 2.17 kelvin, helium can’t get through. The channels are so narrow that the liquid sticks to the walls, and friction does the rest. But cool it below the λ point and it starts to drip. Keep cooling and it pours. The beaker hasn’t changed, so something about the liquid has.
+26: 
+27: ## Third experiment: the cup that empties itself
+28: 
+29: Now a stranger one. Take a small cup, dip it into a bath of superfluid helium, and lift it so it sits above the surface. What do you expect? It should just stay full, right?
+30: 
+31: Instead, liquid starts dripping from the bottom. Helium is climbing up the inside of the cup, over the rim, and down the outside.
+32: 
+33: How? Between two helium atoms, the van der Waals attraction is the weakest of any element. But the atoms in the cup wall have far more electrons, so helium is pulled much more strongly to the wall than to itself. So it spreads over every surface, in a film about 30 nanometres thick.
+34: 
+35: Now the film does two things. Its lower end dips below the liquid surface, so it acts as a siphon. And a normal liquid couldn’t flow through a film that thin, because friction would stop it. A superfluid can, so it flows up and over the rim until the cup is empty.
+36: 
+37: Onnes actually saw something like this. He noticed that levels in two connected containers evened out strikingly fast, and he blamed distillation. If he’d lifted one container, he might have seen what we just saw.
+38: 
+39: ## A puzzle
+40: 
+41: But wait. I should tell you about something that doesn’t fit.
+42: 
+43: Misener also measured viscosity a different way. He hung a cylinder on a torsion fibre in the helium, twisted it and let go. The longer it keeps swinging, the lower the viscosity. And below the λ point it still slowed down. It showed about 5% of the viscosity of air.
+44: 
+45: So the capillaries say zero. The pendulum says not zero. Who’s right?
+46: 
+47: *\[Pause.\]*
+48: 
+49: They both are. And the way out is the idea Tisza and Landau came up with: the two-fluid model.
+50: 
+51: ## The two-fluid model
+52: 
+53: Picture helium below 2.17 kelvin as two fluids occupying the same space at once.
+54: 
+55: One is the **superfluid**. It’s effectively at absolute zero. It carries no heat and has no friction.
+56: 
+57: The other is the **normal fluid**. It’s the thermal part of the liquid, a gas of excitations, and it behaves like an ordinary viscous fluid. It carries all the heat.
+58: 
+59: At absolute zero it’s all superfluid. As you warm it, more of the liquid counts as normal, until at 2.17 kelvin there’s no superfluid left.
+60: 
+61: I should warn you not to picture two kinds of atoms. Any single atom keeps switching between the two descriptions. It’s one liquid described in two ways.
+62: 
+63: Now go back to the puzzle. The capillaries and the aerogel act as filters, because only the superfluid gets through, so they measure zero viscosity. Misener’s pendulum sat in the mixture, so it felt the drag of the normal part. Different experiments, different parts of the fluid, and no contradiction.
+64: 
+65: And it also explains the beaker. At 2.15 kelvin, only about 13% of the helium is superfluid, so you get a drip. At 1.5 kelvin it’s about 89%, nearly seven times as much, and it pours.
+66: 
+67: ## Is it really zero?
+68: 
+69: The two-fluid picture says the superfluid part has no friction. But *really* zero? Think about what that means. A billion billion atoms flow through a pipe, and not one of them bounces off anything and loses energy.
+70: 
+71: Landau asked how a fluid *could* lose energy. His answer was that it has to create an excitation, either a sound quantum, called a phonon, or a roton. And creating one has to conserve both energy and momentum. When you work that out, you find the flow has to be faster than a critical speed:
+72: 
+73: ```latex
+74: v_c = \min_p \frac{\varepsilon(p)}{p}
+75: ```
+76: 
+77: Here ε(p) is the energy of an excitation with momentum p. For phonons this works out to be the speed of sound in helium, about 220 to 240 metres per second. For rotons it’s about 60.
+78: 
+79: So below that speed the fluid can’t create any excitation at all, and friction isn’t just small, it’s *forbidden*. In real experiments other excitations kick in earlier, so the true breakdown speed is lower. But the principle holds.
+80: 
+81: And you can test it. If friction is zero, then a superfluid set circulating in a ring should never stop. In 1964, two physicists at Yale set helium flowing in a stack of thin rings and waited. After five minutes the current was the same as after twelve hours.
+82: 
+83: ## Fourth experiment: a fountain powered by light
+84: 
+85: Back to 1938. Allen packed fine emery powder into a glass tube, open at the bottom, and dipped it into superfluid helium. Then he shone a torch on it. Helium spurted out of the top, and it kept spouting as long as the light was on. When he put a card in front of the torch it stopped. When he showed it to the Royal Society, H. G. Wells reportedly crawled under the table to look for a hidden pump.
+86: 
+87: There’s no pump. So what’s going on? Let’s use the two fluids.
+88: 
+89: First, light heats the powder, so some superfluid inside converts to normal fluid. Now the superfluid fraction inside is lower than outside, so superfluid rushes in from the bath to even things out. But the powder lets only superfluid through, so the normal fluid can’t leave the way it came. The extra helium has only one place to go: up.
+90: 
+91: We turned heat into motion with no moving parts. And there’s an exact relation behind it. The superfluid carries no entropy, so at equilibrium its chemical potential must match on both sides of the powder. For a unit mass, with S the entropy per unit mass, the chemical potential changes as
+92: 
+93: ```latex
+94: d\mu = -S\,dT + \frac{dp}{\rho}
+95: ```
+96: 
+97: Set dμ = 0 and you get the London equation:
+98: 
+99: ```latex
+100: \Delta p = \rho\, S\, \Delta T
+101: ```
+102: 
+103: A temperature difference becomes a pressure difference. And if that pressure lifts the liquid, then the height is
+104: 
+105: ```latex
+106: h = \frac{S\,\Delta T}{g}
+107: ```
+108: 
+109: Near 1.5 kelvin, that’s a few centimetres of fountain per millikelvin.
+110: 
+111: ## Heat flows backwards
+112: 
+113: The same trick changes how helium carries heat. Suppose we put a heater in the bath. Helium next to the heater absorbs energy, so that becomes normal fluid. The normal fluid flows away, taking the heat with it. And to keep the density constant, the superfluid flows *toward* the heater. This is called **thermal counterflow**: the two fluids pass through each other as if the other weren’t there.
+114: 
+115: This makes helium a very good conductor of heat, about a thousand times better than copper. It also answers a question from Part I: why does the boiling stop at 2.17 kelvin?
+116: 
+117: Think about how boiling works. A hot spot forms, and a bubble appears there. For helium that’s easy, because the latent heat is only about 23 joules per gram, compared with about 2,200 for water. But below the λ point, counterflow spreads heat so fast that hot spots can’t form. No hot spots, no bubbles, and the surface goes still. That’s why CERN cools the LHC’s magnets with about 700,000 litres of it.
+118: 
+119: ## Fifth: heat as a wave
+120: 
+121: Now let’s push this one step further. What if we don’t heat steadily, but pulse the heater up and down?
+122: 
+123: Then the amount of normal fluid keeps changing, and the densities of both fluids oscillate. And since the normal fluid carries the heat, that means the temperature oscillates, and the oscillation travels away from the heater.
+124: 
+125: An ordinary sound wave is a pressure wave. This is a *temperature* wave. We call it **second sound**.
+126: 
+127: So let’s work out how fast it travels. I’ll show you the main steps.
+128: 
+129: *\[Slide.\]* We need four equations, linearized for small disturbances, with dissipation ignored. Write ρ = ρₛ + ρₙ for the total density, j = ρₛvₛ + ρₙvₙ for the mass current (ₛ for superfluid, ₙ for normal), and S for entropy per unit mass.
+130: 
+131: Mass is conserved:
+132: 
+133: ```latex
+134: \frac{\partial \rho}{\partial t} + \nabla\cdot\mathbf{j} = 0
+135: ```
+136: 
+137: Entropy is conserved, and only the normal fluid carries it:
+138: 
+139: ```latex
+140: \frac{\partial(\rho S)}{\partial t} + \rho S\,\nabla\cdot\mathbf{v}_n = 0
+141: ```
+142: 
+143: Momentum is conserved:
+144: 
+145: ```latex
+146: \frac{\partial \mathbf{j}}{\partial t} = -\nabla p
+147: ```
+148: 
+149: And the superfluid accelerates under the gradient of the chemical potential:
+150: 
+151: ```latex
+152: \frac{\partial \mathbf{v}_s}{\partial t} = -\nabla\mu = -\frac{\nabla p}{\rho} + S\,\nabla T
+153: ```
+154: 
+155: Let’s use the first and third equations first. Differentiate the mass equation in time and use the momentum equation:
+156: 
+157: ```latex
+158: \frac{\partial^2 \rho}{\partial t^2} = \nabla^2 p
+159: ```
+160: 
+161: That’s ordinary sound, first sound. Nothing new there.
+162: 
+163: Now for the normal fluid. From j we can write vₙ = (j − ρₛvₛ)/ρₙ. Differentiate in time and plug in the momentum and superfluid equations, and after some algebra:
+164: 
+165: ```latex
+166: \frac{\partial \mathbf{v}_n}{\partial t} = -\frac{\nabla p}{\rho} - \frac{\rho_s}{\rho_n}\,S\,\nabla T
+167: ```
+168: 
+169: Now differentiate the entropy equation in time, and insert this:
+170: 
+171: ```latex
+172: \frac{\partial^2(\rho S)}{\partial t^2} = S\,\nabla^2 p + \frac{\rho\,\rho_s S^2}{\rho_n}\,\nabla^2 T
+173: ```
+174: 
+175: The left side is S ∂²ρ/∂t² + ρ ∂²S/∂t². The first term equals S∇²p from first sound. So it cancels the pressure term on the right, and the pressure drops out completely:
+176: 
+177: ```latex
+178: \frac{\partial^2 S}{\partial t^2} = \frac{\rho_s S^2}{\rho_n}\,\nabla^2 T
+179: ```
+180: 
+181: Last step. A small change in temperature changes the entropy by S′ = (C/T) T′, where C is the specific heat per unit mass. Substitute and you get a wave equation for temperature:
+182: 
+183: ```latex
+184: \frac{\partial^2 T}{\partial t^2} = u_2^2\,\nabla^2 T, \qquad u_2^2 = \frac{\rho_s\,T\,S^2}{\rho_n\,C}
+185: ```
+186: 
+187: That’s Landau’s result.
+188: 
+189: Let’s see what it says. The speed depends on the ratio ρₛ/ρₙ. At the λ point, ρₛ → 0, so u₂ → 0, and the wave can’t propagate. Around 1.5 kelvin, it’s about 20 metres per second, much slower than first sound at about 230.
+190: 
+191: And notice what’s moving. The total current is nearly zero, ρₛvₛ ≈ −ρₙvₙ, so the two fluids are moving in *opposite* directions. That’s why the density barely changes while the temperature does. It’s counterflow, oscillating. Heat, in this liquid, travels as a wave.
+192: 
+193: ## Where we’ve got to
+194: 
+195: So what have we found? One quantity, the superfluid fraction ρₛ/ρ, explained all of this. The pores, the creeping film, the fountain, the boiling that stopped, and a wave of temperature.
+196: 
+197: But I want to be honest about what we haven’t done. We’ve described this liquid very well, and we haven’t explained it. Why should a liquid split into these two parts at all? Why does the superfluid part feel no friction? No amount of fluid mechanics can tell us, because those are questions about the atoms themselves.
+198: 
+199: For that, we need to ask what happens when identical particles are cooled so far that their quantum waves start to overlap. That’s Part III.
+
+(End of file - total 199 lines)
+</content>

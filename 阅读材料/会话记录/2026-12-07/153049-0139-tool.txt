@@ -1,0 +1,48 @@
+[du-archive] 2026-12-07T153049+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\srtp\结题\研究报告\latex-template\main.tex</path>
+<type>file</type>
+<content>
+1: % 北京科技大学 本科生创新创业项目（SRTP）研究报告模板
+2: % 编译：xelatex -interaction=nonstopmode main.tex（连续两遍）
+3: % 更换课题：修改下方 \srtpset 中的封面信息，并按 sections/ 内的分节替换正文。
+4: \documentclass{srtpreport}
+5: 
+6: \srtpset{
+7:   project     = {控冷过程中高碳硬线用钢表面脱碳与氧化研究},
+8:   start       = {2011 年 5 月},
+9:   finish      = {2012 年 5 月},
+10:   leader      = {王\hspace{1em}灿},
+11:   college     = {材料科学与工程学院},
+12:   class       = {材控 082 班},
+13:   institution = {北京科技大学\quad 创新创业学院},
+14: }
+15: 
+16: \begin{document}
+17: 
+18: \makesrtpcover
+19: 
+20: \pagenumbering{arabic}
+21: \input{sections/00-abstract}
+22: 
+23: \clearpage
+24: \begingroup
+25:   \linespread{1.15}\selectfont
+26:   \tableofcontents
+27: \endgroup
+28: 
+29: \clearpage
+30: \setcounter{page}{1}
+31: 
+32: \input{sections/01-introduction}
+33: \input{sections/02-literature}
+34: \input{sections/03-materials}
+35: \input{sections/04-cooling}
+36: \input{sections/05-decarburization}
+37: \input{sections/06-conclusion}
+38: \input{sections/07-references}
+39: 
+40: \end{document}
+
+(End of file - total 40 lines)
+</content>

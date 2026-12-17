@@ -1,0 +1,61 @@
+[du-archive] 2026-12-17T195047+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\lib.rs</path>
+<type>file</type>
+<content>
+1: //! Shared session and desktop support for freefall.
+2: mod actions;
+3: pub mod audio_devices;
+4: pub mod audio_recovery;
+5: pub mod auth;
+6: pub mod backend;
+7: pub mod bar;
+8: mod brand;
+9: pub mod browser;
+10: pub mod config;
+11: mod cursor;
+12: pub mod demo;
+13: mod fonts;
+14: pub mod frame;
+15: pub mod gnome_overlay;
+16: mod ink;
+17: #[cfg(all(test, target_os = "linux"))]
+18: #[path = "backend/input_fixture.rs"]
+19: mod input_fixture;
+20: pub mod native;
+21: pub mod options;
+22: mod overlay;
+23: #[cfg(target_os = "linux")]
+24: pub use overlay::WaylandOutputs;
+25: mod process;
+26: pub mod protocol;
+27: mod readback;
+28: mod renderer;
+29: mod sandbox;
+30: pub mod session;
+31: pub mod single_instance;
+32: pub mod tray;
+33: pub mod wake;
+34: #[cfg(target_os = "linux")]
+35: mod x11_overlay;
+36: 
+37: #[cfg(unix)]
+38: async fn interrupt() -> anyhow::Result<()> {
+39:     use tokio::signal::unix::{SignalKind, signal};
+40:     let mut interrupt = signal(SignalKind::interrupt())?;
+41:     let mut terminate = signal(SignalKind::terminate())?;
+42:     tokio::select! {
+43:         _ = interrupt.recv() => {}
+44:         _ = terminate.recv() => {}
+45:     }
+46:     Ok(())
+47: }
+48: 
+49: #[cfg(not(unix))]
+50: async fn interrupt() -> anyhow::Result<()> {
+51:     tokio::signal::ctrl_c().await?;
+52:     Ok(())
+53: }
+
+(End of file - total 53 lines)
+</content>

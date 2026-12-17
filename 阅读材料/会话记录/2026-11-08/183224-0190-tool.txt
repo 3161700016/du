@@ -1,0 +1,4 @@
+[du-archive] 2026-11-08T183224+08:00 | role=tool | blocks=text
+────────────
+_说明 | default-orange | mona-gold | rebel-pink | shell-purple | blue-ocean | midnight-coral | cenacolo-plaster | shell-sienna | shell-teal | walden-green | garden-earth | solitude-clay | liberation-blue | coast-sun | wave-blue
+

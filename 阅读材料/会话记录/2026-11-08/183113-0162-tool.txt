@@ -1,0 +1,18 @@
+[du-archive] 2026-11-08T183113+08:00 | role=tool | blocks=text
+────────────
+true false const curl = (s) => { let o = true; return s.replace(/"/g, () => { const c = o ? '“' : '”'
+[stderr]
+file:///C:/Users/31617/Desktop/%E5%A4%A7%E5%AD%A6%E8%8B%B1%E8%AF%AD%E5%85%AC%E4%BC%97%E5%8F%B7%20-%20Copy/%E6%88%90%E5%93%81/_build-great-wave.mjs:43
+const curl = (s) => { let o = true; return s.replace(/"/g, () => { const c = o ? '“' : '”'; o = !o; return c }) }
+                                             ^
+
+TypeError: Cannot read properties of undefined (reading 'replace')
+    at curl (file:///C:/Users/31617/Desktop/%E5%A4%A7%E5%AD%A6%E8%8B%B1%E8%AF%AD%E5%85%AC%E4%BC%97%E5%8F%B7%20-%20Copy/%E6%88%90%E5%93%81/_build-great-wave.mjs:43:46)
+    at zh (file:///C:/Users/31617/Desktop/%E5%A4%A7%E5%AD%A6%E8%8B%B1%E8%AF%AD%E5%85%AC%E4%BC%97%E5%8F%B7%20-%20Copy/%E6%88%90%E5%93%81/_build-great-wave.mjs:44:23)
+    at file:///C:/Users/31617/Desktop/%E5%A4%A7%E5%AD%A6%E8%8B%B1%E8%AF%AD%E5%85%AC%E4%BC%97%E5%8F%B7%20-%20Copy/%E6%88%90%E5%93%81/_build-great-wave.mjs:184:5
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.18.0
+[exit code: 1]

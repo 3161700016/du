@@ -1,0 +1,424 @@
+[du-archive] 2026-12-15T122723+08:00 | role=tool | blocks=text
+────────────
+
+FullName                                                                                            Length  
+--------                                                                                            ------  
+C:\Users\31617\Desktop\理科物理实验IV\latex-template                                                              
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振                                                                       
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向                                                                     
+C:\Users\31617\Desktop\理科物理实验IV\塞曼效应                                                                        
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振                                                                        
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究                                                                     
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱                                                                       
+C:\Users\31617\Desktop\理科物理实验IV\铁磁共振                                                                        
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器                                                                       
+C:\Users\31617\Desktop\理科物理实验IV\周四下午-2026-2027第一学期2403班选课表.xlsx                                     10683   
+C:\Users\31617\Desktop\理科物理实验IV\实验报告模板-理科物理实验IV.doc                                                 192000  
+C:\Users\31617\Desktop\理科物理实验IV\实验报告模板.txt                                                          649     
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱.zip                                                           4139197 
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\figures                                                      
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections                                                     
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\AGENTS.md                                            1447    
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\main.pdf                                             178341  
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\main.tex                                             578     
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\README.md                                            5884    
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\ustbphyslab.cls                                      5036    
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\figures\ustb-logo.jpg                                163735  
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\01-objectives.tex                           224     
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\02-principle.tex                            617     
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\03-procedure.tex                            226     
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\04-data.tex                                 677     
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\05-discussion.tex                           458     
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\06-conclusion.tex                           120     
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\07-raw-data.tex                             515     
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习实验报告                                                                
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\实验书-光泵磁共振.md                                                  25234   
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习报告.md                                                       6164    
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习实验报告\figures                                                        
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习实验报告\sections                                                       
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习实验报告\AGENTS.md                                              1447    
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习实验报告\main.aux                                               711     
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习实验报告\main.log                                               49481   
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习实验报告\main.out                                               265     
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习实验报告\main.pdf                                               252534  
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习实验报告\main.tex                                               660     
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习实验报告\README.md                                              5884    
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习实验报告\ustbphyslab.cls                                        5036    
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习实验报告\编译.bat                                                 303     
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习实验报告\figures\ustb-logo.jpg                                  163735  
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习实验报告\sections\01-objectives.tex                             617     
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习实验报告\sections\02-principle.tex                              2899    
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习实验报告\sections\03-procedure.tex                              2414    
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习实验报告\sections\04-data.tex                                   677     
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习实验报告\sections\05-discussion.tex                             458     
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习实验报告\sections\06-conclusion.tex                             120     
+C:\Users\31617\Desktop\理科物理实验IV\光泵磁共振\预习实验报告\sections\07-raw-data.tex                               515     
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence                                                            
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\tools                                                               
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\WGD-8A                                                              
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_proj                                                
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\cmd_0x405f7c.json                                  366693  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\cmd_0x405ff3.json                                  366693  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\cmd_0x4061cb.json                                  294087  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\cmd_0x40624f.json                                  294087  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\cmd_0x4063a3.json                                  123845  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\cmd_0x40690c.json                                  166625  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\cmd_0x406b2e.json                                  254573  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\cmd_0x406c3c.json                                  149111  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\cmd_0x406d5c.json                                  143409  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\cmd_0x406d75.json                                  143409  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\cmd_0x406f5b.json                                  294061  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\cmd_0x406fce.json                                  294061  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\cmd_0x407123.json                                  133051  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\cmd_0x4072b4.json                                  182485  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\cmd_0x4073bd.json                                  261695  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\dlg.err                                            0       
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\fn_0x406530.err                                    0       
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\fn_0x406530.json                                   243281  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\fn_0x4066af.err                                    0       
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\fn_0x4066af.json                                   282589  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\fn_0x40a05d.json                                   32313   
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\fn_0x40c196.json                                   319553  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\fn_0x42e4d9.err                                    0       
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\fn_0x42e4d9.json                                   451765  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\fn_0x42e57c.err                                    0       
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\fn_0x42e57c.json                                   451765  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\fn_0x42e7be.err                                    0       
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\fn_0x42e7be.json                                   251711  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\fn_0x42e92c.err                                    0       
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\fn_0x42e92c.json                                   201681  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\fn_40683f.json                                     171691  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\fn_com.err                                         0       
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\fn_com.json                                        571620  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\fn_ctor_thunk.json                                 21053   
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_headless.log                                88286   
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_headless2.log                               5050    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_headless3.log                               5286    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_headless4.log                               4858    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_headless5.log                               4898    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_headless6.log                               4849    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_headless7.log                               5022    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\hi_0x409f60.json                                   106897  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\hi_0x40a010.json                                   29067   
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt.rea                                            13552056
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_algo.txt                                       73347   
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_cmd_pseudocode.txt                             20589   
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_decomp.txt                                     97467   
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_decomp2.txt                                    96158   
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_dialogs.json                                   35936   
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_dialog_summary.txt                             8757    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_fileopen.txt                                   100062  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_handlers.txt                                   3041    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_handlers_decomp.txt                            110182  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_inspect.err                                    0       
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_inspect.json                                   6597    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_key_decomp.txt                                 1868    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_menu.txt                                       561     
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_menu_ids.txt                                   2564    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_menu_win.txt                                   4315    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_port_decomp.txt                                10540   
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_procs.err                                      0       
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_procs.json                                     274230  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_res_text.json                                  20861   
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_strings.json                                   36095   
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\pmt_thread.txt                                     14942   
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_proj\PMT.rep                                        
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_proj\PMT.gpr                                0       
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_proj\PMT.rep\idata                                  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_proj\PMT.rep\user                                   
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_proj\PMT.rep\versioned                              
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_proj\PMT.rep\project.prp                    164     
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_proj\PMT.rep\idata\00                               
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_proj\PMT.rep\idata\~index.bak               114     
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_proj\PMT.rep\idata\~index.dat               114     
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_proj\PMT.rep\idata\00\~00000000.db                  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_proj\PMT.rep\idata\00\00000000.prp          500     
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_proj\PMT.rep\idata\00\~00000000.db\db.6.gbf 13893632
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_proj\PMT.rep\idata\00\~00000000.db\db.7.gbf 13893632
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_proj\PMT.rep\user\~index.dat                63      
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_proj\PMT.rep\versioned\~index.bak           63      
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\evidence\ghidra_proj\PMT.rep\versioned\~index.dat           63      
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\tools\dialog_dump.py                                        1893    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\tools\dialog_dump2.py                                       2362    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\tools\DumpDecomp.java                                       3397    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\tools\dump_res_text.py                                      1624    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\tools\dump_res_text2.py                                     1529    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\tools\dump_res_text3.py                                     1351    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\tools\menu_dump.py                                          1172    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\tools\recon_strings.py                                      1070    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\tools\thunks.py                                             1426    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\WGD-8A\Ccd40.ini                                            204     
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\WGD-8A\Ccd40.sw                                             31      
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\WGD-8A\MFC42D.DLL                                           929844  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\WGD-8A\MFCO42D.DLL                                          798773  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\WGD-8A\MSVCRTD.DLL                                          385100  
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\WGD-8A\opt8a.sw                                             22      
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\WGD-8A\opt8a.sys                                            1497    
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\WGD-8A\uninst.exe                                           60125   
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\WGD-8A\WGD-8A_CCD.exe                                       3317853 
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\WGD-8A\WGD8A_PMT.exe                                        3661923 
+C:\Users\31617\Desktop\理科物理实验IV\光谱仪软件逆向\WGD-8A\光谱仪8a.ini                                            177     
+C:\Users\31617\Desktop\理科物理实验IV\塞曼效应\预习实验报告                                                                 
+C:\Users\31617\Desktop\理科物理实验IV\塞曼效应\实验1.7_塞曼效应.md                                                  16599   
+C:\Users\31617\Desktop\理科物理实验IV\塞曼效应\预习实验报告\figures                                                         
+C:\Users\31617\Desktop\理科物理实验IV\塞曼效应\预习实验报告\sections                                                        
+C:\Users\31617\Desktop\理科物理实验IV\塞曼效应\预习实验报告\main.aux                                                761     
+C:\Users\31617\Desktop\理科物理实验IV\塞曼效应\预习实验报告\main.log                                                49482   
+C:\Users\31617\Desktop\理科物理实验IV\塞曼效应\预习实验报告\main.out                                                265     
+C:\Users\31617\Desktop\理科物理实验IV\塞曼效应\预习实验报告\main.pdf                                                260951  
+C:\Users\31617\Desktop\理科物理实验IV\塞曼效应\预习实验报告\main.tex                                                666     
+C:\Users\31617\Desktop\理科物理实验IV\塞曼效应\预习实验报告\ustbphyslab.cls                                         5036    
+C:\Users\31617\Desktop\理科物理实验IV\塞曼效应\预习实验报告\figures\ustb-logo.jpg                                   163735  
+C:\Users\31617\Desktop\理科物理实验IV\塞曼效应\预习实验报告\sections\01-objectives.tex                              1288    
+C:\Users\31617\Desktop\理科物理实验IV\塞曼效应\预习实验报告\sections\02-principle.tex                               3703    
+C:\Users\31617\Desktop\理科物理实验IV\塞曼效应\预习实验报告\sections\03-procedure.tex                               1690    
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告                                                                 
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振\实验书_核磁共振.md                                                    28999   
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告\figures                                                         
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告\sections                                                        
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告\AGENTS.md                                               1447    
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告\main.aux                                                1054    
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告\main.log                                                49564   
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告\main.out                                                265     
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告\main.pdf                                                245982  
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告\main.tex                                                297     
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告\README.md                                               5884    
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告\ustbphyslab.cls                                         5036    
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告\figures\ustb-logo.jpg                                   163735  
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告\sections\01-objectives.tex                              936     
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告\sections\02-principle.tex                               3181    
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告\sections\03-procedure.tex                               1754    
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告\sections\04-data.tex                                    677     
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告\sections\05-discussion.tex                              458     
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告\sections\06-conclusion.tex                              120     
+C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告\sections\07-raw-data.tex                                515     
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献                                                                  
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\磁共振三实验专题探究_调研综述与思路说明.md                                     26808   
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\光泵磁共振中确定地磁水平分量方向的改进方法_高子镡.caj                            171844  
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\光泵磁共振信号幅度与射频场振幅的关系_汪华英.caj                               76483   
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\光泵磁共振实验中实验参数选取的探讨_段俊熙.caj                                230359  
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\光泵磁共振实验中小信号的讨论_张清.caj                                    27505   
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\光泵磁共振实验中测量地磁场水平分量的方法_侯清润.caj                             123618  
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\光磁共振实验中双量子跃迁及射频场谐波干扰_孙昕.caj                              42608   
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\光磁共振实验中异常光抽运信号的深入探讨_周健.caj                               523507  
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\光磁共振实验中扫场的作用和影响_刘海霞.caj                                  50550   
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\光磁共振实验中测量g_F值方法的改进_熊正烨.caj                               41818   
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\光磁共振实验测量地磁场方法的探究_吴奕初.caj                                 807885  
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\关于光泵磁共振实验中三角波扫场信号的讨论_仲明礼.caj                             48213   
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\基于Bloch方程的核磁共振数值求解_张鑫洁.caj                               1569480 
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\基于光泵磁共振幅频响应的原子测磁仪_张宇坤.caj                                819483  
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\基于微波铁磁共振的YIG铁氧体晶体材料探究实验_杨东侠.caj                          192451  
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\对改革物理实验教学的几点看法_金镇浩.caj                                   205563  
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\布洛赫对核磁共振的早期研究_尹晓冬.caj                                    243731  
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\扫场对核磁共振测量的影响_李潮锐.caj                                     242038  
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\改进核磁共振实验教学和装置的几点考虑_刘庄武，王祖铨.caj                           279629  
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\核磁共振实验和铁磁共振实验的搭建思想分析_邱正明.caj                             210966  
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\核磁共振实验的改进_刘庄武.caj                                        198780  
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\核磁共振弛豫时间测量数据处理方法的讨论_臧充之.caj                              69744   
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\核磁共振成像系列实验教学探讨_蒋莹莹.caj                                   776808  
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\浅谈磁共振系列实验教学_吴奕初.caj                                      25286   
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\珀塞尔对核磁共振的发现和早期研究_尹晓冬.caj                                 214284  
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\磁共振实验温度漂移对磁场及测量的影响_李潮锐.caj                               428850  
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\磁场对光轴运信号的影响_侯清润.caj                                      205336  
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\系列化专题物理实验教学模式_王红理.caj                                    52949   
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\连续法核磁共振实验的教与学_成音.caj                                     139318  
+C:\Users\31617\Desktop\理科物理实验IV\磁共振专题探究\文献\连续波核磁共振吸收的频域测量_李潮锐.caj                                   141712  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis                                                              
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX                                                             
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿                                                               
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿                                                                
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据                                                                  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告大纲.md                                                     33247   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据分析.md                                                     31194   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验课本.md                                                       15352   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\理论计算.md                                                       14871   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\能级图分析.md                                                      12605   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\钠原子光谱实验报告.pdf                                                 2244987 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\__pycache__                                                  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\energy_levels.py                                     11579   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\fig_defect_methods.png                               172903  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\fig_doublet_source.png                               146342  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\fig_fit_examples.png                                 208355  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\fig_flow.png                                         142961  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\fig_h_scaled.png                                     52972   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\fig_intensity_ratio.png                              197442  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\fig_na_scaled.png                                    141388  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\fig_na_schematic.png                                 134540  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\fig_offsets.png                                      37395   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\fig_overview_fits.png                                597629  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\fig_shift.png                                        102345  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\final_analysis.py                                    11394   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\fit_peaks.py                                         4808    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\make_tables.py                                       4101    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\quantum_defect.py                                    6870    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\quantum_results.json                                 6787    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\quantum_tables.md                                    2009    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\raw_overview.png                                     305061  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\report_figs.py                                       14463   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\results.json                                         19706   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\tables.md                                            3759    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\zoom_detail.png                                      427469  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\zoom_smooth.png                                      411552  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\__pycache__\fit_peaks.cpython-311.pyc                10545   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\figures                                                     
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\sections                                                    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\AGENTS.md                                           1447    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\main.aux                                            4886    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\main.log                                            53051   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\main.out                                            565     
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\main.pdf                                            2244987 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\main.tex                                            1211    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\README.md                                           5884    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\ustbphyslab.cls                                     5036    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\figures\fig2-1.png                                  134540  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\figures\fig4-1.png                                  142961  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\figures\fig4-2.png                                  597629  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\figures\fig4-3.png                                  208355  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\figures\fig4-4.png                                  37395   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\figures\fig4-5.png                                  172903  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\figures\fig4-6.png                                  141388  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\figures\fig5-1.png                                  52972   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\figures\fig5-2.png                                  146342  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\figures\fig5-3.png                                  197442  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\figures\fig5-4.png                                  102345  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\figures\ustb-logo.jpg                               163735  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\sections\01-objectives.tex                          937     
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\sections\02-principle.tex                           3941    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\sections\03-procedure.tex                           3049    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\sections\04-data.tex                                20981   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\sections\05-discussion.tex                          20553   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\sections\06-conclusion.tex                          2568    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\sections\07-raw-data.tex                            2110    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告LaTeX\sections\08-refs.tex                                592     
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures                                                       
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\00-封面与基本信息.md                                         1584    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\01-实验目的与仪器.md                                         712     
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\02-实验原理.md                                            3511    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\03-实验步骤.md                                            2667    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\04-数据处理.md                                            17550   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\05-分析讨论.md                                            19572   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\06-实验结论.md                                            2368    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\07-原始数据.md                                            1774    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\08-参考文献.md                                            1216    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\README.md                                             3925    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\备选文献列表.txt                                            6828    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图2-1_钠能级跃迁示意.png                              134540  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图4-1_数据处理流程.png                               142961  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图4-2_十段谱线与拟合.png                              597629  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图4-3_四类典型拟合.png                               208355  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图4-4_分段零点偏差.png                               37395   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图4-5_三种口径量子缺.png                              172903  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图4-6_钠能级图.png                                 141388  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图5-1_氢能级图.png                                 52972   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图5-2_四线同源.png                                 146342  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图5-3_强度比与自吸收.png                              197442  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图5-4_相对氢的下移.png                               102345  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\figures                                                        
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\00-封面与基本信息.md                                          1584    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\01-实验目的与仪器.md                                          1099    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\02-实验原理.md                                             3566    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\03-实验步骤.md                                             2658    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\04-数据处理.md                                             16679   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\05-分析讨论.md                                             18101   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\06-实验结论.md                                             2528    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\07-原始数据.md                                             1742    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\08-参考文献.md                                             1216    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\README.md                                              3925    
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\figures\图2-1_钠能级跃迁示意.png                               134540  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\figures\图4-1_数据处理流程.png                                142961  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\figures\图4-2_十段谱线与拟合.png                               597629  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\figures\图4-3_四类典型拟合.png                                208355  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\figures\图4-4_分段零点偏差.png                                37395   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\figures\图4-5_三种口径量子缺.png                               172903  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\figures\图4-6_钠能级图.png                                  141388  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\figures\图5-1_氢能级图.png                                  52972   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\figures\图5-2_四线同源.png                                  146342  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\figures\图5-3_强度比与自吸收.png                               197442  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告草稿\figures\图5-4_相对氢的下移.png                                102345  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据                                                             
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗                                                               
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na265-275.g8a                                       534290  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na265-275.txt                                       479205  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na280-290.g8a                                       541723  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na280-290.txt                                       485686  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na325-335.g8a                                       606156  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na325-335.txt                                       543167  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na460-470.g8a                                       631884  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na460-470.txt                                       566017  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na470-480.g8a                                       629817  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na470-480.txt                                       563998  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na495-505.g8a                                       656425  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na495-505.txt                                       587654  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na510-520.g8a                                       681818  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na510-520.txt                                       610121  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na565-575.g8a                                       682569  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na565-575.txt                                       610835  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na589(585-595.txt                                   587434  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na589.g8a                                           656987  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na605-625.g8a                                       699519  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na605-625.txt                                       625832  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗\Na265-275.txt                                         18018   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗\Na280-290.txt                                         18018   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗\Na325-335.txt                                         18018   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗\Na460-470.txt                                         18018   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗\Na470-480.txt                                         18018   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗\Na495-505.txt                                         17898   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗\Na510-520.txt                                         16016   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗\Na565-575.txt                                         18018   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗\Na589(585-595.txt                                     16172   
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗\Na605-625.txt                                         36018   
+C:\Users\31617\Desktop\理科物理实验IV\铁磁共振\预习实验报告                                                                 
+C:\Users\31617\Desktop\理科物理实验IV\铁磁共振\实验书_铁磁共振.md                                                    13301   
+C:\Users\31617\Desktop\理科物理实验IV\铁磁共振\预习实验报告\figures                                                         
+C:\Users\31617\Desktop\理科物理实验IV\铁磁共振\预习实验报告\sections                                                        
+C:\Users\31617\Desktop\理科物理实验IV\铁磁共振\预习实验报告\AGENTS.md                                               1447    
+C:\Users\31617\Desktop\理科物理实验IV\铁磁共振\预习实验报告\main.pdf                                                256477  
+C:\Users\31617\Desktop\理科物理实验IV\铁磁共振\预习实验报告\main.tex                                                595     
+C:\Users\31617\Desktop\理科物理实验IV\铁磁共振\预习实验报告\README.md                                               5884    
+C:\Users\31617\Desktop\理科物理实验IV\铁磁共振\预习实验报告\ustbphyslab.cls                                         5036    
+C:\Users\31617\Desktop\理科物理实验IV\铁磁共振\预习实验报告\figures\fmr-apparatus.pdf                               16738   
+C:\Users\31617\Desktop\理科物理实验IV\铁磁共振\预习实验报告\figures\ustb-logo.jpg                                   163735  
+C:\Users\31617\Desktop\理科物理实验IV\铁磁共振\预习实验报告\sections\01-objectives.tex                              890     
+C:\Users\31617\Desktop\理科物理实验IV\铁磁共振\预习实验报告\sections\02-principle.tex                               1582    
+C:\Users\31617\Desktop\理科物理实验IV\铁磁共振\预习实验报告\sections\03-procedure.tex                               2039    
+C:\Users\31617\Desktop\理科物理实验IV\铁磁共振\预习实验报告\sections\04-data.tex                                    677     
+C:\Users\31617\Desktop\理科物理实验IV\铁磁共振\预习实验报告\sections\05-discussion.tex                              458     
+C:\Users\31617\Desktop\理科物理实验IV\铁磁共振\预习实验报告\sections\06-conclusion.tex                              120     
+C:\Users\31617\Desktop\理科物理实验IV\铁磁共振\预习实验报告\sections\07-raw-data.tex                                515     
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\实验书                                                                   
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告                                                                
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\实验2.29_锁相放大器的使用.md                                            13015   
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\实验书\IMG_20261109_223635.jpg                                   6950285 
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\实验书\IMG_20261109_223641_edit_22875.jpg                        6836086 
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\实验书\IMG_20261109_223648_edit_90858.jpg                        6934452 
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\实验书\IMG_20261109_223655.jpg                                   6689525 
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\实验书\IMG_20261109_223703.jpg                                   8206882 
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\实验书\IMG_20261109_223712.jpg                                   7801011 
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\实验书\IMG_20261109_223720.jpg                                   7073921 
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\实验书\IMG_20261109_223728.jpg                                   7207908 
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\figures                                                        
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\sections                                                       
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\AGENTS.md                                              1447    
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\main.aux                                               1938    
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\main.log                                               49856   
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\main.out                                               265     
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\main.tex                                               666     
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\README.md                                              5884    
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\ustbphyslab.cls                                        5036    
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\锁相放大.pdf                                               911267  
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\figures\fig2-1.png                                     262651  
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\figures\fig3-1.png                                     239696  
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\figures\fig3-2.png                                     155357  
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\figures\make_figs.py                                   6462    
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\figures\ustb-logo.jpg                                  163735  
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\sections\01-objectives.tex                             1642    
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\sections\02-principle.tex                              3910    
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\sections\03-procedure.tex                              4617    
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\sections\04-data.tex                                   677     
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\sections\05-discussion.tex                             458     
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\sections\06-conclusion.tex                             120     
+C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\sections\07-raw-data.tex                               515     
+
+
+
+

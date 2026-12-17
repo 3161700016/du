@@ -1,0 +1,29 @@
+[du-archive] 2026-12-10T155136+08:00 | role=assistant | blocks=reasoning,text
+────────────
+装好了。总结：
+
+## 安装结果
+
+| 项目 | 状态 |
+|---|---|
+| 二进制位置 | `D:\agy\bin\agy.exe`(官方安装脚本 `-d` 指定,285 MB 最新版) |
+| 用户 PATH | `D:\agy\bin` 已排到**最前**，旧条目已移除 |
+| C 盘旧安装 | 已删除(agy.exe + 自更新残留共约 **566 MB**,连同空 staging 目录) |
+| 配置文件 | `C:\Users\31617\.gemini\config\config.json` 原样有效(packy 网关 + 你的 key + 三个模型) |
+| 验证 | 新终端环境下 `agy` 正确解析到 D 盘 ✅,`agy models` 正常列出 gemini-4-carbon / hydrogen / neon ✅ |
+
+## 一个需要知道的情况
+
+最后几次真实对话测试没跑通，但**这不是安装问题**——packy 服务端明确返回 `503 No available Gemini accounts (no_schedulable_account)`:他们 `gemini` 分组的号池这会儿**没有可用账号**(之前 15:14 用同一份配置真实对话成功过，说明链路本身是通的)。
+
+- 这是 packy 池子的临时容量问题，过段时间再跑就好；可去他们的[服务监控页](https://check.linux.do/group/Packy)看状态
+- 遇到 429/超时 agy 会自动重试，遇到 503 稍后重跑即可
+
+## 用法
+
+```powershell
+agy            # 交互会话
+agy -p "问题"   # 单发提问
+agy --model gemini-4-neon    # 换模型
+agy update     # 升级(会就地更新 D 盘这份)
+```

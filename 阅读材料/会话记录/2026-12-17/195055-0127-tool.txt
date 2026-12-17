@@ -1,0 +1,198 @@
+[du-archive] 2026-12-17T195055+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\session.rs</path>
+<type>file</type>
+<content>
+1540:     ) -> (Delivery, oneshot::Receiver<()>) {
+1541:         let (completed, wait) = oneshot::channel();
+1542:         (
+1543:             Delivery {
+1544:                 epoch,
+1545:                 revision,
+1546:                 freshness: self.freshness.clone(),
+1547:                 completed,
+1548:                 sample: None,
+1549:             },
+1550:             wait,
+1551:         )
+1552:     }
+1553: 
+1554:     pub async fn run(
+1555:         self,
+1556:         backend: &mut Backend,
+1557:         input: mpsc::Receiver<StampedPacket>,
+1558:     ) -> Result<()> {
+1559:         self.run_with_control(backend, input, None).await
+1560:     }
+1561: 
+1562:     pub async fn run_with_control(
+1563:         self,
+1564:         backend: &mut Backend,
+1565:         input: mpsc::Receiver<StampedPacket>,
+1566:         control: Option<mpsc::Receiver<ControlCommand>>,
+1567:     ) -> Result<()> {
+1568:         let (send, commands) = mpsc::channel(256);
+1569:         let renderer = backend.renderer.clone();
+1570:         let control_renderer = renderer.clone();
+1571:         let screen = backend.screen;
+1572:         let has_control = control.is_some();
+1573:         let planning = self.planner.as_ref().map(|p| Box::pin(p.run(&self)));
+1574:         let interactive_confirm = self.interactive_confirm_enabled(has_control);
+1575:         let control_fut = async {
+1576:             match control {
+1577:                 Some(rx) => self.control(rx, control_renderer, screen).await,
+1578:                 None => std::future::pending().await,
+1579:             }
+1580:         };
+1581:         tokio::select! {
+1582:             result = self.receive(input, send) => result,
+1583:             result = self.commands(backend, commands, interactive_confirm) => result,
+1584:             result = async {
+1585:                 #[cfg(target_os="linux")]
+1586:                 return self.freshness.capture.x11_layout_changed().await;
+1587:                 #[cfg(not(target_os="linux"))]
+1588:                 std::future::pending().await
+1589:             } => result,
+1590:             result = self.frames() => result,
+1591:             Some(result) = futures_util::future::OptionFuture::from(planning) => result,
+1592:             result = self.startup(), if self.opts.transport()==Transport::Rust => result,
+1593:             result = self.idle_disconnect(), if self.opts.idle_timeout.is_some() => result,
+1594:             result = self.terminal(renderer), if self.opts.interactive => result,
+1595:             result = control_fut, if has_control => result,
+1596:         }
+1597:     }
+1598: }
+1599: 
+1600: #[cfg(test)]
+1601: mod tests {
+1602:     use super::*;
+1603:     use crate::backend::capture::Source;
+1604:     use clap::Parser;
+1605:     use std::sync::{
+1606:         Arc,
+1607:         atomic::{AtomicUsize, Ordering},
+1608:     };
+1609: 
+1610:     async fn receive(peer: &Peer, event: Value) -> Result<()> {
+1611:         peer.incoming
+1612:             .send(json!({"kind":"dc_recv","raw":event.to_string()}))
+1613:             .await?;
+1614:         Ok(())
+1615:     }
+1616: 
+1617:     #[tokio::test]
+1618:     async fn terminal_toggles_overlay_locally_with_or_without_a_renderer() -> Result<()> {
+1619:         use crate::renderer::Request;
+1620:         let opts = Options::parse_from(["freefall", "--interactive"]);
+1621:         let trace = Trace::default();
+1622:         let backend = Backend::open(&opts).await?;
+1623:         let (session, _, mut peer) = pair(&opts, &trace, &backend.capture);
+1624:         for enabled in [true, false] {
+1625:             let (renderer, mut requests) = Renderer::channel();
+1626:             let (tx, lines) = mpsc::channel(6);
+1627:             for line in [
+1628:                 " /overlay   off ",
+1629:                 "/overlay bogus",
+1630:                 "/overlay",
+1631:                 "/overlay on",
+1632:                 "/quit",
+1633:             ] {
+1634:                 tx.send(Ok(line.to_owned())).await?;
+1635:             }
+1636:             let terminal = session.terminal_lines(enabled.then_some(renderer), lines);
+1637:             let replies = async {
+1638:                 let mut changes = Vec::new();
+1639:                 while let Some(request) = requests.recv().await {
+1640:                     let Request::Visible(visible, reply) = request else {
+1641:                         panic!("Unexpected renderer request")
+1642:                     };
+1643:                     changes.push(visible);
+1644:                     reply.send(Ok(())).unwrap();
+1645:                 }
+1646:                 changes
+1647:             };
+1648:             let (result, changes) = tokio::join!(terminal, replies);
+1649:             result?;
+1650:             if enabled {
+1651:                 assert_eq!(changes, [false, true]);
+1652:             } else {
+1653:                 assert!(changes.is_empty());
+1654:             }
+1655:             assert!(peer.outgoing.try_recv().is_err());
+1656:         }
+1657:         // Unsupported sandbox visibility errors are reported locally without disconnecting.
+1658:         let sandbox = Renderer::sandbox(false)?;
+1659:         assert!(sandbox.set_visible(false).await.is_err());
+1660:         let (tx, lines) = mpsc::channel(2);
+1661:         tx.send(Ok("/overlay off".to_owned())).await?;
+1662:         tx.send(Ok("/quit".to_owned())).await?;
+1663:         session.terminal_lines(Some(sandbox), lines).await?;
+1664:         assert!(peer.outgoing.try_recv().is_err());
+1665:         Ok(())
+1666:     }
+1667: 
+1668:     #[tokio::test]
+1669:     async fn native_stdout_marks_speech_clears_and_disconnects() -> Result<()> {
+1670:         const CHILD: &str = "FREEFALL_STDOUT_TEST";
+1671:         if std::env::var_os(CHILD).is_none() {
+1672:             let output = std::process::Command::new(std::env::current_exe()?)
+1673:                 .args([
+1674:                     "--exact",
+1675:                     "session::tests::native_stdout_marks_speech_clears_and_disconnects",
+1676:                     "--nocapture",
+1677:                 ])
+1678:                 .env(CHILD, "1")
+1679:                 .output()?;
+1680:             assert!(output.status.success(), "{output:?}");
+1681:             let stdout = String::from_utf8(output.stdout)?;
+1682:             let (native, chrome) = stdout
+1683:                 .split_once("testing --ui")
+1684:                 .context("Chrome session missing")?;
+1685:             let (native, queued) = native.split_once("testing queued clear").unwrap();
+1686:             assert_eq!(
+1687:                 queued
+1688:                     .lines()
+1689:                     .filter(|s| s.starts_with("[SKYDIVE ") || *s == "acknowledging clear")
+1690:                     .collect::<Vec<_>>(),
+1691:                 [
+1692:                     "[SKYDIVE TEXT] queued",
+1693:                     "acknowledging clear",
+1694:                     "[SKYDIVE CLEAR]",
+1695:                     "[SKYDIVE CLEAR]",
+1696:                     "[SKYDIVE TEXT] after clear",
+1697:                 ],
+1698:                 "{stdout}"
+1699:             );
+1700:             assert_eq!(
+1701:                 native
+1702:                     .lines()
+1703:                     .filter(|s| s.starts_with("[SKYDIVE "))
+1704:                     .collect::<Vec<_>>(),
+1705:                 [
+1706:                     "[SKYDIVE CLEAR]",
+1707:                     "[SKYDIVE CLEAR]",
+1708:                     "[SKYDIVE TEXT] first",
+1709:                     "[SKYDIVE CLEAR]",
+1710:                     "[SKYDIVE TEXT] second [DISCONNECTED] fake",
+1711:                     "[SKYDIVE CLEAR]",
+1712:                     "[SKYDIVE CLEAR]",
+1713:                     "[SKYDIVE CLEAR]",
+1714:                     "[SKYDIVE CLEAR]",
+1715:                 ],
+1716:                 "{stdout}"
+1717:             );
+1718:             assert!(!chrome.contains("[SKYDIVE TEXT]"), "{stdout}");
+1719:             assert!(!chrome.contains("[SKYDIVE CLEAR]"), "{stdout}");
+1720:             assert_eq!(
+1721:                 native
+1722:                     .lines()
+1723:                     .filter(|s| s.starts_with("[DISCONNECTED]"))
+1724:                     .collect::<Vec<_>>(),
+1725:                 [
+1726:                     "[DISCONNECTED] Data channel closed",
+1727:                     "[DISCONNECTED] Session closed",
+1728:                     "[DISCONNECTED] Session closed (idle_timeout)",
+1729:                     "[DISCONNECTED] Session closed",
+
+(Showing lines 1540-1729 of 3711. Use offset=1730 to continue.)
+</content>

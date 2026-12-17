@@ -1,0 +1,45 @@
+[du-archive] 2026-11-11T194614+08:00 | role=tool | blocks=text
+────────────
+=== 最终状态 ===
+
+Status      Problem FriendlyName          
+------      ------- ------------          
+OK     CM_PROB_NONE 英特尔(R) 无线 Bluetooth(R)
+
+
+
+Name         Status
+----         ------
+BTAGService Running
+BthAvctpSvc Running
+bthserv     Running
+
+
+=== 无线电 ===
+=== 已配对设备(可连接) ===
+DeskJet 4800 series
+Bluetooth music
+GT12
+IQOO neo3
+RB-S1
+picun anc-05l
+小爱音箱-3871
+英特尔(R) 无线 Bluetooth(R)
+[stderr]
+Exception calling "MakeGenericMethod" with "1" argument(s): "System.Threading.Tasks.Task 
+AsTask(Windows.Foundation.IAsyncAction) is not a GenericMethodDefinition. MakeGenericMethod may only be called on a 
+method for which MethodBase.IsGenericMethodDefinition is true."
+At line:8 char:1
++ $task=$asTask.MakeGenericMethod([System.Collections.Generic.IReadOnly ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : InvalidOperationException
+ 
+You cannot call a method on a null-valued expression.
+At line:9 char:1
++ $task.Wait(8000)|Out-Null
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+ 
+

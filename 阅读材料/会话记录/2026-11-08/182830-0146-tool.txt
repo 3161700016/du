@@ -1,0 +1,4 @@
+[du-archive] 2026-11-08T182830+08:00 | role=tool | blocks=text
+────────────
+spec replaced, has coast-sun: true | one-day-dawn left: false
+

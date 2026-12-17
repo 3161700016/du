@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T194918+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+下载已在后台启动（pwsh-16）。同时看一下 DSH 插件结构，决定插件怎么写。

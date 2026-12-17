@@ -1,0 +1,26 @@
+[du-archive] 2026-11-11T194219+08:00 | role=tool | blocks=text
+────────────
+
+
+FriendlyName       : 英特尔(R) 无线 Bluetooth(R)
+Status             : Error
+Present            : True
+Problem            : CM_PROB_FAILED_START
+ProblemDescription : 
+InstanceId         : USB\VID_8087&PID_0AA7\6&3AF0F9CE&0&12
+
+
+
+--- DEVPKEY ---
+
+KeyName                                      Data
+-------                                      ----
+DEVPKEY_Device_ProblemCode                     10
+DEVPKEY_Device_ProblemStatus           3221225630
+DEVPKEY_Device_ConfigFlags                      0
+DEVPKEY_Device_DriverVersion           20.100.7.1
+DEVPKEY_Device_DriverDate     7/9/2020 9:00:00 PM
+DEVPKEY_Device_DriverProvider   Intel Corporation
+
+
+

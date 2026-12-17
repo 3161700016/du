@@ -1,0 +1,42 @@
+[du-archive] 2026-12-17T195038+08:00 | role=tool | blocks=text
+────────────
+EXISTS
+
+Mode   LastWriteTime         Length Name                     
+----   -------------         ------ ----                     
+d----- 12/17/2026 7:50:35 PM        .cargo                   
+d--h-- 12/17/2026 7:50:35 PM        .git                     
+d----- 12/17/2026 7:50:35 PM        .github                  
+d----- 12/17/2026 7:50:35 PM        android                  
+d----- 12/17/2026 7:50:35 PM        contrib                  
+d----- 12/17/2026 7:50:35 PM        docs                     
+d----- 12/17/2026 7:50:35 PM        examples                 
+d----- 12/17/2026 7:50:35 PM        fastlane                 
+d----- 12/17/2026 7:50:35 PM        fdroid                   
+d----- 12/17/2026 7:50:35 PM        packaging                
+d----- 12/17/2026 7:50:35 PM        scripts                  
+d----- 12/17/2026 7:50:35 PM        src                      
+d----- 12/17/2026 7:50:35 PM        tests                    
+-a---- 12/17/2026 7:50:35 PM 396    .envrc                   
+-a---- 12/17/2026 7:50:35 PM 39     .gitattributes           
+-a---- 12/17/2026 7:50:35 PM 267    .gitignore               
+-a---- 12/17/2026 7:50:35 PM 3230   AGENTS.md                
+-a---- 12/17/2026 7:50:35 PM 1239   build.rs                 
+-a---- 12/17/2026 7:50:35 PM 199735 Cargo.lock               
+-a---- 12/17/2026 7:50:35 PM 3515   Cargo.toml               
+-a---- 12/17/2026 7:50:35 PM 14282  CHANGELOG.md             
+-a---l 12/17/2026 7:50:35 PM 0      CLAUDE.md                
+-a---- 12/17/2026 7:50:35 PM 2649   flake.lock               
+-a---- 12/17/2026 7:50:35 PM 9079   flake.nix                
+-a---- 12/17/2026 7:50:35 PM 3224   justfile                 
+-a---- 12/17/2026 7:50:35 PM 1090   LICENSE                  
+-a---- 12/17/2026 7:50:35 PM 41943  README.md                
+-a---- 12/17/2026 7:50:35 PM 2164   reserve-stream-zero.patch
+-a---- 12/17/2026 7:50:35 PM 91     t3.json                  
+
+
+
+--- git log ---
+bb632c9 Generate the 0.12.6 Android release notes and document locked display checks
+
+

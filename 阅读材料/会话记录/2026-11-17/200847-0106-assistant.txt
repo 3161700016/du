@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T200847+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+找到根因：系统使用代理 `127.0.0.1:7877`，而我传空 ProxyHandler 反而禁用了代理，导致直连被墙。改成默认走系统代理。

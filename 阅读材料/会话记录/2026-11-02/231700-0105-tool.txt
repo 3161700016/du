@@ -1,0 +1,348 @@
+[du-archive] 2026-11-02T231700+08:00 | role=tool | blocks=text
+────────────
+===== AGENTS.md =====
+# AGENTS.md
+
+本目录是北京科技大学物理实验报告的 LaTeX 模板。
+
+## 修改范围
+
+- 只修改 `main.tex` 中的 `\ustbset{...}` 元信息，以及 `sections/*.tex` 正文。
+- 不要修改 `ustbphyslab.cls` 的版式参数（页边距、字号、页眉、标题栏）。
+- 图片放入 `figures/`，用 `\includegraphics{文件名}` 引用，不要写目录前缀。
+
+## 写作规范
+
+- 用 XeLaTeX 编译：`xelatex -interaction=nonstopmode main.tex` 连跑两遍（本机无 Perl，`latexmk` 不可用；装了 Perl 才可用 `latexmk -xelatex main.tex`）。
+- 章节标题已含 `\section{...}`，不要重复或手写“一、二、”。
+- 公式用 `equation`/`align` + `\label`；物理量用 `\qty{值 \pm 不确定度}{单位}`。
+- 数据表用 `booktabs` 三线表，图用 `figure[H]` + `\caption`/`\label`。
+- 原模板字数要求：实验原理、实验步骤各不超过 800 字；分析讨论不少于 1000 字。
+- 终稿将 `main.tex` 第一行改为 `\documentclass[nohints]{ustbphyslab}`，移除提示文字。
+- 只写预习报告时，注释掉 `main.tex` 中 04–07 的 `\input`，只保留前三节。
+- 新建报告时复制整个模板目录到实验目录（如 `塞曼效应\预习实验报告\`），不要覆盖模板本体。
+
+## 完成检查
+
+- 编译无错误，`main.pdf` 页眉、标题栏、七个小节完整。
+- 无缺字、Overfull box 不明显、图表与公式编号引用正确。
+===== README.md =====
+# 北京科技大学物理实验报告 LaTeX 模板
+
+按原始 Word 模板（`实验报告模板-理科物理实验IV.doc`）重建：A4 纸张、上下 2.54 cm、左右 3.17 cm、宋体五号、行距 1.24（对应 Word 单倍行距），含页眉校徽与蓝色标题、标题横线、信息栏和七部分结构。
+
+## 环境要求
+
+- Windows + MiKTeX，必须用 **XeLaTeX** 编译（不要用 pdfLaTeX）。
+- 模板依赖 ctex 2.6（2026 版）与 LaTeX 2025 以上内核；MiKTeX 过旧会报 `Support package 'expl3' too old`，按“常见问题”更新即可。
+- `latexmk` 是 Perl 脚本，本机未装 Perl 时不可用；用 `xelatex` 连跑两遍完全够用（见“快速开始”）。
+
+已验证环境（2026-10-30）：MiKTeX 26.5、XeTeX 4.18、LaTeX2e 2026-06-01、expl3 2026-09-09。
+
+## 快速开始
+
+1. **复制工程**（推荐）：把整个 `latex-template` 目录复制到本次实验目录下，例如 `塞曼效应\预习实验报告\`。这样模板本体保持干净，下次实验再复制一份即可。
+2. **填写**：基本信息改 `main.tex` 顶部的 `\ustbset{...}`；正文改 `sections/*.tex`。
+3. **编译**：在项目根目录（含 `main.tex` 与 `figures/` 的那一层）执行
+
+   ```powershell
+   xelatex -interaction=nonstopmode main.tex
+   xelatex -interaction=nonstopmode main.tex
+   ```
+
+   连续两遍是必需的：第一遍生成 `.aux`，第二遍才能把图表、公式的交叉引用填对。
+4. **检查**：打开 `main.pdf`，核对页眉、标题栏、小节编号与引用。
+
+> 已安装 Perl（如 Strawberry Perl）时可用 `latexmk -xelatex main.tex`，它会自动判断需要编译几遍。
+
+## 文件结构
+
+| 文件 | 说明 |
+| --- | --- |
+| `main.tex` | 入口：`\ustbset` 元信息 + 章节顺序 |
+| `ustbphyslab.cls` | 版式定义（页边距、字号、页眉、标题栏），一般不要改 |
+| `figures/ustb-logo.jpg` | 页眉校徽，不可缺少 |
+| `sections/01-objectives.tex` | 一、实验目的与实验仪器 |
+| `sections/02-principle.tex` | 二、实验原理（≤800 字） |
+| `sections/03-procedure.tex` | 三、实验步骤（≤800 字） |
+| `sections/04-data.tex` | 四、数据处理 |
+| `sections/05-discussion.tex` | 五、分析讨论（≥1000 字） |
+| `sections/06-conclusion.tex` | 六、实验结论 |
+| `sections/07-raw-data.tex` | 七、原始数据 |
+
+`main.pdf` 只是空模板的编译预览，填写后会被覆盖。
+
+## 只写预习报告时
+
+预习报告只要求前三节，把 `main.tex` 中后四节的 `\input` 注释掉即可：
+
+```latex
+\input{sections/01-objectives}
+\input{sections/02-principle}
+\input{sections/03-procedure}
+% \input{sections/04-data}
+% \input{sections/05-discussion}
+% \input{sections/06-conclusion}
+% \input{sections/07-raw-data}
+```
+
+小节标题自带“一、二、……”，正文里不要再手写编号。
+
+## 填写方法
+
+1. `main.tex` 的 `\ustbset{...}` 中填学院、班级、学号、姓名、同组人、实验日期；不填就留空括号，信息栏会保留空白下划线。
+2. 在 `sections/*.tex` 对应章节内写正文，删掉文件里的注释示例即可。
+3. 图片复制到 `figures/`，用 `\includegraphics{文件名}` 引用，不要写目录前缀。
+4. 交稿时把 `main.tex` 第一行改为 `\documentclass[nohints]{ustbphyslab}`，隐藏红色“要求与提示”。
+5. 编译后核对 `main.pdf`。
+
+## 常用排版
+
+```latex
+% 物理量、单位（siunitx）
+测量值为 \qty{589.3 \pm 0.1}{nm}，相对误差 \qty{0.12}{\percent}。
+
+% 编号公式 + 引用
+\begin{equation}
+  \frac{1}{\lambda} = R\left(\frac{1}{n_1^2}-\frac{1}{n_2^2}\right),
+  \label{eq:rydberg}
+\end{equation}
+见式~\eqref{eq:rydberg}。
+
+% 图
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{spectrum.png}
+  \caption{钠原子光谱}
+  \label{fig:spectrum}
+\end{figure}
+
+% 三线表
+\begin{table}[H]
+  \centering
+  \caption{测量结果}
+  \label{tab:result}
+  \begin{tabular}{S[table-format=3.2] S[table-format=1.2]}
+    \toprule
+    {$\lambda/\unit{nm}$} & {强度/arb.} \\
+    \midrule
+    589.62 & 1.00 \\
+    588.98 & 0.52 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+```
+
+已加载：`amsmath/mathtools`、`amssymb`、`bm`、`siunitx`、`graphicx`、`booktabs`、`tabularx`、`longtable`、`multirow`、`caption/subcaption`、`float`、`enumitem`、`hyperref`。
+
+## 常见问题
+
+| 现象 | 原因与解决 |
+| --- | --- |
+| `latexmk.exe did not succeed ... script engine 'perl'` | 本机没有 Perl，`latexmk` 无法运行。改用 `xelatex` 连跑两遍，或安装 Strawberry Perl。 |
+| `Support package 'expl3' too old` 或 `requested release 2026/06/01 of LaTeX` | MiKTeX 内核过旧，与新版 ctex 不匹配。运行 `miktex packages update`（旧命令 `mpm --update` 已弃用），或用 MiKTeX Console 检查更新；升级后重新编译。 |
+| 页眉右侧校徽不显示 | 编译目录不对：必须在包含 `figures/ustb-logo.jpg` 的项目根目录编译。 |
+| 引用显示为 `??` | 交叉引用还没写好，再编译一遍。 |
+| `Overfull \hbox` 警告 | 在 `main.log` 中定位，缩短文字或调整表格列宽；轻微溢出不影响出稿。 |
+| 中文缺字、乱码或字体报错 | 非 Windows 或没有宋体时，把第一行改为 `\documentclass[fontset=fandol]{ustbphyslab}`。 |
+| 字数超限 | 原理、步骤各 ≤800 字，讨论 ≥1000 字；公式不计入字数，可把推导放进公式。 |
+
+## 约定
+
+- 全部文件从项目根目录编译，保证 `figures/ustb-logo.jpg` 与 `sections/` 能被找到。
+- 章节编号自动生成（一、二、……），不要手写编号。
+- 公式用 `equation`/`align` + `\label`，引用用 `\eqref`。
+- 物理量统一用 siunitx：`\qty{值 \pm 不确定度}{单位}`；表格用 `booktabs` 三线表。
+- 图表用 `[H]` 固定位置，避免浮动到不合适的地方。
+===== main.tex =====
+\documentclass{ustbphyslab}
+% 非 Windows 系统或没有 Windows 字体时，改用：
+% \documentclass[fontset=fandol]{ustbphyslab}
+% 交稿时隐藏“要求与提示”：
+% \documentclass[nohints]{ustbphyslab}
+
+\ustbset{
+  college = {},
+  class   = {},
+  id      = {},
+  name    = {},
+  partner = {},
+  date    = {},
+}
+
+\begin{document}
+
+\maketitle
+
+\input{sections/01-objectives}
+\input{sections/02-principle}
+\input{sections/03-procedure}
+\input{sections/04-data}
+\input{sections/05-discussion}
+\input{sections/06-conclusion}
+\input{sections/07-raw-data}
+
+\end{document}
+===== ustbphyslab.cls =====
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{ustbphyslab}[2026/10/22 USTB physics lab report]
+
+\newif\ifustb@hints
+\ustb@hintstrue
+\DeclareOption{nohints}{\ustb@hintsfalse}
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
+\ProcessOptions\relax
+
+\LoadClass[a4paper,zihao=5]{ctexart}
+
+\RequirePackage[a4paper,top=2.54cm,bottom=2.54cm,left=3.17cm,right=3.17cm,headheight=40pt,headsep=0pt]{geometry}
+\RequirePackage{mathtools}
+\RequirePackage{amssymb}
+\RequirePackage{bm}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{multirow}
+\RequirePackage{siunitx}
+\RequirePackage{float}
+\RequirePackage[font=small,labelsep=quad,skip=6pt]{caption}
+\RequirePackage{subcaption}
+\RequirePackage{enumitem}
+\RequirePackage{xcolor}
+\RequirePackage{fancyhdr}
+\RequirePackage{hyperref}
+
+\definecolor{ustbblue}{HTML}{2E74B5}
+\definecolor{ustbred}{HTML}{FF0000}
+
+\ctexset{
+  section = {
+    format = \normalfont\raggedright,
+    name = {,、},
+    number = \chinese{section},
+    aftername = {},
+    beforeskip = 0.9\baselineskip,
+    afterskip = 0.2\baselineskip,
+  },
+}
+
+\AtBeginDocument{\linespread{1.24}\selectfont}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt,leftmargin=2.2em}
+\sisetup{
+  detect-all,
+  per-mode=symbol,
+  separate-uncertainty=true,
+  multi-part-units=single,
+  range-units=single,
+  group-digits=false,
+  range-phrase={～},
+  table-align-uncertainty=true,
+}
+\hypersetup{hidelinks}
+\graphicspath{{figures/}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{%
+  \fontsize{12pt}{14.4pt}\selectfont
+  \color{ustbblue}北京科技大学\ 物理实验报告}
+\fancyhead[R]{%
+  \IfFileExists{figures/ustb-logo.jpg}%
+    {\includegraphics[height=35.25pt]{figures/ustb-logo.jpg}}%
+    {}}
+
+\ExplSyntaxOn
+\tl_new:N \l__ustb_college_tl
+\tl_new:N \l__ustb_class_tl
+\tl_new:N \l__ustb_id_tl
+\tl_new:N \l__ustb_name_tl
+\tl_new:N \l__ustb_partner_tl
+\tl_new:N \l__ustb_date_tl
+
+\msg_new:nnn { ustb } { unknown-key }
+  { Unknown~report~key~'#1'. }
+
+\keys_define:nn { ustb / report }
+  {
+    college .tl_set:N = \l__ustb_college_tl,
+    class   .tl_set:N = \l__ustb_class_tl,
+    id      .tl_set:N = \l__ustb_id_tl,
+    name    .tl_set:N = \l__ustb_name_tl,
+    partner .tl_set:N = \l__ustb_partner_tl,
+    date    .tl_set:N = \l__ustb_date_tl,
+    unknown .code:n = { \msg_error:nnx { ustb } { unknown-key } { \l_keys_key_str } },
+  }
+
+\NewDocumentCommand{\ustbset}{m}
+  { \keys_set:nn { ustb / report } {#1} }
+\NewDocumentCommand{\ustbcollege}{} { \tl_use:N \l__ustb_college_tl }
+\NewDocumentCommand{\ustbclass}{}   { \tl_use:N \l__ustb_class_tl }
+\NewDocumentCommand{\ustbid}{}      { \tl_use:N \l__ustb_id_tl }
+\NewDocumentCommand{\ustbname}{}    { \tl_use:N \l__ustb_name_tl }
+\NewDocumentCommand{\ustbpartner}{} { \tl_use:N \l__ustb_partner_tl }
+\NewDocumentCommand{\ustbdate}{}    { \tl_use:N \l__ustb_date_tl }
+\ExplSyntaxOff
+
+\newcommand{\ustb@titlefont}{\bfseries\fontsize{15pt}{18pt}\selectfont}
+\newcommand{\ustb@infofont}{\bfseries\fontsize{12pt}{14.4pt}\selectfont}
+
+% 下划线由 baseline 下方的 rule 绘制；内容较长时按内容加宽
+\newlength{\ustb@ulwidth}
+\newcommand{\ustb@blank}[3][2.5cm]{%
+  \settowidth{\ustb@ulwidth}{\bfseries #2}%
+  \ifdim\ustb@ulwidth=0pt
+    \setlength{\ustb@ulwidth}{#1}%
+  \else
+    \addtolength{\ustb@ulwidth}{6pt}%
+    \ifdim\ustb@ulwidth<1.2cm\setlength{\ustb@ulwidth}{1.2cm}\fi
+  \fi
+  \makebox[0pt][l]{\raisebox{-6pt}[0pt][0pt]{\rule{\ustb@ulwidth}{#3}}}%
+  \makebox[\ustb@ulwidth][c]{\bfseries #2}}
+\newcommand{\ustb@field}[2]{%
+  \makebox[1.05cm][l]{\bfseries #1}\ustb@blank[2.45cm]{#2}{2.25pt}}
+
+\RenewDocumentCommand{\maketitle}{}{%
+  \begingroup
+  \linespread{1}\selectfont
+  \par\vspace*{1.19cm}%
+  \noindent\hspace*{1.55cm}%
+  \makebox[7.54cm][l]{%
+    \raisebox{-11pt}[0pt][0pt]{\rule{7.54cm}{2.16pt}}}%
+  \makebox[3.6cm][c]{\ustb@titlefont 实验报告}\par
+  \vspace{1.2cm}%
+  \noindent{\ustb@infofont
+    \hbox to \linewidth{%
+      \ustb@field{学院}{\ustbcollege}\hfill
+      \ustb@field{班级}{\ustbclass}\hfill
+      \ustb@field{学号}{\ustbid}\hfill
+      \ustb@field{姓名}{\ustbname}}\par}%
+  \vspace{0.2cm}%
+  \noindent{\ustb@infofont
+    \hbox{%
+      \hspace*{-0.25cm}%
+      \makebox[1.35cm][l]{同组人}%
+      \ustb@blank[6.15cm]{\ustbpartner}{1.5pt}%
+      \hspace*{0.2cm}%
+      \makebox[1.75cm][l]{实验日期}%
+      \ustb@blank[3.4cm]{\ustbdate}{1.5pt}}}\par%
+  \endgroup
+}
+
+\NewDocumentCommand{\hint}{O{要求与提示} m}{%
+  \ifustb@hints
+    \par\vspace{-\parskip}\noindent（#1：#2）\par
+  \fi
+}
+\NewDocumentCommand{\key}{m}{\textcolor{ustbred}{\bfseries #1}}
+
+\AtBeginDocument{%
+  \hypersetup{
+    pdftitle={物理实验报告},
+    pdfsubject={北京科技大学物理实验报告},
+  }%
+}

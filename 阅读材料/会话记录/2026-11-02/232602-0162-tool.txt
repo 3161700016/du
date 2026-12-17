@@ -1,0 +1,10 @@
+[du-archive] 2026-11-02T232602+08:00 | role=tool | blocks=text
+────────────
+fig_flow.png                    139.6 KB
+fig_doublet_source.png          142.9 KB
+fig_intensity_ratio.png         192.8 KB
+fig_defect_methods.png          168.9 KB
+fig_shift.png                    99.9 KB
+doublet: [18.37, 17.46, 17.51, 18.95]
+pred nd: 0.92 0.47
+

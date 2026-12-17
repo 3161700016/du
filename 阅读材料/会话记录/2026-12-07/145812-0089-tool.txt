@@ -1,0 +1,29 @@
+[du-archive] 2026-12-07T145812+08:00 | role=tool | blocks=text
+────────────
+== gemini models
+{"id":"gemini-4-neon","types":["gemini"]}
+{"id":"gemini-4-hydrogen","types":["gemini"]}
+{"id":"gemini-4-carbon","types":["gemini"]}
+== chat/completions HTTP 400
+{"error":{"code":"protocol_not_supported","message":"模型 gemini-4-hydrogen 不支持 chat completions 协议 (request id: 01M97MSD9RDP66SW0NWPZ524DK)","type":"packy_api_error"}}
+[stderr]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+[TypeError: fetch failed] {
+  [cause]: Error: Client network socket disconnected before secure TLS connection was established
+      at TLSSocket.onConnectEnd (node:internal/tls/wrap:1800:19)
+      at TLSSocket.emit (node:events:521:24)
+      at endReadableNT (node:internal/streams/readable:1729:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'ECONNRESET',
+    path: undefined,
+    host: 'www.packyapi.com',
+    port: 443,
+    localAddress: null
+  }
+}
+
+Node.js v24.18.0
+[exit code: 1]

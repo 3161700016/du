@@ -1,0 +1,20 @@
+[du-archive] 2026-12-15T135711+08:00 | role=tool | blocks=text
+────────────
+
+Name                PSIsContainer
+----                -------------
+12.12                        True
+analysis                     True
+figures                      True
+实验报告LaTeX                    True
+~$报告模板-实验六.docx             False
+光敏电阻.xlsx                   False
+光电倍增管响应曲线.xlsx              False
+光电池输出曲线.xlsx                False
+实验六-光电探测器应用技术实验.pdf         False
+实验六-实验报告.md                 False
+实验报告模板-实验六.docx             False
+
+
+
+

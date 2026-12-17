@@ -1,0 +1,11 @@
+[du-archive] 2026-12-10T153132+08:00 | role=tool | blocks=text
+────────────
+[stderr]
+& : File C:\Users\31617\AppData\Local\Temp\agy-install.ps1 cannot be loaded because running scripts is disabled on 
+this system. For more information, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.
+At line:1 char:131
++ ... ext.UTF8Encoding]::new($false); & "$env:TEMP\agy-install.ps1" -d "D:\ ...
++                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+[exit code: 1]

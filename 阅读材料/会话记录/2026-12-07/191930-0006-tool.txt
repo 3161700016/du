@@ -1,0 +1,20 @@
+[du-archive] 2026-12-07T191930+08:00 | role=tool | blocks=text
+────────────
+
+Name        
+----        
+media       
+notesMasters
+notesSlides 
+slideLayouts
+slideMasters
+slides      
+tags        
+theme       
+_rels       
+28
+.png        
+.jpeg       
+
+
+

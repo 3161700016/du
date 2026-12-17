@@ -1,0 +1,121 @@
+[du-archive] 2026-12-07T185508+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\provider.ts</path>
+<type>file</type>
+<content>
+80:     resolve: ({ credential }) => Promise.resolve({
+81:       auth: credential?.key === undefined ? {} : { apiKey: credential.key },
+82:       source: name,
+83:     }),
+84:   }
+85: }
+86: 
+87: /** The resolved route facts provider construction reads. */
+88: export interface ProviderSpec {
+89:   /** Provider route key; also the `Models` collection key and each model's `provider`. */
+90:   provider: string
+91:   /** Display name for selectors and status labels. */
+92:   displayName: string
+93:   /** Wire protocol override; absent means each model keeps its catalog protocol. */
+94:   api?: string
+95:   /** Endpoint override already applied to {@link models}; kept for provider-level display. */
+96:   baseURL?: string
+97:   /** The route's materialized models, in configuration order. */
+98:   models: readonly Model<Api>[]
+99:   /**
+100:    * Whether the profile names a credential, which it does through `apiKeyEnv`
+101:    * alone: configuration carries the reference, never the secret. Only that
+102:    * decides whether {@link routeAuth} adds the harness's own api-key method to
+103:    * a catalog provider that offers none; the key itself still arrives per
+104:    * request, never at construction.
+105:    */
+106:   namesCredential: boolean
+107: }
+108: 
+109: /**
+110:  * The auth one route resolves its credential through.
+111:  *
+112:  * A catalog route keeps the installed provider's own auth, which is what
+113:  * preserves provider-native ambient discovery for a profile naming no
+114:  * credential. That holds even when the profile repoints the protocol: which
+115:  * environment a provider reads is a property of the provider, not of the wire
+116:  * format its models speak.
+117:  *
+118:  * The single addition covers a catalog provider that offers no api-key method
+119:  * at all. pi-ai resolves a request's `apiKey` override only when the provider
+120:  * declares one (`resolveProviderAuth` checks `provider.auth.apiKey` before
+121:  * honouring the override), so an OAuth-only provider — `openai-codex` is the
+122:  * one the installed catalog ships — would refuse a profile's explicit key with
+123:  * `Provider is not configured` before any request went out. Adding the harness
+124:  * method beside the provider's own restores that route. A keyless profile adds
+125:  * nothing and still reports the honest refusal, because this adapter resolves
+126:  * credentials through its own seam and holds no OAuth store to fall back on.
+127:  * @param spec - the resolved route facts.
+128:  * @param catalog - the installed catalog provider, when pi-ai ships one.
+129:  * @returns the auth to construct this route's provider with.
+130:  */
+131: function routeAuth(spec: ProviderSpec, catalog: Provider | undefined): Provider['auth'] {
+132:   if (catalog === undefined) return { apiKey: harnessApiKeyAuth(spec.displayName) }
+133:   if (catalog.auth.apiKey !== undefined || !spec.namesCredential) return catalog.auth
+134:   return { ...catalog.auth, apiKey: harnessApiKeyAuth(spec.displayName) }
+135: }
+136: 
+137: /**
+138:  * Reuse an installed catalog provider with this route's models and identity.
+139:  * Model dispatch stays with the catalog provider, so its API implementations,
+140:  * compatibility quirks, and ambient credential discovery are preserved exactly.
+141:  * Catalog-owned dynamic refresh is dropped: this route's catalog is the
+142:  * settings document, and a background refresh would contradict it.
+143:  */
+144: function reuseCatalogProvider(base: Provider, spec: ProviderSpec): Provider {
+145:   // Provider-level `baseUrl` is display metadata: pi-ai routes every request
+146:   // through `Model.baseUrl`, which model resolution has already overridden.
+147:   const baseUrl = spec.baseURL ?? base.baseUrl
+148:   return {
+149:     id: spec.provider,
+150:     name: spec.displayName,
+151:     ...baseUrl === undefined ? {} : { baseUrl },
+152:     auth: routeAuth(spec, base),
+153:     getModels: () => spec.models,
+154:     // Delegated rather than copied: the catalog provider stays the receiver, so
+155:     // an implementation holding state on itself keeps working.
+156:     stream: (model, context, options) => base.stream(model, context, options),
+157:     streamSimple: (model, context, options) => base.streamSimple(model, context, options),
+158:   }
+159: }
+160: 
+161: /**
+162:  * Build the pi-ai provider for one resolved route.
+163:  * @param spec - the resolved route facts.
+164:  * @returns the provider to register in the adapter's `Models` collection.
+165:  * @throws Error when the route names a wire protocol this build cannot serve.
+166:  */
+167: export function buildProvider(spec: ProviderSpec): Provider {
+168:   const catalog = catalogProvider(spec.provider)
+169:   // A catalog route keeping its catalog protocol reuses the catalog provider;
+170:   // an explicit protocol means the deployment is repointing the route at a
+171:   // different wire format, which only the protocol table can serve.
+172:   if (catalog !== undefined && spec.api === undefined) return reuseCatalogProvider(catalog, spec)
+173: 
+174:   // Every model on this path carries the route's protocol: model resolution
+175:   // requires one for a route the catalog cannot default, and an explicit one
+176:   // replaces each catalog model's own. So the route has a single API.
+177:   const factory = spec.api === undefined ? undefined : PROTOCOLS[spec.api]
+178:   if (factory === undefined) {
+179:     throw new Error(
+180:       `llm-pi-ai: provider "${spec.provider}" names api "${spec.api}", which this build cannot serve;`
+181:       + ` supported protocols are ${supportedProtocols().join(', ')}`,
+182:     )
+183:   }
+184:   return createProvider({
+185:     id: spec.provider,
+186:     name: spec.displayName,
+187:     ...spec.baseURL === undefined ? {} : { baseUrl: spec.baseURL },
+188:     auth: routeAuth(spec, catalog),
+189:     models: spec.models,
+190:     api: factory(),
+191:   })
+192: }
+
+(End of file - total 192 lines)
+</content>

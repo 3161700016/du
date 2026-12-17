@@ -1,0 +1,42 @@
+[du-archive] 2026-12-10T153043+08:00 | role=tool | blocks=text
+────────────
+=== D drive ===
+
+Name Root         Used         Free
+---- ----         ----         ----
+C    C:\  208558534656  66320416768
+D    D:\  307063189504 229808766976
+E    E:\  144943403008  43505623040
+
+
+=== D:\ root dirs ===
+.pnpm-store
+360Downloads
+360安全浏览器下载
+ADBTools
+aDrive
+AoxVPN Lite
+aryun
+BaiduNetdiskDownload
+bin
+btc-6m-data
+btc-index
+CloudMusic
+CTR
+DeepSeekHarness
+Documentation
+dsh-desktop
+DuBrowser
+dzh365(64)
+eigenflux
+EmEditor_19.6.0_PortableSoft
+Foldit
+freepiano
+freepiano_2.2.2.1_win64
+Geogebra
+GoogleEarthProPortablev7.3.4.8573
+=== old install in PATH? ===
+C:\Users\31617\AppData\Local\agy\bin
+machine:
+=== agy running? ===
+[exit code: 1]

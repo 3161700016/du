@@ -1,0 +1,25 @@
+[du-archive] 2026-11-17T201645+08:00 | role=tool | blocks=text
+────────────
+name = dsh-youtube-dl | inject = ["tools"]
+[dsh-youtube-dl] 已注册 youtube_download / youtube_download_status
+✓ youtube_download: parameters=url,quality,codec,subs,out,concurrency,audioOnly
+✓ youtube_download_status: parameters=logFile,out,lines
+✓ execute 返回: {
+  "ok": true,
+  "pid": 33740,
+  "logFile": "C:\\Users\\31617\\.dsh\\logs\\youtube-dl\\2026-11-17T12-16-44-280Z.log",
+  "out": "C:\\Users\\31617\\AppData\\Local\\Temp\\dshytdl-vCMuWI\\out",
+  "command": "python C:\\Users\\31617\\AppData\\Local\\Temp\\dshytdl-vCMuWI\\fake.py https://example.com/x --out C:\\Users\\31617\\AppData\\Local\\Temp\\dshytdl-vCMuWI\\out --quality 1080 --codec auto --subs en --concurrency 4",
+  "note": "已后台启动。用 youtube_download_status 查看进度；中断后重跑同一命令会断点续传。"
+}
+✓ status: {
+  "running": false,
+  "pid": 33740,
+  "logFile": "C:\\Users\\31617\\.dsh\\logs\\youtube-dl\\2026-11-17T12-16-44-280Z.log",
+  "tail": "FAKE ARGS:\r\n  https://example.com/x\r\n  --out\r\n  C:\\Users\\31617\\AppData\\Local\\Temp\\dshytdl-vCMuWI\\out\r\n  --quality\r\n  1080\r\n  --codec\r\n  auto\r\n  --subs\r\n  en\r\n  --concurrency\r\n  4\r\n",
+  "files": 0
+}
+✓ render 输出 OK
+
+全部通过
+

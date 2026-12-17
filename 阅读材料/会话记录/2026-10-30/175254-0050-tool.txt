@@ -1,0 +1,186 @@
+[du-archive] 2026-10-30T175254+08:00 | role=tool | blocks=text
+────────────
+lines: 183 totalChars: 23005
+1: <section style="background-color: #F7F4FB; padding: 20px 16px 26px; box-sizing: border-box;">
+2: 
+3:  <!-- du-deco: 装饰件全篇纯样式（题头框线／计数条／日期带／三点线），零贴纸、不用背景图外链 -->
+4:  <!-- 本件＝按 稿件/2026-09-19_文史哲艺_自由引导人民_D₀.md（09-19 二次修订版）排版；v0 含已撤回的 McCabe 1875 引用，仅留追溯，不投放 -->
+5:  <!-- 排版注：MUSE NEWS ④ 引句止于 Lafayette，原文此后还有从句，已补省略号；各块引语零改动 -->
+6: 
+7:  <section style="margin: 6px 0px 0px; padding: 16px 14px 15px; border-top: 2px solid #D1B3E3; border-right: 2px solid #D1B3E3; border-bottom: 2px solid #D1B3E3; border-left: 2px solid #D1B3E3; background-color: #FBFAFD; 
+8:  <p style="margin: 0px 0px 12px; font-size: 12px; letter-spacing: 3px; color: #A393BD;">USTB ENGLISH · 文史哲艺 · W9</p>
+9:  <p style="margin: 0px; font-size: 26px; font-weight: bold; letter-spacing: 3px; color: #480C52;">最有名的"自由"，在书里失踪了一百年</p>
+10:  <p style="margin: 10px 0px 0px; font-size: 13px; letter-spacing: 2px; color: #9C79D4; font-weight: bold;">LIBERTY LEADING THE PEOPLE ｜ EUGÈNE DELACROIX · 1830</p>
+11:  </section>
+12: 
+13:  <p style="margin: 16px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">这幅画你八成见过：一个女人站在人群最前头，右手把旗子举过头顶。后来源源不断地有人用她——课本、海报、专辑封面（这几处小编没逐一坐实，先按"见过"记着）。</p>
+14:  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">但有一件怪事：<strong>在 1911 年版《大英百科全书》的"德拉克洛瓦"词条里，这幅画一个字都没出现。</strong>那不是一个漏字的空格——整条词条正文 832 个英文词，"
+15:  <p style="margin: 0px 0px 14px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">所以这期不夸他伟大，带你做一件更实用的事：<strong>看政治图像，第一课不是"画得好不好"，而是"谁记下了它、谁在叫它、它被叫成了什么"。</strong></p>
+16: 
+17:  <section style="background-color: #FFFFFF; border-radius: 12px; padding: 14px 16px 6px; margin: 14px 0px; box-sizing: border-box; text-align: center;">
+18:  <p style="margin: 0px 0px 10px; font-size: 12px; letter-spacing: 2px; color: #9393BD;">1911 年「Delacroix」条正文 · 实测</p>
+19:  <p style="margin: 0px 0px 4px; font-size: 15px; line-height: 1.9; color: #3A3442;">英文词数&nbsp;&nbsp;<span style="color: #480C52; font-weight: bold; border-bottom: 2px solid #9C79D4;">832</span></p>
+20:  <p style="margin: 0px 0px 10px; font-size: 12px; line-height: 1.8; color: #8F89A3;">正文本体，不含抓取头与翻页导航</p>
+21:  <section style="width: 100%; height: 1px; background-color: #D1B3E3; margin: 0px 0px 10px; box-sizing: border-box;"></section>
+22:  <p style="margin: 0px 0px 4px; font-size: 15px; line-height: 1.9; color: #3A3442;">"1830" 出现&nbsp;&nbsp;<span style="color: #480C52; font-weight: bold; border-bottom: 2px solid #9C79D4;">0</span>&nbsp;&nbsp;次</p>
+23:  <section style="width: 100%; height: 1px; background-color: #D1B3E3; margin: 10px 0px; box-sizing: border-box;"></section>
+24:  <p style="margin: 0px 0px 4px; font-size: 15px; line-height: 1.9; color: #3A3442;">画名出现&nbsp;&nbsp;<span style="color: #480C52; font-weight: bold; border-bottom: 2px solid #9C79D4;">0</span>&nbsp;&nbsp;次</p>
+25:  <p style="margin: 0px 0px 8px; font-size: 12px; line-height: 1.8; color: #8F89A3;">Liberty ／ guidant ／ peuple ／ Barricade 全为 0</p>
+26:  </section>
+27: 
+28:  <section style="margin: 14px 0px;"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Eug%C3%A8ne_Delacroix_-_La_libert%C3%A9_guidant_le_peuple.jpg/1280px-Eug%C3%A8ne_Delacroix_-_La_libert%C3%A9_guidant_
+29:  <p style="margin: -4px 0px 12px; font-size: 12px; line-height: 1.8; color: #A393BD; text-align: center;">《1830 年 7 月 28 日·自由引导人民》，德拉克洛瓦，1830，巴黎卢浮宫藏（图源：Wikimedia Commons，公版）</p>
+30: 
+31:  <section style="margin: 26px 0px 12px; text-align: center;">
+32:  <p style="margin: 0px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">— MUSE NEWS ① —</p>
+33:  <p style="margin: 8px 0px 0px; font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #480C52;">先认识这个作者</p>
+34:  <p style="margin: 6px 0px 0px; font-size: 12px; letter-spacing: 2px; color: #9393BD;">全期英语约 297 WORDS · 阅读需要 3 分钟（分五块穿插，此处为第①块）</p>
+35:  </section>
+36: 
+37:  <section style="background-color: #FFFFFF; border-radius: 0px 12px 12px 0px; border-left: 3px solid #9C79D4; padding: 14px 16px 12px 14px; margin: 12px 0px; box-sizing: border-box;">
+38:  <p style="margin: 0px 0px 10px; font-size: 15px; line-height: 1.8; letter-spacing: 0.3px; color: #3A3442; text-align: justify;">DELACROIX, FERDINAND VICTOR EUGÈNE (1798–1863), French historical painter, <strong style="c
+39:  <p style="margin: 0px; font-size: 12px; line-height: 1.8; color: #9393BD; text-align: center;">出处丨"Delacroix, Ferdinand Victor Eugène." Encyclopædia Britannica, 11th ed.（1911）· 一手公版 · 节选，原文未改一字</p>
+40:  </section>
+41:  <p style="margin: 0px 0px 12px; font-size: 13px; line-height: 1.9; color: #6B5A7E; text-align: justify;">词注：leader of the Romantic movement 浪漫主义运动的领袖；partisan 党徒、追随者；faction 派系；during the time of the Revolution 大革命时期；th
+42: 
+43:  <section style="margin: 26px 0px 10px;">
+44:  <p style="margin: 0px; font-size: 20px; font-weight: bold; letter-spacing: 1px; color: #3A3442;"><span style="color: #9C79D4;">01</span>&nbsp;&nbsp;革命在这个家里是家业</p>
+45:  </section>
+46:  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">第一段英文里的信息量值得捋一下：他 1798 年生，父亲查尔·德拉克洛瓦在大革命里属于"最激进那一派"，还在督政府当过外交部长。也就是说，"革命"对这家人不是街上发生的事，是家里干过的事
+47:  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">那么 1830 年七月，巴黎街头又打起来的时候，这个三十二岁的画家在做什么？1911 年的词条不答这个问题（它跳过整段），只留了一句话可以推：<strong>他在沙龙里一直不被待见。</
+48: 
+49:  <section style="margin: 26px 0px 12px; text-align: center;">
+50:  <p style="margin: 0px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">— MUSE NEWS ② —</p>
+51:  <p style="margin: 8px 0px 0px; font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #480C52;">承认他的本事，不给他的成功</p>
+52:  </section>
+53: 
+54:  <section style="background-color: #FFFFFF; border-radius: 0px 12px 12px 0px; border-left: 3px solid #9C79D4; padding: 14px 16px 12px 14px; margin: 12px 0px; box-sizing: border-box;">
+55:  <p style="margin: 0px 0px 10px; font-size: 15px; line-height: 1.8; letter-spacing: 0.3px; color: #3A3442; text-align: justify;">Delacroix’s <strong style="color: #9C79D4;">acknowledged power and yet want of success</str
+56:  <p style="margin: 0px; font-size: 12px; line-height: 1.8; color: #9393BD; text-align: center;">出处丨同上（EB 11th ed.「Delacroix」条）· 一手公版 · 节选</p>
+57:  </section>
+58:  <p style="margin: 0px 0px 12px; font-size: 13px; line-height: 1.9; color: #6B5A7E; text-align: justify;">词注：acknowledged power 公认的实力；want of success 缺少成功（want 在此是名词"缺乏"）；advocate 支持人、辩护者；bravura 炫技；rude dash 粗野的冲劲；smoot
+59: 
+60:  <section style="margin: 26px 0px 10px;">
+61:  <p style="margin: 0px; font-size: 20px; font-weight: bold; letter-spacing: 1px; color: #3A3442;"><span style="color: #9C79D4;">02</span>&nbsp;&nbsp;老师看完他的画，发了脾气</p>
+62:  </section>
+63:  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">上面这段里有三个英文表达，都是作文里能直接搬的：<em>acknowledged power</em>（公认的实力）、<em>want of success</em>（却没有成功）、<e
+64:  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">写的是这么一件事：德拉克洛瓦的老师盖兰去看学生画室里那幅《但丁与维吉尔》，看完当场发火，说这画荒谬、可恶、夸张，还甩了一句"你叫我来干什么？你早知道我会说什么。"</p>
+65:  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">1911 年的百科给出的原因是笔法：那时候大家以画面光滑圆整为体面，德拉克洛瓦偏要"炫技加横冲直撞（bravura and rude dash）"。这一条对看画很重要——在符号被争论之前
+66: 
+67:  <section style="text-align: center; margin: 14px 0px;">
+68:  <p style="margin: 0px; font-size: 13px; letter-spacing: 2px; color: #A393BD;">画法之争 <span style="color: #9C79D4; font-weight: bold;">→</span> 名字之争</p>
+69:  </section>
+70: 
+71:  <section style="margin: 26px 0px 12px; text-align: center;">
+72:  <p style="margin: 0px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">— MUSE NEWS ③ —</p>
+73:  <p style="margin: 8px 0px 0px; font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #480C52;">全期最想说的一句</p>
+74:  </section>
+75: 
+76:  <section style="background-color: #480C52; border-radius: 12px; padding: 18px 18px; margin: 12px 0px; box-sizing: border-box;">
+77:  <p style="margin: 0px 0px 10px; font-size: 15px; line-height: 1.9; letter-spacing: 0.3px; color: #E9DFF5; text-align: justify;">After this, he says, <strong style="color: #D1B3E3;">“I became the abomination of painting,
+78:  <p style="margin: 0px; font-size: 12px; line-height: 1.8; color: #D1B3E3; text-align: center;">出处丨同上（EB 11th ed.「Delacroix」条）· 一手公版</p>
+79:  </section>
+80:  <p style="margin: 0px 0px 12px; font-size: 13px; line-height: 1.9; color: #6B5A7E; text-align: justify;">词注：abomination 眼中钉、被厌恶之物；be refused water and salt 连水和盐都不给；singularly 出奇地；naïveté 天真（法语借词）；J'étais enchanté de moi
+81: 
+82:  <section style="margin: 26px 0px 10px;">
+83:  <p style="margin: 0px; font-size: 20px; font-weight: bold; letter-spacing: 1px; color: #3A3442;"><span style="color: #9C79D4;">03</span>&nbsp;&nbsp;"连水都不给，连盐都不给"</p>
+84:  </section>
+85:  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">这句英文的写法值得单独讲。他没写"批评家攻击我"，他写的是<strong>连水都不给、连盐都不给</strong>——把一场艺术争论写成待客之道上的驱逐：你被逐出人群，连最少的那口吃喝都
+86:  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">然后紧接着那半句法语："我为我自己着迷。"1911 年的作者管这叫 <em>singularly happy naïveté</em>（出奇地快活的天真）。被孤立的口气和自得的口气挤在同
+87:  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">1831 年他回到沙龙。至于带了几件，两份公版资料对不上：1911 年《大英百科全书》写"six works"，数了件数却没列名单；1905 年的一本画家专著写九件，并且把这幅画点了出来
+88: 
+89:  <section style="margin: 26px 0px 12px; text-align: center;">
+90:  <p style="margin: 0px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">— MUSE NEWS ④ —</p>
+91:  <p style="margin: 8px 0px 0px; font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #480C52;">1830 年的那三天，街头最硬的符号是旗子</p>
+92:  </section>
+93: 
+94:  <section style="background-color: #FFFFFF; border-radius: 0px 12px 12px 0px; border-left: 3px solid #9C79D4; padding: 14px 16px 12px 14px; margin: 12px 0px; box-sizing: border-box;">
+95:  <p style="margin: 0px 0px 10px; font-size: 15px; line-height: 1.8; letter-spacing: 0.3px; color: #3A3442; text-align: justify;">His opportunity came with the revolution of 1830. During the three <strong style="color: #9
+96:  <p style="margin: 0px; font-size: 12px; line-height: 1.8; color: #9393BD; text-align: center;">出处丨"Louis Philippe I." Encyclopædia Britannica, 11th ed.（1911），W. A. Phillips 撰 · 一手公版 · 省略处以 …… 标出</p>
+97:  </section>
+98:  <p style="margin: 0px 0px 12px; font-size: 13px; line-height: 1.9; color: #6B5A7E; text-align: justify;">词注：discreetly 审慎地、不声张；in the background 待在幕后；tricolour 三色旗（三色布）；scarf 领巾、绶带；preceded by 由……在前面引路；Hôtel de Ville 巴黎
+99: 
+100:  <section style="margin: 26px 0px 10px;">
+101:  <p style="margin: 0px; font-size: 20px; font-weight: bold; letter-spacing: 1px; color: #3A3442;"><span style="color: #9C79D4;">04</span>&nbsp;&nbsp;为什么"旗"在画面的最高处</p>
+102:  </section>
+103:  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">同一年、同一场街垒战，1911 年的词条是从另一头写起的——写谁捡了皇位。这段英文里有个细节特别值钱：七月三十一日，奥尔良公爵走进共和派的大本营市政厅时，<strong>身上裹着一条三色
+104:  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">同一个词条里还有半句更妙的：这位公爵"把三色旗带到过炮火之下（carried the tricolour under fire）"，所以人们说他要当的是"公民国王（citizen kin
+105:  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">把它和画摆在一起看：<strong>德拉克洛瓦画面最高处那件东西，不是人，是旗。</strong>三色旗在 1830 之后是政权承认的旗，而它当时在街头还是正在打仗的旗。一块布被同时按在
+106: 
+107:  <section style="margin: 14px 0px;"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c2/Eug%C3%A8ne_Delacroix_-_La_libert%C3%A9_guidant_le_peuple%2C_pyramide.jpg" alt="Liberty Leading the People, pyramid compos
+108:  <p style="margin: -4px 0px 12px; font-size: 12px; line-height: 1.8; color: #A393BD; text-align: center;">这幅画的构图常被读成一个三角形：底边压在画面下缘的街垒与倒下的人身上，顶点正是自由手里那面旗（图中紫色线为后人所加的分析线，非原作所有）（图源：Wikimedia Commons，公版）</p>
+109: 
+110:  <section style="margin: 14px 0px; padding: 22px 16px; border: 1px dashed #D1B3E3; border-radius: 12px; background-color: #FBFAFD; box-sizing: border-box; text-align: center;">
+111:  <p style="margin: 0px 0px 6px; font-size: 13px; font-weight: bold; letter-spacing: 2px; color: #9C79D4;">【内容图位 ③｜竖幅 3:4｜请把图放在这里】</p>
+112:  <p style="margin: 0px 0px 8px; font-size: 13px; line-height: 1.9; color: #6B5A7E;">预判画面：自由的近景——握旗的手腕、裸露的胸、腰带上挂着的禽鸟爪饰（这三处小编均未见原件，按通说预判，以你手上的高清图为准）</p>
+113:  <p style="margin: 0px; font-size: 12px; line-height: 1.9; color: #8F89A3;">搜图关键词：Liberty Leading the People detail ／ Delacroix Liberté détail drapeau ／ La Liberté guidant le peuple Louvre RF 129</p>
+114:  </section>
+115: 
+116:  <section style="margin: 26px 0px 12px; text-align: center;">
+117:  <p style="margin: 0px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">— MUSE NEWS ⑤ —</p>
+118:  <p style="margin: 8px 0px 0px; font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #480C52;">名家点评 · 两个声音</p>
+119:  </section>
+120: 
+121:  <section style="background-color: #FFFFFF; border-radius: 0px 12px 12px 0px; border-left: 3px solid #6B5A7E; padding: 14px 16px 12px 14px; margin: 12px 0px; box-sizing: border-box;">
+122:  <p style="margin: 0px 0px 6px; font-size: 12px; letter-spacing: 1px; color: #A393BD;">声音一 · 1905 年，一位评论家嫌这面旗画得不好</p>
+123:  <p style="margin: 0px 0px 8px; font-size: 15px; line-height: 1.8; letter-spacing: 0.3px; color: #3A3442; text-align: justify;">"The 28th July 1830," or "The Barricade," one of the <strong style="color: #9C79D4;">nine wo
+124:  <p style="margin: 0px 0px 8px; font-size: 13px; line-height: 1.9; color: #6B5A7E; text-align: justify;">中译：《1830 年 7 月 28 日》，或者叫《街垒》——1831 年沙龙上他出场的那九件作品之一，是他政治信仰一次毫不遮掩的自白。……那位颇为不幸的寓意人物"自由"，带着笨拙的衣褶和一面画得不好的三色旗。然而它的成功来得又直接
+125:  <p style="margin: 0px 0px 12px; font-size: 12px; line-height: 1.8; color: #9393BD; text-align: center;">出处丨Paul G. Konody, Delacroix（Duckworth, 1905）· 一手公版 · 省略处以 …… 标出</p>
+126:  <section style="width: 100%; height: 1px; background-color: #D1B3E3; margin: 0px 0px 12px; box-sizing: border-box;"></section>
+127:  <p style="margin: 0px 0px 6px; font-size: 12px; letter-spacing: 1px; color: #A393BD;">声音二 · 1911 年，百科全书给了他一个席位</p>
+128:  <p style="margin: 0px 0px 8px; font-size: 15px; line-height: 1.8; letter-spacing: 0.3px; color: #3A3442; text-align: justify;">As a colourist, and a romantic painter, he <strong style="color: #9C79D4;">now</strong> rank
+129:  <p style="margin: 0px 0px 8px; font-size: 13px; line-height: 1.9; color: #6B5A7E; text-align: justify;">中译：作为色彩家，作为浪漫派画家，他现在位列法国最伟大艺术家之中。</p>
+130:  <p style="margin: 0px; font-size: 12px; line-height: 1.8; color: #9393BD; text-align: center;">出处丨同上（EB 11th ed.「Delacroix」条）结句 · 一手公版</p>
+131:  </section>
+132:  <p style="margin: 0px 0px 12px; font-size: 13px; line-height: 1.9; color: #6B5A7E; text-align: justify;">词注：be represented at the Salon 以……作品参展；confession of his political faith 政治信仰的自白；allegorical figure 寓意形象（把"自由""正义"
+133: 
+134:  <section style="margin: 26px 0px 10px;">
+135:  <p style="margin: 0px; font-size: 20px; font-weight: bold; letter-spacing: 1px; color: #3A3442;"><span style="color: #9C79D4;">05</span>&nbsp;&nbsp;旗赢了名字，评价输了符号</p>
+136:  </section>
+137:  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">先记下声音一开头那个标题：<em>"The 28th July 1830," or "The Barricade"</em>——1905 年写书的人记得的是这两个名字，一个是一串日期，一
+138:  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">再盯着声音二那个 <strong>now（现在）</strong>。他活着的时候被骂到"连水都不给"，八十年后百科写下"现在"。而 1905 年那位评论家一边嫌旗子画得差、嫌"自由"的衣
+139: 
+140:  <section style="background-color: #480C52; border-radius: 12px; padding: 22px 18px 20px; margin: 26px 0px 0px; box-sizing: border-box; text-align: center;">
+141:  <p style="margin: 0px 0px 4px; font-size: 12px; letter-spacing: 3px; color: #A393BD;">— QUOTE —</p>
+142:  <p style="margin: 12px 0px 10px; font-size: 18px; line-height: 1.8; font-weight: bold; color: #FFFFFF;">“I became the abomination of painting, I was refused water and salt,”</p>
+143:  <p style="margin: 0px 0px 10px; font-size: 14px; line-height: 1.9; color: #D1B3E3;">我成了绘画的眼中钉，连水和盐都不给我。</p>
+144:  <p style="margin: 0px; font-size: 12px; line-height: 1.8; color: #A393BD;">—— 德拉克洛瓦自道，转见 Encyclopædia Britannica, 11th ed.（1911）· 公版 ｜ 经典一句：每期一句公版原文</p>
+145:  </section>
+146:  <p style="margin: 10px 0px 12px; font-size: 13px; line-height: 1.9; color: #6B5A7E; text-align: justify;">注：这行字来自你刚读过的那段。加一句本期的用法：refuse somebody water and salt 不是字面的断水断盐，是<strong>所有人都不与你往来</strong>。写"被排挤""被抵制"的时候，这一句比被
+147: 
+148:  <section style="margin: 26px 0px 12px; text-align: center;">
+149:  <p style="margin: 0px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">— TAKE AWAY —</p>
+150:  <p style="margin: 8px 0px 0px; font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #480C52;">日积月累</p>
+151:  </section>
+152: 
+153:  <section style="margin: 12px 0px;">
+154:  <p style="margin: 0px 0px 4px; font-size: 15px; line-height: 1.9; color: #3A3442;"><span style="color: #9C79D4; font-weight: bold;">01</span>&nbsp;&nbsp;<strong>want of success</strong> —— 缺少成功</p>
+155:  <p style="margin: 0px 0px 14px; font-size: 13px; line-height: 1.9; color: #6B5A7E; padding-left: 34px;">His acknowledged power and yet want of success——a want of 是正式说法：a want of evidence 证据不足。</p>
+156:  <p style="margin: 0px 0px 4px; font-size: 15px; line-height: 1.9; color: #3A3442;"><span style="color: #9C79D4; font-weight: bold;">02</span>&nbsp;&nbsp;<strong>fly into a passion</strong> —— 突然大发雷霆</p>
+157:  <p style="margin: 0px 0px 14px; font-size: 13px; line-height: 1.9; color: #6B5A7E; padding-left: 34px;">When Guérin went to see it he flew into a passion.——比 get angry 高一档，写人物反应好用。</p>
+158:  <p style="margin: 0px 0px 4px; font-size: 15px; line-height: 1.9; color: #3A3442;"><span style="color: #9C79D4; font-weight: bold;">03</span>&nbsp;&nbsp;<strong>rank among the greatest</strong> —— 跻身最伟大之列</p>
+159:  <p style="margin: 0px 0px 4px; font-size: 13px; line-height: 1.9; color: #6B5A7E; padding-left: 34px;">He now ranks among the greatest of French artists.——评论类作文的万能收尾。</p>
+160:  </section>
+161: 
+162:  <section style="margin: 26px 0px 12px; text-align: center;">
+163:  <p style="margin: 0px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">— END —</p>
+164:  <p style="margin: 8px 0px 0px; font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #480C52;">写在最后</p>
+165:  </section>
+166: 
+167:  <section style="background-color: #480C52; border-radius: 12px; padding: 18px 18px; margin: 12px 0px; box-sizing: border-box;">
+168:  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #E9DFF5; text-align: justify;">第 9 期《神奈川冲浪里》——浪那么大，画里真正不动的是富士山。一幅法国的"自由"，一幅日本的"浪"，两期连起来正好是一件事：<span style="color: #D1B3E3; f
+169:  <p style="margin: 0px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #E9DFF5;">本期问大家：<span style="color: #D1B3E3; font-weight: bold;">如果你要给"自由"画一张像，你会让她手里拿什么？</span>评论区告诉小编。</p>
+170:  </section>
+171: 
+172:  <section style="text-align: center; margin: 18px 0px;">
+173:  <section style="display: inline-block; width: 6px; height: 6px; border-radius: 6px; background-color: #D1B3E3; margin: 0px 4px;"></section><section style="display: inline-block; width: 6px; height: 6px; border-radius: 6
+174:  </section>
+175:  <section style="width: 30%; height: 1px; background-color: #D1B3E3; margin: 0px auto 14px; box-sizing: border-box;"></section>
+176: 
+177:  <section style="text-align: center;">
+178:  <p style="margin: 0px 0px 4px; font-size: 12px; line-height: 1.9; color: #8F89A3;">文史哲艺 · 用英语看懂 16 件名作 · 第 8 期 · W9 ｜ 文字丨小编</p>
+179:  <p style="margin: 0px 0px 4px; font-size: 12px; line-height: 1.9; color: #8F89A3;">语料丨Encyclopædia Britannica, 11th ed.（1911）「Delacroix, Ferdinand Victor Eugène」「Louis Philippe I.」· Konody, Delacroix（1905）（皆公版）</p>
+180:  <p style="margin: 4px 0px 0px; font-size: 12px; line-height: 1.9; color: #8F89A3;">细节丨Wikimedia Commons 文件页题名与说明（转引，未核卢浮宫原标签） 图源丨Wikimedia Commons（公版）</p>
+181:  </section>
+182: 
+183: </section>

@@ -1,0 +1,188 @@
+[du-archive] 2026-12-17T195041+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\README.md</path>
+<type>file</type>
+<content>
+1: <div align="center">
+2: 
+3: <picture>
+4:   <source media="(prefers-color-scheme: dark)" srcset="src/brand/wordmark-dark.svg">
+5:   <img src="src/brand/wordmark.svg" width="284" alt="Freefall">
+6: </picture>
+7: 
+8: ### Native Linux, Windows, and Android client for OpenAI Skydive
+9: 
+10: [![CI](https://github.com/colonelpanic8/freefall/actions/workflows/ci.yml/badge.svg)](https://github.com/colonelpanic8/freefall/actions/workflows/ci.yml)
+11: [![Release](https://img.shields.io/github/v/release/colonelpanic8/freefall?color=096BFA)](https://github.com/colonelpanic8/freefall/releases/latest)
+12: [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+13: [![Rust](https://img.shields.io/badge/rust-edition%202024-orange.svg)](Cargo.toml)
+14: [![Platforms](https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20Android-informational.svg)](#supported-environments)
+15: 
+16: **[Watch the 19-second demo](https://colonelpanic8.github.io/freefall/)** · **[Try the ink in your browser](https://colonelpanic8.github.io/freefall/#try)** · **[Download Latest](https://github.com/colonelpanic8/freefall/releases/latest)** · **[More demos](#demos)** · **[Quick Start](#quick-start)** · **[Android App](#android)** · **[Protocol Notes](docs/protocol.md)**
+17: 
+18: <br>
+19: 
+20: <table>
+21:   <tr>
+22:     <td align="center">
+23:       <a href="#demos"><img src="docs/images/chart-overlay.webp" height="190" alt="Terminal wind forecast chart with a yellow click-through ink arrow pointing to 26 mph on Tuesday."></a>
+24:       <br>
+25:       <sub><strong>Click-through ink over any app</strong></sub>
+26:     </td>
+27:     <td align="center">
+28:       <a href="#the-new-look">
+29:         <picture>
+30:           <source media="(prefers-color-scheme: dark)" srcset="docs/images/bar-expanded-dark.webp">
+31:           <img src="docs/images/bar-expanded-light.webp" height="190" alt="Expanded Freefall floating control bar over a Hyprland desktop.">
+32:         </picture>
+33:       </a>
+34:       <br>
+35:       <sub><strong>Floating control bar</strong></sub>
+36:     </td>
+37:     <td align="center">
+38:       <a href="#standalone-android-overlay"><img src="docs/images/android-overlay.webp" height="190" alt="Freefall Android overlay with Skydive drawing a parachute over a falling Android beside the Listening HUD pill."></a>
+39:       <br>
+40:       <sub><strong>Standalone Android app</strong></sub>
+41:     </td>
+42:   </tr>
+43: </table>
+44: 
+45: </div>
+46: 
+47: <br>
+48: 
+49: **Freefall** lets you ask OpenAI Skydive a question by voice or text and see the answer drawn over the app you’re using. You can click through the drawings, keep typing, or ask Skydive to operate the app. The Rust desktop client and standalone Kotlin Android app connect directly over WebRTC.
+50: 
+51: [Watch Skydive find the typo below, then try fixing it in your browser](https://colonelpanic8.github.io/freefall/). The example runs locally without sign-in or screen sharing.
+52: 
+53: > *“Why did the script fail? Box the typo in my editor and write the fix below it.”*
+54: 
+55: [![Skydive boxes the misspelled variable in Mousepad, underlines the original definition, and writes the fix on a click-through Wayland overlay next to the Python traceback in Alacritty.](docs/images/code-overlay.webp)](https://colonelpanic8.github.io/freefall/#demo)
+56: 
+57: *Live on Hyprland. Skydive switched workspaces and opened the terminal via described `Super` shortcuts, then boxed the typo and drew the fix on a click-through overlay — leaving the source file untouched.*
+58: 
+59: > [!WARNING]
+60: > **Unofficial client:** Freefall targets an undocumented service and requires a signed-in Codex account with Skydive access. Live sessions stream screen video to the service, can interact with windows and signed-in apps, and consume account usage. **Close sensitive windows before connecting.**
+61: 
+62: ---
+63: 
+64: ## Demos
+65: 
+66: Every clip below is recorded at normal speed against live OpenAI Skydive sessions.
+67: 
+68: | Demo | Duration | What it shows |
+69: |---|---|---|
+70: | [**Freefall on Linux and Android**](https://www.youtube.com/shorts/pK75-wEBRNg) | `0:18` | Two captioned excerpts with synthetic voice prompts. Skydive marks a Python typo on Linux, then draws a parachute over a moving Android robot in Chrome. |
+71: | [**Live Hyprland Voice Session**](https://drive.google.com/file/d/1s1kPdYUF7U28ya_ncuNvBRCNpV4N577b/view) | `0:37` | Real desktop voice workflow — playing *Free Fallin'*, tiling `fastfetch`/`htop`, and driving `hyprtasking` & `hyprwinview` |
+72: | [**Live Android On-Device App**](https://drive.google.com/file/d/1I0YKMxVEWUll_I3lxqzXhACfKHETfMcG/view) | `0:38` | Standalone Kotlin/Compose app on Android — controlling Spotify, setting a timer, drawing a parachute over Android, and Q&A |
+73: | [**30-second Launch Tour**](https://drive.google.com/file/d/1m-KsKLVV0Tjic3oqy6FVWxd-QHIhTKmc/view) | `0:30` | Fast overview pairing live click-through code debugging with a named `@ff` local action and typing |
+74: | [**Hyprland Shortcuts & Code Overlay**](https://drive.google.com/file/d/1FiATwdxupuv4Fn8aEjUQyT0tcK0aZ61n/view) | `0:22` | Plain-language voice request triggers described `Super` keybinds, inspects a Python traceback, and draws the fix over the editor |
+75: | [**Named `@ff` Actions & Typing**](https://drive.google.com/file/d/114aCZSqvqdl0CZtSn9FmukVY3Yztb_ah/view) | `0:21` | Skydive invokes an allowlisted `@ff roll` command, reads the result from the stream, types it into Mousepad, and circles it |
+76: | [**Chart Q&A & Live Ink Follow-up**](https://drive.google.com/file/d/18RP8mQ5ON8n70hscYD-AeAPOVZA9ejBC/view) | `0:21` | Answering a question over a terminal chart, then replacing the annotation with a follow-up arrow on demand |
+77: | [**Full 1-Minute Desktop Tour**](https://drive.google.com/file/d/1ki3NcJ6Y4-fbgE85KvFVPHXH19WGfB8y/view) | `0:59` | All three Hyprland launch demos back-to-back with captions |
+78: 
+79: [**Download the media kit**](https://github.com/colonelpanic8/freefall/releases/download/v0.5.0/freefall-media-kit.zip) (ZIP, 6.6 MB) · [One-page fact sheet](https://github.com/colonelpanic8/freefall/releases/download/v0.5.0/freefall-fact-sheet.pdf) · [More recordings on Google Drive](https://drive.google.com/drive/folders/1OHyPtXl04xBm7VXD9hBJHuG6OQ30b1xZ)
+80: 
+81: <table>
+82:   <tr>
+83:     <td width="50%">
+84:       <img src="docs/images/actions-overlay.webp" alt="Named @ff roll local action displaying 760989 while Skydive types and circles the matching ticket number in Mousepad.">
+85:       <br>
+86:       <sub><strong>Named <code>@ff</code> local actions</strong> — allowlisted commands run locally and feed output back to Skydive (<a href="https://drive.google.com/file/d/114aCZSqvqdl0CZtSn9FmukVY3Yztb_ah/view">watch clip</a>).</sub>
+87:     </td>
+88:     <td width="50%">
+89:       <img src="docs/images/chart-overlay.webp" alt="Terminal wind forecast chart with a yellow click-through ink arrow pointing to 26 mph on Tuesday.">
+90:       <br>
+91:       <sub><strong>Live ink follow-ups</strong> — click-through arrows, boxes, underlines, and labels directly over any app (<a href="https://drive.google.com/file/d/18RP8mQ5ON8n70hscYD-AeAPOVZA9ejBC/view">watch clip</a>).</sub>
+92:     </td>
+93:   </tr>
+94: </table>
+95: 
+96: ---
+97: 
+98: ## The New Look
+99: 
+100: Freefall now ships with the **Tandem brand identity** and a **transparent, collapsible floating control bar** in both Light and Dark themes (screenshots below adapt automatically to your GitHub color scheme).
+101: 
+102: ### Collapsible floating pill
+103: 
+104: Starts as a minimal rounded pill with the prompt, always-visible **Mic** toggle, and **Connect** button. Click the prompt to widen it, drag the `ff.` mark to reposition it, or click the chevron to reveal full controls.
+105: 
+106: <picture>
+107:   <source media="(prefers-color-scheme: dark)" srcset="docs/images/bar-pill-dark.webp">
+108:   <img src="docs/images/bar-pill-light.webp" alt="Freefall's transparent rounded floating pill bar hovering over a Hyprland desktop.">
+109: </picture>
+110: 
+111: ### Expanded controls & live settings
+112: 
+113: Expand the pill for one-click toggles (**System audio**, **Wake**, **Overlay + `@ff`**, **Shortcuts**), offline **Test overlay** / **Clear overlay**, live **Log**, and **Settings** that apply immediately and auto-save to `config.toml`.
+114: 
+115: <table>
+116:   <tr>
+117:     <td width="50%">
+118:       <picture>
+119:         <source media="(prefers-color-scheme: dark)" srcset="docs/images/bar-expanded-dark.webp">
+120:         <img src="docs/images/bar-expanded-light.webp" alt="Expanded Freefall floating control bar showing prompt, toggles, overlay tests, log, and settings.">
+121:       </picture>
+122:       <br>
+123:       <sub><strong>Expanded bar</strong> — prompt, mic, system audio, wake word, overlay/<code>@ff</code>, Hyprland shortcuts, and offline overlay test.</sub>
+124:     </td>
+125:     <td width="50%">
+126:       <picture>
+127:         <source media="(prefers-color-scheme: dark)" srcset="docs/images/bar-settings-dark.webp">
+128:         <img src="docs/images/bar-settings-light.webp" alt="Freefall live Settings panel showing General, Audio, Wake, and Actions tabs.">
+129:       </picture>
+130:       <br>
+131:       <sub><strong>Live Settings</strong> — theme, reasoning effort, FPS, typewriter animation, portal input, monitors, wake word, and <code>@ff</code> actions.</sub>
+132:     </td>
+133:   </tr>
+134: </table>
+135: 
+136: ### Standalone Android overlay
+137: 
+138: The native Kotlin/Compose Android app ([`android/`](android/)) runs directly on your phone or foldable with a click-through ink layer, tap ripples, and a draggable HUD pill (long-press the pill for live controls).
+139: 
+140: <div align="center">
+141:   <img src="docs/images/android-overlay.webp" width="560" alt="Freefall Android overlay showing Skydive drawing a yellow parachute and label over a falling Android alongside the floating dark Listening HUD pill.">
+142:   <br>
+143:   <sub>Live on Android — Skydive drawing a parachute and <code>Parachute!</code> callout while the floating HUD listens (<a href="https://drive.google.com/file/d/1I0YKMxVEWUll_I3lxqzXhACfKHETfMcG/view">watch the Android demo</a>).</sub>
+144:   <br>
+145:   <sub>Android is a trademark of Google LLC. The robot is adapted from Google’s work under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</sub>
+146: </div>
+147: 
+148: ---
+149: 
+150: ## Highlights
+151: 
+152: - **Direct native WebRTC (`/realtime/sd`)** — Written in Rust with OpenH264 video, Opus audio, and a pre-negotiated SCTP data channel. Pure-Rust ink rendering (`tiny-skia` + `cosmic-text`) with no Cairo or Pango dependency.
+153: - **Click-through overlays everywhere** — `wlr-layer-shell` on Hyprland, Sway, Niri, and KDE Plasma; native GNOME Shell 45–51 extension; X SHAPE 1.1 on X11; Win32 layered transparent window on Windows; two-window native overlay on Android.
+154: - **Offline hands-free wake word** — Pure-Rust streaming Zipformer keyword spotter (`tract-onnx`). Say **“hey freefall”** to connect and **“stop freefall”** to tear down immediately — zero cloud wake-word traffic while on standby.
+155: - **Desktop-native integration** — Automatic described `Super` shortcut discovery on Hyprland, multi-monitor capture (`--monitors all`), allowlisted `@ff` local actions, system audio sharing, and an optional parent Codex model that directs Skydive (`--planner`).
+156: - **Safety & transparency built in** — Offline `--demo` mode needs no account, `--print-context` previews exact instructions before connecting, `Esc Esc` immediately stops and releases all held input, and `--probe` / `--doctor` checks your environment without capturing the screen.
+157: 
+158: ---
+159: 
+160: ## Supported environments
+161: 
+162: | Environment | Screen capture | Click-through ink overlay | Input & hotkeys | Audio (`--mic` / playback) |
+163: |---|---|---|---|---|
+164: | **Linux — Hyprland** *(Wayland)* | `grim` (focused or `--monitors all`) | `wlr-layer-shell` + fractional scaling | `hyprctl`, `freefall-wayland`, `wtype`/`ydotool`, launcher (`dms`/`fuzzel`/`rofi`/`wofi`), auto `Super` shortcut discovery | PulseAudio / PipeWire-Pulse (`pacat`) + `--system-audio` |
+165: | **Linux — Sway** *(Wayland)* | `grim` | `wlr-layer-shell` + fractional scaling | Compositor-scoped `freefall-wayland` + `wtype` | PulseAudio / PipeWire-Pulse (`pacat`) + `--system-audio` |
+166: | **Linux — Niri** *(Wayland)* | `grim` (focused output) | `wlr-layer-shell` + fractional scaling | Output-scoped pointer via `freefall-wayland`, virtual keyboard, `wtype`, `niri msg` workspace hotkeys | PulseAudio / PipeWire-Pulse (`pacat`) + `--system-audio` |
+167: | **Linux — KDE Plasma** *(Wayland)* | XDG Desktop Portal `ScreenCast` + PipeWire (`restore_token`) | `wlr-layer-shell` (`xdg-output` monitor matching + fractional scaling) | Combined `RemoteDesktop` + `libei` (EIS) with D-Bus fallback; KRunner & KWin hotkeys | PulseAudio / PipeWire-Pulse (`pacat`) + `--system-audio` |
+168: | **Linux — GNOME** *(Wayland)* | XDG Desktop Portal `ScreenCast` + PipeWire (`restore_token`) | Optional GNOME Shell 45–51 extension (`freefall --install-gnome-extension`) | Combined `RemoteDesktop` + `libei` (EIS) with D-Bus fallback; GNOME Overview & workspace hotkeys | PulseAudio / PipeWire-Pulse (`pacat`) + `--system-audio` |
+169: | **Linux — X11** | RandR 1.5 (primary, connector or all) | X SHAPE 1.1 click-through ink and floating bar replies | XTest (`enigo`) | PulseAudio / PipeWire-Pulse (`pacat`) + `--system-audio` |
+170: | **Windows** *(x86_64)* | DXGI/GDI cursor capture (`--monitors` / `--monitors all`) | Persistent native Win32 layered window per monitor (`WS_EX_LAYERED \| WS_EX_TRANSPARENT`) | `enigo` (`SendInput`, virtual-desktop multi-monitor) | Native WASAPI (`cpal`) + WASAPI loopback (`--system-audio`) |
+171: | **Android** *(on-device app, [`android/`](android/))* | Shizuku `UserService` (~100 ms) or Portal fallback (~400 ms) | Two-window native overlay: click-through ink, leader callouts & tap ripples + draggable HUD pill & controls card | Shizuku `UiAutomation` / Portal touch, swipe, typing & nav keys | Native Android WebRTC (`microphone` FGS) + dictation |
+172: | **Android** *(PC via ADB)* | `adb exec-out screencap` (540×1200 portrait) | Not available | `adb shell input` (taps, swipes, ASCII text, nav keys) | — |
+173: | **Sandbox** *(default)* | Built-in synthetic two-button desktop (pure Rust) | Rendered directly into the sandbox stream | Virtual pointer, keyboard, and buttons | Optional |
+174: 
+175: <details>
+176: <summary><strong>Platform-specific notes (Niri, GNOME, KDE Plasma, Android, Sandbox)</strong></summary>
+177: 
+178: - **Niri:** Requires `WAYLAND_DISPLAY`, a live `NIRI_SOCKET` served by the same process, and the `niri` CLI on `PATH` (check with `freefall --doctor`). Capture, ink, and pointer input target the output focused at startup, including rotated and flipped outputs. If the focused output is absent or disabled, Freefall selects the first enabled output by name. Multiple outputs require virtual pointer protocol v2. After each configured `@ff` action Freefall rechecks the focused output — for example, map `monitor next` to `["niri", "msg", "action", "focus-monitor-next"]` to switch capture, pointer, and ink together. Virtual `Super` chords do not trigger Niri bindings; use `Ctrl` for app shortcuts, `hotkey spotlight` for the launcher, and `@ff` actions for workspace changes.
+179: - **GNOME Wayland overlay:** GNOME Mutter does not implement `wlr-layer-shell`. Run `freefall --install-gnome-extension` to install or update the click-through ink overlay. If GNOME Shell has not discovered it yet, log out and back in, then run `gnome-extensions enable freefall-overlay@freefall.local`. Without the extension, Freefall still runs cleanly with capture, voice, and input.
+180: - **KDE Plasma & GNOME portals:** Portal sessions save a single-use `restore_token` under `$XDG_STATE_HOME/freefall/` (mode `0600`) so subsequent connections skip repeating the share dialog. Input prefers `libei` (EIS) and falls back to RemoteDesktop D-Bus when EIS cannot provide the granted devices. Freefall strictly respects granted permissions (a view-only session still shows ink, and denied input never falls back to `ydotool`, `wtype`, or shortcuts). Override with `--portal-input dbus` or `--portal-input eis` (or `portal_input` in `config.toml` / **Settings → General → Portal input**).
+
+(Showing lines 1-180 of 512. Use offset=181 to continue.)
+</content>

@@ -1,0 +1,17 @@
+[du-archive] 2026-12-10T153404+08:00 | role=tool | blocks=text
+────────────
+powershell.exe : 
+At line:1 char:129
++ ... ew($false); powershell.exe -NoProfile -ExecutionPolicy Bypass -File " ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Warning: D:\agy\bin is not present in your active Environment PATH.
+Please restart your active terminal session, or add it manually if needed.
+
+
+✅ Antigravity CLI binary placed successfully at C:\Users\31617\AppData\Local\agy\bin\agy.exe
+Note: The binary is installed, but it is not in your active PATH. Please follow the instructions above to add it, then restart your terminal session.
+
+[exit code: 1]

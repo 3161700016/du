@@ -1,0 +1,191 @@
+[du-archive] 2026-12-17T200151+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\session\planner\task.rs</path>
+<type>file</type>
+<content>
+1: use std::collections::VecDeque;
+2: 
+3: use serde::Serialize;
+4: use serde_json::Value;
+5: 
+6: use crate::session::{PlannerActivity, PlannerMessage, PlannerReport};
+7: 
+8: #[derive(Serialize)]
+9: pub(super) struct Dispatch {
+10:     pub text: String,
+11:     pub accepted: bool,
+12:     #[serde(skip)]
+13:     pub event_id: String,
+14: }
+15: 
+16: #[derive(Default, Serialize)]
+17: pub(super) struct Task {
+18:     pub goal: String,
+19:     pub updates: VecDeque<String>,
+20:     pub memory: String,
+21:     pub directive: Option<Dispatch>,
+22:     pub last_message: Option<Dispatch>,
+23:     pub waiting_for_user: Option<String>,
+24:     pub progress: Progress,
+25:     #[serde(skip)]
+26:     pub exchange: Vec<Value>,
+27: }
+28: 
+29: impl Task {
+30:     pub fn activity(&self) -> Box<PlannerActivity> {
+31:         let preview = |text: &String| match text.char_indices().nth(1024) {
+32:             Some((end, _)) => format!("{}…", &text[..end]),
+33:             None => text.clone(),
+34:         };
+35:         let message = |d: &Dispatch| PlannerMessage {
+36:             text: d.text.clone(),
+37:             accepted: d.accepted,
+38:         };
+39:         Box::new(PlannerActivity {
+40:             goal: preview(&self.goal),
+41:             latest_update: self.updates.back().map(preview),
+42:             directive_number: self.progress.directive_number,
+43:             directive: self.directive.as_ref().map(message),
+44:             message: self.last_message.as_ref().map(message),
+45:             reports: self
+46:                 .progress
+47:                 .reports
+48:                 .iter()
+49:                 .rev()
+50:                 .take(4)
+51:                 .cloned()
+52:                 .collect(),
+53:         })
+54:     }
+55: 
+56:     pub fn update(&mut self, text: &str) {
+57:         self.waiting_for_user = None;
+58:         if self.goal.is_empty() {
+59:             self.goal = text.to_owned();
+60:         } else {
+61:             push(&mut self.updates, text.to_owned());
+62:         }
+63:     }
+64: 
+65:     pub fn accept(&mut self, id: &str) -> bool {
+66:         for dispatch in [&mut self.directive, &mut self.last_message]
+67:             .into_iter()
+68:             .flatten()
+69:         {
+70:             if dispatch.event_id == id && !dispatch.accepted {
+71:                 dispatch.accepted = true;
+72:                 return true;
+73:             }
+74:         }
+75:         false
+76:     }
+77: 
+78:     pub fn hold(&mut self) -> bool {
+79:         self.last_message = None;
+80:         self.directive.take().is_some()
+81:     }
+82: }
+83: 
+84: fn push<T>(queue: &mut VecDeque<T>, value: T) {
+85:     if queue.len() == 16 {
+86:         queue.pop_front();
+87:     }
+88:     queue.push_back(value);
+89: }
+90: 
+91: #[derive(Default, Serialize)]
+92: pub(super) struct Progress {
+93:     pub directive_number: u64,
+94:     succeeded: u64,
+95:     failed: u64,
+96:     recent_actions: VecDeque<Action>,
+97:     observations: VecDeque<Observation>,
+98:     reports: VecDeque<PlannerReport>,
+99:     pub new_reports: u64,
+100: }
+101: 
+102: #[derive(Serialize)]
+103: struct Action {
+104:     kind: &'static str,
+105:     succeeded: bool,
+106:     count: u64,
+107: }
+108: 
+109: #[derive(Serialize, PartialEq)]
+110: #[serde(rename_all = "snake_case")]
+111: enum Observation {
+112:     Label(String),
+113:     Reply(String),
+114: }
+115: 
+116: impl Progress {
+117:     pub fn observe(&mut self, text: &str, reply: bool) -> bool {
+118:         let text = text.trim();
+119:         if text.is_empty() {
+120:             return false;
+121:         }
+122:         if let Some(report) = text.strip_prefix("[To Planner]") {
+123:             let report = PlannerReport {
+124:                 directive_number: self.directive_number,
+125:                 text: report.trim().chars().take(512).collect(),
+126:             };
+127:             if report.text.is_empty() || self.reports.back() == Some(&report) {
+128:                 return false;
+129:             }
+130:             push(&mut self.reports, report);
+131:             self.new_reports += 1;
+132:             return true;
+133:         }
+134:         let observation = if reply {
+135:             Observation::Reply(text.chars().take(512).collect())
+136:         } else {
+137:             Observation::Label(text.chars().take(256).collect())
+138:         };
+139:         if self.observations.back() != Some(&observation) {
+140:             push(&mut self.observations, observation);
+141:         }
+142:         false
+143:     }
+144: 
+145:     pub fn command(&mut self, kind: &str, succeeded: bool, reply: Option<&str>) -> bool {
+146:         if succeeded {
+147:             self.succeeded += 1;
+148:         } else {
+149:             self.failed += 1;
+150:         }
+151:         // Never include typed text, key names, coordinates or local action arguments.
+152:         let kind = match kind {
+153:             "computer.click" => "click",
+154:             "computer.drag" => "drag",
+155:             "computer.move" => "move",
+156:             "computer.scroll" => "scroll",
+157:             "computer.press" | "computer.hotkey" | "computer.hold" | "computer.release" => {
+158:                 "key/button"
+159:             }
+160:             "computer.text" => "text",
+161:             "computer.confirm" => "confirmation",
+162:             "computer.sleep" | "computer.wait" => "wait",
+163:             _ if crate::ink::is_drawing(kind) => "drawing",
+164:             _ => "other",
+165:         };
+166:         if let Some(action) = self.recent_actions.back_mut()
+167:             && action.kind == kind
+168:             && action.succeeded == succeeded
+169:         {
+170:             action.count += 1;
+171:         } else {
+172:             push(
+173:                 &mut self.recent_actions,
+174:                 Action {
+175:                     kind,
+176:                     succeeded,
+177:                     count: 1,
+178:                 },
+179:             );
+180:         }
+181:         succeeded && reply.is_some_and(|text| self.observe(text, true))
+182:     }
+183: }
+
+(End of file - total 183 lines)
+</content>

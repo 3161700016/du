@@ -1,0 +1,154 @@
+[du-archive] 2026-12-17T195047+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\main.rs</path>
+<type>file</type>
+<content>
+1: use anyhow::Result;
+2: use clap::Parser;
+3: use freefall::{
+4:     auth,
+5:     backend::Backend,
+6:     options::{Options, Transport},
+7:     protocol::{self, Trace},
+8: };
+9: use std::process::ExitCode;
+10: 
+11: async fn run_async(opts: Options) -> Result<()> {
+12:     if opts.login {
+13:         return auth::login_for(&opts.accounts).await;
+14:     }
+15:     if opts.install_gnome_extension {
+16:         return freefall::gnome_overlay::install_extension().await;
+17:     }
+18:     if opts.probe {
+19:         return protocol::probe_for(&opts.accounts).await;
+20:     }
+21:     if opts.demo {
+22:         return freefall::demo::run(&opts).await;
+23:     }
+24:     if opts.wake_word_enabled() {
+25:         return freefall::wake::run_headless(opts).await;
+26:     }
+27:     let trace = Trace::open(opts.trace.as_deref())?;
+28:     let backend = Backend::open(&opts).await?;
+29:     match opts.transport() {
+30:         Transport::Rust => freefall::native::run(&opts, backend, trace).await,
+31:         Transport::Chrome => freefall::browser::run(opts, backend, trace).await,
+32:     }
+33: }
+34: 
+35: fn run(mut opts: Options) -> Result<()> {
+36:     #[cfg(target_os = "linux")]
+37:     if opts.list_displays {
+38:         return freefall::backend::list_x11_displays();
+39:     }
+40:     #[cfg(windows)]
+41:     if opts.list_displays {
+42:         return freefall::backend::list_windows_displays();
+43:     }
+44:     opts.load_session_config()?;
+45:     opts.validate()?;
+46:     if !(opts.demo || opts.print_context || opts.install_gnome_extension) {
+47:         opts.accounts = auth::Accounts::load(opts.account.as_deref(), opts.login)?;
+48:     }
+49:     let runtime = tokio::runtime::Builder::new_multi_thread()
+50:         .worker_threads(3)
+51:         .enable_all()
+52:         .build()?;
+53:     if opts.print_context {
+54:         let backend = runtime.block_on(Backend::open(&opts))?;
+55:         let session = runtime.block_on(backend.screen.prepare_session(&opts, &backend.capture))?;
+56:         println!("{}", session["context"].as_str().unwrap_or_default());
+57:         Ok(())
+58:     } else if opts.bar {
+59:         freefall::bar::run(opts, runtime.handle().clone())
+60:     } else {
+61:         runtime.block_on(run_async(opts))
+62:     }
+63: }
+64: 
+65: fn main() -> ExitCode {
+66:     #[cfg(windows)]
+67:     enable_windows_dpi_awareness();
+68: 
+69:     #[cfg(windows)]
+70:     let desktop_launch = windows_desktop_launch();
+71:     #[cfg(not(windows))]
+72:     let desktop_launch = false;
+73: 
+74:     let opts = if desktop_launch {
+75:         Options::parse_from(["freefall", "--mode", "windows", "--bar"])
+76:     } else {
+77:         Options::parse()
+78:     };
+79:     match run(opts) {
+80:         Ok(()) => ExitCode::SUCCESS,
+81:         Err(e) => {
+82:             #[cfg(windows)]
+83:             if desktop_launch {
+84:                 show_windows_startup_error(&e);
+85:             }
+86:             eprintln!("freefall: {e:#}");
+87:             ExitCode::FAILURE
+88:         }
+89:     }
+90: }
+91: 
+92: #[cfg(any(windows, test))]
+93: fn is_desktop_launch(arg_count: usize, console_processes: u32) -> bool {
+94:     // Explorer starts a console executable with its own console. An existing
+95:     // shell shares its console with the child. Zero means the query failed.
+96:     arg_count == 1 && console_processes == 1
+97: }
+98: 
+99: #[cfg(windows)]
+100: fn windows_desktop_launch() -> bool {
+101:     use windows_sys::Win32::System::Console::{FreeConsole, GetConsoleProcessList};
+102: 
+103:     let mut attached = [0; 2];
+104:     let count = unsafe { GetConsoleProcessList(attached.as_mut_ptr(), 2) };
+105:     if !is_desktop_launch(std::env::args_os().len(), count) {
+106:         return false;
+107:     }
+108:     unsafe { FreeConsole() };
+109:     true
+110: }
+111: 
+112: #[test]
+113: fn only_an_argument_free_private_console_opens_the_bar() {
+114:     assert!(is_desktop_launch(1, 1));
+115:     assert!(!is_desktop_launch(1, 0));
+116:     assert!(!is_desktop_launch(1, 2));
+117:     assert!(!is_desktop_launch(2, 1));
+118: }
+119: 
+120: #[cfg(windows)]
+121: fn show_windows_startup_error(error: &anyhow::Error) {
+122:     use windows_sys::Win32::UI::WindowsAndMessaging::{MB_ICONERROR, MessageBoxW};
+123: 
+124:     let title: Vec<_> = "Freefall".encode_utf16().chain([0]).collect();
+125:     let message: Vec<_> = format!("{error:#}").encode_utf16().chain([0]).collect();
+126:     unsafe {
+127:         MessageBoxW(
+128:             std::ptr::null_mut(),
+129:             message.as_ptr(),
+130:             title.as_ptr(),
+131:             MB_ICONERROR,
+132:         );
+133:     }
+134: }
+135: 
+136: #[cfg(windows)]
+137: fn enable_windows_dpi_awareness() {
+138:     use windows_sys::Win32::UI::HiDpi::{
+139:         DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext,
+140:     };
+141:     // Ensure xcap, enigo (GetSystemMetrics), and the Win32 layered overlay all
+142:     // share physical pixel coordinates on scaled displays.
+143:     unsafe {
+144:         let _ = SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+145:     }
+146: }
+
+(End of file - total 146 lines)
+</content>

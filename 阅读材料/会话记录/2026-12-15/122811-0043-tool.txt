@@ -1,0 +1,5 @@
+[du-archive] 2026-12-15T122811+08:00 | role=tool | blocks=text
+────────────
+[('numpy', True), ('pandas', True), ('matplotlib', True), ('scipy', True), ('openpyxl', True), ('docx', True)]
+
+

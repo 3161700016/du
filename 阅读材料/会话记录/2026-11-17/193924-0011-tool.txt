@@ -1,0 +1,4 @@
+[du-archive] 2026-11-17T193924+08:00 | role=tool | blocks=text
+────────────
+(no new output)
+[status: running]

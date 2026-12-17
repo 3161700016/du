@@ -1,0 +1,3 @@
+[du-archive] 2026-12-15T123822+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+Next I'll scan the Markdown report for stray control characters and the two table captions, to confirm the earlier insertions left no formatting damage.

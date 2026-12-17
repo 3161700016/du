@@ -1,0 +1,22 @@
+[du-archive] 2026-12-15T122721+08:00 | role=tool | blocks=text
+────────────
+
+Name                            PSIsContainer Length 
+----                            ------------- ------ 
+latex-template                           True        
+光泵磁共振                                    True        
+光谱仪软件逆向                                  True        
+塞曼效应                                     True        
+核磁共振                                     True        
+磁共振专题探究                                  True        
+钠原子光谱                                    True        
+铁磁共振                                     True        
+锁相放大器                                    True        
+周四下午-2026-2027第一学期2403班选课表.xlsx         False 10683  
+实验报告模板-理科物理实验IV.doc                     False 192000 
+实验报告模板.txt                              False 649    
+钠原子光谱.zip                               False 4139197
+
+
+
+

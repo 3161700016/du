@@ -1,0 +1,12 @@
+[du-archive] 2026-12-17T212537+08:00 | role=tool | blocks=text
+────────────
+[stderr]
+At line:1 char:336
++ ... ; for($i=$start;$i -le $end -and $i -le $t.Count;$i++){ "L$i: $($t[$i ...
++                                                               ~~~
+Variable reference is not valid. ':' was not followed by a valid variable name character. Consider using ${} to 
+delimit the name.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : InvalidVariableReferenceWithDrive
+ 
+[exit code: 1]

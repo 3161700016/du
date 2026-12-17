@@ -1,0 +1,27 @@
+[du-archive] 2026-11-09T224232+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\塞曼效应\预习实验报告\sections\01-objectives.tex</path>
+<type>file</type>
+<content>
+1: \section{实验目的与实验仪器}
+2: 
+3: \textbf{实验目的}
+4: \begin{enumerate}
+5:   \item 观察汞 $\qty{546.1}{nm}$ 谱线在磁场中的塞曼分裂现象，学会用偏振片区分 $\pi$ 成分与 $\sigma$ 成分，理解正常塞曼效应与反常塞曼效应的规律及其成因。
+6:   \item 学习法布里—珀罗（Fabry--P\'{e}rot，简称 F-P）标准具多光束干涉的原理，掌握用它分辨和测量 $\sim10^{-3}\ \mathrm{nm}$ 量级微小波长差的方法。
+7:   \item 由塞曼分裂的波数差测定电子的荷质比 $e/m_{e}$，与公认值 $1.76\times10^{11}\ \mathrm{C/kg}$ 比较，加深对原子磁矩空间量子化的理解。
+8: \end{enumerate}
+9: 
+10: \textbf{实验仪器}　FD-ZM-B 型塞曼效应实验仪一套，主要由下列部分组成：
+11: \begin{itemize}
+12:   \item 笔形汞灯（谱线 $\qty{546.1}{nm}$）及其电源；
+13:   \item 电磁铁（带极头）与稳流励磁电源；控制主机内含磁场测量与显示（特斯拉计）；
+14:   \item 法布里—珀罗标准具（两板间隔 $d=\qty{2}{mm}$，介质折射率 $n=1.464$）；
+15:   \item 中心波长 $\qty{546.1}{nm}$ 的干涉滤色片；
+16:   \item 偏振片、会聚透镜、成像透镜；
+17:   \item 读数望远镜（带测微鼓轮）；
+18:   \item 光学导轨与可调支架若干。
+19: \end{itemize}
+
+(End of file - total 19 lines)
+</content>

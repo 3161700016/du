@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T175820+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+改 MD 结语，再按新配色排版 HTML。

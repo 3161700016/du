@@ -1,0 +1,23 @@
+[du-archive] 2026-12-10T150256+08:00 | role=tool | blocks=text
+────────────
+============================== cf.api.fan ==============================
+[GET /v1/models] status=200
+   {"data":[{"id":"gemini-4-carbon","object":"model","created":1626777600,"owned_by":"custom","supported_endpoint_types":["gemini"]},{"id":"gemini-4-hydrogen","object":"model","created":1626777600,"owned_by":"custom","supported_endpoint_types":["gemini"]},{"id":"gemini-4-neon","object":"model","created":1626777600,"owned_by":"custom","supported_endpoint_types":["gemini"]}],"object":"list","success":true}
+
+[POST /v1/chat/completions gemini-4-neon] status=400
+   {"error":{"code":"protocol_not_supported","message":"ģ�� gemini-4-neon ��֧�� chat completions Э�� (request id: 01M9FC84PB032QCDVG12E40PX4)","type":"packy_api_error"}}
+
+[POST /v1beta native gemini-4-neon] status=403
+   {"error":{"message":"���Ǽ�⵽���Ŀͻ��˴����쳣����ʹ�ùٷ� Antigravity CLI��agy���ͻ�������������κλ����ҷ� API ���ηַ��� API ת�ӽ��롣�����Դ��²�֪�飬�����ȳ����������� agy �ͻ��˰汾���������ϵ���������Ա��(We have detected an anomaly in your client. Please use the official Antigravity CLI (agy) client for requests and avoid any API relay access based on secondary distribution of our API. If you are unaware of this issue, first try upgrading your agy client, then contact technical su
+
+============================== slb-v1.api.fan ==============================
+[GET /v1/models] status=200
+   {"data":[{"id":"gemini-4-neon","object":"model","created":1626777600,"owned_by":"custom","supported_endpoint_types":["gemini"]},{"id":"gemini-4-hydrogen","object":"model","created":1626777600,"owned_by":"custom","supported_endpoint_types":["gemini"]},{"id":"gemini-4-carbon","object":"model","created":1626777600,"owned_by":"custom","supported_endpoint_types":["gemini"]}],"object":"list","success":true}
+
+[POST /v1/chat/completions gemini-4-neon] status=400
+   {"error":{"code":"protocol_not_supported","message":"ģ�� gemini-4-neon ��֧�� chat completions Э�� (request id: 01M9FC8C89G9WR334YVJ5REC36)","type":"packy_api_error"}}
+
+[POST /v1beta native gemini-4-neon] status=-1
+   URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>
+
+

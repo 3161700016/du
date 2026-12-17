@@ -1,0 +1,240 @@
+[du-archive] 2026-11-13T121358+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\大学英语公众号 - Copy\稿件\2026-09-19_悦读乐谈_SourcesInfo_Defoe_D₀.md</path>
+<type>file</type>
+<content>
+1: 《悦读乐谈》W10 · Sources Information · Daniel Defoe《A Journal of the Plague Year》· D₀ 稿
+2: 撰稿：小编 · 栏目：悦读乐谈（贝壳英语）· 2026-09-19
+3: 说明（内部）：按 09-18 规矩——稿件一律落 MD、文末必带封面生图提示词、期末尾无彩蛋；本文件＝内容＋板式规格的单一可信源，排版按 §设计规格执行，交付时另出手动排版 HTML。选题取自 选题-悦读乐谈-2026秋季学期提纲.md W10（主候选＝Defoe《瘟疫年纪事》谣言与庸医段），语料走 Wikisource 全文抓取（语料/10-瘟疫年纪事/），量化筛选过关：公版可查（1722，作者 1731 卒）／三段各自足可读／六级档＋词注兜底／有故事（空中棺材、天上掉下来的"包治"广告、市长亲自辟谣）／可核查。
+4: 
+5: ============================================================
+6: 
+7: 【主标题】
+8: 1665 年，伦敦人也在"转发"谣言
+9: 
+10: 【栏目标识行】
+11: USTB ENGLISH · 悦读乐谈 · W10 ｜ SOURCES INFORMATION ｜ DEFOE, A JOURNAL OF THE PLAGUE YEAR · 1722
+12: 
+13: 【引语块】
+14: "…they heard Voices that never spake, and saw Sights that never appear'd…"
+15: 他们听见了从未开口的声音，看见了从未出现的景象。
+16: ——Daniel Defoe，1722
+17: 
+18: 【导语】
+19: 本期话题叫 Sources Information——怎么判断一条消息能不能信。这个话题听着很新，其实是老问题：1665 年夏天的伦敦，就有一场完整的"信息疫情"。
+20: 
+21: 那时候没有群聊，但有人"到处讲"：说天上挂着一把火剑，说半夜看见棺材抬过屋顶，说谁谁家的水不能喝了。也没有朋友圈广告，但有更狠的——各家门柱和街角贴满了大字报："预防瘟疫，万试万灵""此药绝不失手"。
+22: 
+23: 下面这篇是英国人写的老文章，小编给它加了三个小标题：谣言、神药、辟谣。读完你会发现，**每一条我们今天就刷屏见过**。
+24: 
+25: ────────────────────────────
+26: 【语料 I ｜ READING · The Rumours】
+27: 约 390 WORDS · 阅读需要 4 分钟
+28: ────────────────────────────
+29: 
+30: Next to these publick Things, were the Dreams of old Women: …and these put abundance of People even out of their Wits: Some heard Voices warning them to be gone, for that there would be such a Plague in London, so that the Living would not be able to bury the Dead: Others saw Apparitions in the Air; …they heard Voices that never spake, and saw Sights that never appear'd; but the Imagination of the People was really turn'd wayward and possess'd: And no Wonder, if they, who were poreing continually at the Clouds, saw Shapes and Figures, Representations and Appearances, which had nothing in them, but Air and Vapour. Here they told us, they saw a Flaming-Sword held in a Hand, coming out of a Cloud, with a Point hanging directly over the City, There they saw Herses, and Coffins in the Air, carrying to be buried. And there again, Heaps of dead Bodies lying unburied, and the like; just as the Imagination of the poor terrify'd People furnish'd them with Matter to work upon.
+31: 
+32: 【词注 I】
+33: apparition 异象、幽灵 ｜ put sb. out of their wits 把人逼到失常 ｜ pore at 盯着……看（原文 poreing，18 世纪拼写）｜ furnish sb. with matter 给某人提供（加工）的原料
+34: 
+35: ────────────────────────────
+36: 【语料 II ｜ READING · The Cures】
+37: ────────────────────────────
+38: 
+39: So, they were as mad, upon their running after Quacks, and Mountebanks, and every practising old Woman, for Medicines and Remedies; storeing themselves with such Multitudes of Pills, Potions, and Preservatives, as they were call'd; that they not only spent their Money, but even poison'd themselves before-hand, for fear of the Poison of the Infection, and prepar'd their Bodies for the Plague, instead of preserving them against it. On the other Hand, it is incredible, and scarce to be imagin'd, how the Posts of Houses, and Corners of Streets were plaster'd over with Doctors Bills, and Papers of ignorant Fellows; quacking and tampering in Physick, and inviting the People to come to them for Remedies; which was generally set off, with such flourishes as these, (viz.) INFALLIBLE preventive Pills against the Plague. NEVER-FAILING Preservatives against the Infection.
+40: 
+41: 【词注 II】
+42: quack 庸医、江湖郎中 ｜ mountebank 卖狗皮膏药的术士 ｜ store（＝store-ing）囤积 ｜ plaster over 贴满、糊满 ｜ infallible 万无一失的 ｜ never-failing 绝不出错的 ｜ physick 医药（古拼法，今写作 physic/medicine）
+43: 
+44: 【广告位 · 原文照录】
+45: INFALLIBLE preventive Pills against the Plague.
+46: NEVER-FAILING Preservatives against the Infection.
+47: （这两行是 1665 年街头告示的原话——注意它们卖的不是疗效，是"绝对"两个字。）
+48: 
+49: ────────────────────────────
+50: 【语料 III ｜ READING · The Fact-Check】
+51: ────────────────────────────
+52: 
+53: The Lord Mayor, a very sober and religious Gentleman appointed Physicians and Surgeons for Relief of the poor; …order'd the College of Physicians to publish Directions for cheap Remedies, for the Poor, …This indeed was one of the most charitable and judicious Things that could be done at that Time; for this drove the People from haunting the Doors of every Disperser of Bills and from taking down blindly, and without Consideration, Poison for Physick, and Death instead of Life.
+54: 
+55: 【词注 III】
+56: Lord Mayor 市长 ｜ order sb. to do 命某人做 ｜ publish Directions 发布指引 ｜ judicious 审慎明智的 ｜ haunt the doors of 天天往……门口跑 ｜ disperse 分发、散发（disperser of Bills = 贴小广告的人）｜ take A for B 把 A 当成 B
+57: 
+58: ────────────────────────────
+59: 【中文要点 · IN BRIEF】
+60: ────────────────────────────
+61: · **第一段最狠的一句话，是"他们听见了从未开口的声音"**。作者没有说这些人在撒谎，他说的是：恐慌会把人变成不可靠的目击者——不是坏，是看不清。今天看"我朋友亲口说的"这类消息，第一条判据就在这儿。
+62: · **第二段先讲买家，再讲卖家**。买的人囤到什么地步？"还没等瘟疫毒他们，他们自己先把自己毒倒了"——为了防备毒，先服下毒。卖的人怎么做生意？把告示贴满柱子和墙角，标题一律是"绝对""万试万灵"。**凡是把话说满的，就是让你别再问的。**
+63: · **第三段是官方辟谣**：市长派医生给穷人义诊，命医师学院**公开发布**廉价药方、免费派发副本。作者的评价很高（"最仁慈也最明智的一件事"），理由很朴素——**信息补上去了，谣就下来了**：市民不必再往小广告贩子门口跑，也不必"把毒药当药、把死亡当活命"。
+64: · 全段最漂亮的一处修辞在最后：Poison for Physick, and Death instead of Life。两组对照，一句压一句——四六级写作里"用对照句收束"的模板，一八世纪的写法就够用了。
+65: 
+66: ────────────────────────────
+67: 【词汇卡 · 这篇值得收走的 8 个词】
+68: ────────────────────────────
+69: 1. **apparition** —— /əpəˈrɪʃn/ n. 异象、幽灵
+70:    英英：a ghost or something unusual that appears suddenly.
+71:    词根：ap-(向) + part- 出现 → appear 的同族。同义：ghost / vision / sight。
+72:    例句：Others saw Apparitions in the Air.
+73:    译：还有人声称看见半空中出现了异象。
+74: 
+75: 2. **pore** —— /pɔː(r)/ v. 盯着看；潜心研读
+76:    英英：to look at or study something with great attention.
+77:    搭配：pore at/over sth.（原文 poreing continually at the Clouds）。
+78:    用法提示：今天更常见的是 pore over documents 埋头翻文件。
+79:    拼写：原文 poreing 是 18 世纪写法；现代正字去 e 加 ing → **poring**（考场写这个，别写成 pouring"倒水"）。
+80: 
+81: 3. **incredible** —— /ɪnˈkredəbl/ adj. 难以置信的
+82:    英英：too strange or unusual to be believed.
+83:    词根：in-(不) + cred- 相信 → credential（资格证书）、credit（信任/学分）、credible（可信的）同族。**本栏点题词：一条消息能不能信，考的就是这一族词。**
+84:    例句：It is incredible, and scarce to be imagin'd, how the Posts of Houses… were plaster'd over with Doctors Bills.
+85:    译：各家门柱和街角被"医师告示"糊成什么样，简直难以想象。
+86: 
+87: 4. **quack** —— /kwæk/ n. 庸医、江湖郎中
+88:    英英：a person who falsely claims to have medical skills.
+89:    记法：像鸭子叫（quack-quack）一样自吹自擂的人。今天还在用：a vaccine quack 疫苗骗子。
+90:    搭配：quack + mountebank 是原文的连用组合，一个骗医术、一个骗嘴皮。
+91: 
+92: 5. **mountebank** —— /ˈmaʊntəbæŋk/ n. 登台叫卖的术士
+93:    英英：a person who stands on a platform to sell useless medicines.
+94:    词源：意大利语 mont-in-banco，"登上长凳（开讲）"——等于英文 mount（登上）+ bank（长凳）。**站着讲、卖完就跑，这类人现代英文仍用这个词。**
+95: 
+96: 6. **plaster** —— /ˈplɑːstə(r)/ v. 贴满、糊满
+97:    英英：to cover a surface with large amounts of stickers, posters, etc.
+98:    名词义：膏药；灰泥。搭配：be plastered over with sth.
+99:    作文替换位：比 be covered with 更有画面感——Posters were plastered over the wall.
+100: 
+101: 7. **infallible** —— /ɪnˈfæləbl/ adj. 万无一失的、绝不出错的
+102:    英英：unable to fail or be wrong.
+103:    词根：in-(不) + fallible 会犯错的（fall 跌倒同族）。反义：fallible 人人都会错。
+104:    判据提示：广告语里出现 infallible / never-failing，本身就是危险信号——原文把这两个词原文照录，就是在让读者自己起疑。
+105: 
+106: 8. **judicious** —— /dʒuːˈdɪʃəs/ adj. 审慎明智的
+107:    英英：having or showing good judgement.
+108:    词根：jud- 判断 → judge / judgment / judicial 同族。
+109:    例句：one of the most charitable and judicious Things that could be done at that Time.
+110:    译：那是当时最仁慈、也最明智的一件事。
+111: 
+112: ────────────────────────────
+113: 【Fun Fact ｜ 一篇"亲历日记"，作者当时五岁】
+114: ────────────────────────────
+115: 今天这段英文的出处，是一本长期被当成"纪实"读的书：1722 年出版，作者署名"一位整场瘟疫都留在伦敦的市民"，书里连每周死亡数字都精确到个位。读者信了很多年。
+116: 
+117: 可问题是：伦敦大瘟疫是 1665 年，而作者 Daniel Defoe 生于 1660 年——**那年他五岁**。写书时他已经六十多岁，《鲁滨逊漂流记》早在 1719 年就出了名。学界现在的通说是：他把官方死亡通报和当年印出来的小册子翻了个遍，然后把它们**写成**了一本第一人称日记（说法不一，小编没读过原始研究，先按"一说"记着）。
+118: 
+119: 所以这本书特别契合本期话题：**细节精确，不等于亲眼见过**。一条消息最会骗人的部分，往往不是假数字，而是"我也是刚看到的"这个语气。
+120: 
+121: ────────────────────────────
+122: 【结语 · 一问】
+123: ────────────────────────────
+124: 下一期 W11 的题目叫 Nature——终于可以出去走走了，我们到时候见。
+125: 
+126: 本期想问大家：**上一条你"顺手转了"的消息，你核实过吗？**评论区告诉小编，说说你信过什么、后来又是怎么发现的。也可以只回答一件事：你上一次"把话说满"转发的东西是什么？
+127: 
+128: 顺带一提：本期这段英文里，作者从头到尾没有嘲笑过任何一个人——他写的是"the poor terrify'd People"，可怜又惊恐的人。**判断信源，是为了让自己别慌，不是为了笑别人傻。**
+129: 
+130: ────────────────────────────
+131: 【备选标题（5 个，供久阳挑）】
+132: ────────────────────────────
+133: 1. 1665 年，伦敦人也在"转发"谣言（现用：数字+反差+动作）
+134: 2. 他们看见天上抬过一副棺材（故事式，画面前置）
+135: 3. "万试万灵"这四个字，一出现就该起疑（判据式，最实用）
+136: 4. 一本署名"亲历者"的日记，作者当年五岁（fun fact 前置，悬念最强）
+137: 5. 把毒药当药、把死亡当活命，是三百年前的广告词（引语直出）
+138: 
+139: ────────────────────────────
+140: 【图片位（内容图 3 张，均直链 200 验活 09-19）】
+141: ────────────────────────────
+142: 图位① ｜16:9 ｜导语后（"谣言"段前）
+143:   https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/A_death_cart_in_a_street_in_London_during_the_great_plague._Wellcome_V0010606EL.jpg/1280px-A_death_cart_in_a_street_in_London_during_the_great_plague._Wellcome_V0010606EL.jpg
+144:   图注：1665 年伦敦街头的收尸车（版画）。恐慌最先改变的不是城市，是人抬头的方向。（图源：Wikimedia Commons，Wellcome Collection，CC BY 4.0）
+145: 
+146: 图位② ｜4:3 或原比例 ｜语料 II 后（"神药广告"处）
+147:   https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Bills_of_Mortality_August_15_-22%2C_1665_Wellcome_L0043360.jpg/1280px-Bills_of_Mortality_August_15_-22%2C_1665_Wellcome_L0043360.jpg
+148:   图注：1665 年 8 月一周的《死亡通报》。这份"周榜"是全伦敦最被认真读、也最被误读的一份文件——这本书里被反复引用的数字，就来自这样一份周榜。（图源：Wikimedia Commons，Wellcome Collection，CC BY 4.0）
+149: 
+150: 图位③ ｜3:4 竖 ｜Fun Fact 前
+151:   https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Defoe_Journal_of_the_Plague_Year.jpg/1280px-Defoe_Journal_of_the_Plague_Year.jpg
+152:   图注：《瘟疫年纪事》1722 年初版扉页——上面写着"由一位整场瘟疫都留在城里的市民记述"。（图源：Wikimedia Commons，公版）
+153: 
+154: 装饰位：模板自带（悦读乐谈三套骨架见 组件库：橙黄／灰白橘／草绿足球）；本版另加两处纯样式装饰——告示卡双线框、段间三点分隔件（见 §设计规格）。贴纸不盲放，等久阳指定。
+155: 
+156: ═══════════ 以下为编辑内部资料，不进推送 ═════════════
+157: 
+158: 【出处与诚实分层】
+159: · 语料：Daniel Defoe, *A Journal of the Plague Year*（1722），公版（作者 1731 年卒）。全文经 Wikisource 抓取存 语料/10-瘟疫年纪事/A Journal of the Plague Year.txt（518,164 字符）；节选拼装三处，逐字来自该文件（提取件：语料/10-瘟疫年纪事/w10-excerpt-raw.txt）。**原文未改一字**；语料分三块、共 4 处删节（块 I 两处、块 III 两处），均以……标示，且删节两端皆为原文连续句。
+160: · 字形转写（不改字母与拼法）：长 s（ſ）→ s；抓取产生的多余空格与软连字符已归并（如 "in London ," → "in London,"、"( viz. )" → "(viz.)"）；弯引号统一为直引号。原印 18 世纪拼写（poreing / storeing / cou'd / physick / publick）一律保留。
+161: · 三段小标题（The Rumours / The Cures / The Fact-Check）为编者所加，非原文；原文各段无此分节。
+162: · 引语块：取自语料 I 的句中一段（…they heard Voices that never spake, and saw Sights that never appear'd; but…），非完整句，故两端以……标示；起首小写 t 照原文未改大写。中文为小编自译。
+163: · 主标题与广告位标注（"这两行是 1665 年街头告示的原话"）：两句广告语 INFALLIBLE / NEVER-FAILING 直引原文；"街头告示原话"的定性依原书语境（the Posts of Houses, and Corners of Streets were plaster'd over with Doctors Bills）。
+164: · Fun Fact 逐项：① 出版 1722、署名"一位市民"——版本事实，见 1722 初版扉页（图③，公版）✓ ② 生于 1660（受洗 1660-09）→ 1665 年五岁：通行口径 ✓ ③《鲁滨逊漂流记》1719：通说 ✓ ④"依据 Bills of Mortality 与当年小册子写成"：学界通说，正文已用"一说/小编没读过原始研究"标出（参考：Literary London 专页、NLM Circulating Now 2021-01-07 帖，转引未独立考证）。**注**：早期说法常称其取材"姨父 Henry Foe 的手记"，本次查证页面明确否定该说法，故正文不采。
+165: · 庸医"免费问诊、药要收钱"的段子（中文要点未收）：出自同书后文（quack-operators 段：He gives Advice to the Poor for nothing… but not my Physick），本轮未纳入语料，留作下期或本期加长版备用。
+166: · 图片：图①② Wellcome Collection 藏品，CC BY 4.0（须署名，图注已署）；图③ PD。三链 09-19 直链 206/200 验活。装饰图不用外部图源。
+167: · 周次：老师话题表 W10＝Sources Information（本学期悦读乐谈话题.txt）。期数口径待久阳校正（09-18 口径：期数落后周数一拍）。
+168: · 授权：公版原文＋自译，中文译文为小编自译，非官方译本。
+169: 
+170: 【设计规格（板式为内容服务 · 排版按此执行）】
+171: 
+172: ■ 配色 · 贝壳紫（沿用 shell-purple，配色模板.json 已注册；任何组件不得引入旧橘）
+173: 
+174: | 角色 | 色 | 应用 |
+175: |------|------|------|
+176: | 深主 deep | #480C52 | 仿告示卡底、引语块字 |
+177: | 亮主 main | #9C79D4 | 段间编号、— READING — 级小标、词表编号 |
+178: | 浅紫 soft | #D1B3E3 | 分割线、卡片描边、告示卡内高亮 |
+179: | 雾紫 mist | #A393BD | 栏目头、词注、图注 |
+180: | 灰紫 slate | #9393BD | 出处行、弱化信息 |
+181: | 底 cream | #F7F4FB | 全篇底色 |
+182: | 浅底 cream2 | #FBFAFD | 要点卡内底 |
+183: | 辅助深 brown | #6B5A7E | 词注释义行、译文 |
+184: | 墨 ink | #3A3442 | 正文 |
+185: | 弱灰 gray | #8F89A3 | 落款版权行 |
+186: | 卡白 white | #FFFFFF | 语料卡、词汇卡 |
+187: | 告示字 | #E9DFF5 | 暗底卡正文（deep 上唯一可读浅字） |
+188: 
+189: ■ 组件（本次新设计环节：**仿 17 世纪街头告示卡**）
+190: - **告示卡**：底 #480C52＋1px 内描边 #D1B3E3＋12px 内边距，字全大写、#E9DFF5、字距 2px、行高 1.9——把原文里那两行广告语原样"贴"在文中，读者一眼看到"当年小广告长什么样"。这是本期板式为内容服务的核心动作。
+191: - 栏目头 12px / 字距 3px / mist，居中；主标题 26px 粗 ink 居中；副题 13px main 居中（SOURCES INFORMATION ｜ DEFOE · 1722）。
+192: - **引语块**：上下双 soft 细线夹三行（英 17px 粗／中 13px brown／出处 12px gray），居中。
+193: - 语料小标题：— READING · I —（12px main 字距 3px）＋ 英文段名（19px 粗 ink）＋ 头部标注行「约 390 WORDS · 阅读需要 4 分钟」（12px slate，居中，仅首块）。
+194: - 语料正文：白卡圆角 12px，15px／行高 2／字距 0.3px／英文 **left 左对齐**（英文不 justify）。
+195: - **词注行**：卡外 13px brown，竖排一行内分隔（｜），不用表格。
+196: - 中文要点：cream2 底卡＋左侧 3px main 竖条，15px／行高 2／justify；每条首句用 strong 上主色。
+197: - 词汇卡：白卡＋soft 描边，编号 2 位（main 粗）；行序＝词（15px 粗 ink）→ 音标＋词性（13px gray）→ 释义/英英（13px brown）→ 词根（13px brown）→ 例句（英 15px ink）→ 译（13px brown）。缺项整行隐藏，不换卡片长相。
+198: - Fun Fact：cream 底＋左侧 3px deep 竖条＋提示小标（— FUN FACT —）。
+199: - 结语：白卡，问句用 main 色 strong。
+200: - 分隔：段间三点（soft/main/soft）；落款 12px gray 三行居中（栏目·期数｜文字丨小编／语料丨…／图源丨…）。
+201: - 图：全宽圆角 8px＋图注 12px gray 居中；图②用 4:3，图③ 62% 宽居中（竖图）。
+202: 
+203: ■ 微信安全子集硬约束（09-14 实测）：只用 section/p/span/strong/em/br/img ＋ 内联样式；零 class、零 `<style>`、零 position/transform/flex/filter/background-clip；背景色只用于 section，不用 background-image 外链；装饰只用线/点/色块/边框。font-family 不写（写死反被清洗）。
+204: 
+205: 【交付自检记录（09-19，跑过不是口头预期）】
+206: · 语料逐字比对：对 `语料/10-瘟疫年纪事/A Journal of the Plague Year.txt` 全部命中，**不符 0 处**。比对件＝`语料/10-瘟疫年纪事/校验.mjs`（在项目根目录跑 `node 语料/10-瘟疫年纪事/校验.mjs`），一次扫过成品 HTML 的语料三块 6 段＋告示卡两行＋引语块，按……切分共 13 片段；实词 393。允许且仅允许以下归一化（长 s 转写／œ→oe／零宽与数字实体清除／抓取空白归并（含 "( viz. )" → "(viz.)"）／逗号前空格／弯引号与撇号字形），未允许任何改写。同件另跑 HTML 体检：标签配对 section 35/35、p 78/78、span 22/22、strong 25/25、em 2/2；img 3；禁用属性与旧橘色值命中均 0。
+207: · 词数标注：实测 393 → 头部写"约 390 WORDS · 阅读需要 4 分钟"。
+208: · section 嵌套最大深度 3、未闭合标签 0（同件实测，≤3 合规）。
+209: · 字符数：正文 21,308 字符（含全篇 wrapper；口径＝`<body>` 与 `</body>` 之间、含全部标签，09-19 由校验件复测）；家什件 `node 排版体检.mjs 成品/2026-09-19-plague-journal-v0.html` 报全文件 21,664 字符、禁用项 0、旧橘残留 0、字号 6 档（26/19/17/15/13/12）、用色 12 支（贝壳紫五色＋中性＋告示卡文字 #E9DFF5），**高于 sync-draftbox.mjs 记的"2 万保险线"**——该线注的是 API 口径且标着"超出先试"；走中转站 Ctrl+V 不受此限。若草稿 API 真报错，压缩顺序＝①词汇卡 8→6（即裁定项③）②词注三行并一行 ③图注减半，**不动正文与语料**。
+210: · 唯一需目检的样式风险：告示卡用 `border: 4px double`（为省字符把双层嵌套改成双线）；若微信里边线丢失，回退为"外 section 1px 描边＋内 section 深底"的两层写法。
+211: · 图：三条直链 09-19 两次 HEAD 实测均 200（首测时图②曾返 206）。
+212: 
+213: 【待久阳裁定】
+214: ① 主标题选 1 号还是 4 号（4 号悬念更强，但把 Fun Fact 提前用掉了）。
+215: ② 语料 393 词是否偏长（可砍语料 I 后半"火剑/棺材"66 词，降到约 330 词、3 分钟）。小编推荐保留——这两句正是"谣言画面感"的全部证据。
+216: ③ 词汇卡 8 张是否超量（砍到 6 就去掉 pore 与 judicious）。
+217: ④ 三张内容图是否都要（本期主题靠文字，可只留图①＋图③）。
+218: ⑤ 悦读乐谈骨架沿用 W3 Douglass 版（贝壳紫迁移版），还是仍要在组件库三套里挑一套？09-18 裁定为"手动排版、板式为内容服务"，小编按前者做了。
+219: 
+220: ---
+221: 
+222: ## 封面生图提示词（规矩：每期必备，文末固定位；发布时标注"封面为 AI 生成插画"）
+223: 
+224: **主方案 · 告示墙紫夜版**
+225: > A narrow 17th-century London street at night, wooden house posts and street corners covered with blank pinned paper bills and handbills, no readable text, a single candle-lit lantern casting warm light on pale paper, deep violet night palette (#480C52 background, #9C79D4 mid-tones, #D1B3E3 paper highlights, #A393BD mist), one distant figure walking away, wet cobblestones, old engraving texture with soft aged paper grain, quiet ominous mood, no text, no letters, no watermark, --ar 2.35:1
+226: 
+227: 中文梗概：夜色下的伦敦窄巷，门柱和墙角钉满**空白**告示纸（刻意要求无字，避免生图乱码），一盏烛灯照亮纸面，全片贝壳紫替换原画的暖褐；远处一个背影。呼应"帖子贴满街角"的原文画面；2.35:1 公众号头图比例。
+228: 
+229: **备选 · 天空异象方案**
+230: > The night sky over a 17th-century city skyline seen from a rooftop, clouds forming vague impossible shapes, a faint flaming sword silhouette and a floating coffin shape half-dissolved in vapour, deep violet and lilac palette (#480C52, #9C79D4, #D1B3E3), old book illustration texture, ambiguous and dreamlike, clearly clouds rather than real objects, no text, no watermark, --ar 2.35:1
+231: 
+232: 中文梗概：屋顶望出去的天空，云影"像"剑、"像"棺材又散开——把"看见从未出现的景象"做成画面，并刻意留"只是水汽"的暧昧；紫调；无字。
+
+(End of file - total 232 lines)
+</content>

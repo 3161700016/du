@@ -1,0 +1,35 @@
+[du-archive] 2026-12-07T145534+08:00 | role=tool | blocks=text
+────────────
+===== C:\Users\31617\.dsh
+
+Mode   LastWriteTime         Length Name                  
+----   -------------         ------ ----                  
+d----- 10/4/2026 11:01:33 AM        .agent-presets        
+d----- 10/9/2026 10:17:53 AM        attachments           
+d----- 10/18/2026 6:28:04 AM        cache                 
+d----- 10/3/2026 8:24:35 AM         dsh-runtimes          
+d----- 11/9/2026 10:52:38 AM        llm-deepseek          
+d----- 11/17/2026 8:16:44 AM        logs                  
+d----- 10/5/2026 2:05:09 PM         mobile-remote         
+d----- 9/30/2026 2:11:10 AM         profiles              
+d----- 11/17/2026 7:26:30 AM        sessions              
+d----- 12/7/2026 2:26:36 AM         storages              
+d----- 8/27/2026 12:42:42 PM        synapse               
+-a---- 8/24/2026 7:57:06 AM  37     .anonymous-user-id    
+-a---- 10/9/2026 10:19:13 AM 993    .credentials.yaml     
+-a---- 9/15/2026 3:49:34 AM  61     pexels-key.txt        
+-a---- 9/4/2026 10:32:30 AM  564    pgy-mcp.json          
+-a---- 9/4/2026 10:04:09 AM  519    restart-dsh.cmd       
+-a---- 9/4/2026 10:05:44 AM  105    restart-dsh.log       
+-a---- 10/5/2026 11:48:22 AM 409    settings.yaml.imported
+
+
+
+----- missing: C:\Users\31617\AppData\Roaming\dsh
+----- missing: C:\Users\31617\AppData\Roaming\dsh-desktop
+----- missing: C:\Users\31617\AppData\Roaming\DeepSeek
+----- missing: C:\Users\31617\AppData\Local\dsh
+----- missing: C:\Users\31617\AppData\Local\dsh-desktop
+----- missing: C:\Users\31617\.deepseek
+----- missing: C:\Users\31617\.config\dsh
+

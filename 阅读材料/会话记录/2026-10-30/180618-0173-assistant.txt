@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T180618+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+`mpm --update` 其实已在后台继续跑全量更新。看看它的进度，同时查 `miktex formats/packages` 的正确用法：

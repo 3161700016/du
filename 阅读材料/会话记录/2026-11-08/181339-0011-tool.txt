@@ -1,0 +1,145 @@
+[du-archive] 2026-11-08T181339+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\大学英语公众号 - Copy\稿件\2026-10-30_你点我播_TheIdiot_D₀.md</path>
+<type>file</type>
+<content>
+1: 《你点我播》第 4 期 · Stan Rogers《The Idiot》（Seth Staton Watkins 翻唱版）· D₀ 稿（轻量版 · W8）
+2: 撰稿：小编 · 栏目：你点我播（贝壳英语）· 2026-10-30
+3: 规格：项目摘要【3.5】——导语（歌曲背景一笔带过）＋中英歌词全量（自译，按段分）＋结语。骨架沿用 GardenSong W7 版；配色待久阳裁定（建议钢厂蓝灰系，如 steel-blue）。
+4: 歌词源：mudcat.org DigiTrad #6478（标注 Source: Stan Rogers, Songs From Fogarty's Cove p102，版权 Fogarty's Cove Music, Inc.），已存 素材/歌词/the-idiot-lyrics.txt；中译为小编自译（非官方译本，声明见文末）。
+5: ============================================================
+6: 
+7: 【主标题】
+8: 他们叫我傻子，我把它当勋章
+9: 
+10: 【副标题（栏目标识行）】
+11: 你点我播 ｜ 第 4 期：Stan Rogers — The Idiot（Seth Staton Watkins 翻唱版）
+12: 
+13: 【引语块】
+14: "I take nothing free, and that makes me an idiot, I suppose."
+15: 不拿白给的东西，这就让我成了个傻子，我想。
+16: ——"I suppose" 是他给自己留的体面：嘴上认了，心里没认
+17: 
+18: 【导语】
+19: 十一月的校园里，"要不要退而求其次"是我们这个季节最常被问的问题。考研还是就业、坚持还是将就、留下还是离开——每个选项背后都站着一句劝：别太轴了，拿稳的。
+20: 
+21: 所以今天放一首唱"轴人"的歌。
+22: 
+23: 《The Idiot》是加拿大民谣歌手 Stan Rogers 写于上世纪七十年代的作品，收在他 1977 年的专辑《Fogarty's Cove》里。歌里的人从东部的工业小镇跑到西部的炼油厂：白天在冷却塔和罐区之间干活，夜里趁工头不注意，走到厂区外的荒地上，回头想想故乡——那边的报纸每天都是"某工厂又要倒闭"。他本可以留下来领救济金（the Dole），但他不去，于是被人叫作"傻子"（idiot）。
+24: 
+25: 歌名的妙处在于它从头到尾是反着用的。"傻子"是别人给他的称呼，他自己认领这个词，认得心平气和：I take nothing free, and that makes me an idiot, I suppose——注意那个 "I suppose"，像耸了耸肩。嘴上是自嘲，底下是自尊。这首歌从头到尾没有一个字喊"我骄傲"，但你听完就懂：他的自由，是自己付账买来的。
+26: 
+27: 今天很多人第一次听到它，是通过美国民谣歌手 Seth Staton Watkins 的翻唱——一个专门唱劳动与历史题材的当代民谣歌手，他在自己的版本里还补了一段新词（他的 "bonus verse"，我们做功课的时候查到了，但正文不展开，待核后再定）。一个 1970 年代的加拿大工人之歌，隔着五十年和一条国境线，被另一个人接着唱，这件事本身大概也说明：每个时代都有人被劝"别太轴"，也总有人不听。
+28: 
+29: 所以今天值得听它，不是为了励志，而是为了在所有人劝你"拿稳的"的时候，歌里有个人替你说：这条路的尘我自己吃，这份账我自己付。
+30: 
+31: ────────────────
+32: 【中英歌词 ｜ The Idiot — Stan Rogers（自译版）】
+33: ────────────────
+34: 
+35: **[Verse 1]**
+36: I often take these night shift walks when the foreman's not around
+37: 我常在夜班之后出去走走，趁工头不在
+38: I turn my back on the cooling stacks and make for open ground
+39: 我背对冷却塔，走向一片旷地
+40: Far out beyond the tankfarm fence where the gas flare makes no sound
+41: 远远走过罐区的围栏，那里煤气的火苗无声地烧
+42: I forget the stink and I always think back to that Eastern town
+43: 我忘了这里的臭味，想起东边的那座小城
+44: 
+45: **[Verse 2]**
+46: I remember back six years ago, this Western life I chose
+47: 我记得六年前，我选了这条西去的活路
+48: And every day, the news would say some factory's going to close
+49: 那时候报纸天天都在登，哪家工厂又要关
+50: Well I could have stayed to take the Dole, but I'm not one of those
+51: 我本可以留下来领救济，可我不是那种人
+52: I take nothing free, and that makes me an idiot, I suppose
+53: 不拿白给的东西——这就让我成了个傻子，我想
+54: 
+55: **[Chorus]**
+56: I bid farewell to the eastern town I never more will see
+57: 我告别了那座东部小城，此生大概不会再见到
+58: But work I must so I eat this dust and breathe refinery
+59: 可活总是要干的，于是我咽下这尘土，呼吸着炼油厂
+60: Oh I miss the green and the woods and streams and I don't like cowboy clothes
+61: 我想念绿色，想念树林溪流，我也不喜欢西部的牛仔行头
+62: But I like being free and that makes me an idiot I suppose
+63: 可我喜欢自由——这就让我成了个傻子，我想
+64: 
+65: **[Verse 3]**
+66: So come all you fine young fellows who've been beaten to the ground
+67: 所以来吧，各位被生活按在地上的年轻朋友
+68: This western life's no paradise, but it's better than lying down
+69: 西部的生活不是天堂，可总比躺下认输强
+70: Oh, the streets aren't clean, and there's nothing green, and the hills are dirty brown
+71: 这里的街道不干净，看不见绿色，山丘是脏兮兮的褐
+72: But the government Dole will rot your soul back there in your home town
+73: 可在你老家，政府的救济会把人的心气一点点沤烂
+74: 
+75: **[Chorus 2]**
+76: So bid farewell to the Eastern town you never more will see
+77: 那就告别那座东部小城吧，此生大概不会再见到
+78: There's self respect and a steady cheque in this refinery
+79: 在这里的炼油厂，有自尊，也有一张按时到账的工资单
+80: You will miss the green and the woods and streams and the dust will fill your nose
+81: 你会想念绿色，想念树林溪流，尘土会灌满你的鼻子
+82: But you'll be free, and just like me, an idiot, I suppose
+83: 可你会自由——而且和我一样，是个傻子，我想
+84: 
+85: （歌词到此结束；分段标签为编者所加，原曲无。Seth Staton Watkins 版另含一段 bonus verse，待核后决定是否收录。）
+86: 
+87: ────────────────
+88: 【结语】
+89: ────────────────
+90: 最后，回到今天。歌曲结尾没有胜利，没有反转，只有一张工资单和一个"傻子"的头衔。但 Stan Rogers 真正想说的是：有些账不能只看数字——救济金不收你的钱，收的是别的东西。你手上正在赶的那件事，如果被别人叫"不值当"，这首歌就是替你回答的：I take nothing free。
+91: 
+92: 下期《你点我播》继续等你点歌——点歌时写一句"为什么是这首歌"，你的理由可能就是下一期的开头。
+93: 
+94: （图片：Pexels 可商用图库（待选）；《The Idiot》词曲版权归 Stan Rogers / Fogarty's Cove Music, Inc. 所有，仅作教学使用；中译为小编自译，非官方译本）
+95: 
+96: ═══════════ 以下为编辑内部资料，不进推送 ═════════════
+97: 
+98: 【出处与诚实分层】
+99: · 词曲作者：Stan Rogers（加拿大民谣歌手，1949–1983）；《The Idiot》收录于 1977 年专辑《Fogarty's Cove》——Wikipedia《The Idiot (song)》条目与本检索一致，但 Wikipedia 在本环境无法直接抓取核实（DNS 限制），发布前请补核 ⚠
+100: · 歌词全文：mudcat.org DigiTrad #6478，标注 "Copyright Fogarty's Cove Music, Inc." 与 "Source: Stan Rogers, Songs From Fogarty's Cove p102"——可视为接近官方歌本的文本 ✓（已存 素材/歌词/the-idiot-lyrics.txt）
+101: · 创作背景：歌写的是大西洋省份（Maritimes）工人西赴阿尔伯塔工业/油田打工的浪潮；歌词文本自身（eastern town / refinery / the Dole / western life）可支撑 ✓，具体历史背景数字未写入正文
+102: · Seth Staton Watkins：美国当代民谣歌手，主打劳动史/历史题材（专辑《Working Folk》《Songs for the Revolution》《Bold, Brave, Undaunted》，Tidal/Shazam 条目）；其《The Idiot》为 Stan Rogers 翻唱＋自写 bonus verse（ChordU 标题注明）⚠ bonus verse 内容未核到全文，正文只点到为止
+103: · Stan Rogers 去世：1983 年，Air Canada 797 号航班火灾，年仅 33 岁——通用常识，本环境未核源，正文未写；若想做"钩子"需先核实 ⚠
+104: · 期号/周次：第 4 期 · W8（承 W7 第 3 期口径，待久阳确认）
+105: · 未写：榜单成绩、销量、Rogers 生平细节、Seth 个人经历细节——避免无源数字
+106: 
+107: 【已定（2026-10-30 久阳）】
+108: · 选播：The Idiot — Seth Staton Watkins 版（实为 Stan Rogers 原作翻唱，按此口径写）
+109: · 结语：教学点全部删除，只留"最后，回到今天。"一段＋下期点歌口播（17:18 指令）
+110: · 排版：night-shift 暗色系，指定色板 #0B132B #1C2541 #3A506B #5BC0BE #FFB703 #FB8500 #8D99AE；产物 成品/2026-10-30-the-idiot-v0.html
+111: · 点播来源：非同学点播，按"小编选播"写，不加署名（待确认）
+112: 
+113: 【待裁定】
+114: ① 标题：主推"他们叫我傻子，我把它当勋章"；备选见下。
+115: ② 配色：已定——久阳 10-30 指定 7 色板（夜班暗色系），已按此排版 v0。
+116: ③ Seth 版 bonus verse 是否收录进歌词全量（需先拿到全文并核对）。
+117: ④ 歌词逐句对照 Seth Staton Watkins 录音复核（他版个别词可能与 Stan 原版有出入，如 cowboy clothes 等）。
+118: ⑤ 图片候选待选：建议方向——炼油厂剪影/荒地（body）、锈色铁轨或公路（body）。
+119: 
+120: 【标题候选】
+121: 1. 他们叫我傻子，我把它当勋章 ← 主推（把歌名反讽直接说破）
+122: 2. 不拿白给的东西，所以成了"傻子"（贴歌词，偏冷）
+123: 3. 这首五十年前的老歌，唱给每个被劝"别太轴"的人（对准学生处境）
+124: 4. 我本可以留下来领救济，可我不是那种人（用教学句型做钩子）
+125: 5. 炼油厂的夜班，和一首关于自由的傻歌（画面感，稍抽象）
+126: 
+127: 【教学点备忘】
+128: · could have done 虚拟回顾 + I'm not one of those 表态句
+129: · I suppose 弱化断言（hedging），学术/口语双场景
+130: · the Dole 词义辨析 + dole out 区分
+131: · 顺带（未写入正文）：come all you fine young fellows 是英语叙事谣曲（ballad）的经典开场套语，与 "So come all you..." 可提一嘴
+132: 
+133: 【封面 · 2.35:1】（待选）
+134: · 方向 A：黄昏炼油厂剪影＋火光（呼应 gas flare / cooling stacks）
+135: · 方向 B：西部荒地笔直公路（呼应 make for open ground）
+136: · 生图 Prompt（备用）：Ultra-wide 2.35:1 editorial photograph of an oil refinery at dusk, silhouetted cooling stacks and a silent gas flare, dusty brown plains in the foreground, muted palette of steel blue, rust and ochre, melancholic and dignified mood, no text, no people, no watermark
+137: （负向提示词：text, watermark, face, cartoon, oversaturated, stock-photo smile, indoor studio）
+
+(End of file - total 137 lines)
+</content>

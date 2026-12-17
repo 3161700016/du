@@ -1,0 +1,9 @@
+[du-archive] 2026-11-17T193939+08:00 | role=tool | blocks=text
+────────────
+=== github releases ===
+github OK 200 len=23575744
+=== tsinghua mirror ===
+tuna OK 200
+=== gyan ffmpeg ===
+gyan OK 200 len=114768076
+

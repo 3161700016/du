@@ -1,0 +1,28 @@
+[du-archive] 2026-12-17T132552+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\核磁共振\预习实验报告\main.tex</path>
+<type>file</type>
+<content>
+1: \documentclass[nohints]{ustbphyslab}
+2: 
+3: \ustbset{
+4:   college = {理学院},
+5:   class   = {},
+6:   id      = {},
+7:   name    = {},
+8:   partner = {},
+9:   date    = {},
+10: }
+11: 
+12: \begin{document}
+13: 
+14: \maketitle
+15: 
+16: \input{sections/01-objectives}
+17: \input{sections/02-principle}
+18: \input{sections/03-procedure}
+19: 
+20: \end{document}
+
+(End of file - total 20 lines)
+</content>

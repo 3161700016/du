@@ -1,0 +1,34 @@
+[du-archive] 2026-12-07T145534+08:00 | role=tool | blocks=text
+────────────
+Found 13 matches
+
+D:\DeepSeekHarness\apps\web\tests\scaffold.ts
+Line 494:       // Never the derived harness-home root: a developer's own presets must not
+
+D:\DeepSeekHarness\packages\preset\agent-presets\tests\user-root.spec.ts
+Line 65: describe('the harness-home preset root', () => {
+
+D:\DeepSeekHarness\packages\preset\agent-presets\tests\mount.spec.ts
+Line 536:     // harness-home root, which is a roster like any other.
+
+D:\DeepSeekHarness\packages\preset\agent-presets\tests\authoring.spec.ts
+Line 55:     // Every roster in this file pins its own roots: the derived harness-home
+
+D:\DeepSeekHarness\packages\preset\agent-presets\src\index.ts
+Line 97:    * order, then the harness-home user root unless `includeUserRoot` is false.
+Line 342:    * configured root in order, then the harness-home user root unless
+
+D:\DeepSeekHarness\packages\preset\agent-presets\README.md
+Line 21: - `ctx.agentPresets.roots: readonly PresetRoot[]` The roots this roster scans — every configured root in order, then the derived harness-home root. Not `config.roots`: read this to answer whether a roster is composed at all, so one derivation decides it.
+Line 147: - **A preset outside the writable root is discoverable but not deletable** — `remove()` refuses anything that does not live under the FIRST `user` root, so a deployment that configures its own writable root while leaving `includeUserRoot` on lists the harness-home presets, mounts them, and then answers "it does not live under the writable preset root" for every delete. The roster carries one writable root by design; a deployment that wants only its own sets `includeUserRoot: false`.
+
+D:\DeepSeekHarness\packages\util\home-paths\src\index.ts
+Line 83:  * @param configured - explicit harness-home override, which has highest precedence.
+
+D:\DeepSeekHarness\packages\identity\anonymous-user-id\src\index.ts
+Line 2:  * Per-harness-home anonymous user id shared by telemetry and feedback.
+Line 25: /** A harness-home-scoped anonymous user id (random UUID v4). */
+Line 66:  * @returns the stable per-harness-home anonymous user id.
+
+D:\DeepSeekHarness\packages\llm\llm-deepseek\src\adapter.ts
+Line 121:   /** Resolve the harness-home anonymous id shared with telemetry and feedback. */

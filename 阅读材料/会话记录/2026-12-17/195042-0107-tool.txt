@@ -1,0 +1,188 @@
+[du-archive] 2026-12-17T195042+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\README.md</path>
+<type>file</type>
+<content>
+181: - **Linux modifiers:** Skydive's `cmd` maps to `Super` on Linux, while `Ctrl` remains the application shortcut modifier.
+182: - **Android (on-device app):** Published to the self-hosted F-Droid repo at `https://colonelpanic8.github.io/freefall/fdroid/repo` and attached to GitHub Releases as `freefall.apk`. Build and verify locally with `just android-check` or install via `just android-install`. Sign in with ChatGPT device-code login, authorize Shizuku (or local Portal), and grant "Display over other apps" for the click-through ink overlay and draggable HUD pill.
+183: - **Android (PC via ADB):** Verified on an Android 16 emulator (Settings search, scrolling, drag gestures); physical devices over ADB remain untested. Set `ANDROID_SERIAL` from `adb devices`:
+184:   ```sh
+185:   ANDROID_SERIAL=emulator-5554 freefall --mode android --interactive --timeout 60
+186:   ```
+187: - **Sandbox (default mode):** Running `freefall` with no flags starts a real Skydive session against a synthetic two-button task without sharing your desktop. With `--ui`, `--mic`, or `--interactive`, the sandbox waits for your request. Native desktop sessions enable the microphone by default when capture is available (`pacat` on Linux); pass `--no-mic` or set `mic = false` in `config.toml` to turn it off.
+188: 
+189: </details>
+190: 
+191: ---
+192: 
+193: ## Quick start
+194: 
+195: ### 1. Try the click-through overlay offline (no account needed)
+196: 
+197: ```sh
+198: # Linux (Nix flake, or replace `nix run . --` with `freefall`)
+199: nix run . -- --mode linux --demo
+200: 
+201: # Windows
+202: freefall.exe --mode windows --demo
+203: ```
+204: 
+205: Draws sample strokes, labels, and eraser passes over your desktop without reading credentials, opening a network connection, or injecting input. Add `--typewriter` to preview progressive text replies on Wayland layer-shell desktops.
+206: 
+207: ### 2. Launch the native floating control bar (`--bar`)
+208: 
+209: ```sh
+210: nix run . -- --mode linux --bar
+211: # or on Windows:
+212: freefall.exe --mode windows --bar
+213: ```
+214: 
+215: - Opens as a compact transparent rounded pill with **Connect** and an always-visible **Mic** toggle (on by default outside planner mode, with live mute/unmute). Clicking the prompt widens it; clicking the chevron expands toggles, **Test overlay**, **Log**, and **Settings**.
+216: - **Settings** manages your account (**Settings → Account**) and configures theme, reasoning effort, FPS, timeout, session defaults, context, audio devices, wake-word options, and `@ff` local actions — applying live and auto-saving to `$XDG_CONFIG_HOME/freefall/config.toml` (`%APPDATA%\freefall\config.toml` on Windows).
+217: - **In-bar Sign-in:** If no account is signed in yet, the bar offers a **Sign in** button directly (browser PKCE OAuth with automatic device-code fallback) without needing a terminal or the `codex` CLI.
+218: - **Hyprland window rule:** Because the window is transparent around a rounded panel, add a rule for class `freefall-bar` (`float`, `decorate = false`, `no_shadow`, `no_blur`) so the compositor does not draw a frame around it.
+219: - **System audio** (Linux and Windows, off by default) shares playback from the default output; stop the session before changing it.
+220: - **Wake** toggles offline hands-free voice triggering (`“hey freefall”` / `“stop freefall”`).
+221: - Press `Esc` twice while the bar is focused to immediately stop the session, release any held input, and clear the overlay.
+222: - On X11 the bar starts unpinned. **Settings → General → Keep on top** lasts until exit and appears on window managers advertising `_NET_WM_STATE_ABOVE`. While disconnected, **Save bar defaults** copies the current monitors, Mic, Wake, and Overlay into `config.toml`. Saving Wake on starts the listener on the next launch. Explicit launch flags still take priority.
+223: - Pass `--bar-theme dark` for dark mode (or switch live in **Settings**).
+224: 
+225: Add `--idle-timeout 180` to disconnect after three minutes of inactivity and leave the bar ready to reconnect. The timer starts when the session connects. Speech in either direction, input in the bar, messages and Skydive actions restart it. The countdown pauses while an action runs. Screen updates, shared system audio and wait commands do not extend the session. Speech detection runs locally on existing audio streams and works with Wake off.
+226: 
+227: The idle timer is disabled by default. If you also set `--timeout`, it still limits the total session length.
+228: 
+229: ### 3. Run from the terminal with voice and text (`--mic --interactive`)
+230: 
+231: ```sh
+232: nix run . -- --mode linux --mic --interactive --timeout 300
+233: ```
+234: 
+235: Wait for `[READY]`, switch to the window you want help with, and speak (*“What am I looking at?”*, *“Show me where to click”*) or type in the terminal.
+236: 
+237: - On Linux and Windows, add `--system-audio` to share playback from the default output (PulseAudio/PipeWire-Pulse monitor via `pacat` on Linux, WASAPI loopback on Windows). With both mic and system audio enabled, Freefall offers two Opus tracks and falls back to voice-activity switching if the server accepts one.
+238: - Interactive commands: `/overlay off` and `/overlay on` hide/restore ink locally (keeping drawings received while hidden), `/clear` erases ink, and `/quit`, `EOF`, or `Ctrl+C` disconnects. Default terminal timeout is 35s (unlimited in `--bar` and `--ui`). Add `--no-overlay` to let Skydive draw directly inside a paint app.
+239: - The native Rust transport emits `[SKYDIVE TEXT]`, `[SKYDIVE CLEAR]`, and `[DISCONNECTED]` on stdout for scripts and wrappers. Pass `--speak-labels` for optional local speech readback (`espeak-ng` on Linux, Windows Speech API on Windows). On Windows, labels play through the selected `--speaker-device` when SAPI exposes that device, with the default speaker as a fallback.
+240: 
+241: ### 4. Optional Chrome control page (`--ui`)
+242: 
+243: ```sh
+244: nix run . -- --mode linux --ui --timeout 300
+245: ```
+246: 
+247: Open the printed loopback URL in Chrome or Chromium. **Test Overlay** and **Clear Overlay** work offline; the desktop preview starts hidden to avoid infinite mirror capture (**Show Preview** reveals it).
+248: 
+249: ---
+250: 
+251: ## Install
+252: 
+253: Grab the latest prebuilt release for your platform from [**GitHub Releases**](https://github.com/colonelpanic8/freefall/releases/latest).
+254: 
+255: ### Linux (`x86_64`)
+256: 
+257: - **Ubuntu / Debian (`.deb`):**
+258:   ```sh
+259:   sudo apt install ./freefall_*_amd64.deb
+260:   ```
+261: - **Fedora / RHEL / openSUSE (`.rpm`):**
+262:   ```sh
+263:   sudo dnf install ./freefall-*.x86_64.rpm
+264:   ```
+265: - **AppImage:**
+266:   ```sh
+267:   chmod +x Freefall-*-x86_64.AppImage
+268:   ./Freefall-*-x86_64.AppImage
+269:   ```
+270: - **Arch Linux (AUR [`freefall-bin`](https://aur.archlinux.org/packages/freefall-bin)):** `freefall-*-aur.tar.gz` bundles `PKGBUILD` and `.SRCINFO`.
+271: - **Nix Flake:**
+272:   ```sh
+273:   nix run github:colonelpanic8/freefall -- --mode linux --bar
+274:   ```
+275: 
+276: ### Windows (`x86_64`)
+277: 
+278: Windows releases statically link the MSVC runtime (`+crt-static`), so no separate Visual C++ Redistributable (`VCRUNTIME140.dll`) is required.
+279: 
+280: - **Windows installer (recommended, `Freefall-*-x86_64-setup.exe`):** Double-click for per-user (no admin prompt) or all-users install; bundles `freefall.exe` and `freefall-rtc.exe`, creates a Start Menu shortcut, and optionally adds `freefall` to `PATH`.
+281: - **Scoop:**
+282:   ```powershell
+283:   scoop install https://github.com/colonelpanic8/freefall/releases/latest/download/freefall.json
+284:   ```
+285: - **WinGet manifests (`freefall-*-winget.zip`):** Ready-to-validate multi-file WinGet manifests (`colonelpanic8.Freefall`).
+286: - **Portable `.zip` (`freefall-*-windows-x86_64.zip`):** Extract and double-click `freefall.exe` (keep `freefall-rtc.exe` in the same folder), or run `.\freefall.exe --mode windows --bar` from PowerShell.
+287: 
+288: ### Android
+289: 
+290: - **F-Droid / Obtainium:** [Add Freefall to F-Droid](https://colonelpanic8.github.io/freefall/#fdroid) or enter the self-hosted repository address `https://colonelpanic8.github.io/freefall/fdroid/repo`.
+291: - **Direct APK:** Download `freefall.apk` from the [latest GitHub Release](https://github.com/colonelpanic8/freefall/releases/latest).
+292: - Sign in with ChatGPT device-code login, grant **Shizuku** (or configure local Portal), and allow **Display over other apps**.
+293: 
+294: #### Voice assistant on Android
+295: 
+296: Follow the [Android setup checklist and ADB runbook](android/SETUP.md) for installation, Shizuku pairing, permissions, lock-screen testing and recovery after a reboot.
+297: 
+298: Open **Settings → Voice assistant** in Freefall. Check your ChatGPT sign-in, microphone permission and Shizuku status. Choose Freefall as the default digital assistant to use Android's assistant gesture. Hands-free mode uses the microphone, spoken replies and a separate display with your signed-in apps. It requires Android 13 or later and Shizuku. The display shares your app data.
+299: 
+300: - **Headphone button** has its own Android default. Hold the button and choose **Freefall → Always**. This turns on the mic. On Android 17 and later, **Bluetooth headset → Allow** in Freefall's voice assistant settings lets Freefall request the paired headset's mic.
+301: - **Home** on the virtual display opens a searchable Apps grid. Skydive can see the app names and icons displayed there. Some apps require authentication or block secondary displays.
+302: - **Allow use while locked** starts off on a new install or when upgrading from a version without this setting. Anyone who can invoke Freefall can use your apps and hear replies without unlocking. Android may light the lock screen on phones where both displays share a power group. Freefall leaves physical panel power under Android's control.
+303: - **Share notification summaries** is a separate opt-in. With notification access, it includes up to ten recent notifications in the starting prompt for a virtual session. Opening the notification list also shows its contents to Skydive. Actions that require authentication are unavailable while locked.
+304: - **Interrupt** cuts off speech and pending actions. It opens a new Skydive conversation on the same display, preserving mute. A command already sent to Android can finish. Wait until **Listening** appears to speak again. **End** closes the session.
+305: - A rising chime plays when the assistant starts listening and a falling chime when the session ends.
+306: - Android must deliver the gesture. After a reboot, unlock the phone once and restart Shizuku if needed. A battery exemption may help network recovery from sleep. Startup stops after 20 seconds if the required services or network remain unavailable.
+307: 
+308: The [release workflow](.github/workflows/release.yml) publishes automatically whenever a push to `main` bumps the version in `Cargo.toml`, uploading all packages, `freefall.apk`, and `SHA256SUMS`.
+309: 
+310: <details>
+311: <summary><strong>Build from source (Linux & Windows)</strong></summary>
+312: 
+313: Freefall builds with stable Rust (1.85+ for edition 2024), `curl`, `tar`, `patch`, and native headers for OpenH264 and Opus. Ink and sandbox rendering are pure Rust (`tiny-skia` + `cosmic-text`) and do **not** require Cairo or Pango.
+314: 
+315: #### Linux
+316: 
+317: - **Ubuntu / Debian:**
+318:   ```sh
+319:   sudo apt-get update && sudo apt-get install -y \
+320:     build-essential nasm pkg-config libclang-dev \
+321:     libopus-dev libpipewire-0.3-dev \
+322:     libwayland-dev libxkbcommon-dev libxcb1-dev libegl-dev libgbm-dev libdrm-dev \
+323:     libgl-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev
+324:   ```
+325: - **Arch Linux:**
+326:   ```sh
+327:   sudo pacman -S --needed base-devel nasm pkgconf clang \
+328:     opus libpipewire wayland libxkbcommon libxcb libglvnd mesa libdrm \
+329:     libx11 libxcursor libxi libxrandr
+330:   ```
+331: - **Fedora:**
+332:   ```sh
+333:   sudo dnf install -y \
+334:     gcc gcc-c++ nasm pkgconf-pkg-config clang-devel \
+335:     opus-devel pipewire-devel \
+336:     wayland-devel libxkbcommon-devel libxcb-devel libglvnd-devel mesa-libgbm-devel libdrm-devel \
+337:     libX11-devel libXcursor-devel libXi-devel libXrandr-devel
+338:   ```
+339: 
+340: Prepare the patched `webrtc-sctp` crate in `.deps/webrtc-sctp` (applying [`reserve-stream-zero.patch`](reserve-stream-zero.patch)) and build all three binaries:
+341: 
+342: ```sh
+343: ./scripts/prepare-deps.sh && cargo build --release --locked --bins
+344: ```
+345: 
+346: Keep `target/release/freefall`, `freefall-rtc`, and `freefall-wayland` together when moving or installing them.
+347: 
+348: Optional runtime tools on `PATH`: `pacat` (`pulseaudio-utils` / `pipewire-pulse`) for audio; `espeak-ng` for `--speak-labels`; `grim`, `wtype`, and a launcher (`dms`, `fuzzel`, `rofi`, or `wofi`) on Hyprland, Sway, and Niri. On Hyprland, clicks/scrolling prefer `freefall-wayland` and fall back to `ydotool` (`ydotoold`); `Super` shortcuts require `freefall-wayland`. GNOME and KDE Plasma Wayland use XDG Desktop Portals and PipeWire directly.
+349: 
+350: #### Windows
+351: 
+352: Install stable Rust (`x86_64-pc-windows-msvc`), Visual Studio C++ Build Tools with the Windows SDK, CMake, NASM, Git for Windows, and PowerShell 7. Leave `CMAKE_GENERATOR` unset so Cargo selects Visual Studio and builds Opus with the static MSVC runtime.
+353: 
+354: ```powershell
+355: pwsh -File scripts\prepare-deps.ps1
+356: $env:CMAKE_POLICY_VERSION_MINIMUM = "3.5"
+357: cargo build --release --locked --bin freefall --bin freefall-rtc
+358: ```
+359: 
+360: Keep `freefall-rtc.exe` next to `freefall.exe`. Run `.\target\release\freefall.exe --list-displays` to check monitor names and indices. Try `.\target\release\freefall.exe --mode windows --demo --monitors 1` to test the overlay without opening a session.
+
+(Showing lines 181-360 of 512. Use offset=361 to continue.)
+</content>

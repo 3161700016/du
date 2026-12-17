@@ -1,0 +1,257 @@
+[du-archive] 2026-12-07T203844+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\srtp\结题\研究报告\latex-template\srtpreport.cls</path>
+<type>file</type>
+<content>
+1: %% srtpreport.cls
+2: %% 北京科技大学 本科生创新创业项目（SRTP）研究报告 LaTeX 模板
+3: %% 版式参照《研究报告-王灿（材料）.doc》，使用 XeLaTeX 编译
+4: \NeedsTeXFormat{LaTeX2e}
+5: \ProvidesClass{srtpreport}[2026/12/07 SRTP research report]
+6: 
+7: \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
+8: \ProcessOptions\relax
+9: 
+10: \LoadClass[a4paper,zihao=-4]{ctexart}
+11: 
+12: % ---------- 页面 ----------
+13: \RequirePackage[
+14:   a4paper,
+15:   top=2.54cm, bottom=2.54cm,
+16:   left=3.175cm, right=3.175cm,
+17:   headheight=0pt, headsep=0pt,
+18:   footskip=1.75cm
+19: ]{geometry}
+20: 
+21: % ---------- 宏包 ----------
+22: \RequirePackage{amsmath}
+23: \RequirePackage{amssymb}
+24: \RequirePackage{bm}
+25: \RequirePackage{graphicx}
+26: \RequirePackage{array}
+27: \RequirePackage{multirow}
+28: \RequirePackage{diagbox}
+29: \RequirePackage{siunitx}
+30: \RequirePackage{mhchem}
+31: \RequirePackage{float}
+32: \RequirePackage[font=small,labelsep=quad,skip=6pt]{caption}
+33: \RequirePackage{enumitem}
+34: \RequirePackage{xcolor}
+35: \RequirePackage{fancyhdr}
+36: \RequirePackage{setspace}
+37: \RequirePackage[titles]{tocloft}
+38: \RequirePackage{hyperref}
+39: 
+40: % ---------- 西文字体 ----------
+41: \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{}
+42: 
+43: % ---------- 正文版式 ----------
+44: \AtBeginDocument{\linespread{1.6}\selectfont}
+45: \setlength{\parindent}{2em}
+46: \setlength{\parskip}{0pt}
+47: \setlength{\arrayrulewidth}{0.5pt}
+48: 
+49: % ---------- 标题 ----------
+50: \ctexset{
+51:   section = {
+52:     format     = \raggedright\heiti\bfseries\fontsize{15pt}{22.5pt}\selectfont,
+53:     aftername  = \hspace{0.6em},
+54:     beforeskip = 17pt,
+55:     afterskip  = 13pt,
+56:     indent     = 0pt,
+57:   },
+58:   subsection = {
+59:     format     = \raggedright\heiti\bfseries\fontsize{14pt}{21pt}\selectfont,
+60:     aftername  = \hspace{0.6em},
+61:     beforeskip = 13pt,
+62:     afterskip  = 10pt,
+63:     indent     = 0pt,
+64:   },
+65:   subsubsection = {
+66:     format     = \raggedright\heiti\fontsize{12pt}{18pt}\selectfont,
+67:     aftername  = \hspace{0.6em},
+68:     beforeskip = 7.8pt,
+69:     afterskip  = 2pt,
+70:     indent     = 0pt,
+71:   },
+72: }
+73: 
+74: % ---------- 图表编号（按章） ----------
+75: \counterwithin{figure}{section}
+76: \counterwithin{table}{section}
+77: 
+78: \DeclareCaptionFont{srtpcaption}{\heiti\bfseries\fontsize{10.5pt}{12.6pt}\selectfont}
+79: \DeclareCaptionLabelFormat{srtplabel}{#1#2}
+80: \captionsetup{
+81:   font          = srtpcaption,
+82:   labelfont     = srtpcaption,
+83:   labelformat   = srtplabel,
+84:   labelsep      = quad,
+85:   justification = centering,
+86:   skip          = 6pt,
+87: }
+88: \captionsetup[table]{position=top,skip=6pt}
+89: 
+90: % 图题下方的分图说明，如：（a）G1 工艺；（b）G2 工艺
+91: \newcommand{\figsubcaption}[1]{%
+92:   \par\vspace{1pt}%
+93:   {\centering\heiti\bfseries\fontsize{10.5pt}{12.6pt}\selectfont #1\par}%
+94:   \vspace{6pt}%
+95: }
+96: 
+97: % ---------- 页眉页脚 ----------
+98: \pagestyle{fancy}
+99: \fancyhf{}
+100: \renewcommand{\headrulewidth}{0pt}
+101: \renewcommand{\footrulewidth}{0pt}
+102: \fancyfoot[C]{\fontsize{10.5pt}{12.6pt}\selectfont\thepage}
+103: 
+104: % ---------- 单位 ----------
+105: \sisetup{
+106:   detect-all,
+107:   per-mode=symbol,
+108:   separate-uncertainty=true,
+109:   multi-part-units=single,
+110:   range-units=single,
+111:   range-phrase={～},
+112:   group-digits=false,
+113: }
+114: \hypersetup{hidelinks}
+115: \graphicspath{{figures/}}
+116: 
+117: % ---------- 封面信息 ----------
+118: \ExplSyntaxOn
+119: \tl_new:N \l__srtp_project_tl
+120: \tl_new:N \l__srtp_start_tl
+121: \tl_new:N \l__srtp_finish_tl
+122: \tl_new:N \l__srtp_leader_tl
+123: \tl_new:N \l__srtp_college_tl
+124: \tl_new:N \l__srtp_class_tl
+125: \tl_new:N \l__srtp_institution_tl
+126: 
+127: \keys_define:nn { srtp / cover }
+128:   {
+129:     project     .tl_set:N = \l__srtp_project_tl,
+130:     start       .tl_set:N = \l__srtp_start_tl,
+131:     finish      .tl_set:N = \l__srtp_finish_tl,
+132:     leader      .tl_set:N = \l__srtp_leader_tl,
+133:     college     .tl_set:N = \l__srtp_college_tl,
+134:     class       .tl_set:N = \l__srtp_class_tl,
+135:     institution .tl_set:N = \l__srtp_institution_tl,
+136:   }
+137: \NewDocumentCommand{\srtpset}{m}
+138:   { \keys_set:nn { srtp / cover } {#1} }
+139: \NewDocumentCommand{\srtpproject}{}     { \tl_use:N \l__srtp_project_tl }
+140: \NewDocumentCommand{\srtpstart}{}       { \tl_use:N \l__srtp_start_tl }
+141: \NewDocumentCommand{\srtpfinish}{}      { \tl_use:N \l__srtp_finish_tl }
+142: \NewDocumentCommand{\srtpleader}{}      { \tl_use:N \l__srtp_leader_tl }
+143: \NewDocumentCommand{\srtpcollege}{}     { \tl_use:N \l__srtp_college_tl }
+144: \NewDocumentCommand{\srtpclass}{}       { \tl_use:N \l__srtp_class_tl }
+145: \NewDocumentCommand{\srtpinstitution}{} { \tl_use:N \l__srtp_institution_tl }
+146: 
+147: \tl_set:Nn \l__srtp_institution_tl { 北京科技大学 \quad 创新创业学院 }
+148: \ExplSyntaxOff
+149: 
+150: \newlength{\srtp@labelwd}
+151: \newcommand{\srtp@coverfield}[2]{%
+152:   \par\noindent\hspace*{0.95cm}%
+153:   \settowidth{\srtp@labelwd}{\songti\fontsize{16pt}{24pt}\selectfont #1}%
+154:   {\songti\fontsize{16pt}{24pt}\selectfont #1}%
+155:   \hspace{0.15em}%
+156:   \underline{\makebox[\dimexpr\linewidth-0.95cm-\srtp@labelwd-0.15em\relax][c]{%
+157:     \songti\fontsize{14pt}{24pt}\selectfont #2}}%
+158:   \par\vspace{14pt}%
+159: }
+160: 
+161: \RenewDocumentCommand{\maketitle}{}{}
+162: \NewDocumentCommand{\makesrtpcover}{}{%
+163:   \begin{titlepage}
+164:     \thispagestyle{empty}%
+165:     \centering
+166:     \vspace*{2.5cm}%
+167:     {\heiti\bfseries\fontsize{24pt}{36pt}\selectfont 北京市级本科生创新创业项目\par}%
+168:     \vspace{-4pt}%
+169:     \rule{0.70\textwidth}{1.6pt}\par
+170:     \vspace{14pt}%
+171:     {\heiti\bfseries\fontsize{24pt}{36pt}\selectfont 研究报告\par}%
+172:     \vspace{4.3cm}%
+173:     \begin{flushleft}
+174:       \srtp@coverfield{项目名称}{\srtpproject}\par
+175:       \srtp@coverfield{立项时间}{\srtpstart}\par
+176:       \srtp@coverfield{计划完成时间}{\srtpfinish}\par
+177:       \srtp@coverfield{项目负责人}{\srtpleader}\par
+178:       \srtp@coverfield{学院与班级}{\srtpcollege\quad\srtpclass}\par
+179:     \end{flushleft}
+180:     \vfill
+181:     {\songti\fontsize{14pt}{21pt}\selectfont \srtpinstitution\par}%
+182:     \vspace*{1.5cm}%
+183:   \end{titlepage}
+184: }
+185: 
+186: % ---------- 摘要 ----------
+187: \NewDocumentCommand{\cnabstract}{+m}{%
+188:   \par
+189:   {\centering\heiti\bfseries\fontsize{15pt}{18pt}\selectfont 摘要\par}%
+190:   \vspace{13pt}%
+191:   \begingroup
+192:     \parindent=2em\relax
+193:     #1\par
+194:   \endgroup
+195: }
+196: 
+197: \NewDocumentCommand{\enabstract}{m+m}{%
+198:   \vspace*{1.0cm}%
+199:   {\centering\bfseries\fontsize{15pt}{24pt}\selectfont #1\par}%
+200:   \vspace{1.5cm}%
+201:   {\centering\bfseries\fontsize{15pt}{18pt}\selectfont Abstract\par}%
+202:   \vspace{17pt}%
+203:   \begingroup
+204:     \raggedright\linespread{1.5}\selectfont\setlength{\parindent}{0pt}%
+205:     #2\par
+206:   \endgroup
+207: }
+208: 
+209: % ---------- 目录 ----------
+210: \renewcommand{\contentsname}{目\hspace{1em}录}
+211: \makeatletter
+212: \renewcommand{\tableofcontents}{%
+213:   \par
+214:   {\centering\heiti\bfseries\fontsize{15pt}{18pt}\selectfont \contentsname\par}%
+215:   \vspace{20pt}%
+216:   \@starttoc{toc}%
+217: }
+218: \makeatother
+219: \renewcommand{\cfttoctitlefont}{\heiti\bfseries\fontsize{15pt}{18pt}\selectfont}
+220: \renewcommand{\cftaftertoctitle}{}
+221: \setlength{\cftbeforetoctitleskip}{0pt}
+222: \setlength{\cftaftertoctitleskip}{20pt}
+223: \renewcommand{\cftsecaftersnum}{\hspace{0.5em}}
+224: \renewcommand{\cftsubsecaftersnum}{\hspace{0.5em}}
+225: \renewcommand{\cftsubsubsecaftersnum}{\hspace{0.5em}}
+226: \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+227: \renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+228: \renewcommand{\cftsubsubsecleader}{\cftdotfill{\cftdotsep}}
+229: \setlength{\cftbeforesecskip}{3pt}
+230: \setlength{\cftbeforesubsecskip}{0pt}
+231: \setlength{\cftbeforesubsubsecskip}{0pt}
+232: 
+233: % ---------- 参考文献 ----------
+234: \NewDocumentCommand{\referenceheading}{}{%
+235:   \clearpage
+236:   \par\vspace{0pt}%
+237:   \phantomsection
+238:   \addcontentsline{toc}{section}{参\hspace{0.3em}考\hspace{0.3em}文\hspace{0.3em}献}%
+239:   {\centering\heiti\bfseries\fontsize{15pt}{18pt}\selectfont 参\hspace{0.35em}考\hspace{0.35em}文\hspace{0.35em}献\par}%
+240:   \vspace{13pt}%
+241: }
+242: 
+243: \newenvironment{srtpreferences}
+244:   {\par\begingroup\setstretch{1.3}\emergencystretch=3em
+245:    \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+246:    \newcommand{\refitem}[1]{\par\noindent [##1]\hspace{0.3em}}}
+247:   {\par\endgroup}
+248: 
+249: \endinput
+
+(End of file - total 249 lines)
+</content>

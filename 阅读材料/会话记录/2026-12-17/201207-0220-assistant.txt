@@ -1,0 +1,124 @@
+[du-archive] 2026-12-17T201207+08:00 | role=assistant | blocks=reasoning,text
+────────────
+[工作区]
+
+先拆一层：freefall 里有**两条模型交互链路**，不要混在一起。
+
+- **内环 — Skydive 实时操作模型**：freefall 和它之间是一条持续整个任务的 WebRTC 连接；这不是“发一条消息、等一条回复”的 chat-completions 式 API 调用。客户端只做三件事：送“身体信息”、执行动作、回执。模型如何运行、何时推理，都在服务端，仓库里看不到。
+- **外环 — `--planner` 的 Codex 模型**：这是 freefall 自己组请求体直连的 Responses API（`POST https://chatgpt.com/backend-api/codex/responses`）。它一轮只输出一个 function call，默认每 15 秒一轮，**不下点击，只给 Skydive 下指令**。
+- 中间的本地 harness 是身体、感官、执行器、检查与放行组件，也是回执系统。
+
+## 内环：和 ChatGPT/Skydive 的信息交换
+
+**1. 建立连接**
+- 用 ChatGPT OAuth 取得 token（只存在主进程）。
+- 主进程把一个 session JSON 放进 SDP offer，带 bearer 认证 POST 到 `https://chatgpt.com/realtime/sd`，换回 answer SDP；然后建立 WebRTC。
+- 这个 session JSON 里有：`session.type=skydive`、`computer`（reasoning_effort、timing 能力、是否支持 drawing 等）、`context`（一大段环境说明文本）、初始 prompt。
+
+**2. 建立后有三股流**
+- **视频 send-only H.264**：客户端发屏幕，不给模型发“结构化 UI”。
+- **音频 Opus sendrecv**：麦克风 / 可选系统声；模型可以发语音回来。
+- **数据通道**：有序 SCTP、stream 0，承载所有 JSON 事件：命令、结果、墨迹、文本、状态、确认。
+
+**3. 模型侧的输出是“命令 JSON”，不是键鼠原始事件**
+服务端在数据通道里发 `computer.commands`，一个 batch 里有多条更新，`op` 分 `begin`、`delta`、`ready`；客户端只执行 `ready` 的。命令词汇表：
+
+- 鼠标：`computer.move`、`computer.click`、`computer.drag`、`computer.scroll`
+- 键盘：`computer.hold`、`computer.release`、`computer.press`、`computer.hotkey`、`computer.text`
+- 时间：`computer.wait`、`computer.sleep`（睡眠 0–2 秒，用来等界面变化）
+- 画：`computer.ink`（pen / pen2… / text1 / eraser），另有 `annotations.clear`
+- 控制：`computer.confirm`、`computer.confirm.cancel`、`computer.hangup`、`computer.stop`
+- 状态：`computer.label.updated`、`computer.safety.started`、`computer.safety.finished`
+
+坐标是**图像像素坐标**，不是屏幕物理像素。例如服务端看到的是 720 高的画面，它就说“移动到 450,190 点一下”，客户端再按缩放和显示器 offset 映射回真实屏幕。
+
+客户端执行完后回一条 `computer.command.results`，按 batch 汇总，每条带 `command_id`、`status`、单调微秒时间戳、`held_modifiers`；还会回 `input.accepted` 确认文本提交。**动作结果和新的视频帧一起构成模型下一轮的观察。**
+
+## 送入模型的原始信息与预处理
+
+| 输入 | 原始信息 | 预处理 / 传输 |
+|---|---|---|
+| 屏幕 | 选中显示器（或 `--monitors all`）的物理像素 | 缩放到**统一 720 像素高**（宽等比、取偶），context 里明确告诉模型“坐标是 0..w / 0..h 图像像素”；原生 Rust 路径把 RGB 交给 RTC worker 用 OpenH264 编码（Baseline，最高 3 Mbps、最高 15 fps、每 20 帧一个关键帧），Chrome 路径用 JPEG 质量 80 走本地 WebSocket 到页面 canvas；默认采集 **10 fps**（可配 0.1–30） |
+| 光标 / 动作输出 | — | `@ff` 本地动作的 stdout/err 被合成进**发出去的视频帧**（最多 512 字节）；这是给模型看，不是给桌面看 |
+| 音频 | 麦克风 PCM（桌面端默认开）、可选系统输出回环 | Opus / 48 kHz 双声道、20 ms 一帧；两路同时开而服务端只收一路时，本地 VAD 按帧切换（100 ms 预缓冲、检测后 400 ms 话筒优先） |
+| 文本与上下文 | 用户输入、`--context`、会话 notes、环境事实 | 初始 prompt 放 `session.input`；会话中打字走 `input.text.append`；context 更新是特殊前缀的文本事件；context 里包含显示尺寸、操作系统语义、Hyprland 快捷键（≤16 KiB）、ink 工具清单、`@ff` 白名单、用户附加 context |
+| 能力声明 | — | `reasoning_effort`（默认 low）、`timing` 能力（relative sleep、monotonic、freshness）随 offer 送给服务端 |
+
+注意：`platform` 字段里写的是 `"macos"`——服务端命令词汇表沿用 macOS 客户端的观察结果；Freefall 在自己的 context 里写明真实 OS，并把 `cmd` 映射成 Linux 的 Super / Windows 的 Win。这是逆向协议的遗留痕迹。
+
+## 预处理的几个“关键取舍”
+
+1. **只看像素，不读控件树**：代码里没有 DOM / accessibility tree / OCR 的读取路径。它像人一样看屏幕像素、像人一样用系统级键鼠。能不能点对，取决于视觉定位 + 试错，不属于“查控件 API”。
+2. **720 高是固定成本**：降低编码、带宽和模型侧上下文成本；代价是小字、细小控件的分辨率损失。坐标也在这个尺度上。
+3. **视频是连续流，并非按需截图**：默认 10 fps 持续发，H.264 编码器在 worker 里有重复帧复用/跳过机制。服务端实际隔多久推理一次不可见；客户端只能保证“流一直在”。
+4. **结果走两条路**：结构化的 `computer.command.results` 走数据通道；屏幕变化的证据走视频。模型既看“命令成功没有”，也看“画面变成什么样了”。`@ff` 这种没有视频语义可言的工具输出，则被画进视频里当屏幕内容读。
+5. **状态、安全、确认也走同一条通道**：`computer.safety.*`、`computer.label.updated`、`computer.confirm` 都是服务端事件；客户端把 label 显示在覆盖层、把 confirm 变成 Allow/Deny，非交互模式直接 fail-closed。
+
+## 内环怎么跑、频率怎样
+
+```
+采集 → 720p 编码 → WebRTC 视频流 ─┐
+麦克风/系统声 → Opus ────────────┤→ Skydive 模型（服务端）
+输入文本 / context 文本 ──────────┘
+                                        ↓
+                          computer.commands（begin/delta/ready）
+                                        ↓
+                          harness 执行（键鼠 / ink / wait）
+                                        ↓
+                    computer.command.results + 下一帧画面 → 服务端
+```
+
+关键点：
+
+- **一个任务 = 一条长连接，不是一次点击一次 API 调用。** 视频/音频一直在流，命令是异步事件流；一个 batch 可以含“先移动、再点击、再输入”等一串动作，客户端按序执行，批末回一条 results。
+- **freshness 门控**：收到命令时，会记下“当时最新的已交付帧”；执行时若该帧仍是当前帧、且最近一次帧交付不超过 `max(2/fps, 2s)`（默认 10 fps → 2 秒），才允许执行；否则返回失败 `Waiting for a fresh screen capture`。画面变了（`epoch` 变化）也同样拒绝。这保证“动作对应的是模型看到的那一帧”，不是 2 秒前的旧局。
+- **wait 例外**：`computer.wait` / `sleep` 不依赖 fresh frame；它是给模型等 UI 变化用的。连续 3 次采集失败就断线。
+- **会话寿命**：CLI 默认总时长 35 秒；`--bar` / `--ui` / 唤醒模式默认不限时，可用 `--timeout` 设总时长，`--idle-timeout` 可设空闲断线。`Esc Esc`、`computer.hangup`、服务端关闭或超时都会结束会话；结束时会释放所有按住的键并清覆盖层。
+- **频率的准确说法**：客户端侧可数的只有“10 fps 视频 / 20 ms 音频 / 事件驱动命令 + 每批回执”；服务端模型的决策节奏（看几帧、几秒调用一次）是黑盒，不能从仓库断言。能从仓库断言的是：**没有“每点一次就结束一轮”的边界**。
+
+## 外环：Planner 的 API 到底送什么、回什么
+
+这条路径更接近“harness 组 messages 送进 API”的经典形态，完全可审计：
+
+- 请求：`POST /backend-api/codex/responses`，`store:false`，流式，`reasoning.effort=low`，`tool_choice=required`，`parallel_tool_calls=false`。
+- `instructions`：固定的父模型指令（“你是 Skydive 的上级，负责计划、验证、回答用户，不执行点击”）加上用户配置的持久 meta prompt。
+- `tools`：固定最多五个 function schema：`set_directive`、`message_skydive`、`wait_for_update`、`ask_user`、`finish_task`。
+- `input`：
+  - 上一轮的 `function_call` 和对应的 `function_call_output`（只保留这一轮交换，不重放全历史）；
+  - 本轮一个 user 消息，内容是一个 JSON 文本加一张 JPEG 截图。JSON 里有 platform、session_context、session_notes、elapsed_seconds，以及 task 状态（goal、最近的 updates、planner 的 memory、当前 directive 及 accepted 标志、last_message、waiting_for_user、progress：directive_number、成功/失败计数、最近动作类型统计、近期 label/ink 观察、[To Planner] 报告）。
+- 返回：**恰好一个** function call（`reasoning` 的 encrypted content 会被保存并在下一轮回传）。`memory` 上限 1600 字符，`text` 上限 480 字符；`wait_for_update` 不要 text。
+
+它和 Skydive 的分工：
+
+- Planner **看不到**视频流和音频，也不看原始键击、坐标、键入内容；它每轮只拿一张新截图、压缩后的任务状态，以及 Skydive 通过 label / `text1` 墨迹发来的 `[To Planner]` 汇报（最多保留 16 条，界面显示最近 4 条）和动作类型统计。
+- Planner 的输出不是键鼠操作，而是 `[Planner] Directive: ...` 文本文本，经同一条数据通道送给 Skydive；Skydive 必须回 `input.accepted`，harness 才放行该 directive 下的命令。
+- 节奏：默认 **15 秒**审一次（5–3600 可调）；有报告时最早可提前到上次审阅后 5 秒；用户改目标/补话会立刻触发一次；一轮请求 25 秒超时；暂停/提问时停审。
+- 人说的话：在 planner 模式下，用户输入和修正发给 planner，不发给 Skydive；麦克风若开也只给 Skydive。这样两条认知层级不抢同一个输入口。
+
+**所以“交互频率”要分两层回答**：
+
+- 内环：实时、持续流、事件驱动；一个任务一条连接；模型在需要时输出命令，命令可成批，执行结果逐批回执。
+- 外环：离散、周期、一次一问一答；默认 15 秒一个决策点，只出一个管理动作。
+- 既不是“一次点击 = 一轮 API”，也不是“一条 API 从头跑到任务完”；它是**一条长连接上的实时内环 + 一个周期性的慢速外环 + 本地门控**。
+
+## 分工与“准具身”的关键
+
+| 角色 | 负责 |
+|---|---|
+| 用户 | 目标、纠正、批准/拒绝确认、按 `Esc Esc` 终止 |
+| Planner（可选，慢） | 计划、验证、提问、结束；不碰键鼠 |
+| Skydive（服务端，快） | 看当前画面、决定具体点击/输入/画墨迹、边执行边观察 |
+| **Freefall harness** | 采集与压缩、音视频传输、把坐标映射到真实显示器、通过平台 API 执行输入、把模型输出翻译成显示/输入/静音/覆盖层、freshness 门控、确认、超时、清理、上下文注入、逐命令回执、起慢速 planner、保持凭据隔离 |
+| 操作系统/应用 | 真正被操作的对象 |
+
+这之所以算“准具身”，不在于模型会“调用鼠标”，而在于它被放进了一个闭环：
+
+1. **有感官**：连续视频 + 音频 + 文本，且坐标系统与画面同一空间；
+2. **有动作原语**：move/click/drag/scroll/hold/press/text/hotkey/wait，外加只读的墨迹通道；
+3. **有本体反馈**：每批命令的结果 + 新帧；freshness 保证动作与最新观察绑定；
+4. **有边界**：屏幕分辨率、2 秒新鲜度、采集失败即断、确认与安全事件、`@ff` 白名单、断线释放按键；
+5. **无捷径**：不读控件树、不调应用 API、没有文件系统直通——只能像人一样看和点（除了本地白名单 `@ff` 是 harness 提供的少数“外部能力”）。
+
+另外两条限制也值得记住：模型实际看到的是 **720 高、H.264 压缩后的画面**，微小控件的视觉定位天然受限；服务端内部推理节奏和模型版本是黑盒，仓库里能验证的只是“送进去的流”和“吐出来的命令”。这也解释了你上一次的问题：这套系统的“智能”在远端模型，**“具身”在客户端 harness**。对 self-fork 有直接可借的一点：内环是共享世界流 + 动作原语 + 回执，外环是低频、可审计、一次一个工具的慢思考——两层分开，权限与节奏都要分开。
+
+依据：[README.md](<C:/Users/31617/Desktop/freefall/README.md>)、[docs/protocol.md](<C:/Users/31617/Desktop/freefall/docs/protocol.md>)，以及源码 [protocol.rs](<C:/Users/31617/Desktop/freefall/src/protocol.rs>)、[session.rs](<C:/Users/31617/Desktop/freefall/src/session.rs>)、[capture.rs](<C:/Users/31617/Desktop/freefall/src/backend/capture.rs>)、[freefall-rtc main.rs](<C:/Users/31617/Desktop/freefall/src/bin/freefall-rtc/main.rs>)、[planner.rs](<C:/Users/31617/Desktop/freefall/src/session/planner.rs>)、[codex.rs](<C:/Users/31617/Desktop/freefall/src/session/planner/codex.rs>)、[config.rs](<C:/Users/31617/Desktop/freefall/src/config.rs>)。

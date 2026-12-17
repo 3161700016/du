@@ -1,0 +1,7 @@
+[du-archive] 2026-11-09T224825+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\main.tex</path>
+<type>file</type>
+<content>
+Updated file
+</content>

@@ -1,0 +1,22 @@
+[du-archive] 2026-11-11T194244+08:00 | role=tool | blocks=text
+────────────
+=== 蓝牙驱动包 ===
+
+  Published Name:     oem2.inf
+> Original Name:      ibtusb.inf
+  Provider Name:      Intel Corporation
+> Class Name:         Bluetooth
+  Class GUID:         {e0cbf06c-cd8b-4647-bb8a-263b43f0f974}
+  Driver Version:     07/10/2020 20.100.7.1
+  Signer Name:        Microsoft Windows Hardware Compatibility Publisher
+  
+  Published Name:     oem34.inf
+=== USB 选择性挂起 ===
+      Possible Setting Index: 001
+      Possible Setting Friendly Name: Enabled
+    Current AC Power Setting Index: 0x00000001
+    Current DC Power Setting Index: 0x00000001
+
+
+
+

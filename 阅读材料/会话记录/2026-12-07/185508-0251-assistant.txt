@@ -1,0 +1,3 @@
+[du-archive] 2026-12-07T185508+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+代理已经通了，现在是协议对不上：中转站明确拒绝了 `gemini-4-hydrogen` 的 chat completions 请求。我先看你现在的 Gemini 配置，再核对这个模型在中转站上实际支持哪种协议，以及 DSH 能不能选到对应的 API。

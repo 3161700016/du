@@ -1,0 +1,8 @@
+[du-archive] 2026-12-17T210715+08:00 | role=tool | blocks=text
+────────────
+[stderr]
+  File "<string>", line 2
+    p = rE:\New
+          ^
+SyntaxError: invalid syntax
+[exit code: 1]

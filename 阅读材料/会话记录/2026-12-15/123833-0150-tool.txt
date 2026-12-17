@@ -1,0 +1,5 @@
+[du-archive] 2026-12-15T123833+08:00 | role=tool | blocks=text
+────────────
+bad control chars: [] count 0
+tabs: 0 CR: 0
+

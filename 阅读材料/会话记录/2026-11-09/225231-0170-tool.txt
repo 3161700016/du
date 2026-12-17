@@ -1,0 +1,25 @@
+[du-archive] 2026-11-09T225231+08:00 | role=tool | blocks=text
+────────────
+
+文件                                大小/KB
+--                                -----
+实验2.29_锁相放大器的使用.md                 12.7
+预习实验报告\AGENTS.md                    1.4
+预习实验报告\main.pdf                   889.9
+预习实验报告\main.tex                     0.7
+预习实验报告\README.md                    5.7
+预习实验报告\figures\fig2-1.png         256.5
+预习实验报告\figures\fig3-1.png         234.1
+预习实验报告\figures\fig3-2.png         151.7
+预习实验报告\figures\make_figs.py         6.3
+预习实验报告\sections\01-objectives.tex   1.6
+预习实验报告\sections\02-principle.tex    3.8
+预习实验报告\sections\03-procedure.tex    4.5
+预习实验报告\sections\04-data.tex         0.7
+预习实验报告\sections\05-discussion.tex   0.4
+预习实验报告\sections\06-conclusion.tex   0.1
+预习实验报告\sections\07-raw-data.tex     0.5
+
+
+
+

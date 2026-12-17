@@ -1,0 +1,57 @@
+[du-archive] 2026-12-10T152702+08:00 | role=tool | blocks=text
+────────────
+== this shell proxy env (inherited from DSH host)
+== host start time
+PID 24596 gone
+
+
+ProcessId    : 32268
+CreationDate : 12/7/2026 2:45:45 AM
+CommandLine  : "D:\dsh-desktop\app\DeepSeek Harness.exe" 
+
+ProcessId    : 11676
+CreationDate : 12/7/2026 2:45:45 AM
+CommandLine  : "D:\dsh-desktop\app\DeepSeek Harness.exe" --type=gpu-process --user-data-dir="C:\Users\31617\AppData\Roaming\@deepseek-ai/dsh-desktop" 
+               --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --field-trial-handle=2156,i,2600761255562745749,15419182467577143810,262144 
+               --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version 
+               --pseudonymization-salt-handle=2176,i,427859654642052350,15131189012503159712,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=2124 /prefetch:2
+
+ProcessId    : 36680
+CreationDate : 12/7/2026 2:45:45 AM
+CommandLine  : "D:\dsh-desktop\app\DeepSeek Harness.exe" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --user-data-dir="C:\Users\31617\AppData\Roaming\@deepseek-ai/dsh-desktop" --standard-schemes=dsh-app --secure-schemes=dsh-app 
+               --cors-schemes=dsh-app --fetch-schemes=dsh-app --streaming-schemes=dsh-app --code-cache-schemes=dsh-app --field-trial-handle=2156,i,2600761255562745749,15419182467577143810,262144 --enable-features=PdfUseShowSaveFilePicker 
+               --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version 
+               --pseudonymization-salt-handle=2176,i,427859654642052350,15131189012503159712,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2296 /prefetch:11
+
+ProcessId    : 5284
+CreationDate : 12/7/2026 2:45:45 AM
+CommandLine  : "D:\dsh-desktop\app\DeepSeek Harness.exe" --type=renderer --user-data-dir="C:\Users\31617\AppData\Roaming\@deepseek-ai/dsh-desktop" --standard-schemes=dsh-app --secure-schemes=dsh-app --cors-schemes=dsh-app --fetch-schemes=dsh-app --streaming-schemes=dsh-app 
+               --code-cache-schemes=dsh-app --app-path="D:\dsh-desktop\app\resources\app.asar" --enable-sandbox --video-capture-use-gpu-memory-buffer --lang=en-US --device-scale-factor=2 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 
+               --launch-time-ticks=9820512298 --field-trial-handle=2156,i,2600761255562745749,15419182467577143810,262144 --enable-features=PdfUseShowSaveFilePicker 
+               --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version 
+               --pseudonymization-salt-handle=2176,i,427859654642052350,15131189012503159712,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2752 /prefetch:1
+
+ProcessId    : 25772
+CreationDate : 12/7/2026 2:45:45 AM
+CommandLine  : "D:\dsh-desktop\app\DeepSeek Harness.exe" --expose-internals D:\dsh-desktop\app\resources\app.asar\dsh\node_modules\@deepseek-ai\dsh-desktop-host\lib\index.js D:\dsh-desktop\app\resources\app.asar\dsh C:\Users\31617\.dsh\profiles\desktop 
+               D:\dsh-desktop\app\resources\runtime\primary-runtime D:\dsh-desktop\app\resources\runtime\pnpm\bin\pnpm.mjs D:\dsh-desktop\app\resources\runtime\bin
+
+ProcessId    : 40840
+CreationDate : 12/7/2026 6:56:47 AM
+CommandLine  : "D:\dsh-desktop\app\DeepSeek Harness.exe" D:\dsh-desktop\app\resources\app.asar\dsh\node_modules\@deepseek-ai\dsh-subprocess-local\lib\runner.js -- C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoLogo -NoProfile -NonInteractive -Command "[Console]::OutputEncoding = 
+               [System.Text.UTF8Encoding]::new($false); $OutputEncoding = [System.Text.UTF8Encoding]::new($false); Write-Output '== this shell proxy env (inherited from DSH host)'; Get-ChildItem env: | Where-Object { $_.Name -match 'proxy|PROXY' } | Sort-Object Name | Format-Table Name,Value 
+               -AutoSize | Out-String -Width 250; Write-Output '== host start time'; $p = Get-CimInstance Win32_Process -Filter \"ProcessId=24596\" -ErrorAction SilentlyContinue; if ($p) { $p.CreationDate; $p.CommandLine } else { 'PID 24596 gone'; Get-CimInstance Win32_Process -Filter 
+               \"Name='DeepSeek Harness.exe'\" | Select-Object ProcessId,CreationDate,CommandLine | Format-List | Out-String -Width 300 }"
+
+
+
+
+[stderr]
+Get-ChildItem : An item with the same key has already been added.
+At line:1 char:195
++ ... hell proxy env (inherited from DSH host)'; Get-ChildItem env: | Where ...
++                                                ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Get-ChildItem], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+

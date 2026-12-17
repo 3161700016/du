@@ -1,0 +1,8 @@
+[du-archive] 2026-12-15T135314+08:00 | role=tool | blocks=text
+────────────
+187:             items = []
+190:                 items.append(re.sub(r"^\d+\.\s+", "", lines[j].strip()))
+192:             out.append(r"\begin{enumerate}")
+193:             for item in items:
+194:                 out.append(r"  \item " + convert_text(item))
+195:             out.append(r"\end{enumerate}")

@@ -1,0 +1,16 @@
+[du-archive] 2026-11-02T232852+08:00 | role=tool | blocks=text
+────────────
+
+Output written on main.pdf (21 pages).
+p01  hanzi= 379  imgs=1  last_text_y= 698.8
+p02  hanzi= 350  imgs=1  last_text_y= 771.9
+p03  hanzi= 543  imgs=1  last_text_y= 743.1
+p04  hanzi= 502  imgs=2  last_text_y= 771.9
+p05  hanzi= 501  imgs=1  last_text_y= 536.6
+p06  hanzi=  49  imgs=2  last_text_y= 629.6
+p07  hanzi= 355  imgs=2  last_text_y= 700.4
+p08  hanzi= 456  imgs=2  last_text_y= 769.5
+p09  hanzi= 303  imgs=1  last_text_y= 568.0
+
+
+

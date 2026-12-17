@@ -1,0 +1,32 @@
+[du-archive] 2026-12-10T150654+08:00 | role=tool | blocks=text
+────────────
+total models: 93
+
+== all gemini* models ==
+model                              groups                                   endpoint_types
+gemini-3.8-flash                   gemini-slb                               gemini
+gemini-3-flash-preview             gemini-slb                               gemini
+gemini-3.5-flash                   gemini-slb                               gemini
+gemini-4-hydrogen                  gemini                                   gemini
+gemini-3.7-flash                   gemini-slb                               gemini
+gemini-4-neon                      gemini                                   gemini
+gemini-3.6-flash                   gemini-slb                               gemini
+gemini-4-argon                     gemini-slb                               gemini
+gemini-4-carbon                    gemini,gemini-slb                        gemini
+
+== groups containing 'gemini' ==
+[gemini]
+   gemini-4-hydrogen                  gemini
+   gemini-4-neon                      gemini
+   gemini-4-carbon                    gemini
+[gemini-slb]
+   gemini-3.8-flash                   gemini
+   gemini-3-flash-preview             gemini
+   gemini-3.5-flash                   gemini
+   gemini-3.7-flash                   gemini
+   gemini-3.6-flash                   gemini
+   gemini-4-argon                     gemini
+   gemini-4-carbon                    gemini
+
+== gemini-group models supporting openai/openai-responses/anthropic ==
+

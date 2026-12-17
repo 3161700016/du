@@ -1,0 +1,4 @@
+[du-archive] 2026-12-15T134324+08:00 | role=tool | blocks=text
+────────────
+renumbered; table7 count 0 table8 3 table9 2 table10 3
+

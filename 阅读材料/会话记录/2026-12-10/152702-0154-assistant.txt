@@ -1,0 +1,17 @@
+[du-archive] 2026-12-10T152702+08:00 | role=assistant | blocks=reasoning,text
+────────────
+官方登录和官方 API 都坏在同一条链路上：本地代理 `127.0.0.1:7877` 连 DeepSeek 时 TLS 握手直接失败，直连是通的。
+
+| 地址 | 直连 | 走 7877 |
+|---|---|---|
+| `api.deepseek.com`（官方 API） | 401，0.13 秒，服务正常 | TLS 失败 |
+| `platform.deepseek.com`（官方登录） | 429，0.22 秒，服务正常 | TLS 失败 |
+
+现在这个 DSH 进程是在绕过名单生效之前启动的，当时 `NO_PROXY` 只有本机地址，所以登录请求和官方 API 都被送进了这条坏掉的代理。
+
+已经做了两处修正：
+
+- [`.env`](C:\Users\31617\.dsh\.env) 里 DSH 自己的绕过名单已经是 `deepseek.com,z.ai,bigmodel.cn`。`api.deepseek.com`、`platform.deepseek.com` 会直连，packy 继续走代理。
+- 系统代理绕过名单也加上了 `*.deepseek.com`、`*.z.ai`、`*.bigmodel.cn`。登录窗口走的是系统代理，不改这里的话，即使 DSH 内部直连，登录页仍会撞上同一条坏链路。
+
+请完全退出 DeepSeek Harness 再打开。不重启的话，进程里还是旧的全局代理策略。

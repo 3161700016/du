@@ -1,0 +1,25 @@
+[du-archive] 2026-11-11T194454+08:00 | role=tool | blocks=text
+────────────
+=== 关键文件是否存在 ===
+False  C:\Windows\System32\drivers\ibtusb.sys
+True   C:\Windows\System32\drivers\BTHUSB.sys
+True   C:\Windows\System32\DriverStore\FileRepository\ibtusb.inf_amd64_4d9e3f3539995c76\ibtusb.sys
+=== DriverStore 包内文件 ===
+
+Name       Length
+----       ------
+ibtusb.cat  10116
+ibtusb.inf  35098
+ibtusb.sys 230176
+
+
+=== ibtusb 服务项是否存在 ===
+
+
+ImagePath : \SystemRoot\System32\DriverStore\FileRepository\ibtusb.inf_amd64_4d9e3f3539995c76\ibtusb.sys
+Start     : 3
+Type      : 1
+
+
+
+

@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T200513+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+找到一个关键 bug：`pick_video` 选中了 HLS(m3u8) 格式 270，会把播放列表当视频下载。修掉选流逻辑并给握手加重试。

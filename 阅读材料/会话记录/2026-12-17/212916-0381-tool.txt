@@ -1,0 +1,7 @@
+[du-archive] 2026-12-17T212916+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\渡\.tmp_report\build_lowtemp\fig2-two-fluid.png</path>
+<type>image</type>
+<content>
+image/png image, 1520x620 px, 41068 bytes
+</content>

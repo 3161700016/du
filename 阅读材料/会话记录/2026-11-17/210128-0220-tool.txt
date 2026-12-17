@@ -1,0 +1,28 @@
+[du-archive] 2026-11-17T210128+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\物理效应：低温物理\README.md</path>
+<type>file</type>
+<content>
+1: # YouTube 下载器（workspace 工具 + DSH 插件）
+2: 
+3: 本次任务产出 + 可复用的下载工具。视频已按 1080p + 英文人工字幕下载到 `downloads/`。
+4: 
+5: ## 1. 本次下载的产物
+6: 
+7: | 文件 | 说明 |
+8: | --- | --- |
+9: | `downloads/Veritasium - I finally saw quantum physics with my own eyes... (It's spookier than I expected) [KfODG5REyss].mp4` | 1080p（1920×1080，h264，24fps）+ AAC 音频，已合并并写入标题/频道元数据 |
+10: | `downloads/...same...[KfODG5REyss].en.srt` | 上传者提供的人工英文字幕（1466 条，覆盖 01:05:55 全片），非自动生成 |
+11: 
+12: 视频本身：Veritasium《I finally saw quantum physics with my own eyes... (It's spookier than I expected)》，65 分 55 秒，2026-11-04 发布。开头正好在讲液氦（−269 °C）与超流。
+13: 
+14: ## 2. 为什么不是直接 `yt-dlp <url>`
+15: 
+16: 实测这条链路（经系统代理 `127.0.0.1:7877`）的**单连接**只有 0.12 MB/s，832 MB 要跑 4 个多小时。
+17: 带宽本身没问题——是**每条连接**被限速，多连接才是解法：
+18: 
+19: | 连接数 | 实测总速率 |
+20: | --- | --- |
+
+(Showing lines 1-20 of 118. Use offset=21 to continue.)
+</content>

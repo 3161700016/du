@@ -1,0 +1,11 @@
+[du-archive] 2026-11-02T232720+08:00 | role=tool | blocks=text
+────────────
+leftover bare labels: 3
+05-discussion.tex:129 \label{fig:hlevels}
+05-discussion.tex:144 \label{fig:doublet}
+05-discussion.tex:200 \label{fig:ratio}
+
+Output written on main.pdf (21 pages).
+
+
+

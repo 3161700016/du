@@ -1,0 +1,55 @@
+[du-archive] 2026-11-08T183258+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\大学英语公众号 - Copy\成品\2026-09-19-psychology-james-v0.html</path>
+<type>file</type>
+<content>
+163: 
+164:   <section style="background-color: #FFFFFF; border-radius: 12px; padding: 16px 18px; margin: 12px 0px; box-sizing: border-box;">
+165:     <p style="margin: 0px 0px 4px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">05</p>
+166:     <p style="margin: 0px 0px 4px; font-size: 17px; font-weight: bold; color: #480C52;">ingrained</p>
+167:     <p style="margin: 0px 0px 10px; font-size: 12px; color: #A393BD;">/ɪnˈɡreɪnd/</p>
+168:     <p style="margin: 0px 0px 6px; font-size: 13px; line-height: 1.9; color: #3A3442;"><span style="font-size: 12px; letter-spacing: 1px; color: #9393BD;">释义</span>　adj.（习惯、观念）根深蒂固的，难以改变的</p>
+169:     <p style="margin: 0px 0px 6px; font-size: 13px; line-height: 1.9; color: #3A3442;"><span style="font-size: 12px; letter-spacing: 1px; color: #9393BD;">英英</span>　(of a habit) so firmly established that it is difficult to change</p>
+170:     <p style="margin: 0px 0px 6px; font-size: 13px; line-height: 1.9; color: #3A3442;"><span style="font-size: 12px; letter-spacing: 1px; color: #9393BD;">词根</span>　in- + grain（谷粒、纤维）→ 染料渗进纤维最深处</p>
+171:     <p style="margin: 0px 0px 6px; font-size: 13px; line-height: 1.9; color: #3A3442;"><span style="font-size: 12px; letter-spacing: 1px; color: #9393BD;">近反</span>　deep-seated, entrenched ／ 反义 superficial</p>
+172:     <p style="margin: 0px 0px 6px; font-size: 13px; line-height: 1.9; color: #3A3442; text-align: left;"><span style="font-size: 12px; letter-spacing: 1px; color: #9393BD;">例句</span>　…matters which ought to be so ingrained in him as practically not to exist for his consciousness at all.</p>
+173:     <p style="margin: 0px 0px 6px; font-size: 13px; line-height: 1.9; color: #6B5A7E;"><span style="font-size: 12px; letter-spacing: 1px; color: #9393BD;">译文</span>　……这些事本该深植到他根本不必动用意识去操心。</p>
+174:     <p style="margin: 0px; font-size: 13px; line-height: 1.9; color: #6B5A7E;"><span style="font-size: 12px; letter-spacing: 1px; color: #9393BD;">提示</span>　be deeply ingrained in sb.／sth.——介词用 in，别写成 on。</p>
+175:   </section>
+176: 
+177:   <section style="margin: 26px 0px 12px; text-align: center;">
+178:     <p style="margin: 0px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">— THINK —</p>
+179:     <p style="margin: 8px 0px 0px; font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #480C52;">想一想</p>
+180:   </section>
+181: 
+182:   <section style="background-color: #FBFAFD; border-radius: 12px; padding: 16px 18px; margin: 12px 0px; box-sizing: border-box;">
+183:     <p style="margin: 0px 0px 6px; font-size: 15px; line-height: 1.9; color: #9C79D4; font-weight: bold; text-align: left;">Q1　James says that by thirty the character has "set like plaster". Do you agree that some habits are almost impossible to change after a certain age?</p>
+184:     <p style="margin: 0px 0px 14px; font-size: 13px; line-height: 1.9; color: #6B5A7E; text-align: justify;"><span style="font-size: 12px; letter-spacing: 1px; color: #9393BD;">小编提示</span>　先给立场，再给一个你自己的例子；"set like plaster" 这个比喻直接搬进作文里。</p>
+185:     <p style="margin: 0px 0px 6px; font-size: 15px; line-height: 1.9; color: #9C79D4; font-weight: bold; text-align: left;">Q2　Which detail of your daily life could you hand over to "automatism" this term, so that your mind is free for harder work?</p>
+186:     <p style="margin: 0px; font-size: 13px; line-height: 1.9; color: #6B5A7E; text-align: justify;"><span style="font-size: 12px; letter-spacing: 1px; color: #9393BD;">小编提示</span>　挑一件小到不可能失败的事（比如睡前把书包打包好），这才是第一条箴言说的"下重手"。</p>
+187:   </section>
+188: 
+189:   <section style="margin: 26px 0px 12px; text-align: center;">
+190:     <p style="margin: 0px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">— END —</p>
+191:     <p style="margin: 8px 0px 0px; font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #480C52;">写在最后</p>
+192:   </section>
+193: 
+194:   <section style="background-color: #FFFFFF; border-radius: 12px; padding: 16px 18px; margin: 12px 0px; box-sizing: border-box;">
+195:     <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">下一期 W10 的题目叫 Sources Information——听起来很像新闻课，其实是：谣言这个东西，比微信老一百三十年。我们到时候见。</p>
+196:     <p style="margin: 0px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">本期想问大家：<strong style="color: #9C79D4;">你身上哪件"每天必做的事"，其实是被破例毁掉的？</strong>评论区告诉小编。顺便，把"66 天"记下来，别再抄 21 天了。</p>
+197:   </section>
+198: 
+199:   <section style="text-align: center; margin: 18px 0px;">
+200:     <section style="display: inline-block; width: 6px; height: 6px; border-radius: 6px; background-color: #D1B3E3; margin: 0px 4px;"></section><section style="display: inline-block; width: 6px; height: 6px; border-radius: 6px; background-color: #9C79D4; margin: 0px 4px;"></section><section style="display: inline-block; width: 6px; height: 6px; border-radius: 6px; background-color: #D1B3E3; margin: 0px 4px;"></section>
+201:   </section>
+202: 
+203:   <section style="text-align: center;">
+204:     <p style="margin: 0px 0px 4px; font-size: 12px; line-height: 1.9; color: #8F89A3;">悦读乐谈 · W9 · Psychology ｜ 文字丨小编</p>
+205:     <p style="margin: 0px 0px 4px; font-size: 12px; line-height: 1.9; color: #8F89A3;">语料丨William James, "Habit"（1890／1914 单行本，公版）　更正丨Maltz 1960／Lally 等（UCL）转引</p>
+206:     <p style="margin: 0px; font-size: 12px; line-height: 1.9; color: #8F89A3;">图源丨Wikimedia Commons（公版）</p>
+207:   </section>
+208: 
+209: </section>
+
+(End of file - total 209 lines)
+</content>

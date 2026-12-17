@@ -1,0 +1,20 @@
+[du-archive] 2026-11-17T200436+08:00 | role=tool | blocks=text
+────────────
+
+=== https://www.youtube.com/watch?v=KfODG5REyss
+  I finally saw quantum physics with my own eyes... (It's spookier than I expected)
+  Veritasium · 65:55 · KfODG5REyss
+  !! 失败：<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond>
+
+=== 完成
+[stderr]
+python : D:\Programs\Python\Python311\Lib\site-packages\requests\__init__.py:109: RequestsDependencyWarning: urllib3 
+(1.26.16) or chardet (7.4.3)/charset_normalizer (3.2.0) doesn't match a supported version!
+At line:3 char:1
++ python "$ws\tools\ytdl.py" "https://www.youtube.com/watch?v=KfODG5REy ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\Programs\Pyt...ported version!:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(
+[exit code: 1]

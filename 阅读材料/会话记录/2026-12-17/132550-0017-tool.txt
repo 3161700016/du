@@ -1,0 +1,27 @@
+[du-archive] 2026-12-17T132550+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\02-principle.tex</path>
+<type>file</type>
+<content>
+1: \section{实验原理}
+2: \hint{限 800 字以内，\key{实验原理图可用手绘后贴图的方式，公式用 \LaTeX{} 排版}}
+3: 
+4: % 写作要点：物理模型 → 基本关系 → 测量公式 → 不确定度传播。
+5: %
+6: % 行内公式：波长 $\lambda$ 与频率 $\nu$ 满足 $\lambda\nu=c$。
+7: % 编号公式：
+8: % \begin{equation}
+9: %   \frac{1}{\lambda}
+10: %     = R\left(\frac{1}{n_1^2}-\frac{1}{n_2^2}\right),
+11: %   \label{eq:rydberg}
+12: % \end{equation}
+13: % 引用：式~\eqref{eq:rydberg}。
+14: %
+15: % 多行对齐：
+16: % \begin{align}
+17: %   y_1 &= a + bx_1, \label{eq:line1}\\
+18: %   y_2 &= a + bx_2. \label{eq:line2}
+19: % \end{align}
+
+(End of file - total 19 lines)
+</content>

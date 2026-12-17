@@ -1,0 +1,11 @@
+[du-archive] 2026-12-17T210720+08:00 | role=tool | blocks=text
+────────────
+chars: 10145 lines: 270
+lines containing $$ but not exactly $$: []
+display delimiter lines: 44
+inline open: 44 inline close: 44
+remaining $: 0
+image: ../��ҳ�ʲ�/media/thermal/lambda-precise.jpg EXISTS
+image: ../��ҳ�ʲ�/media/two-fluid-components.svg EXISTS
+image: ../��ҳ�ʲ�/media/quantum/counterflow.svg EXISTS
+

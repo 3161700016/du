@@ -1,0 +1,28 @@
+[du-archive] 2026-12-10T145913+08:00 | role=tool | blocks=text
+────────────
+[stderr]
+Exception calling "Substring" with "2" argument(s): "Index and length must refer to a location within the string.
+Parameter name: length"
+At line:11 char:56
++ ... us=$([int]$resp.StatusCode) body=$($sr.ReadToEnd().Substring(0,300))"
++                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentOutOfRangeException
+ 
+Exception calling "Substring" with "2" argument(s): "Index and length must refer to a location within the string.
+Parameter name: length"
+At line:11 char:56
++ ... us=$([int]$resp.StatusCode) body=$($sr.ReadToEnd().Substring(0,300))"
++                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentOutOfRangeException
+ 
+Exception calling "Substring" with "2" argument(s): "Index and length must refer to a location within the string.
+Parameter name: length"
+At line:11 char:56
++ ... us=$([int]$resp.StatusCode) body=$($sr.ReadToEnd().Substring(0,300))"
++                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : ArgumentOutOfRangeException
+ 
+

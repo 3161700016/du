@@ -1,0 +1,19 @@
+[du-archive] 2026-12-17T132719+08:00 | role=tool | blocks=text
+────────────
+False
+
+Mode   Length Name           
+----   ------ ----           
+d-----        figures        
+d-----        sections       
+-a---- 1447   AGENTS.md      
+-a---- 658    main.aux       
+-a---- 49482  main.log       
+-a---- 265    main.out       
+-a---- 247254 main.pdf       
+-a---- 284    main.tex       
+-a---- 5884   README.md      
+-a---- 5036   ustbphyslab.cls
+
+
+

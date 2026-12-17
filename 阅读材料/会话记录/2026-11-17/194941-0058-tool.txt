@@ -1,0 +1,30 @@
+[du-archive] 2026-11-17T194941+08:00 | role=tool | blocks=text
+────────────
+[youtube] KfODG5REyss: Downloading m3u8 information
+[info] KfODG5REyss: Downloading subtitles: en
+[info] KfODG5REyss: Downloading 1 format(s): 137+140
+[info] Writing video subtitles to: C:\Users\31617\Desktop\物理效应：低温物理\downloads\Veritasium - I finally saw quantum 
+physics with my own eyes... (It's spookier than I expected) [KfODG5REyss].en.srt
+[download] Destination: C:\Users\31617\Desktop\物理效应：低温物理\downloads\Veritasium - I finally saw quantum physics with my 
+own eyes... (It's spookier than I expected) [KfODG5REyss].en.srt
+[download]    1.00KiB at  Unknown B/s (00:00:01)
+[download]    3.00KiB at  Unknown B/s (00:00:01)
+[download]    7.00KiB at    6.81MiB/s (00:00:01)
+[download]   15.00KiB at   14.59MiB/s (00:00:01)
+[download]   31.00KiB at    1.40MiB/s (00:00:01)
+[download]   63.00KiB at  148.51KiB/s (00:00:01)
+[download]  109.43KiB at  127.00KiB/s (00:00:02)
+[download] 100% of  109.43KiB in 00:00:02 at 44.92KiB/s
+[SubtitlesConvertor] Converting subtitles
+[SubtitlesConvertor] Subtitle file for srt is already in the requested format
+[download] Destination: C:\Users\31617\Desktop\物理效应：低温物理\downloads\Veritasium - I finally saw quantum physics with my 
+own eyes... (It's spookier than I expected) [KfODG5REyss].f137.mp4
+[download]   0.0% of  832.62MiB at    2.26KiB/s ETA --:--:--
+[download]   0.0% of  832.62MiB at    6.79KiB/s ETA 34:51:17
+[download]   0.0% of  832.62MiB at   15.84KiB/s ETA 14:57:18
+[download]   0.0% of  832.62MiB at   33.93KiB/s ETA 06:58:44
+[download]   0.0% of  832.62MiB at   50.44KiB/s ETA 04:41:42
+[download]   0.0% of  832.62MiB at   52.78KiB/s ETA 04:29:12
+[download]   0.0% of  832.62MiB at   47.71KiB/s ETA 04:57:49
+[download]   0.0% of  832.62MiB at   48.96KiB/s ETA 04:50:11
+[status: running]

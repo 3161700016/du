@@ -1,0 +1,7 @@
+[du-archive] 2026-12-07T143726+08:00 | role=tool | blocks=text
+────────────
+== Node24: proxy vars ONLY (no NODE_USE_ENV_PROXY)
+FETCH_ERR UND_ERR_CONNECT_TIMEOUT
+== Node24: proxy vars + NODE_USE_ENV_PROXY=1
+HTTP_OK len=404 head={"data":[{"id":"grok-4.6","object":"model","created":1626777600,"owned_by":"xai","supported_endpoint
+

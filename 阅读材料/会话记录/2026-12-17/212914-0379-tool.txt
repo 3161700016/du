@@ -1,0 +1,24 @@
+[du-archive] 2026-12-17T212914+08:00 | role=tool | blocks=text
+────────────
+wrote C:\Users\31617\Desktop\��\.tmp_report\build_lowtemp\two_fluid.html
+chrome.exe : [8260:37332:1217/212914.301:ERROR:chrome\browser\extensions\external_registry_loader_win.cc:147] Missing 
+value path for key Software\Google\Chrome\Extensions\dngcpimnedloihjnnfngkgjoidhnaolf.
+At line:1 char:509
++ ... luid.html'; & $chrome --headless=new --disable-gpu --hide-scrollbars  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([8260:37332:121...ngkgjoidhnaolf.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[8260:37332:1217/212914.301:ERROR:chrome\browser\extensions\external_registry_loader_win.cc:147] Missing value path 
+for key Software\Google\Chrome\Extensions\fcoeoabgfenejglbffodgkkbkcdhcgfn.
+41068 bytes written to file C:\Users\31617\Desktop\渡\.tmp_report\build_lowtemp\fig2-two-fluid.png
+
+exists: True
+
+
+Length        : 41068
+LastWriteTime : 12/17/2026 9:29:14 PM
+
+
+
+

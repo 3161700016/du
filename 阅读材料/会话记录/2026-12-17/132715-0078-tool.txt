@@ -1,0 +1,7 @@
+[du-archive] 2026-12-17T132715+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\弗兰克赫兹\预习实验报告\_preview\page-2.png</path>
+<type>image</type>
+<content>
+image/png image, 1241x1754 px, 365015 bytes
+</content>

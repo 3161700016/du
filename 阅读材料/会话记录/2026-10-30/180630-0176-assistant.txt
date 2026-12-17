@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T180630+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+后台那个 `mpm --update` 疑似卡在被截断的管道上。先终止它，然后改用 `miktex packages update` 并把日志写入文件，正常跑完：

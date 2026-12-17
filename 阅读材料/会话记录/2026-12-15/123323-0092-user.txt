@@ -1,0 +1,7 @@
+[du-archive] 2026-12-15T123323+08:00 | role=user | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\figures\fig7_pmt.png</path>
+<type>image</type>
+<content>
+image/webp image, 3808x1101 px, 187512 bytes (downscaled from 4226x1222 px; multiply coordinates by 1.11 to locate features in the original file)
+</content>

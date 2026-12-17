@@ -1,0 +1,3 @@
+[du-archive] 2026-12-15T143815+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+模型列表正常,但对话又超时挂起 —— 跟上次号池排队的症状一样。带日志确认请求确实走的**新域名**、以及卡在哪:

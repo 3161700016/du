@@ -1,0 +1,10 @@
+[du-archive] 2026-11-17T210044+08:00 | role=tool | blocks=text
+────────────
+=== I finally saw quantum physics with my own eyes... (It's spookier than I expected) [KfODG5REyss].mp4 (894.4 MB) ===
+major_brand     : isom
+title           : I finally saw quantum physics with my own eyes... (It's spookier than I expected)
+artist          : Veritasium
+Duration: 01:05:55.10, start: 0.000000, bitrate: 1896 kb/s
+Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 1763 kb/s, 23.98 fps, 23.98 tbr, 24k tbn (default)
+Stream #0:1[0x2](eng): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, stereo, fltp, 128 kb/s (default)
+[exit code: 1]

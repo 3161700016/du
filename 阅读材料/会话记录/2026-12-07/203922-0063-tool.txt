@@ -1,0 +1,7 @@
+[du-archive] 2026-12-07T203922+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\srtp\结题\研究报告\插图\MoO3.png</path>
+<type>image</type>
+<content>
+image/png image, 878x759 px, 18967 bytes
+</content>

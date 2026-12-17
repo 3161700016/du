@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T180844+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+关键发现：`mpm --update` 实际把 MiKTeX 升级到了 26.5（内核 LaTeX 2026-06-01、expl3 2026-09-09），版本冲突应已解决。重新编译主文档：

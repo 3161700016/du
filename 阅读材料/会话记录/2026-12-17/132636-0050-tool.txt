@@ -1,0 +1,12 @@
+[du-archive] 2026-12-17T132636+08:00 | role=tool | blocks=text
+────────────
+
+FullName                                              Length LastWriteTime        
+--------                                              ------ -------------        
+C:\Users\31617\Desktop\理科物理实验IV\弗兰克赫兹\预习实验报告\main.pdf 248026 12/17/2026 1:26:35 PM
+                                                                                  
+                                                                                  
+                                                                                  
+
+
+

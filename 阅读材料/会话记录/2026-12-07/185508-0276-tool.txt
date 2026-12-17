@@ -1,0 +1,6 @@
+[du-archive] 2026-12-07T185508+08:00 | role=tool | blocks=text
+────────────
+Found 1 match
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\catalog.ts
+Line 616: function sharedCatalogApi(defaults: ReadonlyMap<string, Model<Api>>): string | undefined {

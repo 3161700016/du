@@ -1,0 +1,4 @@
+[du-archive] 2026-10-30T180630+08:00 | role=user | blocks=text,text
+────────────
+background job pwsh-12 (pwsh: miktex --help 2>&1 | Select-Object -First 40; Write-Output '=== mpm test ==='; mpm --update 2>&1 | Select-Object -First 10) finished [status: completed, exit code: 1]. Read its output with job_output.
+[时间锚点] 当前本地时间：2026-10-30 18:06:30 (+08:00 星期五)

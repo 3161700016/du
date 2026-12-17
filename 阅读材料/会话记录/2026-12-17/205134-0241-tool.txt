@@ -1,0 +1,54 @@
+[du-archive] 2026-12-17T205134+08:00 | role=tool | blocks=text
+────────────
+--- Desktop dirs ---
+
+LastWriteTime          Name             
+-------------          ----             
+12/17/2026 7:50:35 PM  freefall         
+11/23/2026 1:08:33 PM  html演示通用规范       
+8/8/2026 10:20:22 AM   My Library       
+11/11/2026 7:45:57 PM  null             
+10/28/2026 8:53:52 PM  pythonProject1   
+10/14/2026 8:45:02 PM  reverese-anything
+12/10/2026 12:49:54 PM txt              
+12/15/2026 9:59:06 PM  书                
+12/16/2026 8:30:12 PM  光学实验             
+12/15/2026 2:34:38 PM  半导体物理            
+12/13/2026 10:09:32 PM 大学英语公众号 - Copy   
+10/20/2026 10:06:10 PM 工具               
+9/14/2026 2:19:31 PM   搞机               
+12/16/2026 8:29:34 PM  文件夹              
+12/17/2026 8:12:32 PM  渡                
+12/17/2026 9:59:58 AM  理科物理实验IV         
+11/30/2026 12:28:22 PM 电动力学             
+12/1/2026 8:28:06 PM   量子力学             
+12/17/2026 8:44:14 PM  项目               
+
+
+
+--- search names containing 低温/物理效应 ---
+
+--- html演示通用规范 contents ---
+
+Mode   LastWriteTime         Length FullName                                                      
+----   -------------         ------ --------                                                      
+d----- 11/23/2026 1:02:46 PM        C:\Users\31617\Desktop\html演示通用规范\agents                      
+d----- 11/24/2026 5:52:18 PM        C:\Users\31617\Desktop\html演示通用规范\gadget                      
+d----- 11/30/2026 3:30:30 PM        C:\Users\31617\Desktop\html演示通用规范\项目                          
+-a---- 11/24/2026 5:53:37 PM 15820  C:\Users\31617\Desktop\html演示通用规范\SKILL.md                    
+-a---- 11/23/2026 1:05:44 PM 240    C:\Users\31617\Desktop\html演示通用规范\agents\openai.yaml          
+-a---- 11/23/2026 4:26:21 PM 4139   C:\Users\31617\Desktop\html演示通用规范\gadget\citation-popover.css 
+-a---- 11/23/2026 4:26:21 PM 2655   C:\Users\31617\Desktop\html演示通用规范\gadget\citation-popover.html
+-a---- 11/23/2026 4:26:21 PM 3258   C:\Users\31617\Desktop\html演示通用规范\gadget\citation-popover.js  
+-a---- 11/24/2026 5:52:18 PM 5802   C:\Users\31617\Desktop\html演示通用规范\gadget\laser-pointer.js     
+-a---- 11/23/2026 1:05:07 PM 847    C:\Users\31617\Desktop\html演示通用规范\gadget\left-rail-nav.html   
+-a---- 11/24/2026 5:53:37 PM 3103   C:\Users\31617\Desktop\html演示通用规范\gadget\README.md            
+-a---- 11/23/2026 1:05:07 PM 1637   C:\Users\31617\Desktop\html演示通用规范\gadget\scroll-sync.js       
+-a---- 11/23/2026 1:05:07 PM 663    C:\Users\31617\Desktop\html演示通用规范\gadget\section-pattern.html 
+-a---- 11/23/2026 1:05:07 PM 842    C:\Users\31617\Desktop\html演示通用规范\gadget\visual-tokens.css    
+-a---- 11/24/2026 9:45:49 AM 847    C:\Users\31617\Desktop\html演示通用规范\项目\毛概汇报 - Shortcut.lnk      
+-a---- 11/30/2026 3:30:35 PM 893    C:\Users\31617\Desktop\html演示通用规范\项目\物理效应：低温物理 - Shortcut.lnk 
+
+
+
+

@@ -1,0 +1,17 @@
+[du-archive] 2026-11-08T183114+08:00 | role=tool | blocks=text
+────────────
+177 // ---------- 组装 ----------
+178 const html = `<section style="background-color: ${C.pale}; padding: 20px 16px 26px; box-sizing: border-box;">
+179 <section style="width: 82%; height: 2px; background-color: ${C.sand}; margin: 0px 0px 0px 18%; box-sizing: border-box;"></section>
+180 <section style="border-left: 1px solid ${C.sand}; border-right: 1px solid ${C.sand}; border-bottom: 1px solid ${C.sand}; padding: 20px 18px 22px; margin: 0px 0px 22px; text-align: center; box-sizing: border-box;">
+181 ${P(zh(kicker), `margin: 0px 0px 10px; font-size: 11px; letter-spacing: 2px; color: ${C.main};`)}
+182 ${P(zh(title), `margin: 0px; font-size: 26px; font-weight: bold; letter-spacing: 2px; line-height: 1.6; color: ${C.deep};`)}
+183 <section style="width: 34%; height: 1px; background-color: ${C.soft}; margin: 14px auto;"></section>
+184 ${P(zh(subtitle), `margin: 0px; font-size: 11px; letter-spacing: 1.5px; line-height: 1.9; color: ${C.main};`)}
+185 </section>
+186 ${intro.map((p) => bodyP(p)).join('')}
+187 ${quoteCard(qb[0], qb[1], qb[2])}
+188 ${imgBlock(F1.url, F1.cap)}
+189 ${waveDivider()}
+190 ${sectionHead('01', '名字与名分', 'NAME & RANK')}
+

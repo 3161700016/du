@@ -1,0 +1,23 @@
+[du-archive] 2026-12-15T123914+08:00 | role=tool | blocks=text
+────────────
+{
+  "turn": 1,
+  "files": [
+    {
+      "path": "C:\\Users\\31617\\Desktop\\光学实验\\实验六-光电探测器应用技术实验\\实验六-实验报告.md",
+      "description": "Markdown 审阅稿：按实验六 Word 模板四段式撰写，含 8 个表、7 张图、原始数据附录"
+    },
+    {
+      "path": "C:\\Users\\31617\\Desktop\\光学实验\\实验六-光电探测器应用技术实验\\figures\\fig1_photoresistor.png",
+      "description": "图1 光敏电阻的光电流–照度与光电阻–照度曲线"
+    },
+    {
+      "path": "C:\\Users\\31617\\Desktop\\光学实验\\实验六-光电探测器应用技术实验\\figures\\fig2_solar_load.png",
+      "description": "图2 硅光电池负载特性（I、V、P–R_ext）"
+    },
+    {
+      "path": "C:\\Users\\31617\\Desktop\\光学实验\\实验六-光电探测器应用技术实验\\figures\\fig7_pmt.png",
+      "description": "图7 光电倍增管光电特性与滤光片修正前后光谱"
+    }
+  ]
+}

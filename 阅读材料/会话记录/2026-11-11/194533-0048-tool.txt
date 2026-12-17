@@ -1,0 +1,20 @@
+[du-archive] 2026-11-11T194533+08:00 | role=tool | blocks=text
+────────────
+=== 无线电开关状态 ===
+
+
+(default) : 0
+
+
+
+RadioState = 2
+=== 最近蓝牙事件 ===
+
+TimeCreated           Id LevelDisplayName Msg                                                                          
+-----------           -- ---------------- ---                                                                          
+11/11/2026 7:45:18 AM 18 Information      Windows cannot store Bluetooth authentication codes (link keys) on the local 
+                                          adapter. Bluetooth keyboards might not work in the system BIOS during        
+                                          startup.                                                                     
+
+
+

@@ -1,0 +1,12 @@
+[du-archive] 2026-11-17T194651+08:00 | role=tool | blocks=text
+────────────
+exit=0
+At line:1 char:179
++ ... fmpeg.log"; python -m pip install --no-cache-dir --index-url https:// ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[notice] A new release of pip is available: 26.1.2 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+

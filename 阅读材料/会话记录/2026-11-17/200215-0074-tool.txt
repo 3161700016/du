@@ -1,0 +1,7 @@
+[du-archive] 2026-11-17T200215+08:00 | role=tool | blocks=text
+────────────
+single:  conns=1 bytes=8.4MB wall=69.2s speed=0.12MB/s 
+parallel4:  conns=4 bytes=33.6MB wall=132.9s speed=0.25MB/s 
+parallel8:  conns=8 bytes=67.1MB wall=122.2s speed=0.55MB/s 
+parallel16:  conns=16 bytes=134.2MB wall=233.5s speed=0.57MB/s 
+[status: completed, exit code: 0]

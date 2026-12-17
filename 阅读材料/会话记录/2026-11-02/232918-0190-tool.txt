@@ -1,0 +1,5 @@
+[du-archive] 2026-11-02T232918+08:00 | role=tool | blocks=text
+────────────
+1228| 参考文献
+1231| [2] 杨福家. 原子物理学[M]. 5 版. 北京: 高等教育出版社, 2019.
+1232| [3] STECK D A. Sodium D Line Data[EB/OL]. Revision 2.2.1. 2019. http://steck.us/

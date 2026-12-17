@@ -1,0 +1,5 @@
+[du-archive] 2026-12-15T143831+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+日志确认了两件事:配置切换**已生效**(请求确实打到 `https://www.packyapi.net/v1beta/...`),对话失败纯粹是 packy 服务端 **QPS/TPM 高峰限流**(503“服务达到可承受高峰，请等待自动重试”)，agy 在自动重试中。
+
+看下桌面版 GUI 是否在跑(它也读这份配置，需要重启才会用新域名)，并清理临时脚本：

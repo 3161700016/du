@@ -1,0 +1,65 @@
+[du-archive] 2026-12-07T145719+08:00 | role=tool | blocks=text
+────────────
+Found 48 matches
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\index.ts
+Line 33:  *         api: openai-completions
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\config.ts
+Line 310:   api: z.union(supportedProtocols()),
+Line 431:       ...source.api === undefined ? {} : { api: source.api },
+Line 457:         ...source.api === undefined ? {} : { api: source.api },
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\discovery.ts
+Line 39:   'openai-completions',
+Line 40:   'openai-responses',
+Line 225:   const api = request.api ?? 'openai-completions'
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\catalog.ts
+Line 283:  * `azure-openai-responses` and `openai-codex-responses` the fields their own
+Line 287:   'openai-completions': COMPLETIONS_COMPAT_GATE,
+Line 288:   'openai-responses': RESPONSES_COMPAT_GATE,
+Line 289:   'azure-openai-responses': RESPONSES_COMPAT_GATE,
+Line 291:   'anthropic-messages': ANTHROPIC_COMPAT_GATE,
+Line 302: function compatGate(api: string): Readonly<Record<string, CompatDisposition>> | undefined {
+Line 330:  * protocols" below means `openai-responses`, `azure-openai-responses`, and
+Line 335:   /** Whether the endpoint accepts `store`; `openai-completions`. */
+Line 340:    * `openai-completions` and the three Responses protocols.
+Line 343:   /** Whether the endpoint accepts `reasoning_effort`; `openai-completions`. */
+Line 345:   /** Whether the endpoint accepts `stream_options: {include_usage: true}`; `openai-completions`. */
+Line 347:   /** Which output-cap field the endpoint reads; `openai-completions`. */
+Line 349:   /** Whether tool results must carry `name`; `openai-completions`. */
+Line 351:   /** Whether a user message after tool results needs an assistant message between; `openai-completions`. */
+Line 353:   /** Whether thinking blocks must travel as text in `<thinking>` delimiters; `openai-completions`. */
+Line 355:   /** Whether replayed assistant messages need an empty `reasoning_content` while reasoning is on; `openai-completions`. */
+Line 357:   /** Reasoning parameter format the endpoint expects; `openai-completions`. */
+Line 361:    * two `chat-template` thinking formats; `openai-completions`. Nothing checks
+Line 369:    * `openai-completions`, the three Responses protocols, `bedrock-converse-stream`.
+Line 372:   /** Prompt-cache marker convention; `openai-completions`. */
+Line 376:    * `openai-completions`, the three Responses protocols, `anthropic-messages`.
+Line 379:   /** Whether the endpoint accepts per-tool `eager_input_streaming`; `anthropic-messages`. */
+Line 381:   /** Whether the endpoint accepts `cache_control` on tool definitions; `anthropic-messages`. */
+Line 383:   /** Whether the endpoint accepts the `temperature` request field; `anthropic-messages`. */
+Line 385:   /** Whether to force adaptive thinking regardless of model id; `anthropic-messages`. */
+Line 387:   /** Whether to replay an empty thinking signature instead of converting thinking to text; `anthropic-messages`. */
+Line 389:   /** Whether the endpoint accepts Anthropic strict tool schemas; `anthropic-messages`. */
+Line 468: function offeredCompatFields(api: string): readonly string[] {
+Line 729:   api: string,
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\stream.ts
+Line 32: // (api/anthropic-messages.js: `errorMessage = error instanceof Error ?
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\provider.ts
+Line 24: import { anthropicMessagesApi } from '@earendil-works/pi-ai/api/anthropic-messages.lazy'
+Line 25: import { openAICompletionsApi } from '@earendil-works/pi-ai/api/openai-completions.lazy'
+Line 26: import { openAIResponsesApi } from '@earendil-works/pi-ai/api/openai-responses.lazy'
+Line 48:   'openai-completions': openAICompletionsApi,
+Line 49:   'openai-responses': openAIResponsesApi,
+Line 50:   'anthropic-messages': anthropicMessagesApi,
+Line 190:     api: factory(),
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\replay.ts
+Line 25:   api: Api
+Line 76:     api: message.api,
+Line 169:     api: 'dsh-foreign',
+Line 213:     api: state.response.api,

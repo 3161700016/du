@@ -1,0 +1,10 @@
+[du-archive] 2026-11-17T210126+08:00 | role=tool | blocks=text
+────────────
+=== 下载产物 ===
+       0.1 MB  I finally saw quantum physics with my own eyes... (It's spookier than I expected) [KfODG5REyss].en.srt
+     894.4 MB  I finally saw quantum physics with my own eyes... (It's spookier than I expected) [KfODG5REyss].mp4
+=== 字幕条数 ===
+1466
+=== mp4 时长 ===
+Duration: 01:05:55.10, start: 0.000000, bitrate: 1896 kb/s
+[exit code: 1]

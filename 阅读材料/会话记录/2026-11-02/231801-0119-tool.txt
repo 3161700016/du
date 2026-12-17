@@ -1,0 +1,10 @@
+[du-archive] 2026-11-02T231801+08:00 | role=tool | blocks=text
+────────────
+start 694 end -1
+ (n*)^2 -> 能级\nDelta nu -> B, Z*\n交叉检验',
+      '#fff4e6', '#c05621')
+
+def arrow(p, q, rad=0.0):
+    ax.add_patch(FancyArrowPatch(p, q, arrowstyle='-|>', mutation_scale=13,
+                 lw=1.5, color='#4a5568', shrinkA=2, shrinkB=2,
+                 connectionstyle='arc3,rad=%g' % rad, zorder=1))

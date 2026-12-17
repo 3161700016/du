@@ -1,0 +1,12 @@
+[du-archive] 2026-10-30T173747+08:00 | role=tool | blocks=text
+────────────
+[
+  "<section style=\"background-color: #F7F4FB; padding: 20px 16px 26px; box-sizing: border-box;\">",
+  "",
+  "  <!-- du-deco: 标题区留白处——新设计环节候选位（本期末尾已用「椅子行」承担视觉母题，此处可留空） -->",
+  "",
+  "  <section style=\"text-align: center; padding: 6px 0px 0px;\">",
+  "    <p style=\"margin: 0px 0px 12px; font-size: 12px; letter-spacing: 3px; color: #A393BD;\">USTB ENGLISH · 悦读乐谈 · W8</p>",
+  "    <p style=\"margin: 0px; font-size: 26px; font-weight: bold; letter-spacing: 2px; color: #480C52;\">他在湖边只放了三把椅子</p>",
+  "    <p style=\"margin: 10px 0px 0px; font-size: 13px; letter-spacing: 2px; color: #9C79D4; font-weight: bold;\">SOLITUDE ｜ HENRY DAVID THOREAU · 1854</p>"
+]

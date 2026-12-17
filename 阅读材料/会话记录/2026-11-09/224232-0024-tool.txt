@@ -1,0 +1,21 @@
+[du-archive] 2026-11-09T224232+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\塞曼效应\预习实验报告\sections\03-procedure.tex</path>
+<type>file</type>
+<content>
+1: \section{实验步骤}
+2: 
+3: \begin{enumerate}
+4:   \item \textbf{共轴调节}：按光路“笔形汞灯（置于电磁铁极头间的均匀磁场中）$\to$ 会聚透镜 $\to$ 干涉滤色片 $\to$ F-P 标准具 $\to$ 偏振片 $\to$ 成像透镜 $\to$ 读数望远镜”在导轨上摆放各元件，调节中心等高、光轴重合。
+5:   \item \textbf{标准具调节}：调节三个压紧螺钉使两反射面严格平行；判据为眼睛上下、左右移动时干涉环不“吞吐”（环直径不变）。
+6:   \item \textbf{调焦}：先调目镜看清分划板叉丝，再调物镜（或前后移动成像透镜）使干涉环像清晰、与叉丝无视差。
+7:   \item \textbf{零场定标}：励磁电流为零，用测微鼓轮测量同一波长相邻两级干涉环的直径 $D_{k}$、$D_{k-1}$，供定标使用。
+8:   \item \textbf{加磁场观察}：缓慢增大励磁电流并记录 $B$；可见每级干涉环分裂为多条，转动偏振片区分 $\pi$ 成分（$\mathbf{E}\parallel\mathbf{B}$）与 $\sigma$ 成分（$\mathbf{E}\perp\mathbf{B}$）。
+9:   \item \textbf{测量}：固定偏振片于 $\pi$ 成分（或 $\sigma$ 成分）方向，测量同一级次内相邻两条塞曼分量圆环的直径 $D_{a}$、$D_{b}$；为减小误差，测多个级次（$k$、$k-1$、$k-2$ 等）与多条分量，并改变 $B$ 重复测量。
+10:   \item \textbf{数据处理}：由式~\eqref{eq:dlambda} 计算 $\Delta\lambda$ 与 $\Delta\tilde{\nu}$，再由式~\eqref{eq:em} 计算 $e/m_{e}$，多次测量取平均并与公认值比较。
+11: \end{enumerate}
+12: 
+13: \textbf{注意}：鼓轮须单向读数；汞灯须经滤色片观察，严禁直视；关机前电流调零；光学面勿触摸。
+
+(End of file - total 13 lines)
+</content>

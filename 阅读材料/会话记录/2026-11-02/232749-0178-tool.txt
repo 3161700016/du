@@ -1,0 +1,6 @@
+[du-archive] 2026-11-02T232749+08:00 | role=tool | blocks=text
+────────────
+pymupdf ok
+pypdf ok 6.14.2
+C:\Users\31617\AppData\Local\Programs\MiKTeX\miktex\bin\x64\pdftotext.exe
+

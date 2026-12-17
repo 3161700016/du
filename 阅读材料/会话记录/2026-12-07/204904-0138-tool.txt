@@ -1,0 +1,7 @@
+[du-archive] 2026-12-07T204904+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\srtp\结题\研究报告\latex\preview\page-24.png</path>
+<type>image</type>
+<content>
+image/png image, 993x1404 px, 199997 bytes
+</content>

@@ -1,0 +1,14 @@
+[du-archive] 2026-11-17T200507+08:00 | role=tool | blocks=text
+────────────
+
+--- audio: id=140-drc ext=m4a proto=https host=rr5---sn-ajaig5-51.googlevideo.com
+    url head: 
+https://rr5---sn-ajaig5-51.googlevideo.com/videoplayback?expire=1794938748&ei=HEP8ao6jL5mhhcIPs9jLoQY&ip=23.81
+    attempt0: status=206 got=1024 cr=bytes 0-1023/64009804
+--- video: id=270 ext=mp4 proto=m3u8_native host=manifest.googlevideo.com
+    url head: 
+https://manifest.googlevideo.com/api/manifest/hls_playlist/expire/1794938748/ei/HEP8ao6jL5mhhcIPs9jLoQY/ip/23.
+    attempt0: status=206 got=1024 cr=bytes 0-1023/834375
+
+
+[exit code: 1]

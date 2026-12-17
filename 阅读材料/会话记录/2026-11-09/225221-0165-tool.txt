@@ -1,0 +1,19 @@
+[du-archive] 2026-11-09T225221+08:00 | role=tool | blocks=text
+────────────
+
+Output written on main.pdf (4 pages).
+
+Name : f-1.png
+
+
+Name : f-2.png
+
+
+Name : f-3.png
+
+
+Name : f-4.png
+
+
+
+

@@ -1,0 +1,5 @@
+[du-archive] 2026-11-13T121748+08:00 | role=tool | blocks=text
+────────────
+FOUND: C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+FOUND: C:\Program Files\Google\Chrome\Application\chrome.exe
+

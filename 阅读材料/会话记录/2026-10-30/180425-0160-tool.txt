@@ -1,0 +1,14 @@
+[du-archive] 2026-10-30T180425+08:00 | role=tool | blocks=text
+────────────
+%%
+%% This is file `expl3.sty',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+=== ctex date check ===
+9: %%   Copyright (C) 2003--2026                                            *
+24: \NeedsTeXFormat{LaTeX2e}[2026/06/01]
+27: \GetIdInfo $Id: ctex-kernel.dtx 2.6.5 2026-08-11 16:50:29 +0800 79898321 Liam <liamhuang0205@gmail.com>$
+35: \msg_new:nnnn { ctex } { l3-too-old }
+43: { \msg_error:nnn { ctex } { l3-too-old } { expl3 } }
+

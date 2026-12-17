@@ -1,0 +1,3 @@
+[du-archive] 2026-11-13T121358+08:00 | role=tool | blocks=text
+────────────
+Error: URL hostname "en.wikipedia.org" resolves to a non-public IP address

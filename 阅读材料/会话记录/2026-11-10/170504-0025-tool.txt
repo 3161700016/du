@@ -1,0 +1,6 @@
+[du-archive] 2026-11-10T170504+08:00 | role=tool | blocks=text
+────────────
+CSV total = 1552.25
+xlsx saved
+temp cleaned
+

@@ -1,0 +1,20 @@
+[du-archive] 2026-12-10T152702+08:00 | role=assistant | blocks=reasoning,text
+────────────
+已经改成按域名分流。DSH 的代理是全局 dispatcher，不能按「哪个模型」单独开关，但会看目标主机名：在 `NO_PROXY` 里的直连，不在名单里的才走 `127.0.0.1:7877`。
+
+[`.env`](C:\Users\31617\.dsh\.env) 里的绕过名单现在是：
+
+```
+NO_PROXY=localhost,127.0.0.1,::1,deepseek.com,z.ai,bigmodel.cn
+```
+
+| 请求 | 走法 |
+|---|---|
+| `www.packyapi.com`、`www.packyapi.ai`（packy 的 grok / gemini / mimo / qwen） | 代理 |
+| `api.deepseek.com` | 直连 |
+| `api.z.ai`（你现在的智谱 `zai` 路由） | 直连 |
+| `open.bigmodel.cn`（智谱国内 coding 接口） | 直连 |
+
+后缀是整段匹配的，`z.ai` 只会放过 `api.z.ai` 这种子域，不会误伤 packy。网页抓取这类其它外网请求仍然走代理。
+
+环境变量只在启动时读一次，需要完全退出 DeepSeek Harness 再打开。

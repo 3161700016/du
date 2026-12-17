@@ -1,0 +1,26 @@
+[du-archive] 2026-11-11T194325+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\null\fix-bluetooth.ps1</path>
+<type>file</type>
+<content>
+88:     catch { L ("$svc -> 启动失败：" + $_.Exception.Message) }
+89: }
+90: 
+91: Start-Sleep -Seconds 3
+92: $after = Get-BtState
+93: L ('修复后状态：' + $after)
+94: 
+95: if ($after -like 'OK*') {
+96:     L '✅ 蓝牙无线电已恢复正常。请查看右下角快速设置，蓝牙磁贴应已回来。'
+97:     L '   若仍看不到磁贴，按 Win+A 打开快速设置 -> 编辑 -> 添加「蓝牙」。'
+98:     exit 0
+99: }
+100: 
+101: L '⚠ 设备仍未启动。建议依次执行：'
+102: L '   1) .\fix-bluetooth.ps1 -Reinstall   （重装设备节点）'
+103: L '   2) 安装最新英特尔无线蓝牙驱动（AC 3168 对应 22.x 及以上），或运行 Intel 驱动程序和支持助理'
+104: L '   3) 重启进入 BIOS，确认 Wireless / Bluetooth 未被禁用'
+105: exit 2
+
+(End of file - total 105 lines)
+</content>

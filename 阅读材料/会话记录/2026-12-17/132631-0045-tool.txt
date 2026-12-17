@@ -1,0 +1,28 @@
+[du-archive] 2026-12-17T132631+08:00 | role=tool | blocks=text
+────────────
+
+Package hyperref Warning: Rerun to get /PageLabels entry.
+
+(sections/01-objectives.tex
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd))
+(sections/02-principle.tex [1]) (sections/03-procedure.tex
+
+LaTeX Warning: Reference `eq:peak' on page 2 undefined on input line 10.
+
+) [2] (main.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+Output written on main.pdf (2 pages).
+Transcript written on main.log.
+

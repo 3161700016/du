@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T193421+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+YouTube 可以连通，但没有 yt-dlp 和 ffmpeg。我来装依赖，同时看一下工作目录。

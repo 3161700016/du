@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T180859+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+当前模型不支持读图，改用文本提取 + 日志检查来核对版式与内容：

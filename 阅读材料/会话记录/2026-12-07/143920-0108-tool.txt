@@ -1,0 +1,3 @@
+[du-archive] 2026-12-07T143920+08:00 | role=tool | blocks=text
+────────────
+Error: Host Cordis inspect Config.listConfigs rejected input: "input" must be an object

@@ -1,0 +1,3 @@
+[du-archive] 2026-11-11T194356+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+已定位根因，修复脚本也备好了。执行前需要你确认一下方式：

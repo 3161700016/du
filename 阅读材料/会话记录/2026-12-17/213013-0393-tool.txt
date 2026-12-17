@@ -1,0 +1,158 @@
+[du-archive] 2026-12-17T213013+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\.tmp_report\build_lowtemp\lowtemp_report.tex</path>
+<type>file</type>
+<content>
+1: \documentclass[a4paper,zihao=5]{ctexart}
+2: \usepackage[a4paper,top=2.54cm,bottom=2.54cm,left=3.17cm,right=3.17cm]{geometry}
+3: \usepackage{mathtools}
+4: \usepackage{amssymb}
+5: \usepackage{bm}
+6: \usepackage{graphicx}
+7: \usepackage{booktabs}
+8: \usepackage{array}
+9: \usepackage{float}
+10: \usepackage[font=small,labelsep=quad,skip=6pt]{caption}
+11: \usepackage{enumitem}
+12: \usepackage{indentfirst}
+13: \usepackage[hidelinks]{hyperref}
+14: \usepackage{xurl}
+15: \graphicspath{{figures/}}
+16: \ctexset{
+17:   section = {
+18:     format = \large\bfseries\raggedright,
+19:     beforeskip = 1.0\baselineskip,
+20:     afterskip = 0.5\baselineskip,
+21:   },
+22:   subsection = {
+23:     format = \normalsize\bfseries\raggedright,
+24:     beforeskip = 0.8\baselineskip,
+25:     afterskip = 0.4\baselineskip,
+26:   },
+27: }
+28: \setlength{\parindent}{2em}
+29: \setlength{\parskip}{0.2em}
+30: \linespread{1.25}
+31: \pagestyle{plain}
+32: \emergencystretch=2em
+33: \begin{document}
+34: \begin{center}
+35: {\LARGE\bfseries 液氦：从低温到宏观量子世界}\par
+36: \vspace{0.6em}
+37: {\large 物理效应课程报告}\par
+38: \vspace{0.3em}
+39: {\small 2026 年 12 月}\par
+40: \end{center}
+41: \vspace{0.4em}
+42: \section{基本介绍}
+43: 在元素周期表中，氦是最轻的惰性气体。氦原子具有闭合的电子壳层，彼此之间的吸引很弱；它的质量又小，即使在很低的温度下，零点运动仍然不可忽略。这两个特点使氦在低温下表现出与普通物质很不一样的行为：它是最难液化的气体之一，却在常压下保持液态直到绝对零度附近；继续降温到约 2.17 K，液体会从 He I 变成 He II，并出现无黏滞流动、喷泉效应和“第二声音”等现象。
+44: 
+45: 液氦因此成了一个很特别的窗口。量子力学的规律通常要在原子尺度上观察，而在液氦里，大量粒子可以共享同一个相位，量子统计和零点运动也能表现为可观测的流动。本文沿着三个层次展开：先从热力学看液氦如何被得到、在 \(\lambda\) 点发生了什么；再从流体力学看它为什么能无黏滞流动，以及为什么热可以像波一样传播；最后回到量子力学，解释这些现象为什么都指向同一个宏观相位。末尾简要介绍超流氦的应用，并讨论所用模型的边界。
+46: 
+47: \section{机理}
+48: \subsection{临界温度：氦为什么最难液化}
+49: 气体能否只靠加压液化，取决于温度是否低于临界温度。临界温度是气体能够通过加压发生气液相变的最高温度；高于它，无论施加多大的压力，都不能只靠加压得到液体。氦-4 的临界温度只有约 5.2 K，远低于下表所列的其他常见物质。
+50: 
+51: \begin{table}[htbp]
+52:   \centering
+53:   \caption{几种常见物质的临界温度（近似值）}
+54:   \label{tab:critical}
+55:   \begin{tabular}{lc}
+56:     \toprule
+57:     物质 & 临界温度（约） \\
+58:     \midrule
+59:     水 & 647 K \\
+60:     氧气 & 154.6 K \\
+61:     氮气 & 126.2 K \\
+62:     氢气 & 33.1 K \\
+63:     氦-4 & 5.2 K \\
+64:     \bottomrule
+65:   \end{tabular}
+66: \end{table}
+67: 
+68: 这里要注意区分临界温度与常压沸点：氦-4 在常压下的沸点约为 4.2 K，这两个数值描述的是不同的物理概念。
+69: 
+70: 氦的临界温度如此之低，原因有两方面。第一，氦原子具有闭合的电子壳层，原子之间的吸引主要来自较弱的色散相互作用；第二，氦原子质量很小，低温下量子零点运动仍然显著。弱的相互吸引与强的零点运动叠加，使氦既难液化，也难以在常压下冻结。
+71: 
+72: 1908 年，昂内斯（H. Kamerlingh Onnes）首次实现了氦的液化。他先用液氮把氦气预冷到约 77 K，再用液氢预冷到约 20 K，最后通过节流和冷回气的逆流换热，把温度降到约 4.2 K，得到液氦。三年后，他在液氦温区发现了汞的超导电性。液氦的意义不仅在于得到了一个更低的温度，更在于它为研究物质在极低温下的量子行为打开了一扇门。
+73: 
+74: \subsection{\(\lambda\) 相变：比热的尖峰}
+75: 得到液氦之后，把液面上方的蒸气不断抽走，液体因蒸发继续降温。当温度降到约 2.17 K 时，液氦中的气泡消失，但它并没有凝固，仍然保持液态。这个转变把液氦分成两个区域：\(\lambda\) 点以上称为 He I，\(\lambda\) 点以下称为 He II。He II 就是通常所说的超流氦。
+76: 
+77: 这个转变的热学证据来自比热。定压比热定义为单位质量的物质在压强不变时温度升高 1 K 所需吸收的热量，即
+78: 
+79: \begin{equation}
+80: c_p = \left(\frac{\partial h}{\partial T}\right)_p
+81: \label{eq:1}
+82: \end{equation}
+83: 
+84: 其中 \(h\) 是比焓。实验上，液氦的定压比热在接近 2.17 K 时出现尖锐的 \(\lambda\) 形异常，\(\lambda\) 相变因此得名。
+85: 
+86: \begin{figure}[htbp]
+87:   \centering
+88:   \includegraphics[width=0.85\textwidth]{figures/fig1-lambda.jpg}
+89:   \caption{液氦在 \(\lambda\) 点附近的定压比热。曲线在 2.17 K 附近出现尖锐异常。}
+90:   \label{fig:lambda}
+91: \end{figure}
+92: 
+93: 与通常的气液相变不同，\(\lambda\) 相变没有潜热，比体积也没有明显的跃变，两侧都是液体；真正发生变化的是液体内部的有序程度。用相变的分类来说，这是连续相变（常称二级相变），而不是存在两相共存的一级相变。也正因为如此，\(\lambda\) 点的“证据”不是两相分界面，而是比热等响应函数上的异常。
+94: 
+95: 有一点容易误解：\(\lambda\) 点以下气泡消失，并不等于液体停止蒸发，也不等于它变成了固体。它仍然是液体，只是内部出现了新的有序结构；气泡消失与超流氦中极强的热输运有关（正常成分把热带走，超流成分反向补充），这一点在双流体模型里会看得更清楚。
+96: 
+97: \subsection{序参量与朗道自由能}
+98: 怎样描述这种“有序的出现”？在连续相变中，常用的量是序参量。序参量是一个宏观物理量，它在相的一侧为零，在另一侧非零。对液氦，可以把它写成一个带有幅度和相位的复量：
+99: 
+100: \begin{equation}
+101: \Psi = |\Psi| e^{i\phi}
+102: \label{eq:2}
+103: \end{equation}
+104: 
+105: 其中 \(|\Psi|\) 是幅度，\(\phi\) 是相位。在 He I 中，平衡态的序参量为零；在 He II 中，幅度变为非零，表示液体进入了具有宏观相干性的状态。这里的序参量不是单个氦原子的运动轨迹，而是描述大量粒子集体行为的宏观量；在后面的量子图像中，它的相位就是凝聚体的宏观相位。
+106: 
+107: 朗道理论给出了一个很简洁的理解方式。把自由能密度写成
+108: 
+109: \begin{equation}
+110: f(\Psi,T) = f_0 + a(T)|\Psi|^2 + b|\Psi|^4
+111: \label{eq:3}
+112: \end{equation}
+113: 
+114: 其中 \(a(T)=a_0(T-T_\lambda)\)，\(a_0>0\)，\(b>0\)。对 \(|\Psi|^2\) 求极小，可以得到
+115: 
+116: \begin{equation}
+117: |\Psi|_{\mathrm{eq}} =
+118: \begin{cases}
+119: 0, & T \ge T_\lambda, \\
+120: \sqrt{\dfrac{a_0(T_\lambda-T)}{2b}}, & T < T_\lambda.
+121: \end{cases}
+122: \label{eq:4}
+123: \end{equation}
+124: 
+125: 在 \(T_\lambda\) 以上，稳定态是 \(|\Psi|=0\)；在 \(T_\lambda\) 以下，序参量连续地从零变为非零。这里的“连续”很关键：它没有一级相变那种两相共存和潜热，却能在比热等响应函数上留下异常。自由能只依赖 \(|\Psi|\)，相位是自由的；一旦体系选定了一个相位，就发生了整体相位旋转对称性（U(1) 对称性）的自发破缺。这个图像来自平均场近似，它能说明连续有序化的基本原因，但不能完整描述真实液氦在临界点附近的涨落和 \(\lambda\) 比热的细节。
+126: 
+127: \subsection{超流与双流体模型}
+128: \(\lambda\) 点以下的液氦看起来有些“自相矛盾”。一方面，让液氦通过很窄的毛细管或微孔，会发现流速几乎不随压差变化，好像没有黏滞；另一方面，把一个扭摆浸在液氦里，它仍然会逐渐停下来，说明液体仍能带走能量。1938 年，Allen 与 Misener、Kapitsa 分别用毛细管实验确认了超流现象，而更早的扭摆实验却测到了阻尼。怎样同时理解这两件事？
+129: 
+130: 还有更直观的现象：液氦会沿着杯壁形成一层只有几十纳米厚的膜，爬过杯沿，把杯子“倒空”；在多孔塞一侧加热，液氦会从另一端喷出来。这些现象都不能用普通黏滞流体来解释。
+131: 
+132: 双流体模型给出的答案是：He II 可以看成两种相互渗透的成分共存于同一液体中。一种是超流成分，理想情况下没有黏滞、也不携带熵；另一种是正常成分，由热激发组成，携带熵并贡献黏滞。总密度和质量流密度写成
+133: 
+134: \begin{equation}
+135: \rho = \rho_s + \rho_n, \qquad \mathbf{j} = \rho_s \mathbf{v}_s + \rho_n \mathbf{v}_n
+136: \label{eq:5}
+137: \end{equation}
+138: 
+139: 这里下标 \(s\) 表示超流成分，\(n\) 表示正常成分。要强调，这不是说液氦里真的有两种不同的原子；所有原子都是氦-4，两个“成分”是对同一液体的不同低能行为方式的描述。温度越低，正常成分越少；在 0 K 的极限下只剩超流成分；接近 \(\lambda\) 点时，超流成分的比例趋于零。
+140: 
+141: \begin{figure}[htbp]
+142:   \centering
+143:   \includegraphics[width=0.80\textwidth]{figures/fig2-two-fluid.png}
+144:   \caption{He II 的双流体图像。超流成分与正常成分占据同一空间，可以有不同的速度；颜色表示两种成分，而不是两类原子。}
+145:   \label{fig:two-fluid}
+146: \end{figure}
+147: 
+148: 这样，前面的矛盾就解开了：毛细管和微孔限制了正常成分的运动，主要看到的是超流成分；扭摆则浸在正常成分里，感受到它的黏滞阻尼。喷泉效应也可以用两个成分来理解：在多孔塞一侧加热，局部温度升高，正常成分的比例增大；超流成分从冷端补充进来，而正常成分无法通过微孔回流，于是热端压强升高，把液体从上方喷出。
+149: 
+150: 这里还有一个更深的物理问题：为什么超流成分可以完全没有黏滞？朗道给出的回答与元激发有关。只要流速低于某个临界值，流体要产生一个声子或旋子这样的元激发，就会在能量和动量上不划算，耗散通道因此被关闭；当流速超过临界值，激发开始出现，超流性就会被破坏。临界速度可以写成
+
+(Showing lines 1-150 of 358. Use offset=151 to continue.)
+</content>

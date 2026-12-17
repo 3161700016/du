@@ -1,0 +1,3 @@
+[du-archive] 2026-12-07T185553+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+官方登录和 DeepSeek 官方 API 一起挂，多半是代理把不该走代理的域名也带进去了。我先核对实际请求的域名，以及 DSH 现在到底按什么规则分流。

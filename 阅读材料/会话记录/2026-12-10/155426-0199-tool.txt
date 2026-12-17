@@ -1,0 +1,6 @@
+[du-archive] 2026-12-10T155426+08:00 | role=tool | blocks=text
+────────────
+Nullsoft -> head=True tail=False
+NSIS -> head=True tail=False
+total size: 174387528
+

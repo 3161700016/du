@@ -1,0 +1,6 @@
+[du-archive] 2026-12-07T143008+08:00 | role=assistant | blocks=reasoning,text
+────────────
+两个关键发现:
+
+1. **系统代理开着**:`ProxyEnable=1, ProxyServer=127.0.0.1:7877`(本地代理)。DSH 是 Electron 应用，默认走系统代理，而 packyapi.com **不在**代理绕过名单里——如果 7877 这个本地代理没在跑，DSH 所有出网请求都会撞死在 127.0.0.1:7877 上。
+2. 这个精简 PATH 里没有 curl/netsh,用全路径重测，并且**直连和走代理各测一遍**：

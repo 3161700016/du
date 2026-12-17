@@ -1,0 +1,19 @@
+[du-archive] 2026-12-15T135316+08:00 | role=tool | blocks=text
+────────────
+183:             continue
+184: 
+185:         # numbered list
+186:         if re.match(r"^\d+\.\s+", line):
+187:             items = []
+188:             j = i
+189:             while j < len(lines) and re.match(r"^\d+\.\s+", lines[j].strip()):
+190:                 items.append(re.sub(r"^\d+\.\s+", "", lines[j].strip()))
+191:                 j += 1
+192:             out.append(r"\begin{enumerate}")
+193:             for item in items:
+194:                 out.append(r"  \item " + convert_text(item))
+195:             out.append(r"\end{enumerate}")
+196:             i = j
+197:             continue
+198: 
+199:         # ordinary paragraph line

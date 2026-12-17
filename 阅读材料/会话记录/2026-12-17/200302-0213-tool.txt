@@ -1,0 +1,110 @@
+[du-archive] 2026-12-17T200302+08:00 | role=tool | blocks=text
+────────────
+L15: ConfigFile, DEFAULT_FPS, DEFAULT_REASONING_EFFORT, PlannerConfig, ReviewChange,
+L16: default_config_dir, resolve_load_path_in, resolve_save_path_in,
+L20: pub const DEFAULT_WAKE_PHRASE: &str = "hey freefall";
+L21: pub const DEFAULT_STOP_PHRASE: &str = "stop freefall";
+L22: pub const DEFAULT_WAKE_THRESHOLD: f32 = 0.25;
+L34: impl Default for WakeConfig {
+L35: fn default() -> Self {
+L38: start_phrases: vec![DEFAULT_WAKE_PHRASE.to_owned()],
+L39: stop_phrases: vec![DEFAULT_STOP_PHRASE.to_owned()],
+L40: threshold: DEFAULT_WAKE_THRESHOLD,
+L52: .unwrap_or(DEFAULT_WAKE_PHRASE)
+L59: .unwrap_or(DEFAULT_STOP_PHRASE)
+L104: #[derive(Clone, Debug, Default, PartialEq, Eq)]
+L107: #[default]
+L197: #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize, ValueEnum)]
+L201: #[default]
+L209: #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize, ValueEnum)]
+L212: #[default]
+L230: /// Use a named Freefall sign-in for this run, or 'default' for the original account.
+L245: /// Color scheme for --bar (defaults to config.toml or light).
+L251: /// WebRTC peer. Defaults to Rust or Chrome with --ui.
+L257: /// Send the default system microphone (Rust: PulseAudio/PipeWire on Linux, WASAPI on Windows).
+L258: /// On by default for native desktop sessions when capture is available.
+L264: /// Microphone device name or PulseAudio/PipeWire source ID (use "default" for system default).
+L267: /// Share the default desktop output (PulseAudio/PipeWire on Linux, WASAPI loopback on Windows).
+L282: /// Play incoming WebRTC audio through the default speaker (Rust).
+L285: /// Speaker device name or PulseAudio/PipeWire sink ID (use "default" for system default).
+L291: /// Listen locally on the microphone for a wake word (default: "hey freefall") to start
+L292: /// sessions and a stop phrase (default: "stop freefall") to end them hands-free.
+L304: /// Detection threshold (0.05..=0.95) for local wake/stop-word spotting (default: 0.25).
+=== planner apply tools ===
+        let result = match call.tool {
+            Tool::SetDirective | Tool::MessageSkydive => {
+                let directive = call.tool == Tool::SetDirective;
+                ensure!(
+                    directive || task.directive.is_some(),
+                    "Cannot message without a directive"
+                );
+                let previous = if directive {
+                    &task.directive
+                } else {
+                    &task.last_message
+                };
+                if previous
+                    .as_ref()
+                    .is_some_and(|d| d.text == call.text && d.accepted)
+                {
+                    "Already accepted. No duplicate sent."
+                } else {
+                    let label = if directive { "Directive" } else { "Message" };
+                    let message = format!("{label}: {}", call.text);
+                    let event = protocol::text_event(&format!("[Planner] {message}"));
+                    let dispatch = Dispatch {
+                        event_id: event["event_id"].as_str().unwrap().to_owned(),
+                        text: std::mem::take(&mut call.text),
+                        accepted: false,
+                    };
+                    if directive {
+                        out.release = task.hold();
+                        task.progress.directive_number += 1;
+                        task.directive = Some(dispatch);
+                    } else {
+                        task.last_message = Some(dispatch);
+                    }
+                    out.event = Some(event);
+                    out.notice = Some(message);
+                    "Sent. Check the accepted flag and observations in the next snapshot."
+                }
+            }
+            Tool::WaitForUpdate => {
+                ensure!(task.directive.is_some(), "Cannot wait without a directive");
+                "Kept the current directive."
+            }
+            Tool::AskUser | Tool::FinishTask => {
+                out.release = task.hold();
+                if out.release {
+                    out.event = Some(protocol::text_event(HOLD));
+                }
+                if call.tool == Tool::FinishTask {
+                    out.notice = Some(format!("Finished 鈥?{}", call.text));
+                    state.task = None;
+                    return Ok(out);
+                }
+                task.waiting_for_user = Some(call.text.clone());
+                out.notice = Some(format!("Question for you 鈥?{}", call.text));
+                "Asked the user and suspended work. Check the latest typed update."
+            }
+        };
+        task.progress.new_reports -= reports;
+        task.memory = std::mem::take(&mut call.memory);
+        task.exchange = call.into_exchange(result);
+        Ok(out)
+    }
+}
+
+#[derive(Default)]
+struct Outcome {
+    event: Option<serde_json::Value>,
+    notice: Option<String>,
+    release: bool,
+}
+
+impl Session<'_> {
+    pub(crate) fn planner_client(&self) -> Option<protocol::PlannerClient> {
+        self.planner.as_ref().map(|p| p.model.client.clone())
+    }
+
+

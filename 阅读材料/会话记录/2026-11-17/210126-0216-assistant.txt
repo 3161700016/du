@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T210126+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+发现两个不是我生成的文件（`ChatGPT-…md`、`Veritasium - …en.txt`），我不会动它们。同时修一下 README 里的文件名（实际没有 `Veritasium - ` 前缀）。

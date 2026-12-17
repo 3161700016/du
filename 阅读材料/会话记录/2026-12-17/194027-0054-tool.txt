@@ -1,0 +1,27 @@
+[du-archive] 2026-12-17T194027+08:00 | role=tool | blocks=text
+────────────
+## C:\Users\31617\Desktop\大学英语公众号 : MISSING
+## C:\Users\31617\Desktop\项目\大学英语公众号
+  exists; top files:
+    2026-11-22 21:28  项目摘要.txt
+    2026-11-22 21:26  中转站.log
+    2026-11-22 21:26  中转站-server.js
+  server: True
+## C:\Users\31617\Desktop\大学英语公众号 - Copy
+  exists; top files:
+    2026-12-13 22:09  选题-你点我播-备选歌单.md
+    2026-12-13 22:04  配色模板.json
+    2026-12-13 22:02  核对-lyrics-w14.mjs
+  server: True
+## C:\Users\31617\Desktop\文件夹\大学英语公众号 - Copy : MISSING
+--- 反思笔记 ---
+
+Name              LastWriteTime        
+----              -------------        
+2026-07-月末复盘.txt  7/30/2026 3:23:55 PM 
+2026-08-月末复盘.txt  8/30/2026 12:46:40 PM
+2026-09-15-日复盘.md 9/15/2026 9:23:47 PM 
+
+
+
+

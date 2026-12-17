@@ -1,0 +1,3 @@
+[du-archive] 2026-12-10T153007+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+脚本是二进制流，直接下载下来读：

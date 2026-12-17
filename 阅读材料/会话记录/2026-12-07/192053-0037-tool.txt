@@ -1,0 +1,209 @@
+[du-archive] 2026-12-07T192053+08:00 | role=tool | blocks=text
+────────────
+==== slide 5
+ AC1 choice-text: ''
+    choice tag: Choice {'Requires': 'a14'}
+    choice tag: noFill 
+    choice tag: spAutoFit 
+    choice tag: m 
+    choice tag: oMathPara 
+    choice tag: oMath 
+    choice tag: sty {'{http://schemas.openxmlformats.org/officeDocument/2006/math}val': 'p'}
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: sSub 
+    choice tag: sSubPr 
+    choice tag: ctrlPr 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: e 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: sub 
+    choice tag: sty {'{http://schemas.openxmlformats.org/officeDocument/2006/math}val': 'p'}
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: sSub 
+    choice tag: sSubPr 
+    choice tag: ctrlPr 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: e 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: sub 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+==== slide 26
+ AC1 choice-text: '塔菲尔斜率表示电流密度增加一个数量级，需要增加多少过电位。其中\xa0\xa0是交换电流密度'
+    choice tag: Choice {'Requires': 'a14'}
+    choice tag: extLst 
+    choice tag: creationId {'id': '{4CAA2689-6CFF-7D60-6F27-BCED7D1B8D7A}'}
+    choice tag: noFill 
+    choice tag: spAutoFit 
+    choice tag: t 
+    choice tag: t 
+    choice tag: t 
+    choice tag: m 
+    choice tag: oMath 
+    choice tag: sSub 
+    choice tag: sSubPr 
+    choice tag: ctrlPr 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: e 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: sub 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: t 
+ AC2 choice-text: 'η：过电位：电流密度：塔菲尔斜率'
+    choice tag: Choice {'Requires': 'a14'}
+    choice tag: extLst 
+    choice tag: creationId {'id': '{E9B649DC-DF09-EA25-99B3-09287A8A8F68}'}
+    choice tag: noFill 
+    choice tag: spAutoFit 
+    choice tag: t 
+    choice tag: m 
+    choice tag: oMath 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: t 
+    choice tag: m 
+    choice tag: oMath 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: t 
+ AC3 choice-text: '在反应达到平衡、净电流为零时，正、逆反应都在进行净电流：。这个时候正向和反向电流的绝对值，就是交换电流密度：\xa0越大，意味着在平衡状态下界面电子交换越快，通常反映更高的本征电荷转移动力学。'
+    choice tag: Choice {'Requires': 'a14'}
+    choice tag: extLst 
+    choice tag: creationId {'id': '{C2A0F146-9A6E-E3BC-9F65-CC77D670E04F}'}
+    choice tag: noFill 
+    choice tag: spAutoFit 
+    choice tag: t 
+    choice tag: t 
+    choice tag: t 
+    choice tag: m 
+    choice tag: oMathPara 
+    choice tag: oMath 
+    choice tag: sSup 
+    choice tag: sSupPr 
+    choice tag: ctrlPr 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: e 
+    choice tag: sty {'{http://schemas.openxmlformats.org/officeDocument/2006/math}val': 'p'}
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: sup 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: sSup 
+    choice tag: sSupPr 
+    choice tag: ctrlPr 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: e 
+    choice tag: sty {'{http://schemas.openxmlformats.org/officeDocument/2006/math}val': 'p'}
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: sup 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: sSup 
+    choice tag: sSupPr 
+    choice tag: ctrlPr 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: e 
+    choice tag: sty {'{http://schemas.openxmlformats.org/officeDocument/2006/math}val': 'p'}
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: sup 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: t 
+    choice tag: m 
+    choice tag: oMath 
+    choice tag: sSub 
+    choice tag: sSubPr 
+    choice tag: ctrlPr 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: e 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: sub 
+    choice tag: sty {'{http://schemas.openxmlformats.org/officeDocument/2006/math}val': 'p'}
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: t 
+    choice tag: t 
+    choice tag: t 
+    choice tag: t 
+    choice tag: m 
+    choice tag: oMathPara 
+    choice tag: oMath 
+    choice tag: borderBox 
+    choice tag: borderBoxPr 
+    choice tag: ctrlPr 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: e 
+    choice tag: sSub 
+    choice tag: sSubPr 
+    choice tag: ctrlPr 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: e 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: sub 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: sSub 
+    choice tag: sSubPr 
+    choice tag: ctrlPr 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: e 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: sub 
+    choice tag: sty {'{http://schemas.openxmlformats.org/officeDocument/2006/math}val': 'p'}
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: sSub 
+    choice tag: sSubPr 
+    choice tag: ctrlPr 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: e 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: sub 
+    choice tag: sty {'{http://schemas.openxmlformats.org/officeDocument/2006/math}val': 'p'}
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: m 
+    choice tag: oMath 
+    choice tag: sSub 
+    choice tag: sSubPr 
+    choice tag: ctrlPr 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: e 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: sub 
+    choice tag: latin {'typeface': 'Cambria Math', 'panose': '02040503050406030204', 'pitchFamily': '18', 'charset': '0'}
+    choice tag: t 
+    choice tag: t 
+

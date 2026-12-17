@@ -1,0 +1,46 @@
+[du-archive] 2026-12-17T212807+08:00 | role=tool | blocks=text
+────────────
+Found 41 matches
+
+E:\New folder\物理效应：低温物理\物理效应报告\液氦-从低温到宏观量子世界-报告.md
+Line 38: c_p = \left(\frac{\partial h}{\partial T}\right)_p
+Line 66: f(\Psi,T) = f_0 + a(T)|\Psi|^2 + b|\Psi|^4
+Line 70: 其中 \(a(T)=a_0(T-T_\lambda)\)，\(a_0>0\)，\(b>0\)。对 \(|\Psi|^2\) 求极小，可以得到
+Line 73: |\Psi|_{\mathrm{eq}} =
+Line 75: 0, & T \ge T_\lambda, \\
+Line 76: \sqrt{\dfrac{a_0(T_\lambda-T)}{2b}}, & T < T_\lambda.
+Line 81: 在 \(T_\lambda\) 以上，稳定态是 \(|\Psi|=0\)；在 \(T_\lambda\) 以下，序参量连续地从零变为非零。这里的“连续”很关键：它没有一级相变那种两相共存和潜热，却能在比热等响应函数上留下异常。自由能只依赖 \(|\Psi|\)，相位是自由的；一旦体系选定了一个相位，就发生了整体相位旋转对称性（U(1) 对称性）的自发破缺。这个图像来自平均场近似，它能说明连续有序化的基本原因，但不能完整描述真实液氦在临界点附近的涨落和 λ 比热的细节。
+Line 92: \rho = \rho_s + \rho_n, \qquad \mathbf{j} = \rho_s \mathbf{v}_s + \rho_n \mathbf{v}_n
+Line 107: v_c=\min_p\frac{\varepsilon(p)}{p}
+Line 119: 要推导它，先写清楚双流体的四个基本方程。设平衡态均匀且静止，平衡态的超流密度、正常密度、总密度、熵和温度分别记作 \(\rho_{s0},\rho_{n0},\rho_0,S_0,T_0\)，其中 \(\rho_0=\rho_{s0}+\rho_{n0}\)。只保留一阶小扰动：密度扰动记作 \(\rho'\)，熵扰动记作 \(S'\)，温度扰动记作 \(T'\)，速度 \(\mathbf{v}_s,\mathbf{v}_n\) 和总质量流 \(\mathbf{j}\) 本身就是一阶小量。下面把平衡量视为常数，乘积中只保留一阶项。
+Line 121: 先看质量守恒。对任意固定体积，质量的变化率等于穿过边界的质量流，其一般形式是 \(\partial_t\rho+\nabla\cdot(\rho\mathbf{v})=0\)。在双流体中，质量由两个成分共同携带，通量 \(\rho\mathbf{v}\) 应理解为总质量流 \(\mathbf{j}=\rho_{s0}\mathbf{v}_s+\rho_{n0}\mathbf{v}_n\)。在均匀背景附近线性化，背景项被时间导数消去，得到
+Line 124: \partial_t\rho'+\nabla\cdot\mathbf{j}=0
+Line 128: 接着看熵。超流成分不携带熵，熵只由正常成分输运。因此，把上面连续性方程中的 \(\rho\) 换成熵密度 \(\rho S\)、把速度换成正常成分的速度 \(\mathbf{v}_n\)，就得到熵的输运方程 \(\partial_t(\rho S)+\nabla\cdot(\rho S\mathbf{v}_n)=0\)。在均匀背景附近做一阶展开，熵密度的一阶变化为 \(\rho_0 S'+S_0\rho'\)，而 \(\rho_0 S_0\mathbf{v}_n\) 本身是一阶小量，于是
+Line 131: \partial_t(\rho_0 S'+S_0\rho')+\rho_0 S_0\nabla\cdot\mathbf{v}_n=0
+Line 138: \partial_t\mathbf{j}=-\nabla p'
+Line 147: \partial_t\mathbf{v}_s=-\nabla\mu'=-\frac{\nabla p'}{\rho_0}+S_0\nabla T'
+Line 151: 这里 \(\mu'\) 是单位质量化学势的扰动。为什么不是压强梯度？普通流体的欧拉方程中，单位质量受到的力来自压强梯度；而在超流中，整个超流成分的化学势才是驱动力的来源。这个方程可以从宏观相位推导出来，2.6 节会补上这一步。现在先用它，并注意在均匀背景附近 \(d\mu=dp/\rho_0-S_0\,dT\)。
+Line 153: 可以把这四个方程依次编号为式（7）–式（10）。有了它们，就可以按普通流体力学的方式推导第二声音。先看质量守恒和动量守恒：把式（7）对时间求导，再利用式（9）消去 \(\partial_t\mathbf{j}\)，得到
+Line 156: \partial_t^2\rho'=\nabla^2 p'
+Line 162: 再看正常成分的速度。由 \(\mathbf{j}=\rho_{s0}\mathbf{v}_s+\rho_{n0}\mathbf{v}_n\) 解出 \(\mathbf{v}_n\)，对时间求导，并代入式（9）和式（10）：
+Line 165: \partial_t\mathbf{v}_n
+Line 166: =\frac{1}{\rho_{n0}}\left(\partial_t\mathbf{j}-\rho_{s0}\partial_t\mathbf{v}_s\right)
+Line 167: =-\frac{\nabla p'}{\rho_0}-\frac{\rho_{s0}}{\rho_{n0}}S_0\nabla T'
+Line 174: \partial_t^2 S'=\frac{\rho_{s0}S_0^2}{\rho_{n0}}\nabla^2 T'
+Line 178: 对温度的小扰动，熵扰动近似为 \(S'=(C/T_0)T'\)，其中 \(C\) 是单位质量比热。于是
+Line 181: \partial_t^2 T'=u_2^2\nabla^2 T',\qquad
+Line 182: u_2^2=\frac{\rho_{s0}T_0S_0^2}{\rho_{n0}C}
+Line 188: ![图 3 第二声音的示意图](../网页资产/media/second_sound.jpg)
+Line 192: 式（14）有两个值得注意的地方。第一，\(u_2\) 与 \(\rho_{s0}/\rho_{n0}\) 有关；在 λ 点附近 \(\rho_{s0}\to0\)，所以 \(u_2\to0\)，第二声音无法传播。第二，在 1.5 K 附近，第二声音的速度大约只有 20 m/s，而第一声音约 230 m/s；它的传播不是由于压强振荡，而是由于两个成分的反向流动：\(\rho_{s0}\mathbf{v}_s\approx-\rho_{n0}\mathbf{v}_n\)，总质量流近似为零，温度却在变化。这也解释了为什么 λ 点以下的热输运可以非常有效：正常成分把热带走，超流成分反向补充，形成“热反流”。热反流把热量迅速带走，局部难以形成过热区，气泡也就不再出现——这就是 λ 点以下“沸腾停止”的原因。
+Line 201: \lambda_{\mathrm{th}}=\frac{h}{\sqrt{2\pi m k_{\mathrm B}T}}
+Line 207: 氦-4 原子由两个质子、两个中子和两个电子组成，总共六个费米子，合起来是整数自旋，因此它是玻色子。对于理想的三维玻色气体，当 \(n\lambda_{\mathrm{th}}^3\approx 2.612\) 时，激发态的占据能力达到饱和；继续降温，会有宏观数量的粒子进入基态，这就是玻色–爱因斯坦凝聚（BEC）。
+Line 214: \Psi=\sqrt{n_0}\,e^{i\phi}
+Line 218: 这里 \(n_0\) 是凝聚数密度，不是超流质量密度。关键是相位 \(\phi\)：它在空间中可以有规律地变化。把波函数代入概率流，可以得到超流速度
+Line 221: \mathbf{v}_s=\frac{\hbar}{m}\nabla\phi
+Line 228: \hbar\frac{\partial\phi}{\partial t}=-\mu_{\mathrm{atom}}
+Line 232: 其中 \(\mu_{\mathrm{atom}}\) 是每个原子的化学势。对速度求时间导数，并定义单位质量化学势 \(\mu=\mu_{\mathrm{atom}}/m\)，就得到
+Line 235: \frac{\partial\mathbf{v}_s}{\partial t}=-\nabla\mu
+Line 244: \oint \mathbf{v}_s\cdot d\mathbf{l}=n\frac{h}{m}
+Line 262: E_{\mathrm{loc}}\sim\frac{\hbar^2}{m(\Delta x)^2}
+Line 286: 这条链也提醒我们，不同层次的理论有不同的职责和边界。朗道平均场给出了序参量和连续相变的骨架，但它忽略了临界点附近的涨落，不能单独解释 λ 比热的完整形状；双流体模型是一个有效的低能描述，超流成分和正常成分并不是两种真实存在的原子；理想气体的 BEC 判据给出了量子统计的量级，却不能被直接套到强相互作用的液氦上；第二声音的推导假设了小扰动、无耗散和均匀背景，接近 λ 点时 \(\rho_s\to0\)、\(u_2\to0\)，线性近似也需要重新审视。
+Line 311: 18. European XFEL. *Helium droplets for studies of nanostructures*. 2023. https://www.xfel.eu/news_and_events/news/index_eng.html?openDirectAnchor=2164&two_columns=0.

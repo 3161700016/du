@@ -1,0 +1,18 @@
+[du-archive] 2026-12-10T151353+08:00 | role=tool | blocks=text
+────────────
+--- system proxy ---
+
+ProxyEnable ProxyServer    AutoConfigURL
+----------- -----------    -------------
+          1 127.0.0.1:7877              
+
+
+[stderr]
+Get-ChildItem : An item with the same key has already been added.
+At line:1 char:129
++ ... = [System.Text.UTF8Encoding]::new($false); Get-ChildItem env: | Where ...
++                                                ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Get-ChildItem], ArgumentException
+    + FullyQualifiedErrorId : System.ArgumentException,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+

@@ -1,0 +1,11 @@
+[du-archive] 2026-11-08T181840+08:00 | role=tool | blocks=text
+────────────
+chars=22442
+第 X 期 matches: 0
+W\d matches: 0
+期 matches: 0
+sections open/close: 71/71
+p open/close: 120/81
+imgs: 2
+straight quotes in text: 396
+

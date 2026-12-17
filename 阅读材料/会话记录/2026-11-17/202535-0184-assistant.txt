@@ -1,0 +1,5 @@
+[du-archive] 2026-11-17T202535+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+下载稳定在 ~415 KB/s，已 23.3%，约 26 分钟后完成。
+
+关于插件，有个决策需要你确认：

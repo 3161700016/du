@@ -1,0 +1,7 @@
+[du-archive] 2026-11-08T182838+08:00 | role=tool | blocks=text
+────────────
+LEN 22573 lines 164
+top blocks 1
+
+[0] <section style="background-color: #F7F4FB; padding: 20px 16px 26px; box-sizing: border-box;">    <!-- du-deco: 题头框的上边线只从 18% 处起画，左上一角留空——本期设计事实（原名"浪之下"被改名成"巨浪"），正文不作解释 -->    <section style="height: 2px; background-color: #D1B3E3; margin: 0
+

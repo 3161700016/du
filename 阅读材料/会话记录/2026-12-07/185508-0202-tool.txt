@@ -1,0 +1,16 @@
+[du-archive] 2026-12-07T185508+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\restart-dsh.cmd</path>
+<type>file</type>
+<content>
+1: @echo off
+2: rem DSH restart for dsh-mobile-remote install (2026-09-04, by Du)
+3: echo %date% %time% fuse lit, kill in 25s >> "C:\Users\31617\.dsh\restart-dsh.log"
+4: timeout /t 25 /nobreak >nul
+5: for /f "tokens=5" %%a in ('netstat -ano ^| findstr ":3080 " ^| findstr "LISTENING"') do taskkill /PID %%a /T /F
+6: timeout /t 3 /nobreak >nul
+7: start "DSH web" /d "D:\DeepSeekHarness" cmd /d /s /c "node --import tsx/esm apps/cli/src/bin.ts web --no-open"
+8: echo %date% %time% DSH relaunched on 3080 >> "C:\Users\31617\.dsh\restart-dsh.log"
+
+(End of file - total 8 lines)
+</content>

@@ -1,0 +1,128 @@
+[du-archive] 2026-12-17T195055+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\bin\freefall-rtc\main.rs</path>
+<type>file</type>
+<content>
+1: //! Credential-free WebRTC worker. Stdin carries length-prefixed JSON, JPEG,
+2: //! raw RGB24/I420 frames, or repeat-frame markers; stdout emits one JSON event
+3: //! per line. The parent owns signaling and input.
+4: 
+5: mod audio;
+6: 
+7: use std::io::{self, Read, Write};
+8: use std::sync::Arc;
+9: use std::time::{Duration, Instant};
+10: 
+11: use anyhow::{Context, Result, bail, ensure};
+12: use bytes::Bytes;
+13: use freefall::frame::{
+14:     IncomingPacket, MAX_MEDIA_PACKET_SIZE, RawFrameRef, RawPixelFormat, classify_packet,
+15: };
+16: use jpeg_decoder::{Decoder, PixelFormat};
+17: use openh264::OpenH264API;
+18: use openh264::encoder::{BitRate, Encoder, EncoderConfig, FrameRate, IntraFramePeriod, Profile};
+19: use openh264::formats::{RgbSliceU8, YUVBuffer, YUVSlices, YUVSource};
+20: use serde_json::{Value, json};
+21: use tokio::time;
+22: use webrtc::api::interceptor_registry::register_default_interceptors;
+23: use webrtc::api::media_engine::{MIME_TYPE_H264, MIME_TYPE_OPUS, MediaEngine};
+24: use webrtc::api::{API, APIBuilder, setting_engine::SettingEngine};
+25: use webrtc::data_channel::data_channel_init::RTCDataChannelInit;
+26: use webrtc::data_channel::data_channel_state::RTCDataChannelState;
+27: use webrtc::interceptor::registry::Registry;
+28: use webrtc::media::Sample;
+29: use webrtc::peer_connection::RTCPeerConnection;
+30: use webrtc::peer_connection::peer_connection_state::RTCPeerConnectionState;
+31: use webrtc::peer_connection::sdp::session_description::RTCSessionDescription;
+32: use webrtc::rtp_transceiver::RTCRtpTransceiverInit;
+33: use webrtc::rtp_transceiver::rtp_codec::{
+34:     RTCRtpCodecCapability, RTCRtpCodecParameters, RTPCodecType,
+35: };
+36: use webrtc::rtp_transceiver::rtp_transceiver_direction::RTCRtpTransceiverDirection;
+37: use webrtc::track::track_local::track_local_static_sample::TrackLocalStaticSample;
+38: 
+39: fn send(value: Value) {
+40:     let _ = writeln!(io::stdout().lock(), "{value}");
+41: }
+42: 
+43: fn log(message: impl AsRef<str>) {
+44:     send(json!({"kind":"log", "message":message.as_ref()}));
+45: }
+46: 
+47: fn read_message(reader: &mut impl Read) -> Result<Option<Vec<u8>>> {
+48:     let mut header = [0; 4];
+49:     if reader.read(&mut header[..1])? == 0 {
+50:         return Ok(None);
+51:     }
+52:     reader.read_exact(&mut header[1..])?;
+53:     let len = u32::from_be_bytes(header) as usize;
+54:     ensure!(
+55:         (1..=MAX_MEDIA_PACKET_SIZE).contains(&len),
+56:         "invalid input size"
+57:     );
+58:     let mut payload = vec![0; len];
+59:     reader.read_exact(&mut payload)?;
+60:     Ok(Some(payload))
+61: }
+62: 
+63: fn encoder() -> Result<Encoder> {
+64:     let config = EncoderConfig::new()
+65:         .bitrate(BitRate::from_bps(3_000_000))
+66:         .max_frame_rate(FrameRate::from_hz(15.0))
+67:         .profile(Profile::Baseline)
+68:         .intra_frame_period(IntraFramePeriod::from_num_frames(20))
+69:         .skip_frames(true);
+70:     Ok(Encoder::with_api_config(
+71:         OpenH264API::from_source(),
+72:         config,
+73:     )?)
+74: }
+75: 
+76: fn write_rgb_into_yuv(slot: &mut Option<YUVBuffer>, rgb: &[u8], dims: (usize, usize)) {
+77:     let source = RgbSliceU8::new(rgb, dims);
+78:     match slot.as_mut() {
+79:         Some(yuv) if yuv.dimensions() == dims => yuv.read_rgb8(source),
+80:         _ => *slot = Some(YUVBuffer::from_rgb8_source(source)),
+81:     }
+82: }
+83: 
+84: fn decode_jpeg_rgb(jpeg: &[u8]) -> Result<(Vec<u8>, (usize, usize))> {
+85:     let mut decoder = Decoder::new(jpeg);
+86:     decoder.set_max_decoding_buffer_size(32 * 1024 * 1024);
+87:     let rgb = decoder.decode()?;
+88:     let info = decoder.info().context("missing JPEG dimensions")?;
+89:     let dims = (usize::from(info.width), usize::from(info.height));
+90:     ensure!(
+91:         info.pixel_format == PixelFormat::RGB24
+92:             && dims.0.is_multiple_of(2)
+93:             && dims.1.is_multiple_of(2),
+94:         "expected even RGB frame"
+95:     );
+96:     Ok((rgb, dims))
+97: }
+98: 
+99: struct FrameEncoder {
+100:     encoder: Encoder,
+101:     /// Last ingested full video packet (JPEG or Raw), retained for duplicate
+102:     /// detection, repeat-frame handling, zero-copy I420 slicing, and deferred
+103:     /// conversion if a frame arrives before WebRTC reaches `Connected`.
+104:     last_packet: Vec<u8>,
+105:     /// Reusable YUV420 buffer populated for JPEG and RGB24 inputs.
+106:     cached_yuv: Option<YUVBuffer>,
+107:     /// True once `last_packet` has already been decoded/converted (or prepared
+108:     /// for direct I420 encoding) at least once.
+109:     prepared: bool,
+110:     #[cfg(test)]
+111:     conversions: u64,
+112:     #[cfg(test)]
+113:     cache_hits: u64,
+114: }
+115: 
+116: impl FrameEncoder {
+117:     fn new() -> Result<Self> {
+118:         Ok(Self {
+119:             encoder: encoder()?,
+120:             last_packet: Vec::new(),
+
+(Showing lines 1-120 of 735. Use offset=121 to continue.)
+</content>

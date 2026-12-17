@@ -1,0 +1,17 @@
+[du-archive] 2026-12-10T152702+08:00 | role=tool | blocks=text
+────────────
+Found 12 matches
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\catalog.ts
+Line 157: function catalogProviders(): Map<string, Provider> {
+Line 167: export function catalogProvider(provider: string): Provider | undefined {
+Line 175: export function catalogProviderIds(): readonly string[] {
+Line 320:  * pi-ai decides each of these from the provider id and baseURL when no layer
+Line 363:    * entry or from pi-ai's own baseURL detection, neither of which resolution
+Line 524:     // resolved, leaving pi-ai's `??` at its baseURL detection: the "written but
+Line 588:   baseURL?: string
+Line 751:   // model starts from pi-ai's baseURL-derived detection instead, which is
+Line 782: export function resolveRouteModels(request: RouteCatalogRequest): RouteCatalog {
+Line 839:     if (api === undefined) {
+Line 843:     const baseUrl = request.baseURL ?? base?.baseUrl ?? providerBaseUrl
+Line 845:       invalid(provider, `model "${entry.id}" needs a baseURL; the installed catalog does not describe this route`)

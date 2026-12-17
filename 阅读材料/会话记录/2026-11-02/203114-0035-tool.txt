@@ -1,0 +1,12 @@
+[du-archive] 2026-11-02T203114+08:00 | role=tool | blocks=text
+────────────
+=== doublet spacings ===
+主线 3s-3p (3s S, no split)  589nm  dnu=18.37 cm-1  B=19.7 T
+锐线 3p-5s (5s S, no split)  616nm  dnu=17.46 cm-1  B=18.7 T
+漫线 3p-4d  568nm  dnu=17.51 cm-1  B=18.8 T
+漫线 3p-5d  498nm  dnu=18.95 cm-1  B=20.3 T
+
+unambiguous 3p: 18.37 / 17.46  mean 17.92  spread 0.91 (5.1%)
+vs accepted 17.20: 6.8% / 1.5%
+
+Z* if 568/498 taken as nd splitting: 4d=5.8  5d=7.0

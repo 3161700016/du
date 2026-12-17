@@ -1,0 +1,283 @@
+[du-archive] 2026-11-02T231711+08:00 | role=tool | blocks=text
+────────────
+===== 06-实验结论.md (13 lines) =====
+# 六、实验结论
+
+1. **谱线测量。** 在 265–625 nm 的 10 个波段中，8 条钠双线被可靠分辨（零点校准后与手册值残差不超过 0.032 nm），4 组因双线间距小于仪器线宽只给出混合峰，268 nm 未探测到（3σ 上限 $A<4.4$ counts），515 nm 段扫描无效。实测线型由 AICc 判定为高斯（Lorentz 被排除，$\Delta\mathrm{AICc}>100$），线宽 0.12–0.73 nm 随狭缝变化，属仪器函数。
+
+2. **量子缺。** 由波数差逐对求根并结合整体拟合，得 $\Delta_p=0.88\pm0.015$、$\Delta_s=1.352\pm0.004$、$\Delta_d=0.010\pm0.004$；由主线系固定项独立得 $\Delta_{3s}=1.375$。四者均与公认值一致。
+
+3. **内部自洽性。** 上能级分别为 $s$ 与 $d$、彼此无共同中间量的锐线系与漫线系，给出同一个 3p 固定项（24485.5 与 24488.0 cm⁻¹，差 2.5 cm⁻¹），相应的 $\Delta_{3p}$ 为 0.88299 与 0.88310，相差 $1\times10^{-4}$。这是本实验最强的一次内部检验，同时也表明：一旦把混合峰掺入拟合，该检验的精度就退化到 $10^{-3}$ 量级。
+
+4. **能级结构。** 重建了 3s、3p、4p、5p、5s、7s、4d、5d、6d 共 9 个实测能级（另 4 个为外推或未测）。钠能级相对氢的下移随 $l$ 减小而急剧增大：$n=4$ 时 s 为 $+128\%$、p 为 $+63\%$、d 仅 $+0.6\%$，由此形成非氢次序 $4s<3d<4p$。由 $T_{3s}=41456.0\ \mathrm{cm^{-1}}$ 得电离能 5.1399 eV，与公认值 5.1391 eV 相差 $1.6\times10^{-4}$。
+
+5. **精细结构。** 四条可分辨双线的间距（17.46–18.95 cm⁻¹）同源于公共能级 3p 的分裂：589 nm 与 616 nm 各有一端为 $^2S_{1/2}$、不可能分裂，却给出 18.37 与 17.46 cm⁻¹ 的一致结果。由此得内部磁场 $B=19.2\pm0.5$ T，对应 $2\mu_BB=2.2$ meV；等效有效电荷 $Z^*=3.6$（$3p$，$n=3$，$l=1$）。$nd$ 态自身分裂（约 0.9、0.5 cm⁻¹）小于仪器分辨率。
+
+6. **方法与边界。** 用"全局拟合 + 固定项交叉检验"替代"查表 + 逐对平均"，在不增加测量工作量的前提下获得了可证伪的内部检验。同时确认了课本三点近似的适用域：$\Delta$ 与 $n$ 无关在 $\pm0.02$ 内成立；实测线宽不能用于提取原子参数；$B$ 可直接从 $\Delta\tilde\nu$ 换算，而 $Z^*$ 是模型反演量，不能跨 $l$ 比较。
+===== 07-原始数据.md (32 lines) =====
+# 七、原始数据
+
+## 7.1 数据文件清单
+
+| 序号 | 原始文件 | 波段 / nm | 数据点数 | 目标谱线 | 图号 | 是否进入最终结果 |
+|---:|---|---|---:|---|---|---|
+| 1 | Na265-275.g8a / .txt | 265–275 | — | 268.07 / 268.04 | 图 4-2 | 否（3σ 上限） |
+| 2 | Na280-290 | 280–290 | — | 285.36 / 285.28 | 图 4-2、4-3 | 是（B 级） |
+| 3 | Na325-335 | 325–335 | — | 330.29 / 330.23 | 图 4-2 | 是（B 级） |
+| 4 | Na460-470 | 460–470 | — | 466.86 / 466.49 | 图 4-2 | 是（B 级） |
+| 5 | Na470-480 | 470–480 | — | 475.19 / 474.90 | 图 4-2、4-3 | 是（B 级） |
+| 6 | Na495-505 | 495–505 | — | 498.29 / 497.86 | 图 4-2、4-3 | 是（A 级） |
+| 7 | Na510-520 | 510–520 | — | 515.37 / 514.91 | 图 4-2 | 否（扫描无效） |
+| 8 | Na565-575 | 565–575 | — | 568.89 / 568.26 | 图 4-2 | 是（A 级） |
+| 9 | Na589(585-595) | 585–595 | — | 589.60 / 589.00 | 图 4-2、4-3 | 是（A 级） |
+| 10 | Na605-625 | 605–625 | — | 616.07 / 615.42 | 图 4-2 | 是（A 级） |
+
+原始 .g8a 文件与导出的 .txt 文件均保留，清洗后的数据文件由脚本按文件名标明的波段从原始寄存器数据中提取，**原始数据未作任何改动**。
+
+## 7.2 原始谱线截图
+
+<!-- 此处按顺序贴 10 张截图，每张下方标注"图 7-x　波段 / 仪器界面或 txt 前若干行" -->
+
+（待贴图：建议每张截图保留完整的坐标轴与读数，便于核对。）
+
+## 7.3 文件组织
+
+| 目录 | 内容 |
+|---|---|
+| 实验数据/原始数据/ | 10 组 .g8a 与导出的 .txt，原始记录 |
+| 实验数据/清洗/ | 按波段截取的 (波长, 强度) 两列数据 |
+| analysis/ | 全部拟合、绘图与统计脚本，可复现 |
+===== 08-参考文献.md (34 lines) =====
+# 八、参考文献
+
+> 待补。课题已确定为"原子物理课本"，查到后按下列格式补入并统一编号。
+
+## 格式约定（GB/T 7714）
+
+专著：
+
+> [序号] 作者. 书名[M]. 版本. 出版地: 出版社, 出版年: 起止页码.
+
+期刊：
+
+> [序号] 作者. 篇名[J]. 刊名, 年, 卷(期): 起止页码.
+
+## 待补条目
+
+[1] （钠原子光谱与量子缺的定义、四条线系、精细结构 —— 原子物理教材，需与课本式 (1.13-1)–(1.13-18) 对应）
+
+[2] （碱金属原子光谱的一般讨论、原子实极化与轨道贯穿 —— 原子物理教材）
+
+[3] （里德伯表 / 光谱项数据 —— 若引用课本附录，需注明版本与页码）
+
+[4] （钠原子能级与波长数据，用于交叉检验 —— 可选：NIST Atomic Spectra Database，或所引教材附表）
+
+## 正文中需要标注引用位置的地方
+
+| 位置 | 引用内容 |
+|---|---|
+| 2.1 | 光谱项与量子缺的定义 |
+| 2.2 | 四条线系的跃迁与选择定则 |
+| 2.4 | $\Delta E=2\mu_BB$ 与 $Z^{*4}$ 标度公式 |
+| 5.2 | 量子缺随 $n$ 变化的已有讨论 |
+| 5.3 | 钠与氢能级次序的比较 |
+| 5.4 | 钠 $3p$ 精细结构分裂的公认值 17.20 cm⁻¹ |
+===== 备选文献列表.txt (198 lines) =====
+有关原子谱线宽度：
+1.
+外部网页Atomic Spectros. - Spectral Line Shapes, etc.
+The principal physical causes of spectral line broadening are Doppler and pressure broadening. The theoretical foundations of line broadening are discussed ...
+
+physics.nist.gov
+2.
+外部网页Sodium D Line Data
+by DA Steck · 2000 · Cited by 181 — In this reference we present many of the physical and optical properties of sodium that are relevant to various quantum optics experiments.
+
+steck.us
+3.
+玻尔论文Characterizing Dynamical Processes in Surface-Bound Exospheres via Resolved Sodium D Emissions
+通过分辨钠 D 发射来表征表面束缚外逸层中的动力学过程
+Patrick Lierle
+Emma Lovett
++1
+2025
+
+Frontiers in Astronomy and Space Sciences
+期刊分级-Q2
+4.
+外部网页The effect of neutral nonresonant collisions on atomic ...
+The effect of neutral nonresonant collisions on the shape, shift, and intensity of atomic spectral-line profiles is reviewed. A general treatment for the study of an atomic spectral line is developed by establishing reasonable assumptions about the relevant collision processes and by finding an expression for the Fourier transform of the line profile. The authors look at parallel developments ...
+
+link.aps.org
+5.
+外部网页Collision broadening of spectral lines by neutral atoms
+by WR Hindmarsh · 1973 · Cited by 138 — Review article. Full text access. Get rights and content. Collision broadening of spectral lines by neutral atoms. Author links open overlay panel W.R. ...
+
+www.sciencedirect.com
+6.
+玻尔论文Semiclassical collision calculations for the broadening and shift of the sodium D lines by noble gases
+关于稀有气体使钠D线展宽和频移的半经典碰撞计算
+N Lwin
+D G McCartan
++1
+1976
+
+Journal of Physics B: Atomic and Molecular Physics
+7.
+玻尔论文Molecular-dynamics simulation of pressure broadening of sodium resonance line by argon
+氩对钠共振线压力展宽的分子动力学模拟
+G. J. Erickson
+K. M. Sando
+1980
+
+Physical Review A
+期刊分级-Q2
+8.
+玻尔论文Noble-gas broadening of the sodium D lines measured by photon echoes
+通过光子回波测量的钠D线的稀有气体加宽
+R Kachru
+T W Mossberg
++1
+1980
+
+Journal of Physics B: Atomic and Molecular Physics
+9.
+玻尔论文Pressure dependence of Na resonance line broadening by Kr and Xe
+氪和氙对钠共振线展宽的压力依赖性
+W. P. West
+Alan Gallagher
+1978
+
+Physical Review A
+期刊分级-Q2
+10.
+玻尔论文Absorption spectra of broadened sodium resonance lines in presence of rare gases
+在稀有气体存在的情况下，加宽的钠共振线的吸收光谱
+H.-K. Chung
+2002
+
+AIP Conference Proceedings
+11.
+玻尔论文Self-broadening of the sodium resonance lines and excitation transfer between the 3 P 3 2 and 3 P 1 2 levels
+钠共振线的自展宽以及3P3/2和3P1/2能级之间的激发转移
+J. Huennekens
+A. Gallagher
+1983
+
+Physical Review A
+期刊分级-Q2
+12.
+外部网页Collisional Broadening
+Perturbation by colliding atoms in a high pressure gas result in the broadening of emission and absorption lines. This is clearly seen in the sodium D (589nm ...
+
+sciencedemonstrations.fas.harvard.edu
+13.
+玻尔论文Broadening of the Solar Sodium D-Lines by Atomic Hydrogen
+原子氢对太阳钠D线的展宽
+L. F. Mcnamara
+1971
+
+Publications of the Astronomical Society of Australia
+期刊分级-Q1
+14.
+玻尔论文Broadening of the Sodium D Lines by Atomic Hydrogen. An Analysis in Terms of the NaH Molecular Potentials
+原子氢对钠D线的展宽。基于NaH分子势能的分析
+E. L. Lewis
+L. F. McNamara
++1
+1971
+
+Physical Review A
+期刊分级-Q2
+15.
+玻尔论文Collisional broadening of the sodium D lines by atomic hydrogen
+钠D线因原子氢导致的碰撞展宽
+G. Smith
+T. S. Monteiro
++2
+1985
+
+Monthly Notices of the Royal Astronomical Society
+期刊分级-Q1
+16.
+玻尔论文An investigation of Brueckner's theory of line broadening with application to the sodium D lines
+关于布吕克纳谱线展宽理论及其在钠D线中的应用的研究
+S. D. Anstee
+B. J. O'Mara
+1991
+
+Monthly Notices of the Royal Astronomical Society
+期刊分级-Q1
+17.
+玻尔论文The influence of realistic velocity-dependent cross sections on the correlation between Doppler and collisional broadening of the Na D 1 spectral line
+现实的速度相关截面 对 钠D1光谱线的多普勒展宽与碰撞展宽之间相关性的影响
+K J B M Nieuwesteeg
+1988
+
+Journal of Physics B: Atomic, Molecular and Optical Physics
+期刊分级-Q3
+18.
+玻尔论文Shapes of pressure- and Doppler-broadened spectral lines in the core and near wings
+核心区域和近翼区域中压力加宽和多普勒加宽光谱线的形状
+Roman Ciuryło
+1998
+
+Physical Review A
+期刊分级-Q2
+
+
+
+
+
+
+
+杨家福原子物理：
+[2] 杨福家. 原子物理学[M]. 5版. 北京: 高等教育出版社, 2019.
+---
+磁场讨论：
+**(3) 补注：原子内部磁场的估计**
+
+我们从
+
+$$
+U=-\boldsymbol{\mu}_s\cdot \boldsymbol{B}=-\mu_{sz}B
+$$
+
+出发（取 $\boldsymbol{B}$ 方向沿 $z$ 轴），利用式(20-4)得（以单电子为例）
+
+$$
+U=\pm \mu_{\mathrm B}B
+$$
+
+由此引起了能量差
+
+$$
+\Delta U=2\mu_{\mathrm B}B
+$$
+
+但是，这个能量差又可表示为
+
+$$
+\Delta E=\Delta U=\frac{hc\Delta\lambda}{\lambda^2}
+\tag{21-14}
+$$
+
+于是
+
+$$
+B=\frac{hc\Delta\lambda}{2\lambda^2\mu_{\mathrm B}}
+$$
+
+对于钠的 $589\ \mathrm{nm}$，$\Delta\lambda=0.6\ \mathrm{nm}$，依此可估计作用在电子上的磁场：
+
+$$
+B=\frac{1.24\ \mathrm{nm\cdot keV}\times 0.6\ \mathrm{nm}}{2\times(589\ \mathrm{nm})^2\times 0.5788\times10^{-4}\ \mathrm{eV\cdot T^{-1}}}
+=18.5\ \mathrm{T}
+$$
+**可见**，在原子内部存在着很强的磁场。
+
+顺便指出，在能级图上（例如图 21.4），纵坐标是能量。因此，说两个能级差很小（例如 $3^2\mathrm D_{3/2}$ 与 $3^2\mathrm D_{5/2}$），是指两者能量差很小，但不能说“波长差很小”，说到 $\Delta\lambda$，就必须与两条能级以外的另一条能级相联系。例如，说钠的黄色双线相差 $0.6\ \mathrm{nm}$，那是指能级 $3^2\mathrm P_{3/2}$ 与 $3^2\mathrm P_{1/2}$ 分别相对于 $3^2\mathrm S_{1/2}$ 跃迁波长之差（见图 21.3）。如果在 $3^2\mathrm P_{3/2}$ 与 $3^2\mathrm P_{1/2}$ 两能级之间发生跃迁，那么，产生的辐射波长将是 $5.8\times10^5\ \mathrm{nm}$！读者应从式（21-14）理解 $\Delta E$、$\Delta\lambda$ 与 $\lambda$ 之间的关系及概念上的差异。
+
+---
+实验课本：
+[1] 吴平. 理科物理实验教程: 近现代物理实验与计算模拟实验分册[M]. 2版. 北京: 清华大学出版社, 2024.

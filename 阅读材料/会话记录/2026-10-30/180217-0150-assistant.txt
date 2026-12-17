@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T180217+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+latexmk 缺 Perl，改用 README 里的备选方案：连续两次 `xelatex`：

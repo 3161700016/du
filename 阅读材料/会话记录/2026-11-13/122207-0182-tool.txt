@@ -1,0 +1,14 @@
+[du-archive] 2026-11-13T122207+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\大学英语公众号 - Copy\选题-你点我播-备选歌单.md</path>
+<type>file</type>
+<content>
+5: 第 1 期（已产待检）：Madonna《Rebel Heart》——D₁ 轻量版＋排版 v0 在 `成品/`，五件待办见总账（粘贴实测/投稿同学一句话/Avicii 署名核对/歌词逐句核对/原文链接）。
+6: 第 2 期（已产待检 · W4）：yung kai《blue》——久阳 09-24 指定，不在 A 组（新歌，2025 年起才爆）。钩子＝加拿大华裔男生看中国剧《当我飞奔向你》写出全球循环的英文歌；教学点＝would you mind if I + 过去式（虚拟）／let + 人 + 原形。产物：`稿件/2026-09-24_你点我播_blue_D₀.md`＋`成品/2026-09-24-blue-v0.html`（配色改用蓝色梯度 blue-ocean，承 03 期）。**本期待办**：① 歌词第二源逐句核对（Genius/Musixmatch/AZLyrics 本环境取不到，只对齐了 lyrics.ovh 与曲端文本）；② "Spotify 6 亿"发布前复核数字；③ 确认是否真是同学点播（是则加署名一句话）；④ 两处歌词口径裁定（ocean's 撇号／分行）见 MD 内部段。
+7: 最新一期（已产待检 · 2026-11-08 · **本期起不标期号**）：Matisyahu《One Day》——久阳 11-08 指定，不在名单内。钩子＝与当时还没红的 Bruno Mars 合写、电台没红却成 2010 温哥华冬奥 NBC 宣传曲、MV 是孩子贴海报传消息；教学点＝one day vs someday／faze vs phase。产物：`稿件/2026-11-08_你点我播_OneDay_D₀.md`＋`成品/2026-11-08-one-day-v0.html`（新配色 one-day-dawn）。**本期待办**：① 歌词三处口径（some day／There will be no more wars／Down with the hate）对照录音复核；② 封面＋两张正文图目检；③ 标题卡 27px 观感；④ 是否同学点播待确认（是则加署名一句话）。
+8: 第 3 期（已产 · W7）：John Denver《Garden Song》——久阳 10-23 指定，**非同学点播**，按小编选播写。钩子＝David Mallett 22 岁与父亲种地时哼出、1979 年 John Denver 收进同名专辑并在《布偶秀》演唱；教学点＝inch by inch 对仗／All it takes is + 名词。产物：`稿件/2026-10-23_你点我播_GardenSong_D₀.md`＋`成品/2026-10-23-garden-song-v0.html`（新配色 garden-earth）。**本期待办**：① 歌词两处口径（Man is made／Temper them）对照录音复核；② 封面与两张正文图目检；③ 标题卡 26px 观感。
+9: 
+10: ## 选歌五标准
+
+(Showing lines 5-10 of 62. Use offset=11 to continue.)
+</content>

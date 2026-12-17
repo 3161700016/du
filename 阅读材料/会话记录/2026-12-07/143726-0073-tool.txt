@@ -1,0 +1,3 @@
+[du-archive] 2026-12-07T143726+08:00 | role=tool | blocks=text
+────────────
+Error: grep search failed (exit 2): rg: D:\dsh-desktop\app\resources\app.asar\dsh: IO error for operation on D:\dsh-desktop\app\resources\app.asar\dsh: The system cannot find the path specified. (os error 3)

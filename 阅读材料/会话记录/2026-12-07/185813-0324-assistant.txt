@@ -1,0 +1,3 @@
+[du-archive] 2026-12-07T185813+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+原因已经对上：本机代理访问 `api.deepseek.com` 和 `platform.deepseek.com` 时 TLS 直接失败，直连则正常。正在跑的 DSH 还是旧策略，DeepSeek 官方流量仍被送进代理。我再把系统代理的绕过名单补上，避免登录页也走这条坏链路。

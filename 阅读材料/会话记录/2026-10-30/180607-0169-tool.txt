@@ -1,0 +1,18 @@
+[du-archive] 2026-10-30T180607+08:00 | role=tool | blocks=text
+────────────
+=== formats ===
+miktex : Incorrect usage: --help: unknown command
+At line:1 char:129
++ ... .Text.UTF8Encoding]::new($false); miktex packages --help 2>&1 | Selec ...
++                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Incorrect usage: --help: unknown command:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+miktex : Incorrect usage: --help: unknown command
+At line:1 char:216
++ ... 0; Write-Output '=== formats ==='; miktex formats --help 2>&1 | Selec ...
++                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Incorrect usage: --help: unknown command:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+

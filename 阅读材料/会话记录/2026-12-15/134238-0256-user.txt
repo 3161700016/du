@@ -1,0 +1,8 @@
+[du-archive] 2026-12-15T134238+08:00 | role=user | blocks=text,image,text
+────────────
+<path>C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\figures\fig4_solar_loadlines.png</path>
+<type>image</type>
+<content>
+image/webp image, 3737x1122 px, 229436 bytes (downscaled from 4766x1431 px; multiply coordinates by 1.28 to locate features in the original file)
+</content>
+[时间锚点] 当前本地时间：2026-12-15 13:42:38 (+08:00 星期二)

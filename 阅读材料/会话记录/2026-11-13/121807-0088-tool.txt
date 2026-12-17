@@ -1,0 +1,8 @@
+[du-archive] 2026-11-13T121807+08:00 | role=tool | blocks=text
+────────────
+saved C:\Users\31617\AppData\Local\Temp\plague-seg0.png (875330 bytes)
+saved C:\Users\31617\AppData\Local\Temp\plague-seg1.png (706101 bytes)
+saved C:\Users\31617\AppData\Local\Temp\plague-seg2.png (188974 bytes)
+saved C:\Users\31617\AppData\Local\Temp\plague-seg3.png (100567 bytes)
+saved C:\Users\31617\AppData\Local\Temp\plague-seg4.png (7630 bytes)
+

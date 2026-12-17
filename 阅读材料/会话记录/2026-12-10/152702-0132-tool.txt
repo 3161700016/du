@@ -1,0 +1,16 @@
+[du-archive] 2026-12-10T152702+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\.env</path>
+<type>file</type>
+<content>
+1: # 只有 packy 走本地代理。DSH 按主机名分流：命中 NO_PROXY 的域名直连，其余走 7877。
+2: # packyapi.com / packyapi.ai 不在绕过名单里，所以继续走代理。
+3: # 代理客户端（127.0.0.1:7877）必须开着，否则 packy 会再次连不上。
+4: HTTP_PROXY=http://127.0.0.1:7877
+5: HTTPS_PROXY=http://127.0.0.1:7877
+6: # 后缀匹配：deepseek.com 覆盖 api.deepseek.com；z.ai 覆盖 api.z.ai；
+7: # bigmodel.cn 覆盖 open.bigmodel.cn。loopback 即使不写，DSH 也会自动加上。
+8: NO_PROXY=localhost,127.0.0.1,::1,deepseek.com,z.ai,bigmodel.cn
+
+(End of file - total 8 lines)
+</content>

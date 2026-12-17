@@ -1,0 +1,26 @@
+[du-archive] 2026-12-07T185508+08:00 | role=tool | blocks=text
+────────────
+== responses HTTP 400
+{"error":{"code":"protocol_not_supported","message":"模型 gemini-4-hydrogen 不支持 responses 协议 (request id: 01M97MT40TQJKHKJN20JZNG6JW)","type":"packy_api_error"}}
+== anthropic messages HTTP 400
+{"error":{"code":"protocol_not_supported","message":"模型 gemini-4-hydrogen 不支持 messages 协议 (request id: 01M97MT5182C80QND06MVE9CE3)","type":"packy_api_error"}}
+== v1beta generateContent bearer HTTP 200
+{"candidates":[{"content":{"parts":[{"text":""}],"role":"model"},"continuationToken":"AVjVB3uPhObvdNCY7IeCyT/3um6Xz0lqywyuUObQ9KU9NDwhwnEOblZOTVs+DuxFYU2yESAALeo/8OHgxmw0lo+nGzJyKHKIhtHSfMUVFE3lN23vQQwMHnUqU52JixBos44nRvxhT4j4jNp3YF55Yqt3YQWqQTR8C1M8FkWqqi0BHP37CDfbG1cp+eDNwsWs1V
+== v1 generateContent key query HTTP 200
+{"candidates":[{"content":{"parts":[{"text":""}],"role":"model"},"continuationToken":"AVjVB3sgW/3ir6tvRu8rLf0gpQ7wzgUgOoJZDwuWI6OUjdldR0SoNRmAQuQcto4+7SXtIXSk1xt96PPtSE+1tn7RaTTp7qgUffDbwYjLw0JKIevFLWcY9CbxwGe64YFNuKHyg5yDBkuTb1VyURoOEud024B051SYRG04ALqVaDa78VbcclxZPNPPpTwMj+9yIA
+== v1beta x-goog-api-key HTTP 200
+{"candidates":[{"content":{"parts":[{"text":""}],"role":"model"},"continuationToken":"AVjVB3tW3mJDB2rA1+KdLyAUeZCPOFU0l+Ws2oQIkdJLJC4GsKJ6Va58G6FDTZXpAK72pxRuoa4mYbPtwLhlFDZBa226qorNDjs7u/cj5U9orr3hDk5xaEtJPcP5BOaPRDIvZm5AYk0L4ldazrtNWSjfLGFQw8B7JfFrGMW0dl0fxjwz5e+lJT6sSERKY8o67C
+== root v1beta x-goog HTTP 200
+{"candidates":[{"content":{"parts":[{"text":""}],"role":"model"},"continuationToken":"AVjVB3vPcmldyuEpwE2pWKL4qOa8BNItEAh9Xelpa//9vRM4Cb/og17Z/cPE9dEi59CQFhf2zBWUZnsdtxsUTQIZjMhHhvXsUwxA6xytbY4xRKjtHdGGAqnwQqnQ8NlaAPIHoYOrNuU80SPeJy1VqJuIDHspTRldFYKzgTBXP5J1owGqQVHk9EVDOiQq8Y/vi2
+== gemini prefix HTTP 404
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+
+    <!-- Favicon & Icons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="apple-touch-icon" href="/logo.svg" />
+
+

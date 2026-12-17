@@ -1,0 +1,15 @@
+[du-archive] 2026-12-07T143726+08:00 | role=tool | blocks=text
+────────────
+
+Name            Value                                       
+----            -----                                       
+DSH_HOME        C:\Users\31617\.dsh                         
+DSH_PROFILE     desktop                                     
+DSH_PROFILE_DIR C:\Users\31617\.dsh\profiles\desktop        
+DSH_SESSION_ID  session-cafffc77-8466-4bf3-bfa7-6d76b5c07121
+DSH_SHELL       1                                           
+DSH_WEB_URL     http://127.0.0.1:19387                      
+
+
+
+

@@ -1,0 +1,10 @@
+[du-archive] 2026-11-17T195239+08:00 | role=tool | blocks=text
+────────────
+single:  conns=1 bytes=8.4MB wall=98.2s speed=0.09MB/s 
+[stderr]
+Traceback (most recent call last):
+  File "C:\Users\31617\Desktop\物理效应：低温物理\tools\probe_speed.py", line 44, in <module>
+    print(f"parallel{x}:", end="")
+                     ^
+NameError: name 'x' is not defined
+[exit code: 1]

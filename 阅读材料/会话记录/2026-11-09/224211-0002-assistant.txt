@@ -1,0 +1,3 @@
+[du-archive] 2026-11-09T224211+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+我会先查看工作区里的文件。

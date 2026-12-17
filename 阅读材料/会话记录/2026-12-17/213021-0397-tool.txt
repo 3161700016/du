@@ -1,0 +1,97 @@
+[du-archive] 2026-12-17T213021+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\.tmp_report\build_lowtemp\lowtemp_report.tex</path>
+<type>file</type>
+<content>
+270: \end{equation}
+271: 
+272: 也就是说，超流的流动方向由相位的空间斜率决定。再看相位随时间的变化。在静止背景附近的小扰动下，相邻粒子数分量之间的能量差就是化学势，因此
+273: 
+274: \begin{equation}
+275: \hbar\frac{\partial\phi}{\partial t}=-\mu_{\mathrm{atom}}
+276: \label{eq:18}
+277: \end{equation}
+278: 
+279: 其中 \(\mu_{\mathrm{atom}}\) 是每个原子的化学势。对速度求时间导数，并定义单位质量化学势 \(\mu=\mu_{\mathrm{atom}}/m\)，就得到
+280: 
+281: \begin{equation}
+282: \frac{\partial\mathbf{v}_s}{\partial t}=-\nabla\mu
+283: \label{eq:19}
+284: \end{equation}
+285: 
+286: 这正是第二声音推导中的式（10）。它的物理含义很清楚：化学势在空间上不均匀，相位就会在不同位置以不同速率演化，超流随之加速。用这个方程再看前面的现象：喷泉效应中，加热端温度较高，化学势较低，超流朝热端流动；薄膜流中，重力势并入化学势，薄膜两端存在广义化学势差；第二声音中，温度扰动通过 \(S\nabla T\) 驱动两个成分反向运动。它们不是三个彼此独立的现象，而是同一个相位—化学势关系在不同边界条件下的表现。
+287: 
+288: 相位还有一个可测的结果：沿闭合路径绕一圈，相位只能改变 \(2\pi\) 的整数倍，因此超流环量是量子化的：
+289: 
+290: \begin{equation}
+291: \oint \mathbf{v}_s\cdot d\mathbf{l}=n\frac{h}{m}
+292: \label{eq:20}
+293: \end{equation}
+294: 
+295: 超流陀螺仪正是利用这种相位干涉来测量转动。
+296: 
+297: \subsection{零点运动：为什么氦在常压下不凝固}
+298: 降温会让热运动减弱，却不会让零点运动消失。量子力学的不确定关系要求
+299: 
+300: \begin{equation}
+301: \Delta x\,\Delta p\ge\frac{\hbar}{2}
+302: \label{eq:21}
+303: \end{equation}
+304: 
+305: 把原子限制在越来越小的空间 \(\Delta x\) 内，代价是动量不确定度变大，典型的定域动能约为
+306: 
+307: \begin{equation}
+308: E_{\mathrm{loc}}\sim\frac{\hbar^2}{m(\Delta x)^2}
+309: \label{eq:22}
+310: \end{equation}
+311: 
+312: 氦原子质量很小、原子间吸引又弱，这个零点动能对氦来说格外重要。结果是，在常压下，液氦一直到绝对零度附近仍保持液态，而不像大多数物质那样冻结成固体。当然，它并非“绝对不会凝固”：在接近零温时加压到约 25 bar，氦-4 仍会形成固相。
+313: 
+314: 这与前面的液化难题是同一个原因的两面：弱吸引和小质量使氦的临界温度极低，也使它在常压下难以凝固。液氦的“特殊”并不是它违反了哪条规律，而是这些规律在氦身上恰好都表现得很明显。
+315: 
+316: \section{应用}
+317: 超流氦并不只是实验室里的现象。它的高热导、低黏滞和宏观量子相干，已经被用于低温工程、空间探测和基础物理实验。
+318: 
+319: 在大型超导装置中，超流氦是重要的冷却介质。大型强子对撞机（LHC）用超流氦冷却超导磁体；法国的 Tore Supra 托卡马克用加压超流氦把环向场磁体冷却到约 1.8 K；Spitzer 空间望远镜在低温任务阶段用超流氦贮箱冷却红外仪器。
+320: 
+321: 空间中的超流氦输运则利用了喷泉效应或微重力下的特殊流动。STS-57 上的 SHOOT 实验演示了在轨转移超流氦；PIPER 气球实验用喷泉效应泵把氦提升到光学系统，用于冷却。
+322: 
+323: 在量子测量中，超流的相位相干性可以直接变成信号：超流陀螺仪用相位干涉测量绝对转动；HeRALD 利用 He-II 中的声子、旋子和量子蒸发过程，寻找轻暗物质留下的微小能量沉积；European XFEL 则用超流氦液滴作为宿主，研究嵌入其中的原子和纳米结构。
+324: 
+325: 这些应用看似分散，实际上分别对应前面的三条主线：热输运、流体输运和量子相干。也正因为超流氦把这三件事放在同一个体系里，它才既是低温工程的材料，也是基础物理的“实验平台”。
+326: 
+327: \section{讨论}
+328: 把三部分放在一起看，液氦的图像是一条递进的链：\(\lambda\) 点的比热异常告诉我们发生了连续相变；双流体模型告诉我们低能下的流动由两种成分共同完成；宏观相位和化学势则回答了“超流为什么会这样”。三者不是三个并列的知识点，而是从热力学到流体力学、再到量子力学的层层深入。
+329: 
+330: 这条链也提醒我们，不同层次的理论有不同的职责和边界。朗道平均场给出了序参量和连续相变的骨架，但它忽略了临界点附近的涨落，不能单独解释 \(\lambda\) 比热的完整形状；双流体模型是一个有效的低能描述，超流成分和正常成分并不是两种真实存在的原子；理想气体的 BEC 判据给出了量子统计的量级，却不能被直接套到强相互作用的液氦上；第二声音的推导假设了小扰动、无耗散和均匀背景，接近 \(\lambda\) 点时 \(\rho_s\to0\)、\(u_2\to0\)，线性近似也需要重新审视。
+331: 
+332: 这些边界并不削弱液氦的意义，反而说明它是一个真正连接多个层次的问题。整理这三部分时，我逐渐觉得，液氦最有意思的地方不在于某一个现象足够离奇，而在于同一个相位把热学、流动和量子测量串在了一起：温度梯度可以通过化学势让超流加速，相位的变化又能在第二声音和超流陀螺仪中被读出来。
+333: 
+334: 如果还要继续追问，至少有几个方向：强相互作用下凝聚分数和超流分数的关系、临界点附近的临界指数和涨落、超流中的涡旋与耗散、以及第二声音在非线性和有限温度下的行为。这些问题已经超出本文的范围，但它们都指向同一个核心：液氦不是“违背直觉的怪液体”，而是量子力学的相位、统计和零点运动在一个宏观体系里共同显露出来的结果。
+335: 
+336: \section*{参考文献}
+337: \begin{enumerate}[label={[\arabic*]},leftmargin=2.4em,itemsep=2pt]
+338: \item Faraday, M. On the condensation of several gases into liquids. \textit{Philosophical Transactions of the Royal Society of London}, 1823, 113: 189--198. DOI: 10.1098/rstl.1823.0019.
+339: \item Kamerlingh Onnes, H. \textit{Investigations into the properties of substances at low temperatures, which have led, amongst other things, to the preparation of liquid helium}. Nobel Lecture, 1913.
+340: \item Keesom, W. H., \& Clusius, K. Ueber die spezifische Wärme des flüssigen Heliums. \textit{Proceedings of the Royal Academy of Amsterdam}, 1932, 35: 307--320.
+341: \item Wilhelm, J. O., Misener, A. D., \& Clark, A. R. The viscosity of liquid helium. \textit{Proceedings of the Royal Society of London A}, 1935, 151(872): 342--347. DOI: 10.1098/rspa.1935.0153.
+342: \item Kapitza, P. Viscosity of liquid helium below the \(\lambda\)-point. \textit{Nature}, 1938, 141: 74. DOI: 10.1038/141074a0.
+343: \item Allen, J. F., \& Misener, A. D. Flow of liquid helium II. \textit{Nature}, 1938, 141: 75. DOI: 10.1038/141075a0.
+344: \item Landau, L. D. Theory of the superfluidity of helium II. \textit{Physical Review}, 1941, 60(4): 356--358. DOI: 10.1103/PhysRev.60.356.
+345: \item Lipa, J. A., Nissen, J. A., Stricker, D. A., Swanson, D. R., \& Chui, T. C. P. Specific heat of liquid helium in zero gravity very near the lambda point. \textit{Physical Review B}, 2003, 68: 174518. DOI: 10.1103/PhysRevB.68.174518.
+346: \item 汪志诚. 热力学·统计物理[M]. 5版. 北京: 高等教育出版社, 2013.
+347: \item 曾谨言. 量子力学: 卷Ⅰ[M]. 5版. 北京: 科学出版社, 2013.
+348: \item CERN. Cryogenics: Low temperatures, high performance. \url{https://home.cern/science/engineering/cryogenics-low-temperatures-high-performance}.
+349: \item Shirron, P., DiPirro, M., Tuttle, J., Volz, S., \& Barthelme, N. Superfluid helium on-orbit transfer (SHOOT) flight demonstration. In \textit{The 1993 Shuttle Small Payloads Symposium}. NASA, 1993. \url{https://ntrs.nasa.gov/citations/19940014712}.
+350: \item Claudet, G., Bon Mardion, G., Jager, B., \& Gistau, G. Design of the cryogenic system for the Tore Supra tokamak. \textit{Cryogenics}, 1986, 26(8): 443--449. DOI: 10.1016/0011-2275(86)90092-5.
+351: \item Jet Propulsion Laboratory. \textit{NASA's Spitzer begins warm mission}. NASA, 2009. \url{https://www.jpl.nasa.gov/news/nasas-spitzer-begins-warm-mission/}.
+352: \item Kogut, A., et al. Superfluid liquid helium control for the primordial inflation polarization explorer balloon payload. \textit{Review of Scientific Instruments}, 2021, 92(6): 064501. DOI: 10.1063/5.0048800.
+353: \item Schwab, K., Bruckner, N., \& Packard, R. Detection of absolute rotation using superfluid \(^{4}\)He. \textit{Low Temperature Physics}, 1998, 24(2): 102--104. DOI: 10.1063/1.593549.
+354: \item TESSERACT Collaboration. \textit{HeRALD}. \url{https://tesseract.lbl.gov/home/herald/}.
+355: \item European XFEL. \textit{Helium droplets for studies of nanostructures}. 2023. \url{https://www.xfel.eu/news_and_events/news/index_eng.html?openDirectAnchor=2164&two_columns=0}.
+356: \end{enumerate}
+357: 
+358: \end{document}
+
+(End of file - total 358 lines)
+</content>

@@ -1,0 +1,17 @@
+[du-archive] 2026-11-11T194541+08:00 | role=tool | blocks=text
+────────────
+=== 系统版本 ===
+
+
+Caption     : Microsoft Windows 11 专业版
+Version     : 10.0.22000
+BuildNumber : 22000
+
+
+
+=== 快速设置磁贴布局 ===
+--- HKCU:\Control Panel\Quick Actions\ControlCenter\QuickActions ---
+不存在
+--- HKCU:\Control Panel\Quick Actions\ControlCenter ---
+不存在
+[exit code: 1]

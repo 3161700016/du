@@ -1,0 +1,7 @@
+[du-archive] 2026-11-09T224943+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\_preview\crop-fig3.png</path>
+<type>image</type>
+<content>
+image/png image, 1736x1297 px, 147387 bytes
+</content>

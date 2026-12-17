@@ -1,0 +1,16 @@
+[du-archive] 2026-11-11T194259+08:00 | role=tool | blocks=text
+────────────
+=== Intel 蓝牙软件 ===
+=== 设备位置/端口 ===
+
+KeyName                         Data                                                                                   
+-------                         ----                                                                                   
+DEVPKEY_Device_LocationInfo     Port_#0012.Hub_#0001                                                                   
+DEVPKEY_Device_Parent           USB\ROOT_HUB30\5&4087d53&0&0                                                           
+DEVPKEY_Device_InstallDate      12/2/2022 2:50:07 AM                                                                   
+DEVPKEY_Device_FirstInstallDate 12/2/2022 2:42:13 AM                                                                   
+DEVPKEY_Device_LocationPaths    {PCIROOT(0)#PCI(0103)#PCI(0000)#USBROOT(0)#USB(12),                                    
+                                ACPI(_SB_)#ACPI(PCI0)#ACPI(GPP2)#ACPI(PTXH)#ACPI(RHUB)#ACPI(PO12)}                     
+
+
+

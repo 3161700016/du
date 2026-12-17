@@ -1,0 +1,9 @@
+[du-archive] 2026-11-02T233010+08:00 | role=tool | blocks=text
+────────────
+
+Output written on main.pdf (22 pages).
+
+
+
+pages 22 | placeholder: True | chars 19841 | '??' 0
+

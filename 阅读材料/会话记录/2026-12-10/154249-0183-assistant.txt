@@ -1,0 +1,3 @@
+[du-archive] 2026-12-10T154249+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+PATH 已切换。删除 C 盘旧安装(先核对目标路径和进程占用)：

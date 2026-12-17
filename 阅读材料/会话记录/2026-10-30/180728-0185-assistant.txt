@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T180728+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+`check-update` 说无更新，但内核报 2023-11，说明可能是 format 过期或安装源不一致。做个最小测试，直接打印内核与 expl3 版本：

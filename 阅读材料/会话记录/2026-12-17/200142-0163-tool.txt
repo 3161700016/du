@@ -1,0 +1,15 @@
+[du-archive] 2026-12-17T200142+08:00 | role=tool | blocks=text
+────────────
+L335: self.execute_command(cmd).await.map(|_| ())
+L338: pub(crate) async fn execute_command(&mut self, cmd: &Value) -> Result<bool> {
+L362: if !matches!(kind, "computer.wait" | "computer.sleep") && self.capture.has_banner() {
+L375: "computer.stop" | "computer.hangup" => return Ok(false),
+L376: "computer.wait" | "computer.sleep" => {
+L381: cmd["ms"].as_f64().unwrap_or(if kind == "computer.sleep" {
+L470: .execute(&json!({"type":"computer.click","x":310,"y":360}))
+L596: .execute(&json!({"type": "computer.wait", "ms": 0}))
+L599: .execute(&json!({"type": "computer.inspect"}))
+L603: json!({"type": "computer.click", "x": 100, "y": 100}),
+L605: json!({"type": "computer.hotkey", "name": "spotlight"}),
+=== around execute_command ===
+

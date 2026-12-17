@@ -1,0 +1,22 @@
+[du-archive] 2026-12-17T132653+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\铁磁共振\预习实验报告\sections\01-objectives.tex</path>
+<type>file</type>
+<content>
+1: \begin{center}
+2:   \textbf{实验 1.17\quad 铁磁共振（预习）}
+3: \end{center}
+4: 
+5: \section{实验目的与实验仪器}
+6: 
+7: \textbf{实验目的}
+8: \begin{enumerate}
+9:   \item 理解磁矩进动与铁磁共振条件，掌握传输式谐振腔观测法。
+10:   \item 测量多晶 YIG 小球的铁磁共振谱，确定共振线宽 $\Delta H$ 和朗德 $g$ 因子。
+11:   \item 分别用逐点调谐法和不逐点调谐的简便法测量线宽，了解腔失谐对测量的影响。
+12: \end{enumerate}
+13: 
+14: \textbf{实验仪器与样品：}DH 811A 型铁磁共振系统（DH 1121B 型三厘米固态微波信号源、磁共振实验仪、电磁铁、隔离器、可变衰减器、波长计、$\mathrm{TE}_{10P}$ 型矩形传输式谐振腔、检波器、波导及耦合片），配套微安表、示波器；多晶钇铁石榴石（YIG，$\mathrm{Y_3Fe_5O_{12}}$）小球；直流励磁上限 \qty{3}{\ampere}。
+
+(End of file - total 14 lines)
+</content>

@@ -1,0 +1,13 @@
+[du-archive] 2026-11-13T121353+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\大学英语公众号 - Copy\成品\2026-09-19-plague-journal-v0.html</path>
+<type>file</type>
+<content>
+1: <!doctype html>
+2: <!-- 悦读乐谈 W10 · Sources Information · Defoe《瘟疫年纪事》 · 手动排版 v0 · 2026-09-19
+3:      规格来源：稿件/2026-09-19_悦读乐谈_SourcesInfo_Defoe_D₀.md §设计规格
+4:      微信安全子集：section/p/span/strong/em/br/img ＋ 内联样式；零 class / style标签 / position / flex / transform / filter / 背景裁剪类属性 -->
+5: <html><head><meta charset="utf-8"><title>悦读乐谈 W10</title></head><body><section style="background-color: #F7F4FB; padding: 20px 16px 26px;"><!-- du-deco: 标题区右上留白——新设计环节候选位（贴纸/手绘元素，等久阳指定） --><section style="text-align: center; padding: 6px 0 0;"><p style="margin: 0 0 12px; font-size: 12px; letter-spacing: 3px; color: #A393BD;">USTB ENGLISH · 悦读乐谈 · W10</p><p style="margin: 0; font-size: 26px; font-weight: bold; letter-spacing: 2px; color: #3A3442;">1665 年，伦敦人也在"转发"谣言</p><p style="margin: 10px 0 0; font-size: 13px; letter-spacing: 2px; color: #9C79D4; font-weight: bold;">SOURCES INFORMATION ｜ DEFOE · 1722</p><section style="width: 38%; height: 1px; background-color: #D1B3E3; margin: 16px auto; box-sizing: border-box;"></section></section><section style="margin: 18px 0; text-align: center; padding: 18px 14px; border-top: 2px solid #D1B3E3; border-bottom: 2px solid #D1B3E3; background-color: #FBFAFD;"><p style="margin: 0; font-size: 17px; line-height: 1.9; color: #3A3442; font-weight: bold;">"…they heard Voices that never spake,<br>and saw Sights that never appear'd…"</p><p style="margin: 10px 0 0; font-size: 13px; letter-spacing: 1px; color: #6B5A7E;">他们听见了从未开口的声音，看见了从未出现的景象。</p><p style="margin: 6px 0 0; font-size: 12px; color: #8F89A3;">—— Daniel Defoe, <em>A Journal of the Plague Year</em>（1722）</p></section><p style="margin: 0 0 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">本期话题叫 Sources Information——怎么判断一条消息能不能信。这个话题听着很新，其实是老问题：1665 年夏天的伦敦，就有一场完整的"信息疫情"。</p><p style="margin: 0 0 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">那时候没有群聊，但有人"到处讲"：说天上挂着一把火剑，说半夜看见棺材抬过屋顶，说谁谁家的水不能喝了。也没有朋友圈广告，但有更狠的——各家门柱和街角贴满了大字报："预防瘟疫，万试万灵""此药绝不失手"。</p><p style="margin: 0 0 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">下面这篇是英国人写的老文章，小编给它加了三个小标题：谣言、神药、辟谣。读完你会发现，<strong>每一条我们今天就刷屏见过</strong>。</p><section style="margin: 14px 0;"><img s... (line truncated to 2000 chars)
+
+(End of file - total 5 lines)
+</content>

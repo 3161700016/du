@@ -1,0 +1,59 @@
+[du-archive] 2026-12-15T123105+08:00 | role=tool | blocks=text
+────────────
+=== 光敏电阻 ===
+   101 lx  U= 7.89 V  I=0.732 mA  R= 10.779 kΩ
+   202 lx  U= 7.83 V  I=1.221 mA  R=  6.413 kΩ
+   299 lx  U= 7.79 V  I=1.613 mA  R=  4.830 kΩ
+   400 lx  U= 7.75 V  I=1.968 mA  R=  3.938 kΩ
+   503 lx  U= 7.70 V  I=2.420 mA  R=  3.182 kΩ
+   600 lx  U= 7.67 V  I=2.720 mA  R=  2.820 kΩ
+   697 lx  U= 7.64 V  I=3.010 mA  R=  2.538 kΩ
+I = 0.0245814 * E^0.7349, R^2=0.99903
+线性 I-E: slope=0.00381733 mA/lx, intercept=0.42683 mA, R^2=0.99495
+R (kΩ) = 347.617 * E^-0.7516, R^2=0.99968
+R_bright=10.54 kΩ, R_dark=3.38 MΩ, ratio=320.7
+I_dark at 8V = 2.367 μA; at 101 lx fraction of I = 0.323%
+R_fit(100 lx)=10.911 kΩ, vs bright 10.54, diff=3.52%
+
+=== 硅光电池 ===
+R_nom=0.5k: slope=1.4957 kΩ, intercept=-0.269 mV, R^2=0.999997, R_A=0.9957 kΩ
+R_nom=1.5k: slope=2.4938 kΩ, intercept=-0.313 mV, R^2=0.999999, R_A=0.9938 kΩ
+R_nom=5.5k: slope=6.5183 kΩ, intercept=-1.245 mV, R^2=0.999990, R_A=1.0183 kΩ
+R_nom=10.5k: slope=11.5135 kΩ, intercept=-1.373 mV, R^2=0.999964, R_A=1.0135 kΩ
+R_A mean=1.0053 ± 0.0124 kΩ
+R_nom=0.5k: I-E linear slope=0.09272 uA/lx, R^2=0.9997, max rel residual at 697lx=0.70%; power gamma=1.044
+R_nom=1.5k: I-E linear slope=0.09244 uA/lx, R^2=0.9997, max rel residual at 697lx=0.66%; power gamma=1.042
+R_nom=5.5k: I-E linear slope=0.08010 uA/lx, R^2=0.9925, max rel residual at 697lx=-4.50%; power gamma=0.990
+R_nom=10.5k: I-E linear slope=0.04391 uA/lx, R^2=0.8855, max rel residual at 697lx=-11.36%; power gamma=0.749
+MPP at 697 lx: {'P_uW': 19.5993, 'R_nom_kOhm': 5.5, 'V_mV': 357.0, 'I_uA': 54.9}
+
+=== 光电倍增管 ===
+紫(400nm): slope=0.0169089 A/W, intercept=-0.012703 uA, R^2=0.99977, T=1.05e-05, Rcorr=1610.4 A/W, normalized=1.000
+蓝(460nm): slope=0.0725882 A/W, intercept=-0.011073 uA, R^2=0.99999, T=6.15e-05, Rcorr=1180.3 A/W, normalized=0.733
+绿(520nm): slope=0.0476771 A/W, intercept=-0.03524 uA, R^2=0.99995, T=5.47e-05, Rcorr=871.6 A/W, normalized=0.541
+黄(585nm): slope=0.00765205 A/W, intercept=0.013127 uA, R^2=0.99774, T=5.55e-05, Rcorr=137.9 A/W, normalized=0.086
+橙(605nm): slope=0.0050621 A/W, intercept=0.0018332 uA, R^2=0.99959, T=6.14e-05, Rcorr=82.4 A/W, normalized=0.051
+红(630nm): slope=0.00251174 A/W, intercept=0.00029553 uA, R^2=0.99627, T=8.30e-05, Rcorr=30.3 A/W, normalized=0.019
+
+=== 时间响应 ===
+period_us = 1665.0
+freq_Hz = 600.6006006006006
+duty = 0.25
+high_ms = 0.41625
+n_cycles = 3
+amp_V_mean = 0.4270666666666667
+amp_V_std = 0.0031069813860616076
+rise_us_mean = 81.52568102292933
+rise_us_std = 2.2640303268095483
+fall_us_mean = 579.5194444444446
+fall_us_std = 26.130322867277158
+tau_rise_us_mean = 58.393064950980204
+tau_fall_us_mean = 281.4682222222223
+tau_decay_fit_us = 278.45761131768376
+tau_decay_r2 = 0.996955549134085
+per-cycle rise: [79.01303747 83.40714286 82.15686275]
+per-cycle fall: [590.34166667 549.71666667 598.5       ]
+
+ERR C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\analysis\analyze.py:413: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
+  fig.tight_layout()
+

@@ -1,0 +1,3 @@
+[du-archive] 2026-12-10T155207+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+页面是 JS 渲染的，直接抓原始 HTML 找安装包链接：

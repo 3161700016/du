@@ -1,0 +1,33 @@
+{"ts":"2026-11-11T19:42:11+08:00","name":"pwsh","key":"sh:Check Bluetooth service status","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:42:12+08:00","name":"pwsh","key":"sh:List Bluetooth PnP devices","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:42:18+08:00","name":"pwsh","key":"sh:Get Bluetooth adapter problem code","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:42:19+08:00","name":"pwsh","key":"sh:Check radio devices and airplane mode state","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:42:24+08:00","name":"pwsh","key":"sh:Check admin rights and radio state","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:42:25+08:00","name":"pwsh","key":"sh:Inspect device power settings and event log","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:42:34+08:00","name":"pwsh","key":"sh:Check PnP failures, fast startup, updates","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:42:35+08:00","name":"pwsh","key":"sh:Check Intel BT driver files and USB power settings","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:42:44+08:00","name":"pwsh","key":"sh:Try starting bthserv and check service failures","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:42:44+08:00","name":"pwsh","key":"sh:Query driver packages and USB suspend setting","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:42:57+08:00","name":"pwsh","key":"sh:Decode status code and check Bluetooth policies","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:42:59+08:00","name":"pwsh","key":"sh:Check Intel BT software and device location","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:43:16+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\null\\fix-bluetooth.ps1","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:43:21+08:00","name":"pwsh","key":"sh:Validate script syntax and current state","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:43:38+08:00","name":"pwsh","key":"sh:Convert script to UTF-8 BOM and revalidate","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:44:23+08:00","name":"pwsh","key":"sh:Run Bluetooth repair script elevated","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:44:34+08:00","name":"pwsh","key":"sh:Check whether Intel BT driver files exist","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:44:35+08:00","name":"pwsh","key":"sh:Check Intel BT files and service entry","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:44:46+08:00","name":"pwsh","key":"sh:Check bound INF and hardware ID coverage","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:44:47+08:00","name":"pwsh","key":"sh:Check recent USB and Bluetooth error events","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:44:54+08:00","name":"pwsh","key":"sh:Verify driver files and service existence","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:45:08+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\null\\reinstall-bt.ps1","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:45:09+08:00","name":"pwsh","key":"sh:Convert to BOM and validate syntax","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:45:26+08:00","name":"pwsh","key":"sh:Run device node reinstall elevated","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:45:32+08:00","name":"pwsh","key":"sh:Verify Bluetooth radio and stack state","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:45:33+08:00","name":"pwsh","key":"sh:Check radio state and recent events","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:45:40+08:00","name":"pwsh","key":"sh:Check OS build and quick settings layout","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:45:41+08:00","name":"pwsh","key":"sh:Query radio on/off state via WinRT","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:45:46+08:00","name":"pwsh","key":"sh:Query Bluetooth radio state via WinRT again","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:45:47+08:00","name":"pwsh","key":"sh:Verify power tweaks applied to radio","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:45:57+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\null\\persist-bt-settings.ps1","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:46:03+08:00","name":"pwsh","key":"sh:Apply persistent power settings elevated","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}
+{"ts":"2026-11-11T19:46:09+08:00","name":"pwsh","key":"sh:Final verification of Bluetooth state","session":"session-8f7de688-b0d5-4993-8b2c-5cdf15cec212"}

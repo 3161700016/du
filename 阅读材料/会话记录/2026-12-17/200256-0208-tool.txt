@@ -1,0 +1,88 @@
+[du-archive] 2026-12-17T200256+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\session.rs</path>
+<type>file</type>
+<content>
+336:     Cleared,
+337: }
+338: 
+339: struct Freshness {
+340:     capture: Capture,
+341:     delivered: Mutex<Option<(u64, Instant)>>,
+342:     max_age: Duration,
+343: }
+344: 
+345: impl Freshness {
+346:     fn is_current(&self, epoch: u64) -> bool {
+347:         self.capture.current_epoch() == Some(epoch)
+348:     }
+349: 
+350:     fn record_delivery(&self, epoch: u64) {
+351:         let mut delivered = self.delivered.lock().unwrap();
+352:         if self.is_current(epoch) {
+353:             *delivered = Some((epoch, Instant::now()));
+354:         }
+355:     }
+356: 
+357:     fn fresh_epoch(&self) -> Option<u64> {
+358:         let (epoch, at) = (*self.delivered.lock().unwrap())?;
+359:         (self.is_current(epoch) && at.elapsed() <= self.max_age).then_some(epoch)
+360:     }
+361: 
+362:     fn authorize(&self, ingress: Option<u64>) -> Result<()> {
+363:         let epoch = ingress.context("Waiting for a fresh screen capture")?;
+364:         ensure!(
+365:             self.is_current(epoch),
+366:             "Display changed after command was received"
+367:         );
+368:         ensure!(
+369:             self.fresh_epoch() == ingress,
+370:             "Waiting for a fresh screen capture"
+371:         );
+372:         Ok(())
+373:     }
+374: }
+375: 
+376: pub struct Delivery {
+377:     revision: u64,
+378:     epoch: u64,
+379:     freshness: Arc<Freshness>,
+380:     completed: oneshot::Sender<()>,
+381:     sample: Option<planner::Sample>,
+382: }
+383: 
+384: impl Delivery {
+385:     pub async fn transmit<E>(self, send: impl Future<Output = Result<(), E>>) -> Result<(), E> {
+386:         let current = || {
+387:             self.freshness.capture.banner_revision() == self.revision
+388:                 && self.freshness.is_current(self.epoch)
+389:         };
+390:         if current() {
+391:             send.await?;
+392:             if current() {
+393:                 self.freshness.record_delivery(self.epoch);
+394:                 if let Some(sample) = self.sample {
+395:                     sample.deliver(self.epoch);
+396:                 }
+397:             }
+398:         }
+399:         let _ = self.completed.send(());
+400:         Ok(())
+401:     }
+402: }
+403: 
+404: pub struct StampedPacket {
+405:     packet: Value,
+406:     ingress: Option<u64>,
+407: }
+408: 
+409: pub struct Incoming {
+410:     send: mpsc::Sender<StampedPacket>,
+411:     freshness: Arc<Freshness>,
+412: }
+413: 
+414: impl Incoming {
+415:     pub async fn send(&self, packet: Value) -> Result<()> {
+
+(Showing lines 336-415 of 3711. Use offset=416 to continue.)
+</content>

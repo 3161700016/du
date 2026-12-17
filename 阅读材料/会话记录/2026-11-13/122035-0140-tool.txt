@@ -1,0 +1,23 @@
+[du-archive] 2026-11-13T122035+08:00 | role=tool | blocks=text
+────────────
+OK C:\Users\31617\Desktop\大学英语公众号 - Copy\成品\2026-11-13-maybe-tomorrow-v0.html 19184 chars
+title: 也许明天，就找到回家的路了 | requester: crysalism 同学 | subtitle: Stereophonics《Maybe Tomorrow》｜ 你点我播
+guide: 8 paras | lyrics: 5 segs | ending: 3 paras
+   [Verse 1] 8 pairs 0 notes
+   [Chorus] 4 pairs 1 notes
+   [Verse 2] 8 pairs 0 notes
+   [Chorus] 4 pairs 0 notes
+   [Outro] 4 pairs 2 notes
+wrote C:\Users\31617\AppData\Local\Temp\m-song.html
+
+  lines.push('docScrollWidth=' + document.documentElement.scrollWidth + (document.documentElement.scrollWidth > W ? ' 
+OVERFLOW' : ' ok'))
+  lines.push('imgs=' + imgs.join(' ; '))
+  lines.push('pOverflowCount=' + over)
+  lines.push('maxParaLines=' + maxLines + ' @' + maxTxt)
+docScrollWidth=526 ok
+imgs=A dirt road through fields under dramatic dark clouds:1200x900|350 ; A lighthouse casting light on a calm sea at 
+twilight:1200x800|350
+
+
+[exit code: 1]

@@ -1,0 +1,75 @@
+{"ts":"2026-11-17T19:29:14+08:00","name":"pwsh","key":"sh:Check for yt-dlp, ffmpeg, python, node","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:29:17+08:00","name":"pwsh","key":"sh:Check proxy settings and YouTube connectivity","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:29:21+08:00","name":"pwsh","key":"sh:List workspace and check pip","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:34:21+08:00","name":"pwsh","key":"sh:Install yt-dlp and bundled ffmpeg via pip","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:39:27+08:00","name":"pwsh","key":"sh:Check whether yt-dlp and imageio-ffmpeg are importable","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:39:30+08:00","name":"pwsh","key":"sh:Check pip config and PyPI reachability","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:39:39+08:00","name":"pwsh","key":"sh:Test download sources for yt-dlp and ffmpeg","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:46:43+08:00","name":"pwsh","key":"sh:Download yt-dlp.exe standalone binary","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:46:51+08:00","name":"pwsh","key":"sh:Install imageio-ffmpeg from Tsinghua mirror","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:46:55+08:00","name":"pwsh","key":"sh:Verify bundled ffmpeg binary works","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:47:11+08:00","name":"pwsh","key":"sh:Install yt-dlp from Tsinghua mirror","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:47:45+08:00","name":"pwsh","key":"sh:Probe video metadata with yt-dlp","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:48:18+08:00","name":"pwsh","key":"sh:List available formats","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:48:49+08:00","name":"pwsh","key":"sh:List available subtitles","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:49:08+08:00","name":"pwsh","key":"sh:Prepare ffmpeg.exe in tools dir and check disk space","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:49:16+08:00","name":"pwsh","key":"sh:Download 1080p video and English subtitles","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:49:18+08:00","name":"pwsh","key":"sh:Inspect DSH checkout layout","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:49:20+08:00","name":"pwsh","key":"sh:Locate DSH installation and env facts","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:49:23+08:00","name":"pwsh","key":"sh:Inspect DSH profile directory for plugin layout","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:49:26+08:00","name":"read","key":"C:\\Users\\31617\\.dsh\\profiles\\desktop\\cordis.yml","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:49:26+08:00","name":"pwsh","key":"sh:Read profile config and check download progress","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:49:30+08:00","name":"pwsh","key":"sh:Resolve du-base plugin source location","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:49:32+08:00","name":"read","key":"C:\\Users\\31617\\.dsh\\profiles\\desktop\\node_modules\\du-base\\package.json","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:49:32+08:00","name":"read","key":"C:\\Users\\31617\\.dsh\\profiles\\desktop\\node_modules\\du-base\\index.js","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:49:35+08:00","name":"pwsh","key":"sh:Check download directory contents","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:49:41+08:00","name":"pwsh","key":"sh:Check download progress by file size","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:50:19+08:00","name":"pwsh","key":"sh:Get direct media URLs for speed testing","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:50:37+08:00","name":"pwsh","key":"sh:Measure single-connection throughput to googlevideo","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:50:41+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\物理效应：低温物理\\tools\\probe_speed.py","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:52:39+08:00","name":"pwsh","key":"sh:Measure single vs parallel connection speed","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T19:59:42+08:00","name":"pwsh","key":"sh:Measure parallel connection throughput","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:02:36+08:00","name":"grep","key":"grep:class Aria2cFD|class ExternalFD|def _call_downloader|_make_cmd|class HttpieFD","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:02:37+08:00","name":"read","key":"D:\\Programs\\Python\\Python311\\Lib\\site-packages\\yt_dlp\\downloader\\external.py","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:03:19+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\物理效应：低温物理\\tools\\ytdl.py","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:04:36+08:00","name":"pwsh","key":"sh:Test parallel downloader on audio stream","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:04:41+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\物理效应：低温物理\\tools\\_diag.py","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:05:07+08:00","name":"pwsh","key":"sh:Diagnose media URL reachability","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:08:39+08:00","name":"pwsh","key":"sh:Retest parallel downloader on audio stream","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:08:43+08:00","name":"pwsh","key":"sh:Check system proxy settings","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:13:04+08:00","name":"pwsh","key":"sh:Test parallel audio download with system proxy","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:16:00+08:00","name":"pwsh","key":"sh:Validate work-queue downloader on audio","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:16:05+08:00","name":"pwsh","key":"sh:Download 1080p video and subtitles in background","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:16:11+08:00","name":"pwsh","key":"sh:List installed DSH packages","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:16:13+08:00","name":"pwsh","key":"sh:Find tool-related packages in pnpm store","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:16:35+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\物理效应：低温物理\\plugins\\dsh-youtube-dl\\package.json","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:16:35+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\物理效应：低温物理\\plugins\\dsh-youtube-dl\\index.js","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:16:41+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\物理效应：低温物理\\plugins\\_selftest.mjs","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:16:45+08:00","name":"pwsh","key":"sh:Run offline self-test for the plugin","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:16:52+08:00","name":"pwsh","key":"sh:Check download progress on disk","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:16:55+08:00","name":"pwsh","key":"sh:Show download file sizes","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:16:58+08:00","name":"pwsh","key":"sh:Read real download progress from state file","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:17:02+08:00","name":"pwsh","key":"sh:Compute download progress from state file","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:17:04+08:00","name":"pwsh","key":"sh:Compute progress via python","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:17:06+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\物理效应：低温物理\\tools\\progress.py","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:17:08+08:00","name":"pwsh","key":"sh:Report download progress","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:23:53+08:00","name":"pwsh","key":"sh:Re-measure current throughput to video URL","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:24:00+08:00","name":"pwsh","key":"sh:Bundle ytdl.py into plugin and write local.json","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:24:13+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\物理效应：低温物理\\plugins\\dsh-youtube-dl\\install.ps1","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:24:13+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\物理效应：低温物理\\plugins\\dsh-youtube-dl\\uninstall.ps1","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:24:20+08:00","name":"pwsh","key":"sh:Test installer against a temp profile","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:24:23+08:00","name":"pwsh","key":"sh:Re-save installer scripts as UTF-8 with BOM","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:24:26+08:00","name":"pwsh","key":"sh:Retest installer with BOM-encoded script","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:24:29+08:00","name":"pwsh","key":"sh:Verify junction resolution and uninstall cleanup","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:24:33+08:00","name":"pwsh","key":"sh:Check download progress","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:24:33+08:00","name":"pwsh","key":"sh:Inspect downloaded English subtitle","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:24:47+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\物理效应：低温物理\\README.md","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T20:24:51+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\物理效应：低温物理\\plugins\\dsh-youtube-dl\\README.md","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T21:00:39+08:00","name":"pwsh","key":"sh:Wait for downloader process to exit then list output","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T21:00:44+08:00","name":"pwsh","key":"sh:Verify final mp4 streams and duration","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T21:00:49+08:00","name":"pwsh","key":"sh:Clean leftovers and verify decode integrity head and tail","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T21:00:56+08:00","name":"pwsh","key":"sh:Install the plugin into the live DSH profile","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T21:01:12+08:00","name":"pwsh","key":"sh:Retest installer with native-output wrapper","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T21:01:15+08:00","name":"pwsh","key":"sh:Install plugin into live profile and verify","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T21:01:20+08:00","name":"pwsh","key":"sh:Verify plugin resolution in real profile and list workspace files","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}
+{"ts":"2026-11-17T21:01:26+08:00","name":"pwsh","key":"sh:Final cleanup and verification of deliverables","session":"session-704ecfac-7b41-498b-ac03-678c093fa618"}

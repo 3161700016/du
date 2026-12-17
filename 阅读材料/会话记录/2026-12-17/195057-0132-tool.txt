@@ -1,0 +1,88 @@
+[du-archive] 2026-12-17T195057+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\overlay.rs</path>
+<type>file</type>
+<content>
+1: //! Click-through transparent annotation overlays:
+2: //! - Linux Wayland: `wlr-layer-shell` surface with an empty input region.
+3: //! - Windows: topmost `WS_EX_LAYERED | WS_EX_TRANSPARENT` Win32 window updated
+4: //!   via `UpdateLayeredWindow`.
+5: 
+6: #[derive(Clone, Debug, PartialEq, Eq)]
+7: pub enum OutputTarget {
+8:     Name(String),
+9:     Rect {
+10:         x: i32,
+11:         y: i32,
+12:         width: u32,
+13:         height: u32,
+14:     },
+15: }
+16: 
+17: #[cfg(any(windows, test))]
+18: pub(crate) const MAX_OVERLAY_PIXELS: u64 = 64 * 1024 * 1024;
+19: 
+20: #[cfg(any(windows, test))]
+21: type OverlayMonitorRect = (String, (i32, i32, u32, u32), bool);
+22: 
+23: /// Target physical monitor rectangle and optional video crop for a Windows overlay window.
+24: #[derive(Clone, Debug, PartialEq)]
+25: pub struct WinOverlayTarget {
+26:     pub device_name: Option<String>,
+27:     pub rect: (i32, i32, u32, u32),
+28:     pub view: Option<crate::ink::View>,
+29: }
+30: 
+31: #[cfg(any(windows, test))]
+32: pub(crate) fn validate_overlay_rect(rect: (i32, i32, u32, u32)) -> bool {
+33:     let (_, _, width, height) = rect;
+34:     width > 0
+35:         && height > 0
+36:         && i32::try_from(width).is_ok()
+37:         && i32::try_from(height).is_ok()
+38:         && u64::from(width) * u64::from(height) <= MAX_OVERLAY_PIXELS
+39: }
+40: 
+41: /// Choose the updated physical rect for a Windows overlay after `WM_DISPLAYCHANGE`.
+42: ///
+43: /// Matches by `device_name` first. In single-monitor mode (`allow_primary_fallback = true`),
+44: /// falls back to the monitor containing the previous center, then primary, then first valid.
+45: /// In multi-monitor mode (`allow_primary_fallback = false`), a missing named display returns
+46: /// `None` so its window hides cleanly instead of colliding with another monitor's overlay.
+47: #[cfg(any(windows, test))]
+48: pub(crate) fn reconcile_windows_overlay_rect(
+49:     device_name: Option<&str>,
+50:     current_rect: (i32, i32, u32, u32),
+51:     allow_primary_fallback: bool,
+52:     available: &[OverlayMonitorRect],
+53: ) -> Option<(i32, i32, u32, u32)> {
+54:     let valid: Vec<_> = available
+55:         .iter()
+56:         .filter(|(_, rect, _)| validate_overlay_rect(*rect))
+57:         .collect();
+58:     if let Some(name) = device_name
+59:         && let Some((_, rect, _)) = valid
+60:             .iter()
+61:             .find(|(cand, _, _)| cand.eq_ignore_ascii_case(name))
+62:     {
+63:         return Some(*rect);
+64:     }
+65:     if device_name.is_none() || allow_primary_fallback {
+66:         let (x, y, w, h) = current_rect;
+67:         let cx = i64::from(x) + i64::from(w / 2);
+68:         let cy = i64::from(y) + i64::from(h / 2);
+69:         if let Some((_, rect, _)) = valid.iter().find(|(_, (mx, my, mw, mh), _)| {
+70:             cx >= i64::from(*mx)
+71:                 && cy >= i64::from(*my)
+72:                 && cx < i64::from(*mx) + i64::from(*mw)
+73:                 && cy < i64::from(*my) + i64::from(*mh)
+74:         }) {
+75:             return Some(*rect);
+76:         }
+77:     }
+78:     if allow_primary_fallback {
+79:         valid
+80:             .iter()
+
+(Showing lines 1-80 of 2046. Use offset=81 to continue.)
+</content>

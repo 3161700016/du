@@ -1,0 +1,7 @@
+[du-archive] 2026-11-09T224217+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\实验书\IMG_20261109_223655.jpg</path>
+<type>image</type>
+<content>
+image/jpeg image, 1606x2610 px, 855355 bytes (downscaled from 2280x3706 px; multiply coordinates by 1.42 to locate features in the original file)
+</content>

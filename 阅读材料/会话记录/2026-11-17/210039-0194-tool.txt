@@ -1,0 +1,8 @@
+[du-archive] 2026-11-17T210039+08:00 | role=tool | blocks=text
+────────────
+python exited at 09:00:39
+       0.1 MB  I finally saw quantum physics with my own eyes... (It's spookier than I expected) [KfODG5REyss].en.srt
+     894.4 MB  I finally saw quantum physics with my own eyes... (It's spookier than I expected) [KfODG5REyss].mp4
+       0.1 MB  Veritasium - I finally saw quantum physics with my own eyes... (It's spookier than I expected) [KfODG5REyss].en.srt
+       0.6 MB  Veritasium - I finally saw quantum physics with my own eyes... (It's spookier than I expected) [KfODG5REyss].f137.mp4.part
+

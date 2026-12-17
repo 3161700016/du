@@ -1,0 +1,36 @@
+[du-archive] 2026-12-15T135701+08:00 | role=tool | blocks=text
+────────────
+
+Name              Length 
+----              ------ 
+figures                  
+sections                 
+AGENTS.md         1447   
+build1.log        8325   
+build2.log        8325   
+build_sections.py 8278   
+main.aux          5178   
+main.log          50090  
+main.out          396    
+main.pdf          2667253
+main.tex          1545   
+README.md         1729   
+ustbphyslab.cls   5036   
+_findmath.py      392    
+_findmath2.py     461    
+
+
+
+
+Name                
+----                
+01-photoresistor.tex
+02-solar.tex        
+03-pmt.tex          
+04-reflection.tex   
+05-refs.tex         
+06-appendix.tex     
+
+
+
+

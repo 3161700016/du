@@ -1,0 +1,21 @@
+[du-archive] 2026-12-10T153426+08:00 | role=tool | blocks=text
+────────────
+=== D:\agy ===
+
+FullName           Length    LastWriteTime        
+--------           ------    -------------        
+D:\agy\bin                   12/10/2026 3:34:04 PM
+D:\agy\bin\agy.exe 285342472 12/10/2026 3:34:03 PM
+
+
+=== C old location ===
+
+Name                               Length LastWriteTime        
+----                               ------ -------------        
+agy.exe                         285342472 12/10/2026 3:13:19 PM
+agy.exe.1796886678673892100.old 281153824 12/7/2026 2:24:51 PM 
+
+
+=== user PATH now ===
+D:\agy\bin;C:\Users\31617\AppData\Local\agy\bin;C:\Users\31617\.cargo\bin;C:\Users\31617\AppData\Local\Microsoft\WindowsApps;C:\Users\31617\.lmstudio\bin;C:\Users\31617\AppData\Local\Programs\MiKTeX\miktex\bin\x64\;C:\Users\31617\AppData\Roaming\npm;D:\MySQL\bin;C:\Users\31617\.bun\bin;D:\eigenflux;
+

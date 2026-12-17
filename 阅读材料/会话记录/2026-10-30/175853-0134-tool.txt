@@ -1,0 +1,4 @@
+[du-archive] 2026-10-30T175853+08:00 | role=tool | blocks=text
+────────────
+Error: code run failed (exception): Expected ',', got 'ident'
+File sandbox: danger-full-access.

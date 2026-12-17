@@ -1,0 +1,9 @@
+[du-archive] 2026-11-10T170150+08:00 | role=tool | blocks=text
+────────────
+pypdf False
+PyPDF2 False
+pdfplumber False
+pdfminer False
+fitz False
+pymupdf False
+

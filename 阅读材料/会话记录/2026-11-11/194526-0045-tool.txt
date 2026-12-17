@@ -1,0 +1,30 @@
+[du-archive] 2026-11-11T194526+08:00 | role=tool | blocks=text
+────────────
+退出码: 0
+--- 日志(尾部) ---
+[07:44:19] bthserv -> 已启动
+[07:44:19] BthAvctpSvc -> 已启动
+[07:44:19] BTAGService -> 已启动
+[07:44:23] 修复后状态：Error (Problem 10)
+[07:44:23] ⚠ 设备仍未启动。建议依次执行：
+[07:44:23]    1) .\fix-bluetooth.ps1 -Reinstall   （重装设备节点）
+[07:44:23]    2) 安装最新英特尔无线蓝牙驱动（AC 3168 对应 22.x 及以上），或运行 Intel 驱动程序和支持助理
+[07:44:23]    3) 重启进入 BIOS，确认 Wireless / Bluetooth 未被禁用
+[07:45:13] ===== 阶段2：重装蓝牙设备节点 =====
+[07:45:14] 当前：Error (Problem 10)
+[07:45:14] 驱动包已备份到 C:\Users\31617\Desktop\null\bt-driver-backup
+[07:45:14] 移除设备节点 ...
+[07:45:14]   pnputil: Microsoft PnP Utility
+[07:45:14]   pnputil: 
+[07:45:14]   pnputil: Removing device:          USB\VID_8087&PID_0AA7\6&3af0f9ce&0&12
+[07:45:14]   pnputil: Device removed successfully.
+[07:45:14]   pnputil: 
+[07:45:17] 移除后：MISSING
+[07:45:18] 重新扫描硬件 ...
+[07:45:24] 重新枚举后：OK (Problem 0)
+[07:45:25] bthserv -> 运行中
+[07:45:25] BthAvctpSvc -> 运行中
+[07:45:25] BTAGService -> 运行中
+[07:45:25] 最终状态：OK (Problem 0)
+[07:45:25] ✅ 蓝牙已恢复
+

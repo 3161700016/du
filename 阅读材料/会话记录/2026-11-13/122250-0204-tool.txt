@@ -1,0 +1,108 @@
+[du-archive] 2026-11-13T122250+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\大学英语公众号 - Copy\稿件\2026-11-13_你点我播_MaybeTomorrow_D₀.md</path>
+<type>file</type>
+<content>
+40: 
+41: ───────────────
+42: 【中英歌词 ｜ Maybe Tomorrow — Stereophonics（自译版）】
+43: ───────────────
+44: 
+45: **[Verse 1]**
+46: I've been down, and I'm wondering why
+47: 我一直低落，也一直在想为什么
+48: These little black clouds keep walking around
+49: 这些小小的黑云，一直绕着我打转
+50: With me
+51: 跟着我
+52: With me
+53: 跟着我
+54: It wastes time, and I'd rather be high
+55: 这样是浪费时间，我宁愿飘着
+56: Think I'll walk me outside and buy a rainbow smile
+57: 我想我该出门走走，去买一个彩虹似的笑
+58: But they're free
+59: 可它们是免费的
+60: They're all free
+61: 全都是免费的
+62: 
+63: **[Chorus]**
+64: So maybe tomorrow
+65: 那，也许明天
+66: I'll find my way home
+67: 我就找到回家的路了
+68: So maybe tomorrow
+69: 那，也许明天
+70: I'll find my way home
+71: 我就找到回家的路了
+72: 
+73: （译注："walk me outside" 是口语说法，相当于 walk myself outside；"high" 在这里也是口语，指"飘起来、上头"，不是"高"。）
+74: 
+75: **[Verse 2]**
+76: I look around at a beautiful life
+77: 我环顾四周，看着这美好的生活
+78: I've been the upper side of down, been the inside of out
+79: 我待过低谷的上面，也待过"外面"的里面
+80: But we breathe
+81: 可我们还在呼吸
+82: We breathe
+83: 我们还在呼吸
+84: I wanna breeze and an open mind
+85: 我想要一阵微风，和一份开放的心态
+86: I wanna swim in the ocean, wanna take my time
+87: 我想在海里游一次，想不慌不忙
+88: For me
+89: 为我自己
+90: All me
+91: 全为我自己
+92: 
+93: **[Chorus]**
+94: So maybe tomorrow
+95: 那，也许明天
+96: I'll find my way home
+97: 我就找到回家的路了
+98: So maybe tomorrow
+99: 那，也许明天
+100: I'll find my way home
+101: 我就找到回家的路了
+102: 
+103: **[Outro]**
+104: So maybe tomorrow
+105: 那，也许明天
+106: I'll find my way home
+107: 我就找到回家的路了
+108: So maybe tomorrow
+109: 那，也许明天
+110: I'll find my way home
+111: 我就找到回家的路了
+112: 
+113: （原曲尾段副歌反复多次，此处不重排；分段标签为编者所加，原曲无。）
+114: 
+115: （译注：the upper side of down / the inside of out，把"下"和"外"翻过来写——"低谷的上面""外面的里面"，是这首歌最漂亮的一处文字游戏。我们想说自己"两种处境都待过"，英文里可以借这个句式：I've been the ___ of ___.）
+116: 
+117: ───────────────
+118: 【结语】
+119: ───────────────
+120: 最后，回到今天。这首歌没有讲一个大道理。它只做了两件事：先把一种说不清的状态，命名成"几朵小黑云"；再给一个不夸张的承诺——也许明天。它甚至没保证明天一定好，只说"也许，我能找到回家的路"。
+121: 
+122: 所以，如果你最近也被云跟着，不必急着振作。先承认它在那儿，该吃饭吃饭，该睡觉睡觉。回家的路不是一天修好的；今天走的这一段，也算。
+123: 
+124: 谢谢 crysalism 同学点的这首歌。下期《你点我播》继续等你点歌——点歌时写一句"为什么是这首歌"，你的理由可能就是下一期的开头。
+125: 
+126: （图片：Pexels 可商用图库；《Maybe Tomorrow》词曲版权归原版权方所有，仅作教学使用；中译为小编自译，非官方译本）
+127: 
+128: ═══════════ 以下为编辑内部资料，不进推送 ═════════════
+129: 
+130: 【出处与诚实分层】
+131: · 乐队：Stereophonics，1992 年成军于南威尔士 Cwmaman（Cynon Valley）；三人编制 Kelly Jones（主唱/吉他）、Richard Jones（贝斯）、Stuart Cable（鼓）——Wikipedia 乐队页 ✓
+132: · 队名来自留声机商标 Falcon Stereophonic：Cable 读到制造商名后提议——Wikipedia 乐队页（引 Marks《Demons and Cocktails》p.40）✓
+133: · 单曲：2003-07-21 发行（V2 Records）；收录于第四张录音室专辑《You Gotta Go There to Come Back》（2003-06-02，英国榜冠军，首周 101,946 张，乐队连续第三张冠军专辑）；这也是原鼓手 Stuart Cable 参与的最后一张专辑（2003 年 9 月离队）——Wikipedia 单曲页/专辑页 ✓
+134: · 创作：Kelly Jones 词曲＋制作；2002 年 6 月写于 "Number 23"，2002 年 9–12 月录于 Hook End Manor，Ocean Way 混音，Abbey Road 母带——Wikipedia 单曲页（据专辑内页）✓
+135: · "生日前一天"：Kelly Jones 2024-10-13 官方站数字 EP 发布文原话 "The day before my birthday, it notes in my lyric book" ✓（正文用"他自己后来回忆时说的"）
+136: · 专辑背景：Wikipedia 专辑页称专辑歌词取材于他与交往 12 年的女友分手；Kelly 原话 "It's been an emotional rollercoaster these last two years… I can only write about what I'm experiencing."——转引 The Telegraph 2003-04-17 访谈 ⚠ 二手转引，正文已用"多半""他说"弱化
+137: · 榜单：英国单曲榜最高第 3（2003-08-02 榜期）；美国 Billboard Triple-A 最高第 5（2004-01）——Wikipedia 单曲页引 Official Charts / Billboard ✓
+138: · 《撞车》片尾曲：Wikipedia 专辑页明写 "played over the credits of the Academy Award-winning movie Crash (2004)"；《撞车》获第 78 届奥斯卡最佳影片（2006）✓；同页另载 Wicker Park（2004）开场、One Tree Hill 第一季、Charmed 原声——正文只取《撞车》一处，其余不写
+139: · 双白金：2026 年 10 月 BPI 认证 double platinum（销量与流媒体合计超 1,200,000）——Wikipedia 单曲页引 BPI ✓；正文写"2026 年 10 月"
+
+(Showing lines 40-139 of 209. Use offset=140 to continue.)
+</content>

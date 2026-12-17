@@ -1,0 +1,45 @@
+[du-archive] 2026-11-13T121803+08:00 | role=tool | blocks=text
+────────────
+size: 420x12000
+saved C:\Users\31617\AppData\Local\Temp\plague-seg0.png (2400)
+saved C:\Users\31617\AppData\Local\Temp\plague-seg1.png (2400)
+saved C:\Users\31617\AppData\Local\Temp\plague-seg2.png (2400)
+saved C:\Users\31617\AppData\Local\Temp\plague-seg3.png (2400)
+saved C:\Users\31617\AppData\Local\Temp\plague-seg4.png (2400)
+[stderr]
+Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.UInt32".
+At line:1 char:531
++ ... mage($bmp); $g.DrawImage($img, (New-Object System.Drawing.Rectangle(0 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : ConvertToFinalInvalidCastException
+ 
+Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.UInt32".
+At line:1 char:531
++ ... mage($bmp); $g.DrawImage($img, (New-Object System.Drawing.Rectangle(0 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : ConvertToFinalInvalidCastException
+ 
+Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.UInt32".
+At line:1 char:531
++ ... mage($bmp); $g.DrawImage($img, (New-Object System.Drawing.Rectangle(0 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : ConvertToFinalInvalidCastException
+ 
+Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.UInt32".
+At line:1 char:531
++ ... mage($bmp); $g.DrawImage($img, (New-Object System.Drawing.Rectangle(0 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : ConvertToFinalInvalidCastException
+ 
+Cannot convert the "System.Object[]" value of type "System.Object[]" to type "System.UInt32".
+At line:1 char:531
++ ... mage($bmp); $g.DrawImage($img, (New-Object System.Drawing.Rectangle(0 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : ConvertToFinalInvalidCastException
+ 
+

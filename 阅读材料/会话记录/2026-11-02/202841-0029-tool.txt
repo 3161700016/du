@@ -1,0 +1,94 @@
+[du-archive] 2026-11-02T202841+08:00 | role=tool | blocks=text
+────────────
+===== 模板 =====
+    
+	实验报告
+
+学院		班级		学号		姓名	
+同组人                             实验日期                
+
+一、实验目的与实验仪器
+
+二、实验原理
+（要求与提示：限800字以内，实验原理图可用手绘后贴图的方式，公式用公式编辑器编写）
+
+三、实验步骤
+（要求与提示：限800字以内）
+
+四、数据处理
+（要求与提示：对于必要的数据处理过程可贴手算照片）
+
+五、分析讨论
+（提示：分析讨论不少于1000字）
+
+六、实验结论
+
+七、原始数据
+（要求与提示：此处将原始数据拍成照片贴图即可）
+
+===== 目录结构 =====
+
+FullName                                                                             Length
+--------                                                                             ------
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis                                             
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据                                                 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据分析.md                                      31194 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验课本.md                                        15352 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\理论计算.md                                        14871 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\能级图分析.md                                       10898 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\__pycache__                                 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\energy_levels.py                      11579 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\fig_fit_examples.png                  208355
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\fig_h_scaled.png                      52972 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\fig_na_scaled.png                     141388
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\fig_na_schematic.png                  134540
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\fig_offsets.png                       37395 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\fig_overview_fits.png                 597629
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\final_analysis.py                     11394 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\fit_peaks.py                          4808  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\make_tables.py                        4101  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\quantum_defect.py                     6870  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\quantum_results.json                  6787  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\quantum_tables.md                     2009  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\raw_overview.png                      305061
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\results.json                          19706 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\tables.md                             3759  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\zoom_detail.png                       427469
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\zoom_smooth.png                       411552
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\analysis\__pycache__\fit_peaks.cpython-311.pyc 10545 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据                                            
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗                                              
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na265-275.g8a                        534290
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na265-275.txt                        479205
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na280-290.g8a                        541723
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na280-290.txt                        485686
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na325-335.g8a                        606156
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na325-335.txt                        543167
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na460-470.g8a                        631884
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na460-470.txt                        566017
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na470-480.g8a                        629817
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na470-480.txt                        563998
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na495-505.g8a                        656425
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na495-505.txt                        587654
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na510-520.g8a                        681818
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na510-520.txt                        610121
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na565-575.g8a                        682569
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na565-575.txt                        610835
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na589(585-595.txt                    587434
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na589.g8a                            656987
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na605-625.g8a                        699519
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\原始数据\Na605-625.txt                        625832
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗\Na265-275.txt                          18018 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗\Na280-290.txt                          18018 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗\Na325-335.txt                          18018 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗\Na460-470.txt                          18018 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗\Na470-480.txt                          18018 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗\Na495-505.txt                          17898 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗\Na510-520.txt                          16016 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗\Na565-575.txt                          18018 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗\Na589(585-595.txt                      16172 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验数据\清洗\Na605-625.txt                          36018 
+
+
+
+

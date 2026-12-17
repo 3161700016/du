@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T181044+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+仍是 2 页。最后完整核对一遍 PDF 文本，并清理临时文件：

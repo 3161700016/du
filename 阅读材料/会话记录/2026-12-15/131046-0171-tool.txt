@@ -1,0 +1,41 @@
+[du-archive] 2026-12-15T131046+08:00 | role=tool | blocks=text
+────────────
+E [101. 203. 300. 401. 498. 599. 697.]
+
+R_L 0.5 R_ext 1.5053
+  I~E: slope=0.0927246, intercept=-1.37659, R2=0.999713
+  I2~E: slope=6.66186, intercept=-1050.66, R2=0.946277
+  Pout~E: slope=0.00993953, intercept=-1.57119, R2=0.945987
+  PL~E: slope=0.00333093, intercept=-0.525332, R2=0.946277
+  I~sqrtE: slope=3.38972, intercept=-29.593, R2=0.978249
+  I2~E_nointercept: slope=4.55349, intercept=0, R2=0.828154
+
+R_L 1.5 R_ext 2.5053
+  I~E: slope=0.0924369, intercept=-1.34728, R2=0.999716
+  I2~E: slope=6.62531, intercept=-1044.26, R2=0.946492
+  Pout~E: slope=0.0164909, intercept=-2.60289, R2=0.946397
+  PL~E: slope=0.00993797, intercept=-1.56639, R2=0.946492
+  I~sqrtE: slope=3.37914, intercept=-29.4748, R2=0.978211
+  I2~E_nointercept: slope=4.52979, intercept=0, R2=0.828486
+
+R_L 5.5 R_ext 6.5053
+  I~E: slope=0.0801001, intercept=1.54284, R2=0.992458
+  I2~E: slope=5.2045, intercept=-699.465, R2=0.981270
+  Pout~E: slope=0.0338458, intercept=-4.56959, R2=0.980942
+  PL~E: slope=0.0286247, intercept=-3.84706, R2=0.981270
+  I~sqrtE: slope=2.96113, intercept=-23.466, R2=0.993108
+  I2~E_nointercept: slope=3.80088, intercept=0, R2=0.892322
+
+R_L 10.5 R_ext 11.5053
+  I~E: slope=0.0439051, intercept=8.48708, R2=0.885493
+  I2~E: slope=2.04236, intercept=-52.7069, R2=0.946489
+  Pout~E: slope=0.0234315, intercept=-0.60931, R2=0.945475
+  PL~E: slope=0.0214448, intercept=-0.553422, R2=0.946489
+  I~sqrtE: slope=1.6829, intercept=-6.37315, R2=0.952586
+  I2~E_nointercept: slope=1.9366, intercept=0, R2=0.943325
+Pout_mpp values [0.8013600000000001, 3.3327900000000006, 7.068, 10.4492, 12.225, 16.3652, 19.5993]
+Pout_mpp linear slope 0.03153988789109836 int -2.634185172454899 R2 0.9953078079215961
+PL_mpp values [0.74088, 3.0703050000000003, 6.4579200000000005, 9.57642, 11.15898, 13.860220000000004, 16.577055]
+PL_mpp linear slope 0.026562690473697685 int -1.843884376554259 R2 0.9946696135106416
+
+

@@ -1,0 +1,16 @@
+[du-archive] 2026-11-08T183329+08:00 | role=tool | blocks=text
+────────────
+written 27204 from 27250
+hex: #F2E9E4 #C9B79C #FAF5F0 #5C6B8A #2E4057 #EFE3DA #D4A5A5 #9B8AA6 #7A9E9F #FFFFFF
+dashed left: false | img: 2
+=== 成品\2026-11-08-psychology-james-v1.html （27204 字符）
+   section 36/36 ✓
+   p 111/111 ✓
+   span 48/48 ✓
+   strong 24/24 ✓
+   em 0/0 ✓
+   img 2（自闭/空标签，无需配对）
+   br 1（自闭/空标签，无需配对）
+   色值：hex 10 种，零 rgb()
+   判定：全部通过 ✓
+

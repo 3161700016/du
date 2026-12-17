@@ -1,0 +1,15 @@
+[du-archive] 2026-11-11T194435+08:00 | role=tool | blocks=text
+────────────
+=== 系统里所有 Intel 蓝牙相关文件 ===
+=== 该设备的服务项 ===
+Service: BTHUSB
+
+
+ImagePath    : \SystemRoot\System32\drivers\BTHUSB.sys
+Start        : 3
+Type         : 1
+ErrorControl : 1
+
+
+
+

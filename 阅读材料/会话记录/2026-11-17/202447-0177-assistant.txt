@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T202447+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+字幕是人工英文轨（1466 条，覆盖全片）。下载 22.7%，趁这段时间把文档写完。

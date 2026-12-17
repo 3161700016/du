@@ -1,0 +1,6 @@
+[du-archive] 2026-11-02T231839+08:00 | role=tool | blocks=text
+────────────
+FAIL 04-数据处理.md | *图 4-1　数据处理流程。橙色为物理量反演，绿色为质量控制环节。**图片重画， | old_string was not found in "C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\04-数据处理.md"
+FAIL 04-数据处理.md | - **无信号**：给出探测上限或判定整段扫描无效。
+- **不要用ABC！改成 | old_string was not found in "C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\04-数据处理.md"
+done

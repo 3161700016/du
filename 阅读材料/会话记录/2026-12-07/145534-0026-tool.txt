@@ -1,0 +1,30 @@
+[du-archive] 2026-12-07T145534+08:00 | role=tool | blocks=text
+────────────
+== A1: packyapi.com/v1/models VIA PROXY 7877
+
+HTTP:000 total:1.626973s
+
+== A2: packyapi.com/v1/models DIRECT (no proxy)
+
+HTTP:000 total:20.006658s
+
+== B1: packyapi.ai/v1/models VIA PROXY
+{"data":[{"id":"mimo-v2.6-pro","object":"model","created":1626777600,"owned_by":"custom","supported_endpoint_types":["openai","openai-response","anthropic"]},{"id":"mimo-v2.6-pro-ultraspeed","object":"model","created":1626777600,"owned_by":"custom","supported_endpoint_types":["openai","openai-response","anthropic"]},{"id":"mimo-v2.6-flash","object":"model","created":1626777600,"owned_by":"custom","supported_endpoint_types":["openai","openai-response","anthropic"]},{"id":"mimo-v2.5","object":"model","created":1626777600,"owned_by":"xiaomi","supported_endpoint_types":["openai","openai-response","anthropic"]},{"id":"mimo-v2.5-pro","object":"model","created":1626777600,"owned_by":"xiaomi","supported_endpoint_types":["openai","openai-response","anthropic"]}],"object":"list","success":true}
+HTTP:200 total:3.160551s
+[stderr]
+curl.exe : curl: (35) schannel: next InitializeSecurityContext failed: Unknown error (0x80092013) - The revocation 
+function was unable to check revocation because the revocation server was offline.
+At line:1 char:289
++ ... ROXY 7877'; & $curl -sS -m 30 -x http://127.0.0.1:7877 -H "Authorizat ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (curl: (35) scha...er was offline.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+curl.exe : curl: (28) Connection timed out after 20006 milliseconds
+At line:1 char:561
++ ... no proxy)'; & $curl -sS -m 20 --noproxy '*' -H "Authorization: Bearer ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (curl: (28) Conn...06 milliseconds:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+

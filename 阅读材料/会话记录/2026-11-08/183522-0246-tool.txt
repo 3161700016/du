@@ -1,0 +1,14 @@
+[du-archive] 2026-11-08T183522+08:00 | role=tool | blocks=text
+────────────
+border-top: 2px x 1
+border-left: 3px x 1
+background-color: #EFE3DA x 1
+background-color: #D4A5A5 x 1
+background-color: #9B8AA6 x 2
+background-color: #7A9E9F x 1
+background-color: #C9B79C x 2
+REPEAT <span style="color: #5C6B8A;">→</span> ROUTINE</p>
+  </section>
+
+  <section style="margin: 18px 0px; text-align: center; padding: 14px 12px; border-top: 2px solid #D4A5A5; b
+

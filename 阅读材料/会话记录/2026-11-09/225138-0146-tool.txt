@@ -1,0 +1,9 @@
+[du-archive] 2026-11-09T225138+08:00 | role=tool | blocks=text
+────────────
+ok
+
+Output written on main.pdf (4 pages).
+ok
+
+
+

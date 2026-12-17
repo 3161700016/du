@@ -1,0 +1,7 @@
+[du-archive] 2026-12-17T224041+08:00 | role=tool | blocks=text
+────────────
+downloaded size=485900 sha256=e9b9ed2c0bcee04186c9c20b006fc1b2feaebe1be1e69e53a5198ab6236a82dc
+expected oid=e9b9ed2c0bcee04186c9c20b006fc1b2feaebe1be1e69e53a5198ab6236a82dc
+copied to LFS store
+True
+

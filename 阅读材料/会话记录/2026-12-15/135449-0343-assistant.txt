@@ -1,0 +1,3 @@
+[du-archive] 2026-12-15T135449+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+Next I’ll replace the Chinese enumeration commas inside the three math expressions with thin spaces and rerun the LaTeX section builder.

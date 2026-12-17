@@ -1,0 +1,41 @@
+[du-archive] 2026-12-15T122620+08:00 | role=tool | blocks=text
+────────────
+
+FullName                                                            Length 
+--------                                                            ------ 
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\12.12                          
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\光敏电阻.xlsx               2889   
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\光电倍增管响应曲线.xlsx          4511   
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\光电池输出曲线.xlsx            3197   
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\实验六-光电探测器应用技术实验.pdf     2236887
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\实验报告模板-实验六.docx         25084  
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\12.12\12.12                    
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\12.12\新建 文本文档.txt       89     
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\12.12\新建文件10.csv        17763  
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\12.12\12.12\光照度-mA.opju 198793 
+
+
+
+
+
+FullName                                                                  Length
+--------                                                                  ------
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\figures                          
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections                         
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\AGENTS.md                  1447  
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\main.pdf                   178341
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\main.tex                   578   
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\README.md                  5884  
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\ustbphyslab.cls            5036  
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\figures\ustb-logo.jpg      163735
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\01-objectives.tex 224   
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\02-principle.tex  617   
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\03-procedure.tex  226   
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\04-data.tex       677   
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\05-discussion.tex 458   
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\06-conclusion.tex 120   
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\07-raw-data.tex   515   
+
+
+
+

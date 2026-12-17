@@ -1,0 +1,7 @@
+[du-archive] 2026-11-17T201655+08:00 | role=tool | blocks=text
+────────────
+     832.6 MB  .I finally saw quantum physics with my own eyes... (It's spoo [KfODG5REyss].f137.part
+       0.0 MB  .I finally saw quantum physics with my own eyes... (It's spoo [KfODG5REyss].f137.part.chunks.json
+       0.1 MB  Veritasium - I finally saw quantum physics with my own eyes... (It's spookier than I expected) [KfODG5REyss].en.srt
+       0.6 MB  Veritasium - I finally saw quantum physics with my own eyes... (It's spookier than I expected) [KfODG5REyss].f137.mp4.part
+

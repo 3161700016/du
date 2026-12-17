@@ -1,0 +1,13 @@
+[du-archive] 2026-11-09T224750+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\sections\01-objectives.tex</path>
+<type>file</type>
+<content>
+1: \section{实验目的与实验仪器}
+2: 
+3: % 写作要点：
+4: % - 实验目的 3--5 条，动词开头，写明待测物理量、测量精度或要验证的规律；
+5: % - 仪器写清名称、型号、量程与分辨力/精度。
+
+(End of file - total 5 lines)
+</content>

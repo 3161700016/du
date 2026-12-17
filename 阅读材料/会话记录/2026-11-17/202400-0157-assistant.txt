@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T202400+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+任务其实健康（~450 KB/s，ETA ~31 分钟）——刚才只是刚开始下载。停掉刚起的测速任务，别抢带宽。

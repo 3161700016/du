@@ -1,0 +1,23 @@
+[du-archive] 2026-12-10T145944+08:00 | role=tool | blocks=text
+────────────
+=== A: native x-goog-api-key (direct) ===
+
+=== C: openai chat Bearer (direct) ===
+[stderr]
+curl.exe : The term 'curl.exe' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:3 char:1
++ curl.exe -sS -i -X POST "https://www.packyapi.com/v1beta/models/gemin ...
++ ~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (curl.exe:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+curl.exe : The term 'curl.exe' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:5 char:1
++ curl.exe -sS -i -X POST "https://www.packyapi.com/v1/chat/completions ...
++ ~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (curl.exe:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+[exit code: 1]

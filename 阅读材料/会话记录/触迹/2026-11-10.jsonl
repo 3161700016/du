@@ -1,0 +1,18 @@
+{"ts":"2026-11-10T17:01:00+08:00","name":"pwsh","key":"sh:List contents of 报销 folder","session":"session-ec9314c6-ef43-4815-a833-f6c85c8bda95"}
+{"ts":"2026-11-10T17:01:05+08:00","name":"pwsh","key":"sh:List contents of 按人 folder","session":"session-ec9314c6-ef43-4815-a833-f6c85c8bda95"}
+{"ts":"2026-11-10T17:01:11+08:00","name":"pwsh","key":"sh:Recursively list all files in 按人","session":"session-ec9314c6-ef43-4815-a833-f6c85c8bda95"}
+{"ts":"2026-11-10T17:01:32+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\srtp\\报销\\按人\\发票信息OCR识别结果.csv","session":"session-ec9314c6-ef43-4815-a833-f6c85c8bda95"}
+{"ts":"2026-11-10T17:01:50+08:00","name":"pwsh","key":"sh:Check installed Python PDF libraries","session":"session-ec9314c6-ef43-4815-a833-f6c85c8bda95"}
+{"ts":"2026-11-10T17:01:50+08:00","name":"pwsh","key":"sh:Read OCR CSV with GBK encoding","session":"session-ec9314c6-ef43-4815-a833-f6c85c8bda95"}
+{"ts":"2026-11-10T17:02:02+08:00","name":"pwsh","key":"sh:Convert OCR CSV to UTF-8","session":"session-ec9314c6-ef43-4815-a833-f6c85c8bda95"}
+{"ts":"2026-11-10T17:02:12+08:00","name":"pwsh","key":"sh:Try installing pypdf","session":"session-ec9314c6-ef43-4815-a833-f6c85c8bda95"}
+{"ts":"2026-11-10T17:02:18+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\srtp\\报销\\按人\\_ocr_utf8.csv","session":"session-ec9314c6-ef43-4815-a833-f6c85c8bda95"}
+{"ts":"2026-11-10T17:02:19+08:00","name":"pwsh","key":"sh:Extract text from all invoice PDFs","session":"session-ec9314c6-ef43-4815-a833-f6c85c8bda95"}
+{"ts":"2026-11-10T17:02:27+08:00","name":"pwsh","key":"sh:Dump PDF text to UTF-8 file","session":"session-ec9314c6-ef43-4815-a833-f6c85c8bda95"}
+{"ts":"2026-11-10T17:02:31+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\srtp\\报销\\按人\\_pdf_text_dump.txt","session":"session-ec9314c6-ef43-4815-a833-f6c85c8bda95"}
+{"ts":"2026-11-10T17:05:04+08:00","name":"pwsh","key":"sh:Generate summary CSV and XLSX, clean temp files","session":"session-ec9314c6-ef43-4815-a833-f6c85c8bda95"}
+{"ts":"2026-11-10T17:05:08+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\srtp\\报销\\发票汇总表.csv","session":"session-ec9314c6-ef43-4815-a833-f6c85c8bda95"}
+{"ts":"2026-11-10T19:12:32+08:00","name":"pwsh","key":"sh:Regenerate CSV/XLSX with invoice number column and write txt","session":"session-ec9314c6-ef43-4815-a833-f6c85c8bda95"}
+{"ts":"2026-11-10T19:12:35+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\srtp\\报销\\发票汇总表.csv","session":"session-ec9314c6-ef43-4815-a833-f6c85c8bda95"}
+{"ts":"2026-11-10T19:12:35+08:00","name":"read","key":"C:\\Users\\31617\\Desktop\\srtp\\报销\\发票号.txt","session":"session-ec9314c6-ef43-4815-a833-f6c85c8bda95"}
+{"ts":"2026-11-10T21:14:11+08:00","name":"pwsh","key":"sh:Merge 11 invoice PDFs into one","session":"session-ec9314c6-ef43-4815-a833-f6c85c8bda95"}

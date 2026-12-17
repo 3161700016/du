@@ -1,0 +1,7 @@
+[du-archive] 2026-11-09T224515+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\figures\fig3-1.png</path>
+<type>image</type>
+<content>
+image/webp image, 2866x1463 px, 84532 bytes (downscaled from 3840x1960 px; multiply coordinates by 1.34 to locate features in the original file)
+</content>

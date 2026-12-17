@@ -1,0 +1,10 @@
+[du-archive] 2026-11-17T210049+08:00 | role=tool | blocks=text
+────────────
+=== 清理后 ===
+       0.1 MB  I finally saw quantum physics with my own eyes... (It's spookier than I expected) [KfODG5REyss].en.srt
+     894.4 MB  I finally saw quantum physics with my own eyes... (It's spookier than I expected) [KfODG5REyss].mp4
+=== 头部 10s 解码校验 ===
+exit=0
+=== 片尾 3900s 解码校验 ===
+exit=0
+

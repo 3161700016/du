@@ -1,0 +1,45 @@
+[du-archive] 2026-12-15T135346+08:00 | role=tool | blocks=text
+────────────
+EXIT 0
+Package hyperref Warning: Rerun to get /PageLabels entry.
+
+(sections/01-photoresistor.tex
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd)
+[1]) (sections/02-solar.tex [2]
+Missing character: There is no 、 in font [lmroman12-regular]:mapping=tex-text;!
+Missing character: There is no 、 in font [lmroman12-regular]:mapping=tex-text;!
+Missing character: There is no 、 in font [lmroman12-regular]:mapping=tex-text;!
+[3] [4] [5]
+Overfull \hbox (30.02507pt too wide) in paragraph at lines 130--140
+ [][] 
+[6] [7] [8]
+Missing character: There is no 、 in font [lmroman12-regular]:mapping=tex-text;!
+Missing character: There is no 、 in font [lmroman12-regular]:mapping=tex-text;!
+Missing character: There is no 、 in font [lmroman12-regular]:mapping=tex-text;!
+Missing character: There is no 、 in font [lmroman12-regular]:mapping=tex-text;!
+[9]) (sections/03-pmt.tex [10] [11] [12]
+Overfull \hbox (114.978pt too wide) in paragraph at lines 95--96
+[]\TU/SimSun(0)/m/n/12.045 如 果 不 作 透 过 率 修 正，|  直 接 用 $\OML/cmm/m/it/12.045 I\O
+T1/cmr/m/n/12.045 (10 \OML/cmm/m/it/12.045 ^^V[]\OT1/cmr/m/n/12.045 )/10 \OML/c
+mm/m/it/12.045 ^^V[]$\TU/SimSun(0)/m/n/12.045 ，|  归 一 化 结 果 为 $\OT1/cmr/m/n/12.
+045 (0\OML/cmm/m/it/12.045 :\OT1/cmr/m/n/12.045 219\OML/cmm/m/it/12.045 ;  \OT1
+/cmr/m/n/12.045 1\OML/cmm/m/it/12.045 :\OT1/cmr/m/n/12.045 000\OML/cmm/m/it/12.
+045 ;  \OT1/cmr/m/n/12.045 0\OML/cmm/m/it/12.045 :\OT1/cmr/m/n/12.045 618\OML/c
+mm/m/it/12.045 ;  \OT1/cmr/m/n/12.045 0\OML/cmm/m/it/12.045 :\OT1/cmr/m/n/12.04
+5 125\OML/cmm/m/it/12.045 ;  \OT1/cmr/m/n/12.045 0\OML/cmm/m/it/12.045 :\OT1/cm
+r/m/n/12.045 073\OML/cmm/m/it/12.045 ;  \OT1/cmr/m/n/12.045 0\OML/cmm/m/it/12.0
+45 :\OT1/cmr/m/n/12.045 036)$\TU/SimSun(0)/m/n/12.045 ，|
+) (sections/04-reflection.tex [13] [14]) (sections/05-refs.tex)
+(sections/06-appendix.tex [15]) [16] (main.aux)
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information)
+Output written on main.pdf (16 pages).
+Transcript written on main.log.
+
+

@@ -1,0 +1,18 @@
+[du-archive] 2026-12-07T143726+08:00 | role=tool | blocks=text
+────────────
+== dsh dir itself
+
+== @deepseek-ai scope
+
+== desktop-host path test
+False
+[stderr]
+Get-Item : Cannot find path 'D:\dsh-desktop\app\resources\app.asar\dsh' because it does not exist.
+At line:1 char:211
++ ... ar\dsh'; Write-Output "== dsh dir itself"; Get-Item $d -Force | Selec ...
++                                                ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\dsh-desktop\...es\app.asar\dsh:String) [Get-Item], ItemNotFoundExcep 
+   tion
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetItemCommand
+ 
+

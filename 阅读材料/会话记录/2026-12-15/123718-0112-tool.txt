@@ -1,0 +1,18 @@
+[du-archive] 2026-12-15T123718+08:00 | role=tool | blocks=text
+────────────
+amp_V_std = 0.0031069813860616076
+rise_us_mean = 81.52568102292933
+rise_us_std = 2.2640303268095483
+fall_us_mean = 579.5194444444446
+fall_us_std = 26.130322867277158
+tau_rise_us_mean = 58.393064950980204
+tau_fall_us_mean = 281.4682222222223
+tau_decay_fit_us = 278.45761131768376
+tau_decay_r2 = 0.996955549134085
+avg rise 10-90 = 81.9 us, avg fall 90-10 = 590.1 us
+per-cycle rise: [79.01303747 83.40714286 82.15686275]
+per-cycle fall: [590.34166667 549.71666667 598.5       ]
+
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\analysis\analyze.py:423: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
+  fig.tight_layout()
+

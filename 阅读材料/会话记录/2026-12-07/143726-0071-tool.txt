@@ -1,0 +1,12 @@
+[du-archive] 2026-12-07T143726+08:00 | role=tool | blocks=text
+────────────
+== port 7877 listening?
+True
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+127.0.0.1         7877         16760
+
+
+
+

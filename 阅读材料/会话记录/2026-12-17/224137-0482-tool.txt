@@ -1,0 +1,9 @@
+[du-archive] 2026-12-17T224137+08:00 | role=tool | blocks=text
+────────────
+## 十一、21:20–21:31 图 3 替换、2.5 补推导、编译 PDF
+- 久阳指令：图 3 换成 `网页资产/media/second_sound.jpg`、图注改；2.5 四个方程前补连续性/熵流等解释，推导引用公式标号；用 LaTeX 环境编译 PDF（不用实验报告模板，三线表/公式编号等沿用学术惯例）。
+- MD 更新：图 3 → second_sound.jpg（新图注：上方 ΔT 曲线、下方红 n/蓝 s 示意）；2.5 增写质量守恒一般式、把 ρ 换成 ρS/速度换成 v_n 的熵输运方程、线性化与四个基本方程（7）–（10）的解释；推导中引用（7）–（14）；全部 22 个行间公式加 `\tag{1}`–`\tag{22}`。
+- PDF：`液氦-从低温到宏观量子世界-报告.pdf`，A4，9 页；CTeX + XeLaTeX；booktabs 三线表；图 1–3；公式（1）–（22）；18 条参考文献；编译无警告、无缺字。
+- 文件：MD / PDF / `lowtemp_report.tex` / `figures/{fig1-lambda.jpg, fig2-two-fluid.png, fig3-second-sound.jpg}` 均在 `物理效应报告` 目录。图 2 由 SVG 经 headless Chrome 渲染为 1520×620 PNG。
+- 未改示例/讲稿/网页资产；未 commit/push。
+

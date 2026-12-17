@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T202535+08:00 | role=tool | blocks=text
+────────────
+{"answers":[{"id":"install_plugin","selected":["装，下完视频后帮我装好（推荐）"]}]}

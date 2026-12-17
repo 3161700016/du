@@ -1,0 +1,125 @@
+[du-archive] 2026-12-17T200129+08:00 | role=tool | blocks=text
+────────────
+=== config defaults ===
+L19: pub const CONFIG_TOML_NAME: &str = "config.toml";
+L20: pub const LEGACY_JSON_NAME: &str = "session.json";
+L21: pub const REASONING_EFFORTS: &[&str] = &["none", "xlow", "low", "medium", "high"];
+L22: pub const DEFAULT_REASONING_EFFORT: &str = "low";
+L23: pub const DEFAULT_FPS: f64 = 10.0;
+L24: pub const DEFAULT_MIC: bool = true;
+L25: pub const PLANNER_INTERVAL: std::ops::RangeInclusive<u64> = 5..=3600;
+L30: IntervalSeconds(u64),
+L39: pub interval_seconds: u64,
+L51: interval_seconds: 15,
+L62: ReviewChange::IntervalSeconds(seconds) => {
+L63: Self::validate_interval(seconds)?;
+L64: self.interval_seconds = seconds;
+L71: fn validate_interval(seconds: u64) -> Result<()> {
+L73: PLANNER_INTERVAL.contains(&seconds),
+L74: "Use a planner interval between 5 and 3600 seconds"
+L89: Self::validate_interval(self.interval_seconds)
+=== capture.rs 270-330 ===
+    } else if env.has_x11_display {
+        Compositor::X11
+    } else {
+        Compositor::None
+    }
+}
+
+pub(crate) fn scale_screen(width: u32, height: u32) -> Result<Screen> {
+    ensure!(
+        (1..=65536).contains(&width) && (1..=65536).contains(&height),
+        "Invalid monitor size"
+    );
+    let scaled_width = (f64::from(width) * 720.0 / f64::from(height)).round() as u32;
+    ensure!(
+        (2..=8192).contains(&scaled_width),
+        "Unsupported display aspect ratio"
+    );
+    Ok(Screen {
+        width: scaled_width.next_multiple_of(2),
+        height: 720,
+        ink: false,
+    })
+}
+
+#[derive(Clone, Copy, Debug)]
+struct MonitorGeometry {
+    dimensions: (u32, u32),
+    offset: (i32, i32),
+    screen: Screen,
+}
+
+fn xcap_geometry(
+    width: u32,
+    height: u32,
+    x: i32,
+    y: i32,
+    scale_factor: f32,
+    scale_to_pixels: bool,
+) -> Result<MonitorGeometry> {
+    let scale = if scale_to_pixels && scale_factor.is_finite() && scale_factor > 0.0 {
+        f64::from(scale_factor)
+    } else {
+        1.0
+    };
+    let w = (f64::from(width) * scale).round() as u32;
+    let h = (f64::from(height) * scale).round() as u32;
+    let offset = (
+        (f64::from(x) * scale).round() as i32,
+        (f64::from(y) * scale).round() as i32,
+    );
+    let screen = scale_screen(w, h)?;
+    Ok(MonitorGeometry {
+        dimensions: (w, h),
+        offset,
+        screen,
+    })
+}
+
+#[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
+pub enum OutputTransform {
+    Normal,
+    #[serde(rename = "90")]
+=== capture.rs frame produce ===
+L12: use image::{ImageFormat, RgbImage, RgbaImage, codecs::jpeg::JpegEncoder, imageops::FilterType};
+L22: cursor::Cursor,
+L282: let scaled_width = (f64::from(width) * 720.0 / f64::from(height)).round() as u32;
+L284: (2..=8192).contains(&scaled_width),
+L288: width: scaled_width.next_multiple_of(2),
+L660: b.width, b.height, b.x, b.y, layout.screen.width, layout.screen.height
+L756: screen.width,
+L757: screen.height
+L806: screen.width, screen.height
+L904: screen.width, screen.height
+L1149: /// Captures the bounding box of several outputs as one screen.
+L1191: let sx = self.screen.width as f32 / uw.max(1) as f32;
+L1192: let sy = self.screen.height as f32 / uh.max(1) as f32;
+L1350: screen.width, screen.height
+L1384: pub fn position(&self, cursor: Cursor) -> (i32, i32) {
+L1385: let (x, y) = cursor.scale(self.screen, *self.dimensions.read().unwrap());
+L1540: let mut encoded = Vec::new();
+L1541: JpegEncoder::new_with_quality(&mut encoded, 80).encode_image(&rgb)?;
+L1542: Ok(encoded)
+L1710: pub(crate) async fn frame(&self, encoding: FrameEncoding) -> Result<VideoFrame> {
+L1725: pub(crate) async fn frame_target(
+L1747: async fn frame(
+L1884: async fn capture_grim(
+L1896: let scale = || monitor.screen.height as f64 / monitor.dimensions.read().unwrap().1 as f64;
+L1934: if uw == 0 || uh == 0 || screen.width == 0 || screen.height == 0 {
+L1937: let sx = f64::from(screen.width) / f64::from(uw);
+L1938: let sy = f64::from(screen.height) / f64::from(uh);
+L1942: .clamp(0.0, f64::from(screen.width)) as u32;
+L1945: .clamp(0.0, f64::from(screen.height)) as u32;
+L1948: .clamp(0.0, f64::from(screen.width)) as u32;
+L1951: .clamp(0.0, f64::from(screen.height)) as u32;
+L1963: screen.width > 0 && screen.height > 0,
+L1966: let mut canvas = RgbImage::new(screen.width, screen.height);
+L1991: async fn capture_xcap(
+L2052: async fn capture_generic_wayland(
+L2122: fn encode_rgb_jpeg(rgb: &RgbImage, quality: u8) -> Result<Vec<u8>> {
+L2124: JpegEncoder::new_with_quality(&mut jpeg, quality).encode_image(rgb)?;
+L2136: Ok(if source == (screen.width, screen.height) {
+L2140: image::imageops::resize(image, screen.width, screen.height, FilterType::Triangle);
+L2155: FrameEncoding::Jpeg => Ok(VideoFrame::jpeg(encode_rgb_jpeg(&rgb, 80)?)),
+

@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T180852+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+编译通过（3 页）。跑第二遍解决交叉引用，然后把 PDF 渲染成图片检查版式：

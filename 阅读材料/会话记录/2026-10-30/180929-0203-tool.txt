@@ -1,0 +1,6 @@
+[du-archive] 2026-10-30T180929+08:00 | role=tool | blocks=text
+────────────
+exit 0
+Output written on main.
+Output written on main.
+first error: none

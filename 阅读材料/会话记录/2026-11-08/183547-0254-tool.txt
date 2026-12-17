@@ -1,0 +1,16 @@
+[du-archive] 2026-11-08T183547+08:00 | role=tool | blocks=text
+────────────
+
+成品/2026-11-08-great-wave-v1.html
+  text #F4D35E x 17
+  text #EE964B x 6
+  text #9FC3DA x 3
+
+成品/2026-11-08-one-day-v0.html
+  text #FFD166 x 1
+  text #4A90A4 x 44
+
+成品/2026-11-08-psychology-james-v1.html
+  text #9B8AA6 x 2
+  text #5C6B8A x 110
+

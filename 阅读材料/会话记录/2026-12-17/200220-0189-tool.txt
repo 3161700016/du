@@ -1,0 +1,107 @@
+[du-archive] 2026-12-17T200220+08:00 | role=tool | blocks=text
+────────────
+=== cursor usage ===
+capture.rs:L22: cursor::Cursor,
+capture.rs:L1384: pub fn position(&self, cursor: Cursor) -> (i32, i32) {
+capture.rs:L1385: let (x, y) = cursor.scale(self.screen, *self.dimensions.read().unwrap());
+capture.rs:L2197: image::ImageReader::with_format(std::io::Cursor::new(&data), format).into_dimensions()?;
+capture.rs:L2417: assert_eq!(monitor.position(Cursor { x: 550, y: 330 }), (-2340, 540));
+capture.rs:L2445: let center = |v: View| Cursor {
+capture.rs:L2484: assert_eq!(monitor.position(Cursor { x: 203, y: 360 }), (-540, 840));
+capture.rs:L2513: assert_eq!(portrait.position(Cursor { x: 640, y: 360 }), (-540, 960));
+capture.rs:L2569: let mut data = std::io::Cursor::new(Vec::new());
+capture.rs:L3016: let mut png_bytes = std::io::Cursor::new(Vec::new());
+capture.rs:L3137: assert_eq!(mon.position(Cursor { x: 0, y: 0 }), (-1920, 540));
+capture.rs:L3138: assert_eq!(mon.position(Cursor::center(mon.screen)), (-960, 1080));
+cursor.rs:L7: pub struct Cursor {
+cursor.rs:L12: impl Cursor {
+cursor.rs:L33: .context("Invalid cursor coordinate")?
+cursor.rs:L39: "Cursor outside selected display"
+cursor.rs:L72: let cursor = Cursor::center(screen)
+cursor.rs:L74: assert_eq!(cursor, Cursor { x: 0, y: 719 });
+cursor.rs:L75: assert_eq!(cursor.scale(screen, (640, 360)), (0, 359));
+cursor.rs:L76: assert!(cursor.target(&json!({"x":{"bogus":12}}), screen).is_err());
+=== capture.rs 1370-1405 ===
+    }
+
+    fn has_xcap(&self) -> bool {
+        #[cfg(not(windows))]
+        {
+            self.xcap.is_some()
+        }
+        #[cfg(windows)]
+        {
+            !self.windows_targets.is_empty()
+        }
+    }
+
+    pub fn position(&self, cursor: Cursor) -> (i32, i32) {
+        let (x, y) = cursor.scale(self.screen, *self.dimensions.read().unwrap());
+        let offset = self
+            .windows_offset
+            .as_ref()
+            .map_or(self.offset, |live| *live.read().unwrap());
+        (x.saturating_add(offset.0), y.saturating_add(offset.1))
+    }
+}
+
+#[derive(Clone)]
+pub struct DisplayTarget {
+    pub(crate) epoch: u64,
+    pub(crate) monitor: Arc<Monitor>,
+}
+
+pub(crate) enum CaptureTarget {
+    Linux(DisplayTarget),
+    Fixed,
+}
+
+impl CaptureTarget {
+=== capture.rs 1500-1545 ===
+    #[cfg(target_os = "linux")]
+    pub(crate) fn same_instance(&self, other: &Self) -> bool {
+        Arc::ptr_eq(&self.0, &other.0)
+    }
+
+    pub(crate) fn blend_rgb(&self, target: &mut RgbImage) {
+        let canvas = target.dimensions();
+        if canvas.0 == 0 || canvas.1 == 0 {
+            return;
+        }
+        let mut guard = self.0.cached.lock().unwrap();
+        let need_render = guard.as_ref().is_none_or(|c| c.canvas != canvas);
+        if need_render {
+            #[cfg(test)]
+            self.0.renders.fetch_add(1, Ordering::Relaxed);
+            let chip = match crate::ink::render_label_chip(
+                canvas.0,
+                canvas.1,
+                (36.0, 94.0),
+                &self.0.text,
+                28.0,
+                self.0.color,
+            ) {
+                Ok(chip) => Some(chip),
+                Err(e) => {
+                    eprintln!("[ACTION] Could not render action banner: {e:#}");
+                    None
+                }
+            };
+            *guard = Some(CachedChip { canvas, chip });
+        }
+        if let Some(chip) = guard.as_ref().and_then(|c| c.chip.as_ref()) {
+            chip.blend_rgb(target);
+        }
+    }
+
+    fn composite_jpeg(&self, jpeg: Vec<u8>) -> Result<Vec<u8>> {
+        let mut rgb = image::load_from_memory_with_format(&jpeg, ImageFormat::Jpeg)?.into_rgb8();
+        self.blend_rgb(&mut rgb);
+        let mut encoded = Vec::new();
+        JpegEncoder::new_with_quality(&mut encoded, 80).encode_image(&rgb)?;
+        Ok(encoded)
+    }
+}
+
+type BannerState = (u64, Option<ActionBanner>);
+

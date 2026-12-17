@@ -1,0 +1,3 @@
+[du-archive] 2026-11-02T231801+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+图 4-1 按批注重画（放大字号、去掉图内题注）。

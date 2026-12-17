@@ -1,0 +1,31 @@
+[du-archive] 2026-12-17T205149+08:00 | role=tool | blocks=text
+────────────
+<path>E:\New folder\物理效应：低温物理\网页资产\IMPLEMENTATION.md</path>
+<type>file</type>
+<content>
+1: # 2026-11-19 implementation notes
+2: 
+3: - Edited Markdown remains the editorial source; its annotations were not overwritten.
+4: - Nine Part II pages implemented. The sound demo stays unchanged in physics because its edited Markdown defers a major redesign.
+5: - Original paper identified: Wilhelm, Misener & Clark, 1935, DOI 10.1098/rspa.1935.0153. Figure 2-7 currently uses a video reproduction at 29:56, explicitly labelled; replacing it with a verified original scan remains pending.
+6: - Applications use local NASA/CERN images; captions distinguish helium cooling/transport from superconducting SQUID and atomic-coherence examples. Image provenance: media/sources.json.
+7: - The fractions demo is qualitative. Its smooth interpolation is not a fit to helium data; only limiting states are enforced.
+8: 
+9: Sound update: the previous redesign deferral is superseded. See demos/sound/README.md for synchronized frequency, thermal-tracer and absolute-density semantics.
+10: 
+11: Latest sound implementation supersedes fixed-identity/anchored jitter: local-field-driven thermal excitation markers, checkpointed simulation.js, fixed probe, no arrows, and ~2400 compression tracers with matched Eulerian pressure. See module README.
+12: 
+13: 
+14: ## 2026-11-22 Thermal chapter integration
+15: - I-01..I-10 are active sections. III remains reserved; source manuscripts are untouched.
+16: - `css/thermal.css` is scoped to thermal sections; existing Part-II demo code/content is unchanged.
+17: - Scroll-story iframe intentionally does not use shared intrinsic-height reporting: its viewport height is controlled by the sticky host, while the host maps global document scroll to history progress. It forwards wheel events instead of creating an inner scroll trap.
+18: - History sections skip near-start settle snapping but retain page-boundary snapping. This avoids 80px story scroll being cancelled as accidental page overshoot.
+19: - Lambda SVG uses fill:none on the open axis path; selectable groups have transparent hit areas and keyboard activation, not only tiny visual circles.
+20: - Placeholder clips are honest empty configuration. Local media extension embedding now accepts mp4/webm in quoted JS relative strings; do not put example nonexistent quoted relative filenames in runtime JS comments because the lightweight bundler also scans them.
+21: - Do not add media paths unless files really exist. Full paths in local maintenance notes are not runtime paths.
+22: - Portraits are normalized to JPEG to match their MIME/extension. Four source licenses are Public domain; Onnes source is Copyrighted free use, retained explicitly in thermal sources.json.
+23: - Tested modular and embedded single-file with file://, 1920x1080 and1366x768. No remote HTTP requests in embedded playback; actual future clips still need format/playback validation after delivery.
+
+(End of file - total 23 lines)
+</content>

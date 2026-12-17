@@ -1,0 +1,3 @@
+[du-archive] 2026-11-13T122116+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+现在下载图片、核对直链，并保存歌词源文件：

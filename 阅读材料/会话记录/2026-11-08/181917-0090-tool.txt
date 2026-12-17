@@ -1,0 +1,6 @@
+[du-archive] 2026-11-08T181917+08:00 | role=tool | blocks=text
+────────────
+配色模板库 · 久阳可随时增改；文章在排版器 A 规格里写 "palette": "名字" 即套用。字段：main主色 soft浅色 cream底色 cream
+11-08 小编按曲定，用于你点我播 One Day（本期起不标期号）：夜幕蓝 #12324E → 日出金 #9C6016/#D8A24A → 纸米 #FBF7EF，对应'夜尽天亮'；gold 只上深底，main 白底 5.1:1 可承担小字，sand 仅虚线占位框
+entries 15
+

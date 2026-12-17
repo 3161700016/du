@@ -1,0 +1,23 @@
+[du-archive] 2026-12-15T131520+08:00 | role=tool | blocks=text
+────────────
+{
+  "turn": 2,
+  "files": [
+    {
+      "path": "C:\\Users\\31617\\Desktop\\光学实验\\实验六-光电探测器应用技术实验\\实验六-实验报告.md",
+      "description": "已修订的 Markdown 报告：补充功率–照度曲线、I²–E 检验、PMT 透过率依据与归一化说明；公式已改为 \\(...\\) / $$ 格式"
+    },
+    {
+      "path": "C:\\Users\\31617\\Desktop\\光学实验\\实验六-光电探测器应用技术实验\\figures\\fig3_solar_power.png",
+      "description": "新增图3：I–E、P_out/P_L–E、I²–E 与最大功率–照度"
+    },
+    {
+      "path": "C:\\Users\\31617\\Desktop\\光学实验\\实验六-光电探测器应用技术实验\\figures\\fig2_solar_load.png",
+      "description": "图2：标注 P_out=VI 的负载特性"
+    },
+    {
+      "path": "C:\\Users\\31617\\Desktop\\光学实验\\实验六-光电探测器应用技术实验\\figures\\fig7_pmt.png",
+      "description": "图7：PMT 光电特性与修正前后光谱"
+    }
+  ]
+}

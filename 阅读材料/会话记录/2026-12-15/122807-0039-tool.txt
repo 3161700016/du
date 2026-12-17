@@ -1,0 +1,9 @@
+[du-archive] 2026-12-15T122807+08:00 | role=tool | blocks=text
+────────────
+matplotlib False
+scipy False
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'matplotlib'
+

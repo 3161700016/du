@@ -1,0 +1,110 @@
+[du-archive] 2026-10-30T175820+08:00 | role=tool | blocks=text
+────────────
+{
+  "files": [
+    "成品\\2026-10-23-garden-song-v0.html"
+  ],
+  "html": {
+    "path": "C:\\Users\\31617\\Desktop\\大学英语公众号 - Copy\\成品\\2026-10-23-garden-song-v0.html",
+    "offset": 1,
+    "lines": [
+      {
+        "number": 1,
+        "text": "<section style=\"background-color: #FAF7EC; padding: 20px 16px 26px; box-sizing: border-box;\">"
+      },
+      {
+        "number": 2,
+        "text": "<section style=\"background-color: #2F2A20; border-radius: 14px; padding: 22px 16px 24px; text-align: center; box-sizing: border-box;\">"
+      },
+      {
+        "number": 3,
+        "text": "<p style=\"margin: 0px 0px 10px; font-size: 12px; letter-spacing: 3px; color: #C9D8A8;\">USTB ENGLISH · 你点我播</p>"
+      },
+      {
+        "number": 4,
+        "text": "<p style=\"margin: 0px; font-size: 26px; font-weight: bold; letter-spacing: 3px; line-height: 1.6; color: #FFFFFF;\">你没法催一棵苗长大</p>"
+      },
+      {
+        "number": 5,
+        "text": "<p style=\"margin: 10px 0px 0px; font-size: 13px; letter-spacing: 2px; color: #C9D8A8;\">John Denver ｜ 你点我播 · W7 · 第 3 期</p>"
+      },
+      {
+        "number": 6,
+        "text": "<section style=\"width: 38%; height: 1px; background-color: #6B4A2F; margin: 16px auto; box-sizing: border-box;\"></section>"
+      },
+      {
+        "number": 7,
+        "text": "<p style=\"margin: 0px; font-size: 13px; line-height: 1.9; letter-spacing: 0.5px; color: #E8E2CF; text-align: center;\">种地没有捷径，长大也是。<br>今天，听一首不催你的歌。</p>"
+      },
+      {
+        "number": 8,
+        "text": "</section>"
+      },
+      {
+        "number": 9,
+        "text": "<section style=\"margin: 12px 0px; padding: 12px 16px; border: 1px dashed #8FA968; border-radius: 10px; background-color: #F2ECD9; text-align: center; box-sizing: border-box;\"><p style=\"margin: 0px; font-size: 13px; letter-spacing: 1px; color: #3F6B4A;\">♪ 歌曲组件插入位 ｜ 在公众号编辑器此处插入音乐</p></section>"
+      },
+      {
+        "number": 10,
+        "text": "<section style=\"margin: 26px 0px 12px; text-align: center;\"><section style=\"display: inline-block; border-bottom: 2px solid #4F7A3A; padding: 0px 10px 4px;\"><p style=\"margin: 0px; font-size: 12px; letter-spacing: 3px; color: #4F7A3A;\">PART 01</p></section><p style=\"margin: 10px 0px 0px; font-size: 20px; font-weight: bold; letter-spacing: 1px; color: #2F2A20;\">为什么是今天</p><p style=\"margin: 6px 0px 0px; font-size: 12px; letter-spacing: 2px; color: #3F6B4A;\">WHY NOW</p></section>"
+      },
+      {
+        "number": 11,
+        "text": "<section style=\"background-color: #FFFFFF; border-radius: 12px; padding: 16px 18px; margin: 12px 0px; box-sizing: border-box;\"><p style=\"margin: 0px 0px 14px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #2F2A20; text-align: justify;\">十月下旬，期中作业、考研倒计时、实习简历一起压过来。我们太熟悉那种感觉了：进度条不动，人就慌；一天没做成什么，就觉得自己在退步。我们被训练成用结果看自己——绩点、排名、offer，还有各种“已完成”。</p><p style=\"margin: 0px 0px 14px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #2F2A20; text-align: justify;\">所以今天想放一首关于种地的老歌。</p><p style=\"margin: 0px 0px 14px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #2F2A20; text-align: justify;\">《Garden Song》常被记在 John Denver 名下，其实是 David Mallett 22 岁那年和父亲一起下地干活时哼出来的。1979 年，John Denver 把它收进同名专辑，同年还在《布偶秀》里唱了它。歌不长，也不喊口号，只反复说一件事：一寸一寸，一行一行。</p><section style=\"margin: 14px 0px;\"><img src=\"https://images.pexels.com/photos/35252801/pexels-photo-35252801.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=900&w=1200\" alt=\"Rows of young green lettuce growing in a garden\" style=\"width: 100%; height: auto; display: block; border-radius: 8px;\"></section><p style=\"margin: -4px 0px 14px; font-size: 12px; line-height: 1.8; color: #6B4A2F; text-align: center;\">“Inch by inch, row by row”（图源：Pexels · Sayeed Chowdhury，可商用）</p><p style=\"margin: 0px 0px 14px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #2F2A20; text-align: justify;\">种地可能是最诚实的长期主义。你翻土、播种、除草、等雨，大部分时间看不到变化。种子在土里做的事，不给你即时反馈。可它确实在长。这和我们熟悉的评价体系正好相反：花园不认排名，只认你今天有没有来。你也没法催一棵苗——拔一拔，它就死了。</p><section style=\"border-left: 3px solid #4F7A3A; padding: 8px 0px 8px 14px; margin: 14px 0px;\"><p style=\"margin: 0px; font-size: 15px; line-height: 1.9; color: #2F2A20; font-weight: bold;\">“In my garden I'm as free<br>As that feathered thief up there.”</p><p style=\"margin: 6px 0px 0px; font-size: 13px; line-height: 1.9; color: #6B4A2F;\">——老乌鸦在树上盯着我的种子，我在自己的地里，和它一样自由。</p></section><p style=\"margin: 0px 0px 14px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #2F2A20; text-align: justify;\">自由不是拥有... (line truncated to 2000 chars)"
+      },
+      {
+        "number": 12,
+        "text": "<section style=\"margin: 26px 0px 12px; text-align: center;\"><section style=\"display: inline-block; border-bottom: 2px solid #4F7A3A; padding: 0px 10px 4px;\"><p style=\"margin: 0px; font-size: 12px; letter-spacing: 3px; color: #4F7A3A;\">PART 02</p></section><p style=\"margin: 10px 0px 0px; font-size: 20px; font-weight: bold; letter-spacing: 1px; color: #2F2A20;\">歌词 · 上</p><p style=\"margin: 6px 0px 0px; font-size: 12px; letter-spacing: 2px; color: #3F6B4A;\">LYRICS Ⅰ</p></section>"
+      },
+      {
+        "number": 13,
+        "text": "<section style=\"background-color: #FFFFFF; border-radius: 12px; padding: 16px 18px; margin: 12px 0px; box-sizing: border-box;\"><p style=\"margin: 0px 0px 8px; font-size: 13px; line-height: 1.9; letter-spacing: 2px; color: #5F6657; text-align: center;\">[Verse 1]</p><section style=\"border-left: 3px solid #C9D8A8; padding-left: 14px; margin: 12px 0px;\"><section style=\"margin: 0px 0px 10px;\"><p style=\"margin: 0px; font-size: 15px; line-height: 1.8; letter-spacing: 0.3px; color: #2F2A20;\">Inch by inch, row by row</p><p style=\"margin: 0px; font-size: 14px; line-height: 1.8; letter-spacing: 0.3px; color: #6B4A2F;\">一寸一寸，一行一行</p></section><section style=\"margin: 0px 0px 10px;\"><p style=\"margin: 0px; font-size: 15px; line-height: 1.8; letter-spacing: 0.3px; color: #2F2A20;\">Gonna make this garden grow</p><p style=\"margin: 0px; font-size: 14px; line-height: 1.8; letter-spacing: 0.3px; color: #6B4A2F;\">我要让这座园子长起来</p></section><section style=\"margin: 0px 0px 10px;\"><p style=\"margin: 0px; font-size: 15px; line-height: 1.8; letter-spacing: 0.3px; color: #2F2A20;\">All it takes is a rake and a hoe</p><p style=\"margin: 0px; font-size: 14px; line-height: 1.8; letter-spacing: 0.3px; color: #6B4A2F;\">需要的不过一把耙子、一把锄头</p></section><section style=\"margin: 0px 0px 0px;\"><p style=\"margin: 0px; font-size: 15px; line-height: 1.8; letter-spacing: 0.3px; color: #2F2A20;\">And a piece of fertile ground</p><p style=\"margin: 0px; font-size: 14px; line-height: 1.8; letter-spacing: 0.3px; color: #6B4A2F;\">和一块肥沃的土地</p></section></section><p style=\"margin: 18px 0px 8px; font-size: 13px; line-height: 1.9; letter-spacing: 2px; color: #5F6657; text-align: center;\">[Verse 2]</p><section style=\"border-left: 3px solid #C9D8A8; padding-left: 14px; margin: 12px 0px;\"><section style=\"margin: 0px 0px 10px;\"><p style=\"margin: 0px; font-size: 15px; line-height: 1.8; letter-spacing: 0.3px; color: #2F2A20;\">Inch by inch, row by row</p><p style=\"margin: 0px; font-size: 14px; line-height: 1.8; letter-spacing: 0.3px; colo... (line truncated to 2000 chars)"
+      },
+      {
+        "number": 14,
+        "text": "<section style=\"margin: 26px 0px 12px; text-align: center;\"><section style=\"display: inline-block; border-bottom: 2px solid #4F7A3A; padding: 0px 10px 4px;\"><p style=\"margin: 0px; font-size: 12px; letter-spacing: 3px; color: #4F7A3A;\">PART 03</p></section><p style=\"margin: 10px 0px 0px; font-size: 20px; font-weight: bold; letter-spacing: 1px; color: #2F2A20;\">歌词 · 下</p><p style=\"margin: 6px 0px 0px; font-size: 12px; letter-spacing: 2px; color: #3F6B4A;\">LYRICS Ⅱ</p></section>"
+      },
+      {
+        "number": 15,
+        "text": "<section style=\"background-color: #FFFFFF; border-radius: 12px; padding: 16px 18px; margin: 12px 0px; box-sizing: border-box;\"><p style=\"margin: 0px 0px 8px; font-size: 13px; line-height: 1.9; letter-spacing: 2px; color: #5F6657; text-align: center;\">[Verse 4]</p><section style=\"border-left: 3px solid #C9D8A8; padding-left: 14px; margin: 12px 0px;\"><section style=\"margin: 0px 0px 10px;\"><p style=\"margin: 0px; font-size: 15px; line-height: 1.8; letter-spacing: 0.3px; color: #2F2A20;\">Grain for grain, sun and rain</p><p style=\"margin: 0px; font-size: 14px; line-height: 1.8; letter-spacing: 0.3px; color: #6B4A2F;\">一粒一粒，日晒雨淋</p></section><section style=\"margin: 0px 0px 10px;\"><p style=\"margin: 0px; font-size: 15px; line-height: 1.8; letter-spacing: 0.3px; color: #2F2A20;\">Find my way in nature's chain</p><p style=\"margin: 0px; font-size: 14px; line-height: 1.8; letter-spacing: 0.3px; color: #6B4A2F;\">在自然的链条里，找到自己的路</p></section><section style=\"margin: 0px 0px 10px;\"><p style=\"margin: 0px; font-size: 15px; line-height: 1.8; letter-spacing: 0.3px; color: #2F2A20;\">Tune my body and my brain</p><p style=\"margin: 0px; font-size: 14px; line-height: 1.8; letter-spacing: 0.3px; color: #6B4A2F;\">把我的身体和头脑</p></section><section style=\"margin: 0px 0px 0px;\"><p style=\"margin: 0px; font-size: 15px; line-height: 1.8; letter-spacing: 0.3px; color: #2F2A20;\">To the music from the land</p><p style=\"margin: 0px; font-size: 14px; line-height: 1.8; letter-spacing: 0.3px; color: #6B4A2F;\">调到土地奏出的音乐上</p></section></section><p style=\"margin: 18px 0px 8px; font-size: 13px; line-height: 1.9; letter-spacing: 2px; color: #5F6657; text-align: center;\">[Verse 5]</p><section style=\"border-left: 3px solid #C9D8A8; padding-left: 14px; margin: 12px 0px;\"><section style=\"margin: 0px 0px 10px;\"><p style=\"margin: 0px; font-size: 15px; line-height: 1.8; letter-spacing: 0.3px; color: #2F2A20;\">Plant your rows straight and long</p><p style=\"margin: 0px; font-size: 14px; line-height: 1.8; letter-spacing: 0.3px... (line truncated to 2000 chars)"
+      },
+      {
+        "number": 16,
+        "text": "<section style=\"margin: 26px 0px 12px; text-align: center;\"><section style=\"display: inline-block; border-bottom: 2px solid #4F7A3A; padding: 0px 10px 4px;\"><p style=\"margin: 0px; font-size: 12px; letter-spacing: 3px; color: #4F7A3A;\">END</p></section><p style=\"margin: 10px 0px 0px; font-size: 20px; font-weight: bold; letter-spacing: 1px; color: #2F2A20;\">写在最后</p><p style=\"margin: 6px 0px 0px; font-size: 12px; letter-spacing: 2px; color: #3F6B4A;\">AFTERWORD</p></section>"
+      },
+      {
+        "number": 17,
+        "text": "<section style=\"background-color: #FFFFFF; border-radius: 12px; padding: 16px 18px; margin: 12px 0px; box-sizing: border-box;\"><p style=\"margin: 0px 0px 14px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #2F2A20; text-align: justify;\">先把最值得抄走的两句拿走。</p><p style=\"margin: 0px 0px 14px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #2F2A20; text-align: justify;\">第一句就是开头那四个词：<strong>inch by inch, row by row</strong>。英语里表示“慢慢来”的说法很多，这一句好在它不抽象——一寸，一行，都是能看见的单位。翻译时也不用舍近求远，中文的叠词正好接得住：“一寸一寸，一行一行。”</p><section style=\"background-color: #F2ECD9; border-left: 3px solid #4F7A3A; border-radius: 8px; padding: 12px 14px; margin: 14px 0px; box-sizing: border-box;\"><p style=\"margin: 0px 0px 8px; font-size: 14px; line-height: 1.9; color: #2F2A20;\"><strong>inch by inch, row by row</strong></p><p style=\"margin: 0px 0px 10px; font-size: 14px; line-height: 1.9; color: #6B4A2F;\"><strong>Inch by inch, row by row, I'm getting closer to the life I want.</strong></p><p style=\"margin: 0px; font-size: 13px; line-height: 1.9; color: #6B4A2F;\">比 “I will try my best” 具体得多。</p></section><p style=\"margin: 0px 0px 14px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #2F2A20; text-align: justify;\">第二句是 <strong>All it takes is a rake and a hoe and a piece of fertile ground.</strong> 句型 <strong>All it takes is + 名词</strong>，意思是“所需要的不过是……”。它天然带一种“别把它想复杂”的语气，很适合写建议、写方法。</p><section style=\"background-color: #F2ECD9; border-left: 3px solid #4F7A3A; border-radius: 8px; padding: 12px 14px; margin: 14px 0px; box-sizing: border-box;\"><p style=\"margin: 0px 0px 8px; font-size: 14px; line-height: 1.9; color: #2F2A20;\"><strong>All it takes is + 名词</strong></p><p style=\"margin: 0px 0px 10px; font-size: 14px; line-height: 1.9; color: #6B4A2F;\"><strong>All it takes is twenty minutes a day and a quiet corner.</strong></p><p style=\"margin: 0px; font-size: 13px; line-height: 1.9; color: #6B4A2F;\">歌里真正说的不是工具，而是：开始一件事，门槛可能比你想象的低。</p></section><p style=\"margin: 0px 0px 14px; fo... (line truncated to 2000 chars)"
+      },
+      {
+        "number": 18,
+        "text": "<section style=\"text-align: center; margin: 18px 0px;\"><section style=\"display: inline-block; width: 6px; height: 6px; border-radius: 6px; background-color: #C9D8A8; margin: 0px 4px;\"></section><section style=\"display: inline-block; width: 6px; height: 6px; border-radius: 6px; background-color: #4F7A3A; margin: 0px 4px;\"></section><section style=\"display: inline-block; width: 6px; height: 6px; border-radius: 6px; background-color: #C9D8A8; margin: 0px 4px;\"></section></section>"
+      },
+      {
+        "number": 19,
+        "text": "<section style=\"width: 30%; height: 1px; background-color: #C9D8A8; margin: 14px auto; box-sizing: border-box;\"></section>"
+      },
+      {
+        "number": 20,
+        "text": "<section style=\"text-align: center;\">"
+      },
+      {
+        "number": 21,
+        "text": "<p style=\"margin: 0px 0px 4px; font-size: 12px; line-height: 1.9; color: #5F6657;\">你点我播 · W7 · 第 3 期 ｜ 文字丨小编　图丨Pexels（可商用）</p>"
+      },
+      {
+        "number": 22,
+        "text": "<p style=\"margin: 0px; font-size: 12px; line-height: 1.9; color: #5F6657;\">歌词丨Garden Song — John Denver，词曲 David Mallett，版权归原版权方所有，仅作教学使用；中译为小编自译，非官方译本</p>"
+      },
+      {
+        "number": 23,
+        "text": "</section>"
+      },
+      {
+        "number": 24,
+        "text": "</section>"
+      }
+    ],
+    "totalLines": 24
+  }
+}

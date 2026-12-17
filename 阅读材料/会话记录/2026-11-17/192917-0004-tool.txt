@@ -1,0 +1,16 @@
+[du-archive] 2026-11-17T192917+08:00 | role=tool | blocks=text
+────────────
+=== env proxy ===
+=== winhttp ===
+=== test youtube ===
+YouTube OK: 200
+[stderr]
+netsh : The term 'netsh' is not recognized as the name of a cmdlet, function, script file, or operable program. Check 
+the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:288
++ ... Format-Table -AutoSize; Write-Output "=== winhttp ==="; netsh winhttp ...
++                                                             ~~~~~
+    + CategoryInfo          : ObjectNotFound: (netsh:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+

@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T171052+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+资料齐了：这首歌是 Stan Rogers 1977 年专辑《Fogarty's Cove》里的加拿大劳工民谣（Seth Staton Watkins 是翻唱并加了一段 bonus verse），歌词全文已从 mudcat（Fogarty's Cove 官方歌本来源）拿到。现在按第 3 期 GardenSong 的骨架写 D₀ 稿。

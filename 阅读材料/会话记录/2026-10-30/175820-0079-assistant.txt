@@ -1,0 +1,21 @@
+[du-archive] 2026-10-30T175820+08:00 | role=assistant | blocks=text
+────────────
+第八周的稿子做好了，产物两个文件：
+
+- **稿件：<稿件/2026-10-30_你点我播_TheIdiot_D₀.md>** —— D₀ 全稿（导语＋中英歌词全量＋结语＋内部资料）
+- **素材：<素材/歌词/the-idiot-lyrics.txt>** —— 歌词源文本存档
+
+**查到的关键事实（写进稿子前先过一遍）**
+
+1. **署名口径要先纠正**：《The Idiot》原作是**加拿大民谣歌手 Stan Rogers**（1949–1983），收在他 1977 年专辑《Fogarty's Cove》里；**Seth Staton Watkins 是翻唱版**，且他加了一段自写的 bonus verse（ChordU 条目注明）。所以稿件按 “Stan Rogers 原作 · Seth Staton Watkins 翻唱版” 写，标题栏也照这个口径。
+2. **歌词全文**从 mudcat.org DigiTrad 拿到，来源标注接近官方歌本（Songs From Fogarty's Cove p102，版权 Fogarty's Cove Music），可信度高 ✓。
+3. **主题**：东部工业小镇工人西赴炼油厂打工——“本可以留下领救济金（the Dole），但不拿白给的东西”，于是被叫"idiot"，整首歌是反讽式的自认。这个“嘴上自嘲、底下自尊”的反差就是全篇钩子。
+4. Wikipedia 在本环境抓不到（DNS 限制），专辑年份等两处标了 ⚠ 待核；Stan Rogers 33 岁死于空难这个点没写进正文，怕无源。
+
+**稿件要点**
+
+- **主标题（主推）**：他们叫我傻子，我把它当勋章；另备 4 个候选。
+- **教学点**：① *I could have stayed to take the Dole* → could have done 虚拟回顾；② 全歌反复的 *I suppose* → hedging 弱化断言；③ the Dole / dole out 词义辨析。
+- **待裁定**：Seth 版 bonus verse 要不要收录（还没核到全文）；配色建议新开“钢厂蓝灰”系；歌词需对照 Seth 录音逐句复核。
+
+需要我接着出 HTML 排版（成品 v0）的话，把配色和 bonus verse 裁定给我就能排。

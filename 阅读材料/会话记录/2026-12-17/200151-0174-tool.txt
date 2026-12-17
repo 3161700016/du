@@ -1,0 +1,138 @@
+[du-archive] 2026-12-17T200151+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\session\planner.rs</path>
+<type>file</type>
+<content>
+250:             && task.progress.command(kind, succeeded, reply)
+251:         {
+252:             self.reschedule.notify_one();
+253:             return true;
+254:         }
+255:         false
+256:     }
+257: 
+258:     async fn next_frame(&self) -> (u64, Vec<u8>) {
+259:         loop {
+260:             let (tx, rx) = oneshot::channel();
+261:             self.state.lock().unwrap().requested = Some(tx);
+262:             if let Ok(frame) = rx.await {
+263:                 return frame;
+264:             }
+265:             // The queued frame was dropped or superseded before transmission.
+266:         }
+267:     }
+268: 
+269:     pub(super) async fn run(&self, session: &Session<'_>) -> Result<()> {
+270:         session.ready.subscribe().wait_for(|ready| *ready).await?;
+271:         {
+272:             let state = self.state.lock().unwrap();
+273:             session.planner_log(&format!(
+274:                 "{} · {} Use /planner interval 30, /planner reports on|off, /planner status, pause or resume.",
+275:                 state.config.model, state.review_summary()
+276:             ));
+277:         }
+278:         session.planner_notice(&self.status()).await?;
+279:         let mut last_review = None;
+280:         loop {
+281:             let active = self.state.lock().unwrap().active();
+282:             tokio::select! {
+283:                 biased;
+284:                 _ = self.changed.notified() => {}
+285:                 result = self.review(session, &mut last_review), if active => {
+286:                     if let Err(error) = result {
+287:                         let held = self.revise(|s| s.paused = true);
+288:                         session.hold_if_needed(held).await?;
+289:                         session.planner_notice(&format!("Review failed ({error}). Paused. Type /planner resume to retry.")).await?;
+290:                     }
+291:                 }
+292:             }
+293:         }
+294:     }
+295: 
+296:     // Reports and timing changes can move the deadline without canceling an in-flight turn.
+297:     async fn wait_for_review(&self, last: Instant) {
+298:         loop {
+299:             let deadline = self.state.lock().unwrap().review_at(last);
+300:             if deadline <= Instant::now() {
+301:                 return;
+302:             }
+303:             tokio::select! {
+304:                 _ = sleep_until(deadline) => {}
+305:                 _ = self.reschedule.notified() => {}
+306:             }
+307:         }
+308:     }
+309: 
+310:     async fn review(&self, session: &Session<'_>, last_review: &mut Option<Instant>) -> Result<()> {
+311:         if let Some(last) = *last_review {
+312:             self.wait_for_review(last).await;
+313:         }
+314:         let (epoch, jpeg) = self.next_frame().await;
+315:         if session.freshness.fresh_epoch() != Some(epoch) {
+316:             return Ok(());
+317:         }
+318:         let (context, exchange, reports, config) = {
+319:             let mut state = self.state.lock().unwrap();
+320:             // The interval may have been lengthened while waiting for this frame.
+321:             if last_review.is_some_and(|last| state.review_at(last) > Instant::now()) {
+322:                 return Ok(());
+323:             }
+324:             state.urgent = false;
+325:             let Some(task) = &state.task else {
+326:                 return Ok(());
+327:             };
+328:             let context = json!({
+329:                 "platform":session.opts.mode,
+330:                 "session_context":session.opts.context(),
+331:                 "session_notes":state.session_notes,
+332:                 "elapsed_seconds":session.start.elapsed().as_secs(),
+333:                 "task":task
+334:             });
+335:             (
+336:                 context,
+337:                 task.exchange.clone(),
+338:                 task.progress.new_reports,
+339:                 state.config.clone(),
+340:             )
+341:         };
+342:         *last_review = Some(Instant::now());
+343:         let call = timeout(
+344:             Duration::from_secs(25),
+345:             self.model.review(&config, &context, exchange, &jpeg),
+346:         )
+347:         .await
+348:         .context("Planner timed out")??;
+349:         let permit = session.outgoing.reserve().await.context("Peer closed")?;
+350:         if session.freshness.fresh_epoch() != Some(epoch) {
+351:             return Ok(());
+352:         }
+353:         let outcome = self.apply(call, reports)?;
+354:         if outcome.release {
+355:             self.release.notify_one();
+356:         }
+357:         if let Some(event) = outcome.event {
+358:             session.send_event(permit, event);
+359:         } else {
+360:             drop(permit);
+361:         }
+362:         if let Some(message) = outcome.notice {
+363:             session.planner_notice(&message).await?;
+364:         }
+365:         Ok(())
+366:     }
+367: 
+368:     fn apply(&self, mut call: Call, reports: u64) -> Result<Outcome> {
+369:         let mut state = self.state.lock().unwrap();
+370:         let task = state.task.as_mut().context("No current goal")?;
+371:         let mut out = Outcome::default();
+372:         if task.progress.new_reports > reports && call.tool == Tool::FinishTask {
+373:             // Let the parent see a late blocker before declaring success.
+374:             return Ok(out);
+375:         }
+376:         let result = match call.tool {
+377:             Tool::SetDirective | Tool::MessageSkydive => {
+378:                 let directive = call.tool == Tool::SetDirective;
+379:                 ensure!(
+
+(Showing lines 250-379 of 597. Use offset=380 to continue.)
+</content>

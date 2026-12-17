@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T180151+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call,tool-call
+────────────
+工程目录就绪。现在写入 `main.tex` 和三个章节的正文：

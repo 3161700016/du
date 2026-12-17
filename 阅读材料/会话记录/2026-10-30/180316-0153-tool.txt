@@ -1,0 +1,10 @@
+[du-archive] 2026-10-30T180316+08:00 | role=tool | blocks=text
+────────────
+
+>                                            another MiKTeX installation.
+>       --import-all                         Import all installed packages from
+>                                            another MiKTeX installation.
+        --pick-repository-url                Pick a suitable package repository
+
+
+

@@ -1,0 +1,41 @@
+[du-archive] 2026-12-17T194033+08:00 | role=tool | blocks=text
+────────────
+
+
+ProcessId   : 24968
+CommandLine : "C:\Program Files\Adobe\Adobe Creative Cloud Experience\libs\node.exe" "C:\Program Files\Adobe\Adobe Creative Cloud Experience\js\main.js"
+
+ProcessId   : 32004
+CommandLine : "C:\Users\31617\AppData\Local\OpenAI\Codex\runtimes\cua_node\03b1cdac8af3a530\bin\node.exe" --experimental-vm-modules C:\Users\31617\AppData\Local\Temp\.tmp5UbSH9\kernel.js --session-id 4b98ca1ed53b49b8b5e9a9fb842e5d39 --working-dir C:\Users\31617\Desktop\理科物理实验IV
+
+ProcessId   : 39172
+CommandLine : "D:\Program Files\nodejs\node.exe" 项目\渡的大脑\du-os\server.js 
+
+ProcessId   : 39200
+CommandLine : "D:\Program Files\nodejs\node.exe" 中转站-server.js 
+
+
+
+
+--- - Copy files ---
+
+LastWriteTime          Length Name                 
+-------------          ------ ----                 
+12/13/2026 10:09:32 PM  10158 选题-你点我播-备选歌单.md      
+12/13/2026 10:04:48 PM  12752 配色模板.json            
+12/13/2026 10:02:12 PM   2723 核对-lyrics-w14.mjs    
+12/13/2026 10:00:12 PM    959 语料抓取-lyrics-w14.mjs  
+12/6/2026 10:36:47 PM   23457 选题-文史哲艺-用英语看懂16件名作.md
+11/13/2026 12:22:19 PM  18191 项目摘要.txt             
+10/30/2026 5:39:02 PM   15242 选题-悦读乐谈-2026秋季学期提纲.md
+9/19/2026 7:31:20 PM     2401 核对-08.mjs            
+
+
+
+--- webroot head/port in - Copy server ---
+// 运行：node 中转站-server.js （端口 3082 已持久排除 winnat）
+import fs from 'node:fs'
+import path from 'node:path'
+import http from 'node:http'
+import { fileURLToPath } from 'node:url'
+

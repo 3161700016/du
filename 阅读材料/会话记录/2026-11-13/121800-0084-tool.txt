@@ -1,0 +1,17 @@
+[du-archive] 2026-11-13T121800+08:00 | role=tool | blocks=text
+────────────
+exit=0
+True
+[stderr]
+chrome.exe : [27168:25428:1113/001758.604:ERROR:chrome\browser\extensions\external_registry_loader_win.cc:147] Missing 
+value path for key Software\Google\Chrome\Extensions\dngcpimnedloihjnnfngkgjoidhnaolf.
+At line:1 char:272
++ ... t-profile"; & $chrome --headless=new --no-sandbox --disable-gpu --hid ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([27168:25428:11...ngkgjoidhnaolf.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[27168:25428:1113/001758.604:ERROR:chrome\browser\extensions\external_registry_loader_win.cc:147] Missing value path 
+for key Software\Google\Chrome\Extensions\fcoeoabgfenejglbffodgkkbkcdhcgfn.
+1859289 bytes written to file C:\Users\31617\AppData\Local\Temp\shot-plague.png
+

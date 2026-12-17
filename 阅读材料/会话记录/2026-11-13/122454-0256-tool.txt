@@ -1,0 +1,30 @@
+[du-archive] 2026-11-13T122454+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\大学英语公众号 - Copy\稿件\2026-11-13_你点我播_MaybeTomorrow_D₀.md</path>
+<type>file</type>
+<content>
+180: · take my time：不着急、慢慢来
+181: · wanna / 'cause：口语省音，与前面各期口径一致
+182: 
+183: 【设计规格 · night-harbor（新增，已注册 配色模板.json）】
+184: · deep 深海蓝 #1B2A41（题头卡底／正文／标题）
+185: · slate 钢青 #2E4A62（副题、段标签、中文歌词行；白/米底 8:1 以上）
+186: · steel 钢蓝 #5C7A8A（PART 下划线、装饰点；浅底 4.0:1，只作 15px 以上或线）
+187: · mist 雾蓝 #A8BFC9（歌词卡竖线、组件虚线框、三点右侧珠；浅底只作线，深底可作字）
+188: · sand 沙色 #E8D9B5（题头副题与摘要行、副歌卡底）
+189: · amber 琥珀 #F2A65A（题头细线、深底小字、三点左珠）
+190: · rust 铁锈 #C1543A（引语块竖条、重点字、副歌卡竖条）
+191: · cream 米底 #F6F0E2（页面底）／cream2 暖白 #FBF6EA（引语卡、歌曲组件位）
+192: · gray 灰蓝 #4E6474（图注、出处行、页脚；白底 6.0:1）
+193: · white 卡白 #FFFFFF（正文卡、歌词卡）
+194: · 结构色：border #E6DCC3（白卡描边）／line #E3D6B8（页脚细线）
+195: · 红线：steel 4.0:1 不承担 13px 以下小字；amber 在浅底只作线与点（1.9:1）；rust 在浅底只作 ≥15px 粗体、竖条与符号（4.6:1 白底）；12px 说明字一律 gray/slate
+196: · 组件：题头（deep 圆角卡＋27px 标题＋沙色细线＋导语摘要＋点歌人行）／歌曲组件插入位（steel 虚线框）／引语块（cream2 底＋左竖条 rust＋EN 粗体 deep＋CN slate＋出处 gray）／两段歌词卡（白底 radius 12，段标签居中 gray，逐行左竖条 3px mist，EN 15px deep＋CN 14px slate，行距 1.8）／**副歌卡中段**（沙色浅底 #F7EFDD＋左竖条 rust＋EN 15px 粗）——副歌是这首歌的钩子，给它一层色；标题 14 字超版心，在逗号处手动断成两行；／正文图（width 100%，radius 8，图注 gray 12px）／文末（三点 amber–rust–mist＋30% 细线＋三行署名）
+197: · 微信清洗：只用 section 嵌套＋内联样式＋img，无 flex/position/class；直链只用 images.pexels.com
+198: 
+199: 【图片位】
+200: · hero 封面 2.35:1：夜路上的两排路灯（Pexels 9313773 · Alexey Demidov）→ 素材/图片/07-maybe-tomorrow/封面-2.35x1.jpg
+201: · body-1 4:3：乌云下穿过田野的土路（Pexels 708188 · Onanini），放在 PART 01 第 2 段后
+
+(Showing lines 180-201 of 211. Use offset=202 to continue.)
+</content>

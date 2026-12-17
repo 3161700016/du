@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T192917+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+我先检查一下环境：yt-dlp、ffmpeg 和网络连通性。

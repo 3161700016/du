@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T195019+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+下载速度只有 ~50 KiB/s，按这个速度需要 4.5 小时。原因是 YouTube 限速。我先停掉这个任务，测一下不同格式和客户端的实际带宽。

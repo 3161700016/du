@@ -1,0 +1,12 @@
+[du-archive] 2026-10-30T175329+08:00 | role=tool | blocks=text
+────────────
+count: 3
+—BLOCK 1—
+DELACROIX, FERDINAND VICTOR EUGÈNE (1798–1863), French historical painter, <strong style="color: #9C79D4;">leader of the Romantic movement</strong>, was born at Charenton-St-Maurice, near Paris, on the 26th of April 1798. His father Charles Delacroix (1741–1805) was a partisan of the most violent faction during the time of the Revolution, and was foreign minister under the Directory.
+
+—BLOCK 2—
+Delacroix’s <strong style="color: #9C79D4;">acknowledged power and yet want of success</strong> with artists and critics—Thiers being his only advocate—perhaps mainly resulted from his bravura and rude dash in the use of the brush, at a time when smooth roundness of surface was general. His first important picture, “Dante and Virgil,” was painted in his own studio; and when Guérin went to see it he <strong style="color: #9C79D4;">flew into a passion</strong>, and told him his picture was absurd, detestable, exaggerated. “Why ask me to come and see this? You knew what I must say.”
+
+—BLOCK 3—
+His opportunity came with the revolution of 1830. During the three <strong style="color: #9C79D4;">“July days”</strong> the duke kept himself discreetly in the background, retiring first to Neuilly, then to Raincy. ……The next day, <strong style="color: #9C79D4;">wrapped in a tricolour scarf and preceded by a drummer</strong>, he went on foot to the Hôtel de Ville—the headquarters of the republican party—where he was publicly embraced by Lafayette ……
+

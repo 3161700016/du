@@ -1,0 +1,66 @@
+[du-archive] 2026-12-10T152702+08:00 | role=tool | blocks=text
+────────────
+proxyForUrl 51758860
+function proxyForUrl(policy, url) {
+	const proxy = url.protocol === "https:" ? policy.httpsProxy : url.protocol === "http:" ? policy.httpProxy : void 0;
+	if (proxy === void 0) return void 0;
+	if (isLoopbackHost(url.hostname)) return void 0;
+	return bypassesProxy(policy.noProxy, url) ? void 0 : proxy;
+}
+//#endregion
+//#region lib/types/install.js
+/**
+* Proxy installation: the transport half of this package. It owns undici's global dispatcher and the
+* process-wide record of which policy is active.
+*
+* `undici` is imported dynamically so the pure {@link ProxyPolicy} half stays loadable where no Node
+* transport exists, matching how `dsh-web-fetch-http` defers its own transport import.
+* @module @deepseek-ai/dsh-http-proxy/install
+*/
+/** The active policy, or `undefined` until one is installed. Process-wide, like the dispatcher it tracks. */
+let active;
+/**
+* The proxy environment as the user exported it, or `undefined` when no policy is installed.
+*
+* Owned by the OUTERMOST install: one layered over the launcher's would otherwise record the outer
+* policy's published values as if the user had written them, and
+* hand every child a normalization the user never asked for.
+*
+* {@link proxyEnvironmentForChild} keeps a value the user set rather than the one this process resolved from
+* it, so a SOCKS proxy `curl` can use is not replaced by an HTTP proxy named for another scheme.
+*/
+let inheritedProxyEnv;
+/** The dispatcher installed with {@link active}, so a route can hand back the one already routing. */
+let installed;
+/** A route that sends nothing through a proxy, shared because it carries no per-request state. */
+const DIRECT_ROUTE = { proxied: false };
+/**
+* Decide how to send one request, and hand back the transport that decision assumed.
+*
+* @param url - the request URL
+
+matchesNoProxy -1
+
+withLoopback 51753348
+function withLoopback(noProxy) {
+	const entries = (noProxy ?? "").split(/[,\s]+/).map((entry) => entry.trim()).filter((entry) => entry !== "");
+	if (entries.includes("*")) return "*";
+	const present = new Set(entries.map((entry) => entry.toLowerCase()));
+	return [...entries, ...LOOPBACK_NO_PROXY.filter((entry) => !present.has(entry))].join(",");
+}
+/**
+* Split one bypass entry into host and optional port.
+*
+* A bare IPv6 literal carries several colons and no port, so only a single-colon entry splits;
+* a bracketed literal takes its port from after the bracket. Getting this wrong is how undici
+* turns `::1` into host `:` port `1`.
+*
+* @param entry - one already-trimmed bypass entry.
+* @returns the entry's host and, when it carries one, its port.
+*/
+function splitHostPort(entry) {
+	if (entry.startsWith("[")) {
+		const close = entry.indexOf("]");
+		if (close !== -1) {
+			const rest = entry.s
+

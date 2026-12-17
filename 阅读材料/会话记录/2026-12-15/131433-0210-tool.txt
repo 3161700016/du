@@ -1,0 +1,36 @@
+[du-archive] 2026-12-15T131433+08:00 | role=tool | blocks=text
+────────────
+lines with inline $$: [] count 0
+number of $$ lines 28
+control chars [] 0
+---
+
+$$
+R=\frac{U}{I},\qquad I_{\rm ph}=I_{\rm light}-I_{\rm dark}\approx I_{\rm light}
+$$
+
+---
+
+$$
+I=K E^{\gamma}
+$$
+
+---
+
+$$
+\frac{R_{\rm 暗}}{R_{\rm 亮}}=320.7 .
+$$
+
+---
+
+$$
+I=0.02458\,E^{0.7349}\quad (I:{\rm mA},\ E:{\rm lx}),\qquad R^2=0.99903 .
+$$
+
+---
+
+$$
+R=347.6\,E^{-0.7516}\quad (R:{\rm k}\Omega,\ E:{\rm lx}),\qquad R^2=0.99968 .
+$$
+
+

@@ -1,0 +1,3 @@
+[du-archive] 2026-12-07T150131+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+现在的代理是全局的，DeepSeek 和智谱也会被带进去。我先确认这两个官方接口的域名，以及 DSH 的 `NO_PROXY` 是按主机名绕过的，再改成只有 packy 走代理。

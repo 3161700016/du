@@ -1,0 +1,39 @@
+[du-archive] 2026-12-07T145534+08:00 | role=tool | blocks=text
+────────────
+== app dir root
+
+Name                              Length
+----                              ------
+7zip-installer-COPYING.txt         27032
+7zip-installer-LICENSE.txt          6341
+chrome_100_percent.pak            719654
+chrome_200_percent.pak           1269017
+d3dcompiler_47.dll               4741488
+DeepSeek Harness.exe           244481512
+dxcompiler.dll                  25758184
+dxil.dll                         1509760
+ffmpeg.dll                       3126760
+icudtl.dat                      10876560
+LICENSE.electron.txt                1096
+LICENSES.chromium.html          20472827
+resources.pak                   12435136
+snapshot_blob.bin                 368776
+Uninstall DeepSeek Harness.exe    288136
+v8_context_snapshot.bin           742208
+version                                6
+vk_swiftshader.dll               5533672
+vk_swiftshader_icd.json              106
+vulkan-1.dll                      952296
+
+
+
+== apps in repo
+
+Name
+----
+cli 
+web 
+
+
+
+

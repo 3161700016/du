@@ -1,0 +1,62 @@
+[du-archive] 2026-11-08T182746+08:00 | role=tool | blocks=text
+────────────
+《文史哲艺》第 6 期 · W7 · 最后的晚餐 · D₁ 稿（重构思）
+撰稿：小编 ｜ 栏目：文史哲艺（用英语看懂 16 件名作）｜ 2026-10-23
+说明（内部）：按久阳 10-23 指令重构思，取代 2026-09-19 D₀。主线＝“光环被换成一扇窗”；结构按七模块＋经典一句。MD＝内容＋板式规格单一可信源；HTML 另落 `成品/2026-10-23-last-supper-v1.html`。原 D₀／v0 保留不删，供对照。
+
+---
+
+【主标题】他删掉了光环，只留下一扇窗
+
+【栏目标识行】USTB ENGLISH · 文史哲艺 · 第 6 期 · W7 ｜ THE LAST SUPPER · LEONARDO DA VINCI · 1495–1497
+
+【备选标题 ×5】
+1. 他删掉了光环，只留下一扇窗（现用）
+2. 画里没有光环，只有一扇窗
+3. 那扇窗，就是光环
+4. 犹大背对着我们
+5. 一句话之后，十二个人开始动
+
+【引语块】
+"by the central of these openings ... the head and shoulders of the Saviour are framed in."
+"基督的头和肩，被正中那扇窗框住。"
+—— Encyclopædia Britannica, 11th ed.（1911），公版
+
+【导语】
+你记得《最后的晚餐》里有光环吗？其实没有。基督的头后面是一扇窗，窗外是天空；米兰的官方导览手册写得很直接：这片天光，替代了传统的光环。
+
+更反常识的是犹大。他没有坐在桌子对面，也没有被单独隔开；他和所有人并排，是唯一背对观众的人，脸留在阴影里。
+
+这一期我们把这张画当成一台戏来看：先看窗，再看手，最后看那面正在消失的墙。
+
+【图位① · 主图 1.92:1】
+直链：https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Leonardo_da_Vinci_%281452-1519%29_-_The_Last_Supper_%281495-1498%29.jpg/1280px-Leonardo_da_Vinci_%281452-1519%29_-_The_Last_Supper_%281495-1498%29.jpg （HEAD 200 验活 10-23）
+图注：《最后的晚餐》（Il Cenacolo），列奥纳多·达·芬奇，约 1495–1497，米兰恩宠圣母堂修道院食堂壁画（图源：Wikimedia Commons，公版）
+
+────────────────
+【第一幕 · 一句话之后的一秒】
+────────────────
+标注行：约 289 WORDS · 阅读需要 3 分钟（三块英文合计）
+
+达·芬奇选的不是“分发饼和酒”，而是那句话之后的一秒——“你们中间有一个人要出卖我。”话已出口，还没有人回答。
+
+他先写了一份“动作脚本”。在笔记里，他一条条记下每个人在干什么。这些句子不像画论，更像导演给演员的分镜。
+
+【语料块 A ｜ Leonardo's Script（约 163 words）】
+One who was drinking and has left the glass in its position and turned his head towards the speaker.
+
+Another, twisting the fingers of his hands together turns with stern brows to his companion. Another with his hands spread open shows the palms, and shrugs his shoulders up his ears making a mouth of astonishment.
+
+Another speaks into his neighbour's ear and he, as he listens to him, turns towards him to lend an ear, while he holds a knife in one hand, and in the other the loaf half cut through by the knife. Another who has turned, holding a knife in his hand, upsets with his hand a glass on the table.
+
+Another lays his hand on the table and is looking. Another blows his mouthful. Another leans forward to see the speaker shading his eyes with his hand. Another draws back behind the one who leans forward, and sees the speaker between the wall and the man who is leaning.
+
+出处行：出处丨Leonardo da Vinci, *Notebooks*, “Notes on the Last Supper” §665–666，Jean Paul Richter 英译（1888）· Project Gutenberg #5000 · 公版
+
+画里，他真的把人分成了四组，每组三人，每组用一个自然的动作扣住下一组。你顺着一只手看过去，就会被交给下一个人。
+
+犹大也在其中。他不是站在对面，而是坐在人群里，身体往后缩，脸在阴影里，手里攥着钱袋。他肘边有一只打翻的盐罐。有意思的是，达·芬奇笔记里写的是“打翻一只杯子”；今天我们看到的画里，那是一只盐罐。一个动作，从草稿到成品，改了。
+
+【名家点评 ｜ 瓦萨里，1550】
+Leonardo succeeded to perfection in expressing the doubts an
+

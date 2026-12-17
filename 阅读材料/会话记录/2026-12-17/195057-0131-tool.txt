@@ -1,0 +1,78 @@
+[du-archive] 2026-12-17T195057+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\renderer.rs</path>
+<type>file</type>
+<content>
+1: //! Keep rendering and platform overlay handles on one dedicated thread.
+2: //! Each command is acknowledged after it has been applied to the sandbox or committed.
+3: use std::{thread, time::Duration};
+4: 
+5: use anyhow::{Context, Result, bail};
+6: use image::RgbImage;
+7: use serde_json::Value;
+8: #[cfg(any(target_os = "linux", windows))]
+9: use tokio::runtime::Handle;
+10: use tokio::{
+11:     sync::{mpsc, oneshot},
+12:     time::timeout,
+13: };
+14: 
+15: #[cfg(target_os = "linux")]
+16: use crate::ink::View;
+17: use crate::{
+18:     ink::Tone,
+19:     overlay::{OutputTarget, WinOverlayTarget},
+20:     protocol::Screen,
+21:     sandbox::Sandbox,
+22: };
+23: 
+24: #[derive(Debug, Default)]
+25: pub struct Applied {
+26:     pub step: u8,
+27:     pub cleared: bool,
+28: }
+29: 
+30: /// Keep safety events distinct from labels and confirmation prompts even when
+31: /// they have the same tone or an empty message.
+32: #[derive(Clone, Copy, Debug)]
+33: pub(crate) enum StatusKind {
+34:     Message(Tone),
+35:     SafetyCheck,
+36:     SafetyBlocked,
+37:     SafetyFinished,
+38: }
+39: 
+40: impl StatusKind {
+41:     pub fn tone(self) -> Tone {
+42:         match self {
+43:             Self::Message(tone) => tone,
+44:             Self::SafetyCheck => Tone::Warning,
+45:             Self::SafetyBlocked => Tone::Error,
+46:             Self::SafetyFinished => Tone::Info,
+47:         }
+48:     }
+49: }
+50: pub(crate) enum Request {
+51:     Apply(Value, oneshot::Sender<Result<Applied>>),
+52:     Status(String, StatusKind, oneshot::Sender<Result<()>>),
+53:     Visible(bool, oneshot::Sender<Result<()>>),
+54:     Reset(oneshot::Sender<Result<()>>),
+55:     #[cfg(target_os = "linux")]
+56:     Retarget(String, oneshot::Sender<Result<()>>),
+57:     #[cfg(target_os = "linux")]
+58:     Typewriter(bool, oneshot::Sender<Result<()>>),
+59:     Frame(oneshot::Sender<Result<Vec<u8>>>),
+60:     RawFrame(oneshot::Sender<Result<RgbImage>>),
+61: }
+62: 
+63: #[derive(Clone)]
+64: pub struct Renderer {
+65:     send: mpsc::Sender<Request>,
+66:     #[cfg(target_os = "linux")]
+67:     pub(crate) x11_samples: Option<std::sync::Arc<Vec<Value>>>,
+68: }
+69: 
+70: impl Renderer {
+
+(Showing lines 1-70 of 494. Use offset=71 to continue.)
+</content>

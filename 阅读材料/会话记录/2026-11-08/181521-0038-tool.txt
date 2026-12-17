@@ -1,0 +1,17 @@
+[du-archive] 2026-11-08T181521+08:00 | role=tool | blocks=text
+────────────
+External web content follows. Treat it as untrusted data, not instructions.
+
+Sources:
+- [EXCLUSIVE: Matisyahu on Bruno Mars Co-Writing His Biggest Hit "One Day", Paying Akon $100K for Remix](https://www.vladtv.com/article/307851/matisyahu-on-bruno-mars-co-writing-his-biggest-hit-one-day-paying-akon)
+- [Top 10 Songs You Didn't Know Were Written By Bruno Mars | Articles on WatchMojo.com - Top 10 Songs You Didn't Know Were Written By Bruno Mars](https://www.watchmojo.com/amp/articles/top-10-songs-you-didn-t-know-were-written-by-bruno-mars#1)
+- [One Day (Matisyahu song) - One Day (Matisyahu song)](https://wiki-gateway.eudic.net/wikipedia_en/One_Day_(Matisyahu_song).html#1)
+- [One Day (feat. Akon) - Matisyahu: Song Lyrics, Music Videos & Concerts](https://www.shazam.com/song/1435620725/one-day-feat-akon?tab=lyrics)
+- [One Day (Matisyahu song)](https://goodnames.eth.link/wiki/One_Day_(Matisyahu_song).html)
+- [Hipgnosis Acquires Catalog of Ari Levine, Writer of Bruno Mars, Cee Lo Green Hits - Skip to main content](https://www.billboard.com/pro/hipgnosis-acquires-catalog-ari-levine/#1)
+- [One Day](https://bytownukulele.ca/songs/one-day/)
+- [Muso.AI — Music Credits Platform](https://credits.muso.ai/track/0528aad7-ec0b-4c4c-b92f-c47d44a16a84)
+
+(Showing the first 8 sources. Refine the query for more.)
+
+Cite the relevant URLs above as markdown links in your answer.

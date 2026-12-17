@@ -1,0 +1,5 @@
+[du-archive] 2026-11-17T193930+08:00 | role=tool | blocks=text
+────────────
+=== pypi reachability ===
+pypi OK 200
+

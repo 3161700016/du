@@ -1,0 +1,3 @@
+[du-archive] 2026-12-07T143726+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call,tool-call,tool-call
+────────────
+明白，方向定为：**走代理，并让 DSH 默认走代理**。分三步：先确认 7877 代理活着、packyapi.com 走代理通不通；再查 DSH 代码里支不支持代理环境变量；最后看 DSH 是怎么启动的，把“默认走代理”落到启动配置里。

@@ -1,0 +1,16 @@
+[du-archive] 2026-12-07T185508+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\.env</path>
+<type>file</type>
+<content>
+1: # DSH 默认走本地代理（2026-12-07 配置）
+2: # 原因：www.packyapi.com 直连 TCP 超时，仅经本地代理可达；DSH host 会把
+3: # 这里的代理装进 undici 全局 dispatcher（所有 LLM fetch 生效），并发布给子进程。
+4: # 注意：本机代理客户端（127.0.0.1:7877）必须保持运行，否则 DSH 外网请求会失败。
+5: HTTP_PROXY=http://127.0.0.1:7877
+6: HTTPS_PROXY=http://127.0.0.1:7877
+7: # loopback（localhost/127.0.0.1/::1）DSH 会自动附加，这里显式写一份便于阅读
+8: NO_PROXY=localhost,127.0.0.1,::1
+
+(End of file - total 8 lines)
+</content>

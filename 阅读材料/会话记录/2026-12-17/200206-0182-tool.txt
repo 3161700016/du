@@ -1,0 +1,88 @@
+[du-archive] 2026-12-17T200206+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\session.rs</path>
+<type>file</type>
+<content>
+1264:                                     json!({"kind":"log","message":format!("[ACTION] {summary}")}),
+1265:                                 )
+1266:                                 .await?;
+1267:                                 } else {
+1268:                                     println!("[ACTION] {summary}");
+1269:                                 }
+1270:                             }
+1271:                             (Ok(false), None) if reply => {
+1272:                                 let text = reply_text.unwrap_or_default();
+1273:                                 if self.opts.transport() == Transport::Rust {
+1274:                                     println!("[SKYDIVE TEXT] {}", marker_text(text));
+1275:                                 }
+1276:                                 if !text.trim().is_empty() {
+1277:                                     self.notify(SessionEvent::Reply(text.to_owned()));
+1278:                                 }
+1279:                                 if self.opts.speak_labels()
+1280:                                     && let Some(mut readback) = speech
+1281:                                 {
+1282:                                     let speaker_device = self.opts.speaker_device();
+1283:                                     readback
+1284:                                         .get_or_insert_with(|| Readback::start(speaker_device))
+1285:                                         .add(text);
+1286:                                 }
+1287:                             }
+1288:                             (Ok(false), None) => {}
+1289:                         }
+1290:                     }
+1291:                     if !results.is_empty() {
+1292:                         println!(
+1293:                             "[{:5.2}s] [CLIENT -> SKYDIVE] computer.command.results ({} cmds)",
+1294:                             self.start.elapsed().as_secs_f64(),
+1295:                             results.len()
+1296:                         );
+1297:                         self.event(protocol::acknowledgment(results, backend.modifiers()))
+1298:                             .await?;
+1299:                     }
+1300:                     backend.check_input()?;
+1301:                     ensure!(
+1302:                         backend.capture.current_epoch().is_some(),
+1303:                         "Display unavailable"
+1304:                     );
+1305:                     if !steered && backend.step == 2 && !self.opts.steer_on_step2.is_empty() {
+1306:                         steered = true;
+1307:                         self.submit_text(&self.opts.steer_on_step2).await?;
+1308:                     }
+1309:                     if stop || self.opts.sandbox_task() && backend.step == 3 {
+1310:                         if stop {
+1311:                             self.disconnected("Remote hangup");
+1312:                             println!("[DONE] Session ended by model");
+1313:                         } else {
+1314:                             println!("[DONE] Both targets clicked");
+1315:                         }
+1316:                         sleep(Duration::from_millis(250)).await;
+1317:                         break;
+1318:                     }
+1319:                 }
+1320:             }
+1321:         }
+1322:         Ok(())
+1323:     }
+1324: 
+1325:     async fn clear_overlay(&self, renderer: Option<&Renderer>) -> Result<()> {
+1326:         let mut speech = self.speech.lock().await;
+1327:         self.freshness.capture.clear_banner();
+1328:         let result = match renderer {
+1329:             Some(renderer) => renderer
+1330:                 .apply(&json!({"type":"annotations.clear"}))
+1331:                 .await
+1332:                 .map(|_| ()),
+1333:             None => Ok(()),
+1334:         };
+1335:         self.cancel_speech(&mut speech);
+1336:         result
+1337:     }
+1338: 
+1339:     async fn set_overlay_visible(&self, renderer: Option<&Renderer>, visible: bool) {
+1340:         match renderer {
+1341:             Some(renderer) => {
+1342:                 if let Err(error) = renderer.set_visible(visible).await {
+1343:                     eprintln!("[OVERLAY] Visibility change failed: {error:#}");
+
+(Showing lines 1264-1343 of 3711. Use offset=1344 to continue.)
+</content>

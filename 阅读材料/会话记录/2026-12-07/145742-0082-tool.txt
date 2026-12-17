@@ -1,0 +1,88 @@
+[du-archive] 2026-12-07T145742+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\discovery.ts</path>
+<type>file</type>
+<content>
+1: /**
+2:  * Answering "which models can this provider serve?" for the configuration
+3:  * surface's "fetch available models" action.
+4:  *
+5:  * A route the installed pi-ai catalog ships is answered **from that catalog**,
+6:  * with no network call at all: pi-ai's registry is the authoritative list for
+7:  * its own providers, and it carries the capacities a listing endpoint would
+8:  * not disclose. Only a route the catalog does not describe — a gateway, a
+9:  * self-hosted server — is interrogated over the wire.
+10:  *
+11:  * Neither path is a catalog refresh. Nothing here is stored: the request
+12:  * carries a draft the user is still editing, and the reply is candidate
+13:  * metadata the surface offers for adoption. `settings.yaml` remains the only
+14:  * thing that decides what a route serves.
+15:  *
+16:  * Only OpenAI-compatible protocols are interrogated. Their listing is the one
+17:  * shape a gateway, a self-hosted server, and the official endpoints all agree
+18:  * on, which is the case this action exists for; every other protocol reports
+19:  * that it cannot be interrogated so the surface falls back to hand-entry
+20:  * rather than guessing a response shape.
+21:  *
+22:  * @module dsh-llm-pi-ai/discovery
+23:  */
+24: 
+25: import { INVALID_CREDENTIAL_CODE, LlmError, normalizeApiKey } from '@deepseek-ai/dsh-llm'
+26: import type { LlmDiscoveredModel, LlmModelDiscoveryRequest } from '@deepseek-ai/dsh-llm'
+27: import { attributionHeaders } from '@deepseek-ai/dsh-llm'
+28: import { catalogModels } from './catalog.ts'
+29: 
+30: /**
+31:  * Protocols whose model listing this module can read: the two that speak
+32:  * OpenAI's `GET /models` shape with bearer auth. Azure is absent despite its
+33:  * OpenAI lineage — it authenticates with an `api-key` header and requires an
+34:  * `api-version` query — and Codex authenticates through OAuth; guessing at
+35:  * either would report an authentication failure as a provider with no models.
+36:  * pi-ai's remaining protocols are absent for the same reason.
+37:  */
+38: const LISTABLE_PROTOCOLS: ReadonlySet<string> = new Set([
+39:   'openai-completions',
+40:   'openai-responses',
+41: ])
+42: 
+43: /**
+44:  * Endpoint replies larger than this are refused. The endpoint is whatever URL
+45:  * the user typed, so the ceiling holds on the bytes actually read rather than
+46:  * on the length the server claims — the same two-stage shape `dsh-web-fetch`
+47:  * uses for its own caller-supplied URLs, except that a truncated model listing
+48:  * is not parseable, so overflow rejects instead of truncating.
+49:  */
+50: const MAX_RESPONSE_BYTES = 4 * 1024 * 1024
+51: 
+52: /** One entry of an OpenAI-compatible `GET /models` reply. */
+53: interface ListingEntry {
+54:   id?: unknown
+55:   /** Common gateway extensions; absent from the official listings. */
+56:   name?: unknown
+57:   display_name?: unknown
+58:   context_window?: unknown
+59:   context_length?: unknown
+60:   max_tokens?: unknown
+61:   max_output_tokens?: unknown
+62: }
+63: 
+64: /** A positive integer field of a listing entry, or `undefined` when absent or unusable. */
+65: function capacity(...candidates: readonly unknown[]): number | undefined {
+66:   for (const candidate of candidates) {
+67:     if (typeof candidate === 'number' && Number.isInteger(candidate) && candidate > 0) return candidate
+68:   }
+69:   return undefined
+70: }
+71: 
+72: /** A non-empty string field of a listing entry, or `undefined`. */
+73: function label(...candidates: readonly unknown[]): string | undefined {
+74:   for (const candidate of candidates) {
+75:     if (typeof candidate === 'string' && candidate.length > 0) return candidate
+76:   }
+77:   return undefined
+78: }
+79: 
+80: /**
+
+(Showing lines 1-80 of 284. Use offset=81 to continue.)
+</content>

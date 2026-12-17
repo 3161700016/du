@@ -1,0 +1,29 @@
+[du-archive] 2026-11-17T201600+08:00 | role=tool | blocks=text
+────────────
+
+
+=== https://www.youtube.com/watch?v=KfODG5REyss
+  I finally saw quantum physics with my own eyes... (It's spookier than I expected)
+  Veritasium · 65:55 · KfODG5REyss
+  音频:   7.0%  4.2MB/61.0MB  435.1KB/s  ETA 02:13  [08:13:56]
+  音频:  14.4%  8.8MB/61.0MB  451.3KB/s  ETA 01:58  [08:14:06]
+  音频:  22.4%  13.7MB/61.0MB  466.0KB/s  ETA 01:44  [08:14:16]
+  音频:  30.7%  18.8MB/61.0MB  480.3KB/s  ETA 01:30  [08:14:26]
+  音频:  36.1%  22.1MB/61.0MB  451.7KB/s  ETA 01:28  [08:14:36]
+  音频:  45.3%  27.6MB/61.0MB  471.7KB/s  ETA 01:12  [08:14:46]
+  音频:  53.7%  32.8MB/61.0MB  479.1KB/s  ETA 01:00  [08:14:56]
+  音频:  65.8%  40.2MB/61.0MB  513.9KB/s  ETA 00:41  [08:15:06]
+  音频:  73.3%  44.7MB/61.0MB  508.8KB/s  ETA 00:32  [08:15:16]
+  音频:  82.0%  50.0MB/61.0MB  512.3KB/s  ETA 00:22  [08:15:26]
+  音频:  93.2%  56.9MB/61.0MB  529.6KB/s  ETA 00:08  [08:15:36]
+  音频:  97.8%  59.7MB/61.0MB  509.7KB/s  ETA 00:02  [08:15:46]
+  音频:  99.1%  60.5MB/61.0MB  476.5KB/s  ETA 00:01  [08:15:56]
+  音频: 完成 61.0MB（平均 0.45 MB/s）
+  -> I finally saw quantum physics with my own eyes... (It's spookier than I expected) [KfODG5REyss].m4a (61.0MB)
+
+=== 完成
+  C:\Users\31617\Desktop\物理效应：低温物理\tools\_test\I finally saw quantum physics with my own eyes... (It's spookier than I 
+expected) [KfODG5REyss].m4a  (61.0MB)
+
+
+[exit code: 1]

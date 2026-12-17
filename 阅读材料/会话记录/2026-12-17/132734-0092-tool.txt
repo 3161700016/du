@@ -1,0 +1,10 @@
+[du-archive] 2026-12-17T132734+08:00 | role=tool | blocks=text
+────────────
+
+ All CJK NonWhitespace
+ --- --- -------------
+1039 474           954
+1011 500           940
+
+
+

@@ -1,0 +1,20 @@
+[du-archive] 2026-11-08T181947+08:00 | role=tool | blocks=text
+────────────
+所以当坏消息四面围上来 -> 所以当负面情绪围上来 x 1
+我们的孩子会在外面玩 -> 我们的孩子能尽情玩耍 x 2
+对所有人都一样看待 -> 把所有人一样对待 x 1
+OK C:\Users\31617\Desktop\大学英语公众号 - Copy\成品\2026-11-08-one-day-v0.html 21669 chars
+title: 总有一天，是哪一天 | subtitle: Matisyahu《One Day》｜ 你点我播
+guide: 8 paras | lyrics: 8 segs | ending: 2 paras
+segsA: [Verse 1] [Pre-Chorus] [Chorus] [Verse 2] | segsB: [Verse 3] [Bridge] [Final Chorus] [Outro]
+=== 成品\2026-11-08-one-day-v0.html （21669 字符）
+   section 71/71 ✓
+   p 120/120 ✓
+   span 0/0 ✓
+   strong 0/0 ✓
+   em 0/0 ✓
+   img 2（自闭/空标签，无需配对）
+   br 1（自闭/空标签，无需配对）
+   色值：hex 15 种，零 rgb()
+   判定：全部通过 ✓
+

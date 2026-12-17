@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T202423+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+PowerShell 5.1 按 ANSI 读无 BOM 的 .ps1，中文被打乱。给两个脚本加 UTF-8 BOM。

@@ -1,0 +1,9 @@
+[du-archive] 2026-10-30T175820+08:00 | role=tool | blocks=text
+────────────
+bytes: 19893
+colors: #F2F2F2 #8ECAE6 #FFFFFF #1B4B8A #2D3047 #D62828 #F7C948
+section 30/30 ✓
+p 73/73 ✓
+span 14/14 ✓
+strong 24/24 ✓
+em 5/5 ✓

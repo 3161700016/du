@@ -1,0 +1,3 @@
+[du-archive] 2026-11-02T202612+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+README 重建正确。再同步修正 `AGENTS.md` 里同样过时的编译说明（不改技术约定）：

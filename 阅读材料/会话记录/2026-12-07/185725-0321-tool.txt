@@ -1,0 +1,123 @@
+[du-archive] 2026-12-07T185725+08:00 | role=tool | blocks=text
+────────────
+
+== fetch( rel 12773
+url, init, signal) {
+	const path = new URL(url).pathname;
+	console.info("[deepseek-account] request", {
+		path,
+		method: init.method
+	});
+	let response;
+	try {
+		response = await fetch(url, {
+			...init,
+			redirect: "error",
+			signal
+		});
+	} catch {
+		console.info("[deepseek-account] request failed", {
+			path,
+			errorCode: "network",
+			aborted: signal.aborted
+		});
+		throw new PlatformAuthError("network");
+	}
+	console.info("[deepseek-account] respon
+
+== authorizeUrl rel 40074
+etailsLifetime.abort();
+		this.detailsLifetime = new AbortController();
+	}
+	changed() {
+		for (const listener of this.listeners) listener();
+	}
+	update(attempt, value) {
+		const { authorizeUrl: _url, ...rest } = attempt.view;
+		attempt.view = {
+			...rest,
+			...value
+		};
+		this.changed();
+	}
+	async run(session, attempt) {
+		const webServer = this.ctx.get("webServer");
+		if (webServer === void 0) throw new PlatformAuthError("protocol");
+		const verifier =
+
+== authorizeUrl rel 42672
+le,
+				login_source: attempt.loginSource
+			}, signal, attempt.clientHeaders), { reportInput: true });
+			if (!init.success) this.rejectPayload("auth_init", init.error);
+			const authorizeUrl = browserUrl(init.data.authorize_url, this.origin, "/dsh/authorize", this.rewriteBrowserOrigin);
+			authorizeId = init.data.authorize_id;
+			signal.throwIfAborted();
+			const now = Date.now();
+			expiresAt = Math.min(expiresAt, now + init.data.expires_in * 1e3);
+			c
+
+== authorizeUrl rel 43221
+al.throwIfAborted();
+			}
+			clearTimeout(timer);
+			timer = setTimeout(() => {
+				deadline.abort();
+			}, remaining);
+			this.update(attempt, {
+				phase: "waiting-browser",
+				authorizeUrl,
+				expiresAt
+			});
+			const receivedCode = await code.promise;
+			signal.throwIfAborted();
+			this.update(attempt, { phase: "exchanging" });
+			const deviceRecord = await this.ctx.credentials.modifyRecord(DEVICE, (current) => Promise.resolve(current === void 0 ? {
+
+== authorizeUrl rel 76514
+      this.detailsLifetime = new AbortController();
+    }
+    changed() { for (const listener of this.listeners)
+        listener(); }
+    update(attempt, value) {
+        const { authorizeUrl: _url, ...rest } = attempt.view;
+        attempt.view = { ...rest, ...value };
+        this.changed();
+    }
+    async run(session, attempt) {
+        const webServer = this.ctx.get('webServer');
+        if (webServer === undefined)
+            throw new PlatformAuth
+
+== platformOrigin rel 109
+                                           patch           `true`                                           `platformOrigin`                                                                HTTPS                                                                                            profile                            
+
+inferenceOrigin           `https://api.deepseek.com`               
+
+== platformOrigin rel 614
+(S)                                                        x-dsh-auth-token                                     URL                                                                 platformOrigin                    Mock token                                        API                               patch                                  
+
+                                                 issuer     platformOrigin                                               
+
+== platformOrigin rel 833
+token                                        API                               patch                                  
+
+                                                 issuer     platformOrigin                                                                                                                                  API Key                                                              HTTP                                                          
+
+<a 
+
+== platformOrigin rel 6327
+xplicitly configured loopback development HTTP.
+* @param value - configured origin.
+* @param allowLoopbackHttp - development-only opt-in.
+* @returns normalized origin.
+*/
+function platformOrigin(value, allowLoopbackHttp) {
+	const url = new URL(value);
+	const loopback = [
+		"localhost",
+		"127.0.0.1",
+		"[::1]"
+	].includes(url.hostname);
+	if (url.username || url.password || url.pathname !== "/" || url.search || url.hash || !(url.protocol === "https:" || all
+

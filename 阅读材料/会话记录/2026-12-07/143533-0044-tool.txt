@@ -1,0 +1,30 @@
+[du-archive] 2026-12-07T143533+08:00 | role=tool | blocks=text
+────────────
+== Node24 fetch WITH NODE_USE_ENV_PROXY=1 + proxy vars
+== Node24 fetch with proxy vars but WITHOUT NODE_USE_ENV_PROXY
+[stderr]
+[eval]:1
+fetch(https://www.packyapi.com/v1/models,{headers:{Authorization:Bearer
+      ^^^^^
+Expected ',', got ':'
+
+SyntaxError: missing ) after argument list
+    at makeContextifyScript (node:internal/vm:194:14)
+    at compileScript (node:internal/process/execution:388:10)
+    at evalTypeScript (node:internal/process/execution:260:22)
+    at node:internal/main/eval_string:71:3
+
+Node.js v24.18.0
+[eval]:1
+fetch(https://www.packyapi.com/v1/models,{headers:{Authorization:Bearer
+      ^^^^^
+Expected ',', got ':'
+
+SyntaxError: missing ) after argument list
+    at makeContextifyScript (node:internal/vm:194:14)
+    at compileScript (node:internal/process/execution:388:10)
+    at evalTypeScript (node:internal/process/execution:260:22)
+    at node:internal/main/eval_string:71:3
+
+Node.js v24.18.0
+[exit code: 1]

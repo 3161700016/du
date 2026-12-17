@@ -1,0 +1,43 @@
+[du-archive] 2026-11-17T210044+08:00 | role=tool | blocks=text
+────────────
+  视频:  99.7%  830.1MB/832.6MB  361.7KB/s  ETA 00:07
+  视频:  99.8%  830.6MB/832.6MB  360.4KB/s  ETA 00:05
+  视频:  99.8%  830.9MB/832.6MB  359.0KB/s  ETA 00:04
+  视频:  99.8%  831.1MB/832.6MB  357.6KB/s  ETA 00:04
+  视频:  99.8%  831.4MB/832.6MB  356.2KB/s  ETA 00:03
+  视频:  99.9%  831.9MB/832.6MB  354.9KB/s  ETA 00:02
+  视频: 100.0%  832.4MB/832.6MB  353.6KB/s  ETA 00:00
+  视频: 完成 832.6MB（平均 0.34 MB/s）
+  视频: 100.0%  832.6MB/832.6MB  352.3KB/s  ETA 00:00
+  音频:   0.0%  0B/61.0MB  0B/s  ETA 00:00
+  音频:   2.0%  1.2MB/61.0MB  64.0KB/s  ETA 15:56
+  音频:   7.9%  4.8MB/61.0MB  163.6KB/s  ETA 05:52
+  音频:  11.9%  7.3MB/61.0MB  186.7KB/s  ETA 04:54
+  音频:  17.0%  10.4MB/61.0MB  212.1KB/s  ETA 04:04
+  音频:  21.6%  13.2MB/61.0MB  224.8KB/s  ETA 03:38
+  音频:  26.6%  16.3MB/61.0MB  237.9KB/s  ETA 03:12
+  音频:  35.7%  21.8MB/61.0MB  279.1KB/s  ETA 02:23
+  音频:  41.9%  25.6MB/61.0MB  291.2KB/s  ETA 02:04
+  音频:  49.4%  30.2MB/61.0MB  309.1KB/s  ETA 01:42
+  音频:  56.1%  34.3MB/61.0MB  319.0KB/s  ETA 01:25
+  音频:  65.3%  39.9MB/61.0MB  340.3KB/s  ETA 01:03
+  音频:  71.1%  43.4MB/61.0MB  341.9KB/s  ETA 00:52
+  音频:  79.9%  48.8MB/61.0MB  356.8KB/s  ETA 00:35
+  音频:  85.7%  52.3MB/61.0MB  357.0KB/s  ETA 00:25
+  音频:  93.2%  56.9MB/61.0MB  364.1KB/s  ETA 00:11
+  音频:  96.6%  59.0MB/61.0MB  355.1KB/s  ETA 00:06
+  音频:  99.1%  60.5MB/61.0MB  344.2KB/s  ETA 00:01
+  音频: 完成 61.0MB（平均 0.33 MB/s）
+  -> I finally saw quantum physics with my own eyes... (It's spookier than I expected) [KfODG5REyss].mp4 (894.4MB)
+  音频: 100.0%  61.0MB/61.0MB  329.0KB/s  ETA 00:00
+  [字幕] en -> I finally saw quantum physics with my own eyes... (It's spookier than I expected) [KfODG5REyss].en.srt 
+(109.4KB)
+
+=== 完成
+  C:\Users\31617\Desktop\物理效应：低温物理\downloads\I finally saw quantum physics with my own eyes... (It's spookier than I 
+expected) [KfODG5REyss].mp4  (894.4MB)
+  C:\Users\31617\Desktop\物理效应：低温物理\downloads\I finally saw quantum physics with my own eyes... (It's spookier than I 
+expected) [KfODG5REyss].en.srt  (109.4KB)
+
+
+[status: completed, exit code: 1]

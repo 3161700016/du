@@ -1,0 +1,48 @@
+[du-archive] 2026-11-11T194219+08:00 | role=tool | blocks=text
+────────────
+=== 无线网卡/蓝牙相关 USB 设备 ===
+
+Status Class     FriendlyName                              InstanceId                                                  
+------ -----     ------------                              ----------                                                  
+OK     Net       WAN Miniport (PPPOE)                      SWD\MSRRAS\MS_PPPOEMINIPORT                                 
+OK     Net       Hyper-V Virtual Switch Extension Adapter  ROOT\VMS_VSMP\0000                                          
+OK     Net       OrayBoxVpnEnt Virtual Ethernet Adapter    ROOT\NET\0000                                               
+OK     Net       WAN Miniport (PPTP)                       SWD\MSRRAS\MS_PPTPMINIPORT                                  
+OK     Net       WAN Miniport (IKEv2)                      SWD\MSRRAS\MS_AGILEVPNMINIPORT                              
+OK     Net       Microsoft Kernel Debug Network Adapter    ROOT\KDNIC\0000                                             
+OK     Net       Realtek PCIe GbE Family Controller        PCI\VEN_10EC&DEV_8168&SUBSYS_7A401462&REV_15\6&970B1E8&0&002
+                                                           0020B                                                       
+OK     Net       WAN Miniport (Network Monitor)            SWD\MSRRAS\MS_NDISWANBH                                     
+OK     Net       WAN Miniport (IP)                         SWD\MSRRAS\MS_NDISWANIP                                     
+OK     Net       WAN Miniport (SSTP)                       SWD\MSRRAS\MS_SSTPMINIPORT                                  
+OK     Net       OrayBoxVpnEnt Tunnel                      SWD\WINTUN\{696DE588-3E9D-40C1-BE85-E8810539EE5C}           
+OK     Net       Intel(R) Dual Band Wireless-AC 3168       PCI\VEN_8086&DEV_24FB&SUBSYS_21108086&REV_10\6&1D0A6969&0&00
+                                                           28020B                                                      
+OK     Net       WAN Miniport (IPv6)                       SWD\MSRRAS\MS_NDISWANIPV6                                   
+OK     Net       Microsoft Wi-Fi Direct Virtual Adapter    {5D624F94-8850-40C3-A3FA-A4FD2080BAF3}\VWIFIMP_WFD\7&7ACAC43
+                                                           &1&13                                                       
+OK     Net       Microsoft Wi-Fi Direct Virtual Adapter #2 {5D624F94-8850-40C3-A3FA-A4FD2080BAF3}\VWIFIMP_WFD\7&7ACAC43
+                                                           &1&14                                                       
+Error  Bluetooth 英特尔(R) 无线 Bluetooth(R)                    USB\VID_8087&PID_0AA7\6&3AF0F9CE&0&12                       
+OK     Net       WAN Miniport (L2TP)                       SWD\MSRRAS\MS_L2TPMINIPORT                                  
+
+
+=== 飞行模式 / 无线电状态注册表 ===
+[stderr]
+reg : The term 'reg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:4 char:1
++ reg query "HKLM\SYSTEM\CurrentControlSet\Control\RadioManagement\Syst ...
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (reg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+reg : The term 'reg' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:5 char:1
++ reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\CapabilityA ...
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (reg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+[exit code: 1]

@@ -1,0 +1,78 @@
+[du-archive] 2026-12-17T200231+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\session\planner.rs</path>
+<type>file</type>
+<content>
+90: pub(super) struct Sample {
+91:     requested: oneshot::Sender<(u64, Vec<u8>)>,
+92:     jpeg: Vec<u8>,
+93: }
+94: 
+95: impl Sample {
+96:     pub(super) fn deliver(self, epoch: u64) {
+97:         let _ = self.requested.send((epoch, self.jpeg));
+98:     }
+99: }
+100: 
+101: impl Planner {
+102:     pub(super) fn new(opts: &Options) -> Option<Self> {
+103:         if !opts.planner_enabled() {
+104:             return None;
+105:         }
+106:         let mut state = State {
+107:             config: opts.planner_config(),
+108:             session_notes: opts.session_context().unwrap_or_default().to_owned(),
+109:             ..Default::default()
+110:         };
+111:         if !opts.prompt().trim().is_empty() {
+112:             state.task = Some(Task {
+113:                 goal: opts.prompt().trim().to_owned(),
+114:                 ..Task::default()
+115:             });
+116:         }
+117:         Some(Self {
+118:             model: Codex::default(),
+119:             state: Mutex::new(state),
+120:             changed: Notify::new(),
+121:             reschedule: Notify::new(),
+122:             release: Notify::new(),
+123:         })
+124:     }
+125: 
+126:     pub(super) fn sample(&self, frame: &crate::frame::VideoFrame) -> Option<Sample> {
+127:         let requested = self.state.lock().unwrap().requested.take()?;
+128:         if requested.is_closed() {
+129:             return None;
+130:         }
+131:         let jpeg = frame.clone().into_jpeg_bytes().ok()?.to_vec();
+132:         Some(Sample { requested, jpeg })
+133:     }
+134: 
+135:     // A correction immediately retires the old directive, including commands queued under it.
+136:     fn revise(&self, update: impl FnOnce(&mut State)) -> bool {
+137:         let mut state = self.state.lock().unwrap();
+138:         update(&mut state);
+139:         let held = state.task.as_mut().is_some_and(Task::hold);
+140:         if held {
+141:             self.release.notify_one();
+142:         }
+143:         state.urgent = true;
+144:         self.changed.notify_one();
+145:         held
+146:     }
+147: 
+148:     fn status(&self) -> String {
+149:         let state = self.state.lock().unwrap();
+150:         if state.paused {
+151:             if state.task.is_some() {
+152:                 return "Paused. Goal and updates queued. Type /planner resume to continue.".into();
+153:             }
+154:             return "Paused. Type /planner resume to continue.".into();
+155:         }
+156:         let Some(task) = &state.task else {
+157:             return "Waiting for a typed goal.".into();
+158:         };
+159:         if let Some(question) = &task.waiting_for_user {
+
+(Showing lines 90-159 of 597. Use offset=160 to continue.)
+</content>

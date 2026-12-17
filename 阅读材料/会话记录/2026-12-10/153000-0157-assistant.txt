@@ -1,0 +1,3 @@
+[du-archive] 2026-12-10T153000+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+好的。先看一下官方安装脚本支不支持自定义安装目录，再决定怎么把它装到 D 盘：

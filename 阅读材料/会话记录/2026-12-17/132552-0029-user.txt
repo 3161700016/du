@@ -1,0 +1,65 @@
+[du-archive] 2026-12-17T132552+08:00 | role=user | blocks=text
+────────────
+<system-reminder>
+Additional instructions from: 核磁共振\预习实验报告\AGENTS.md
+
+These instructions apply to work under `核磁共振\预习实验报告`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# AGENTS.md
+
+本目录是北京科技大学物理实验报告的 LaTeX 模板。
+
+## 修改范围
+
+- 只修改 `main.tex` 中的 `\ustbset{...}` 元信息，以及 `sections/*.tex` 正文。
+- 不要修改 `ustbphyslab.cls` 的版式参数（页边距、字号、页眉、标题栏）。
+- 图片放入 `figures/`，用 `\includegraphics{文件名}` 引用，不要写目录前缀。
+
+## 写作规范
+
+- 用 XeLaTeX 编译：`xelatex -interaction=nonstopmode main.tex` 连跑两遍（本机无 Perl，`latexmk` 不可用；装了 Perl 才可用 `latexmk -xelatex main.tex`）。
+- 章节标题已含 `\section{...}`，不要重复或手写“一、二、”。
+- 公式用 `equation`/`align` + `\label`；物理量用 `\qty{值 \pm 不确定度}{单位}`。
+- 数据表用 `booktabs` 三线表，图用 `figure[H]` + `\caption`/`\label`。
+- 原模板字数要求：实验原理、实验步骤各不超过 800 字；分析讨论不少于 1000 字。
+- 终稿将 `main.tex` 第一行改为 `\documentclass[nohints]{ustbphyslab}`，移除提示文字。
+- 只写预习报告时，注释掉 `main.tex` 中 04–07 的 `\input`，只保留前三节。
+- 新建报告时复制整个模板目录到实验目录（如 `塞曼效应\预习实验报告\`），不要覆盖模板本体。
+
+## 完成检查
+
+- 编译无错误，`main.pdf` 页眉、标题栏、七个小节完整。
+- 无缺字、Overfull box 不明显、图表与公式编号引用正确。
+
+
+Additional instructions from: 铁磁共振\预习实验报告\AGENTS.md
+
+These instructions apply to work under `铁磁共振\预习实验报告`. Use them as guidance when relevant; more specific instructions take precedence. They do not override system, developer, or direct user instructions.
+
+# AGENTS.md
+
+本目录是北京科技大学物理实验报告的 LaTeX 模板。
+
+## 修改范围
+
+- 只修改 `main.tex` 中的 `\ustbset{...}` 元信息，以及 `sections/*.tex` 正文。
+- 不要修改 `ustbphyslab.cls` 的版式参数（页边距、字号、页眉、标题栏）。
+- 图片放入 `figures/`，用 `\includegraphics{文件名}` 引用，不要写目录前缀。
+
+## 写作规范
+
+- 用 XeLaTeX 编译：`xelatex -interaction=nonstopmode main.tex` 连跑两遍（本机无 Perl，`latexmk` 不可用；装了 Perl 才可用 `latexmk -xelatex main.tex`）。
+- 章节标题已含 `\section{...}`，不要重复或手写“一、二、”。
+- 公式用 `equation`/`align` + `\label`；物理量用 `\qty{值 \pm 不确定度}{单位}`。
+- 数据表用 `booktabs` 三线表，图用 `figure[H]` + `\caption`/`\label`。
+- 原模板字数要求：实验原理、实验步骤各不超过 800 字；分析讨论不少于 1000 字。
+- 终稿将 `main.tex` 第一行改为 `\documentclass[nohints]{ustbphyslab}`，移除提示文字。
+- 只写预习报告时，注释掉 `main.tex` 中 04–07 的 `\input`，只保留前三节。
+- 新建报告时复制整个模板目录到实验目录（如 `塞曼效应\预习实验报告\`），不要覆盖模板本体。
+
+## 完成检查
+
+- 编译无错误，`main.pdf` 页眉、标题栏、七个小节完整。
+- 无缺字、Overfull box 不明显、图表与公式编号引用正确。
+
+</system-reminder>

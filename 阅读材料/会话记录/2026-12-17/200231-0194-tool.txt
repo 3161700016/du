@@ -1,0 +1,88 @@
+[du-archive] 2026-12-17T200231+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\session\planner.rs</path>
+<type>file</type>
+<content>
+160:             return question.clone();
+161:         }
+162:         match &task.directive {
+163:             Some(d) if d.accepted => format!("Active directive — {}", d.text),
+164:             Some(d) => format!("Waiting for Skydive to accept — {}", d.text),
+165:             None => "Planning. Skydive is on hold.".into(),
+166:         }
+167:     }
+168: 
+169:     pub(super) fn accepted(&self, event_id: &str) -> bool {
+170:         self.state
+171:             .lock()
+172:             .unwrap()
+173:             .task
+174:             .as_mut()
+175:             .is_some_and(|task| task.accept(event_id))
+176:     }
+177: 
+178:     pub(super) fn directive_id(&self) -> Option<String> {
+179:         self.state
+180:             .lock()
+181:             .unwrap()
+182:             .active_directive()
+183:             .map(str::to_owned)
+184:     }
+185: 
+186:     pub(super) fn permits(&self, id: Option<&str>) -> bool {
+187:         id.is_some() && self.state.lock().unwrap().active_directive() == id
+188:     }
+189: 
+190:     pub(super) fn safety_started(&self) {
+191:         self.state.lock().unwrap().checking_safety = true;
+192:         self.changed.notify_one();
+193:     }
+194: 
+195:     pub(super) fn safety_finished(&self, blocked: bool) {
+196:         let mut state = self.state.lock().unwrap();
+197:         state.checking_safety = false;
+198:         if blocked {
+199:             state.task = None;
+200:             self.release.notify_one();
+201:         }
+202:         self.changed.notify_one();
+203:     }
+204: 
+205:     pub(super) fn confirmation_started(&self) {
+206:         self.state.lock().unwrap().confirming = true;
+207:         self.changed.notify_one();
+208:     }
+209: 
+210:     pub(super) fn confirmation_finished(&self, approved: bool) -> bool {
+211:         let mut state = self.state.lock().unwrap();
+212:         state.confirming = false;
+213:         let stopped = !approved && state.task.as_ref().is_some_and(|t| t.directive.is_some());
+214:         if stopped {
+215:             state.task = None;
+216:             self.release.notify_one();
+217:         }
+218:         self.changed.notify_one();
+219:         stopped
+220:     }
+221: 
+222:     pub(super) fn label(&self, text: &str) -> bool {
+223:         let mut state = self.state.lock().unwrap();
+224:         if let Some(task) = &mut state.task
+225:             && task.directive.as_ref().is_some_and(|d| d.accepted)
+226:             && task.progress.observe(text, false)
+227:         {
+228:             self.reschedule.notify_one();
+229:             return true;
+230:         }
+231:         false
+232:     }
+233: 
+234:     pub(super) fn command(
+235:         &self,
+236:         directive: Option<&str>,
+237:         kind: &str,
+238:         succeeded: bool,
+239:         reply: Option<&str>,
+
+(Showing lines 160-239 of 597. Use offset=240 to continue.)
+</content>

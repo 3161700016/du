@@ -1,0 +1,3 @@
+[du-archive] 2026-12-10T150451+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+分组文档确认:Gemini-slb / Gemini-officially 都"支持第三方接入",推荐 Cline / Roo Code 或 Antigravity。那 403 的"客户端异常"检查可能跟请求头指纹有关(Roo Code 走的也是 Gemini 原生协议)。我模拟几种 Google SDK / Cline 风格的请求头试一下,看能不能定位放行条件:

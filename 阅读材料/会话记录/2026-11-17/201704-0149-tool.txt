@@ -1,0 +1,17 @@
+[du-archive] 2026-11-17T201704+08:00 | role=tool | blocks=text
+────────────
+[stderr]
+python :   File "<string>", line 1
+At line:2 char:1
++ python -c "import json,glob,os; p=glob.glob('downloads/.*f137.part.ch ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  File "<string>", line 1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    import json,glob,os; p=glob.glob('downloads/.*f137.part.chunks.json'); s=json.load(open(p[0],encoding='utf-8')); 
+d=sum(min(c[2],c[1]-c[0]+1) for c in s['seg']); print(f'{d/1048576:.1f} MB / 
+{s[chr(115)+chr(105)+chr(122)+chr(101)]/1048576:.1f} MB  ({d*100/s[" size\]:.1f}%)
+                                                                                                                       
+                                                    ^
+SyntaxError: unterminated string literal (detected at line 1)
+[exit code: 1]

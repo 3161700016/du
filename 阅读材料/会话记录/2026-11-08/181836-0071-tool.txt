@@ -1,0 +1,7 @@
+[du-archive] 2026-11-08T181836+08:00 | role=tool | blocks=text
+────────────
+OK C:\Users\31617\Desktop\大学英语公众号 - Copy\成品\2026-11-08-one-day-v0.html 21670 chars
+title: 总有一天，是哪一天 | subtitle: Matisyahu《One Day》｜ 你点我播
+guide: 8 paras | lyrics: 8 segs | ending: 2 paras
+segsA: [Verse 1] [Pre-Chorus] [Chorus] [Verse 2] | segsB: [Verse 3] [Bridge] [Final Chorus] [Outro]
+

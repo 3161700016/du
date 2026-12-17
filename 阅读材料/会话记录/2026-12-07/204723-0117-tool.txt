@@ -1,0 +1,7 @@
+[du-archive] 2026-12-07T204723+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\srtp\结题\研究报告\latex\sections\03-preparation.tex</path>
+<type>file</type>
+<content>
+Created file
+</content>

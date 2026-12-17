@@ -1,0 +1,6 @@
+[du-archive] 2026-12-10T145930+08:00 | role=tool | blocks=text
+────────────
+[A native x-goog-api-key] status=403 body=<>
+[B native key-query] status=403 body=<>
+[C openai chat] status=400 body=<>
+

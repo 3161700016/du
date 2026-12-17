@@ -1,0 +1,35 @@
+[du-archive] 2026-12-17T195046+08:00 | role=tool | blocks=text
+────────────
+ 9464  bar.rs
+ 3535  session.rs
+ 2873  auth.rs
+ 2736  ink.rs
+ 1911  overlay.rs
+ 1847  protocol.rs
+ 1821  options.rs
+  872  audio_recovery.rs
+  807  tray.rs
+  774  single_instance.rs
+  693  config.rs
+  672  browser.rs
+  598  audio_devices.rs
+  502  x11_overlay.rs
+  483  native.rs
+  460  renderer.rs
+  460  actions.rs
+  440  demo.rs
+  435  gnome_overlay.rs
+  373  frame.rs
+  267  sandbox.rs
+  240  fonts.rs
+  150  readback.rs
+  141  process.rs
+  134  main.rs
+   72  cursor.rs
+   51  lib.rs
+    3  brand.rs
+--- binaries ---
+  675  bin\freefall-wayland.rs
+ 2804  bin\freefall-rtc\audio.rs
+  694  bin\freefall-rtc\main.rs
+

@@ -1,0 +1,30 @@
+[du-archive] 2026-12-17T200306+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\options.rs</path>
+<type>file</type>
+<content>
+948:         self.transport.unwrap_or(if self.ui {
+949:             Transport::Chrome
+950:         } else {
+951:             Transport::Rust
+952:         })
+953:     }
+954: 
+955:     pub fn limit(&self) -> Option<Duration> {
+956:         self.timeout_secs()
+957:             .map(Duration::from_secs_f64)
+958:             .or_else(|| {
+959:                 (!self.ui && !self.bar && !self.wake_word_enabled())
+960:                     .then_some(Duration::from_secs(35))
+961:             })
+962:     }
+963: 
+964:     pub(crate) fn demo(&self) -> bool {
+965:         self.prompt.is_none()
+966:             && self.mode == Mode::Sandbox
+967:             && !self.demo
+968:             && !self.bar
+969:             && !self.ui
+
+(Showing lines 948-969 of 1958. Use offset=970 to continue.)
+</content>

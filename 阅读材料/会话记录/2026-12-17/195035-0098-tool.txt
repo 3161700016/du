@@ -1,0 +1,14 @@
+[du-archive] 2026-12-17T195035+08:00 | role=tool | blocks=text
+────────────
+cloning...
+git : Cloning into 'C:\Users\31617\Desktop\freefall'...
+At line:1 char:352
++ ... loning..."; git clone --depth 1 https://github.com/colonelpanic8/free ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Cloning into 'C...op\freefall'...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+--- self-fork file ---
+EXISTS  14449 bytes
+

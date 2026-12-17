@@ -1,0 +1,13 @@
+[du-archive] 2026-12-17T132550+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\03-procedure.tex</path>
+<type>file</type>
+<content>
+1: \section{实验步骤}
+2: \hint{\key{限 800 字以内}}
+3: 
+4: % 写作要点：按“调节—测量—记录”的顺序分条，写清可复现的关键参数
+5: % （狭缝宽度、积分时间、扫描范围、重复次数等）。
+
+(End of file - total 5 lines)
+</content>

@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T175727+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+工作区里有现成的 `latex-template`，我先读取模板的说明和结构。

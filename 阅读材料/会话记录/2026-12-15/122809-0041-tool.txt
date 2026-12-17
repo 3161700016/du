@@ -1,0 +1,13 @@
+[du-archive] 2026-12-15T122809+08:00 | role=tool | blocks=text
+────────────
+ -V:3.11 *        D:\Programs\Python\Python311\python.exe
+ -V:Astral/CPython3.12.13 C:\Users\31617\AppData\Roaming\uv\python\cpython-3.12.13-windows-x86_64-none\python.exe
+
+Source                                                       
+------                                                       
+D:\Programs\Python\Python311\python.exe                      
+C:\Users\31617\AppData\Local\Microsoft\WindowsApps\python.exe
+                                                             
+
+
+

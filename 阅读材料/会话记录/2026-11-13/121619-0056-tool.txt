@@ -1,0 +1,122 @@
+[du-archive] 2026-11-13T121619+08:00 | role=tool | blocks=text
+────────────
+=== 颜色 → 出现次数 ===
+#3A3442 42
+#D1B3E3 19
+#6B5A7E 19
+#9C79D4 18
+#8F89A3 14
+#FFFFFF 12
+#480C52 8
+#9393BD 3
+#F7F4FB 2
+#FBFAFD 2
+#E9DFF5 2
+#A393BD 1
+
+=== 标签数 === 165
+
+=== 带颜色的 p 标签 ===
+  1 12px      #A393BD   USTB ENGLISH · 悦读乐谈 · W10|<p style="margin: 0; fon
+  2 26px    B #3A3442   1665 年，伦敦人也在"转发"谣言|<p style="margin: 10px 0 0; fon
+  3 13px    B #9C79D4   SOURCES INFORMATION ｜ DEFOE · 1722|<section style=
+  4 17px    B #3A3442   "…they heard Voices that never spake,|and saw Sigh
+  5 13px      #6B5A7E   他们听见了从未开口的声音，看见了从未出现的景象。||—
+  6 12px      #8F89A3   —— Daniel Defoe, |A Journal of the Plague Year|（17
+  7 15px      #3A3442   本期话题叫 Sources Information——怎么判断一条消息能不能信。这个话题听着很新，其
+  8 15px      #3A3442   那时候没有群聊，但有人"到处讲"：说天上挂着一把火剑，说半夜看见棺材抬过屋顶，说谁谁家的水不能喝了。
+  9 15px      #3A3442   下面这篇是英国人写的老文章，小编给它加了三个小标题：谣言、神药、辟谣。读完你会发现，|每一条我们今天
+ 10 12px      #8F89A3   1665 年伦敦街头的收尸车（版画）。恐慌最先改变的不是城市，是人抬头的方向（图源：Wikimedi
+ 11 12px      #9C79D4   — READING · I —|<p style="margin: 8px 0 0; font-si
+ 12 19px    B #3A3442   The Rumours|<p style="margin: 6px 0 0; font-size: 
+ 13 12px      #9393BD   约 390 WORDS · 阅读需要 4 分钟 · 原文未改一字||<section style="
+ 14 15px      #3A3442   Next to these publick Things, were the Dreams of o
+ 15 15px      #3A3442   And no Wonder, if they, who were poreing continual
+ 16 15px      #3A3442   Here they told us, they saw a Flaming-Sword held i
+ 17 13px      #6B5A7E   词注丨apparition 异象、幽灵 ｜ put sb. out of their wits 把人
+ 18 12px      #9C79D4   — READING · II —|<p style="margin: 8px 0 0; font-s
+ 19 19px    B #3A3442   The Cures||<section style="background-color: #FFFF
+ 20 15px      #3A3442   So, they were as mad, upon their running after |Qu
+ 21 15px      #3A3442   On the other Hand, it is incredible, and scarce to
+ 22 13px      #6B5A7E   词注丨quack 庸医、江湖郎中 ｜ mountebank 卖狗皮膏药的术士 ｜ store 囤积（
+ 23 15px    B #E9DFF5   INFALLIBLE preventive Pills against the Plague.|<p
+ 24 15px    B #E9DFF5   NEVER-FAILING Preservatives against the Infection.
+ 25 12px      #9393BD   ▲ 这两行是 1665 年街头告示的原话——注意它们卖的不是疗效，是"绝对"两个字。||<img s
+ 26 12px      #8F89A3   1665 年 8 月一周的《死亡通报》。这份"周榜"是全伦敦最被认真读、也最被误读的一份文件——这本
+ 27 12px      #9C79D4   — READING · III —|<p style="margin: 8px 0 0; font-
+ 28 19px    B #3A3442   The Fact-Check||<section style="background-color: 
+ 29 15px      #3A3442   The Lord Mayor, a very sober and religious Gentlem
+ 30 13px      #6B5A7E   词注丨Lord Mayor 市长 ｜ order sb. to do 命某人做 ｜ publish 
+ 31 12px      #9393BD   出处丨以上语料节选自 Daniel Defoe, |A Journal of the Plague 
+ 32 12px      #9C79D4   — IN BRIEF —|<p style="margin: 8px 0 0; font-size:
+ 33 19px    B #3A3442   中文要点||<section style="background-color: #FBFAFD; b
+ 34 15px      #3A3442   · |第一段最狠的一句，是"他们听见了从未开口的声音"|。作者没有说这些人在撒谎，他说的是：恐慌会把
+ 35 15px      #3A3442   · |第二段先讲买家，再讲卖家|。买的人囤到什么地步？"还没等瘟疫毒他们，他们自己先把自己毒倒了"—
+ 36 15px      #3A3442   · |第三段是官方辟谣|：市长派医生给穷人义诊，命医师学院公开发布廉价药方、免费派发副本。作者评价很
+ 37 15px      #3A3442   · 全段最漂亮的修辞在最后：Poison for Physick, and Death instea
+ 38 12px      #9C79D4   — WORD BANK —|<p style="margin: 8px 0 0; font-size
+ 39 19px    B #3A3442   这篇值得收走的 8 个词||<section style="background-color: #F
+ 40 15px      #3A3442   |01|&nbsp;&nbsp;|apparition</
+ 41 13px      #6B5A7E   异象、幽灵 ｜ 英英：a ghost or something unusual that appea
+ 42 15px      #3A3442   Others saw Apparitions in the Air. |译：还有人声称看
+ 43 15px      #3A3442   |02|&nbsp;&nbsp;|pore</strong
+ 44 13px      #6B5A7E   盯着看；潜心研读 ｜ 英英：to look at or study something with g
+ 45 13px      #6B5A7E   搭配：pore at / pore over documents 埋头翻文件。拼写：原文 porei
+ 46 15px      #3A3442   …they, who were poreing continually at the Clouds…
+ 47 15px      #3A3442   |03|&nbsp;&nbsp;|incredible</
+ 48 13px      #6B5A7E   难以置信的 ｜ 英英：too strange or unusual to be believed|<
+ 49 13px      #6B5A7E   词根：in-(不) + cred- 相信 → credit / credible / credent
+ 50 15px      #3A3442   It is incredible, and scarce to be imagin'd, how t
+ 51 15px      #3A3442   |04|&nbsp;&nbsp;|quack</stron
+ 52 13px      #6B5A7E   庸医、江湖郎中 ｜ 英英：a person who falsely claims to have m
+ 53 15px      #3A3442   …their running after Quacks, and Mountebanks…（译：他们
+ 54 15px      #3A3442   |05|&nbsp;&nbsp;|mountebank</
+ 55 13px      #6B5A7E   登台叫卖的术士 ｜ 英英：a person who stands on a platform to 
+ 56 15px      #3A3442   站着讲、卖完就走——这类人，英文至今叫 mountebank。||<section style="b
+ 57 15px      #3A3442   |06|&nbsp;&nbsp;|plaster</str
+ 58 13px      #6B5A7E   贴满、糊满 ｜ 英英：to cover a surface with large amounts o
+ 59 15px      #3A3442   …the Corners of Streets were plaster'd over with D
+ 60 15px      #3A3442   |07|&nbsp;&nbsp;|infallible</
+ 61 13px      #6B5A7E   万无一失的、绝不出错的 ｜ 英英：unable to fail or be wrong|词根：in-
+ 62 15px      #3A3442   INFALLIBLE preventive Pills against the Plague.（判据
+ 63 15px      #3A3442   |08|&nbsp;&nbsp;|judicious</s
+ 64 13px      #6B5A7E   审慎明智的 ｜ 英英：having or showing good judgement|词根：jud
+ 65 15px      #3A3442   one of the most charitable and judicious Things th
+ 66 12px      #9C79D4   — FUN FACT —|<p style="margin: 8px 0 0; font-size:
+ 67 19px    B #3A3442   一篇"亲历日记"，作者当时五岁|||<img src
+ 68 12px      #8F89A3   《瘟疫年纪事》1722 年初版扉页——上面写着"由一位整场瘟疫都留在城里的市民记述"（图源：Wiki
+ 69 15px      #3A3442   今天这段英文的出处，是一本长期被当成"纪实"读的书：1722 年出版，作者署名"一位整场瘟疫都留在伦
+ 70 15px      #3A3442   可问题是：伦敦大瘟疫是 1665 年，而作者 Daniel Defoe 生于 1660 年——|那年
+ 71 15px      #480C52   所以这本书特别契合本期话题：|细节精确，不等于亲眼见过。|一条消息最会骗人的部分，往往不是假数字，而
+ 72 12px      #9C79D4   — END —|<p style="margin: 8px 0 0; font-size: 19px
+ 73 19px    B #3A3442   写在最后||<section style="background-color: #FFFFFF; b
+ 74 15px      #3A3442   下一期 W11 的题目叫 Nature——终于可以出去走走了，我们到时候见。|<p style="m
+ 75 15px      #480C52   本期想问大家：|上一条你"顺手转了"的消息，你核实过吗？|评论区告诉小编，说说你信过什么、后来又是怎
+ 76 15px      #3A3442   顺带一提：本期这段英文里，作者从头到尾没有嘲笑过任何一个人——他写的是 the poor terri
+ 77 12px      #8F89A3   悦读乐谈 · W10 · Sources Information ｜ 文字丨小编|语料丨Daniel
+ 78 12px      #8F89A3   图源丨Wikimedia Commons（Wellcome Collection CC BY 4.0
+
+=== 带背景/边框的 section ===
+  1 bg=#F7F4FB   bd=                             bdl=                     |<section style="text-align: center; pad
+  2 bg=#D1B3E3   bd=                             bdl=                     ||<section style="margin: 18px 0; text-a
+  3 bg=#FBFAFD   bd=2px solid #D1B3E3            bdl=                     <p style="margin: 0; font-size: 17px; li
+  4 bg=#FFFFFF   bd=12px                         bdl=                     <p style="margin: 0 0 12px; font-size: 1
+  5 bg=#FFFFFF   bd=12px                         bdl=                     <p style="margin: 0 0 12px; font-size: 1
+  6 bg=#480C52   bd=4px double #D1B3E3           bdl=                     <p style="margin: 0 0 8px; font-size: 15
+  7 bg=#FFFFFF   bd=12px                         bdl=                     <p style="margin: 0; font-size: 15px; li
+  8 bg=#FBFAFD   bd=3px solid #9C79D4            bdl=3px solid #9C79D4    <p style="margin: 0 0 12px; font-size: 1
+  9 bg=#FFFFFF   bd=1px solid #D1B3E3            bdl=                     |<span style
+ 10 bg=#FFFFFF   bd=1px solid #D1B3E3            bdl=                     |<span style
+ 11 bg=#FFFFFF   bd=1px solid #D1B3E3            bdl=                     |<span style
+ 12 bg=#FFFFFF   bd=1px solid #D1B3E3            bdl=                     |<span style
+ 13 bg=#FFFFFF   bd=1px solid #D1B3E3            bdl=                     |<span style
+ 14 bg=#FFFFFF   bd=1px solid #D1B3E3            bdl=                     |<span style
+ 15 bg=#FFFFFF   bd=1px solid #D1B3E3            bdl=                     |<span style
+ 16 bg=#FFFFFF   bd=1px solid #D1B3E3            bdl=                     |<span style
+ 17 bg=#F7F4FB   bd=3px solid #480C52            bdl=3px solid #480C52    <p style="margin: 0 0 12px; font-size: 1
+ 18 bg=#FFFFFF   bd=1px solid #D1B3E3            bdl=                     <p style="margin: 0 0 12px; font-size: 1
+ 19 bg=#D1B3E3   bd=6px                          bdl=                     |<section style="display: inline-block; 
+ 20 bg=#9C79D4   bd=6px                          bdl=                     |<section style="display: inline-block; 
+ 21 bg=#D1B3E3   bd=6px                          bdl=                     ||<section style="width: 30%; height: 1p
+ 22 bg=#D1B3E3   bd=                             bdl=                     ||<p style="margin: 0 0 4px; font-size: 
+

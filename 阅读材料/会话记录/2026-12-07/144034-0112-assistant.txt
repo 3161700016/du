@@ -1,0 +1,7 @@
+[du-archive] 2026-12-07T144034+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+机制完全清楚了，这是打包版 0.2.0-rc.2 的**官方代理方案**(文档就写在应用里)：
+
+> "Machine-local preferences also live in the Harness home: **`.env`** — ...The four proxy names (`HTTP_PROXY`, `HTTPS_PROXY`, `ALL_PROXY`, `NO_PROXY`) **are accepted from the Harness-home file only**..."
+
+即：在 **`~/.dsh/.env`** 里写代理变量是官方唯一认可的文件途径(host 自己的 fetch 会装上代理 dispatcher,子进程会被发布 `HTTP_PROXY/HTTPS_PROXY/NO_PROXY + NODE_USE_ENV_PROXY=1`,规则链路一致)。最后确认一下策略安装代码的触发条件和文件细节：

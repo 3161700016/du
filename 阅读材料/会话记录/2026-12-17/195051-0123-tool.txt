@@ -1,0 +1,144 @@
+[du-archive] 2026-12-17T195051+08:00 | role=tool | blocks=text
+────────────
+=== session.rs key items ===
+L34: pub enum ConnectionState {
+L44: pub struct ConfirmRequest {
+L50: fn clean_single_line(text: &str) -> String {
+L54: fn clean_detail_text(text: &str) -> String {
+L78: fn confirm_detail(cmd: &Value, title: &str) -> Option<String> {
+L94: fn confirm_cancel_target(cmd: &Value) -> Option<String> {
+L102: impl ConfirmRequest {
+L103: pub fn from_command(command_id: &str, cmd: &Value) -> Self {
+L115: enum ConfirmOutcome {
+L122: impl ConfirmOutcome {
+L123: fn as_str(self) -> &'static str {
+L133: struct PendingConfirm {
+L140: struct ConfirmHubState {
+L147: struct ConfirmHub {
+L151: impl ConfirmHub {
+L152: fn register(
+L172: fn resolve(&self, command_id: Option<&str>, approved: bool) -> bool {
+L193: fn has_pending(&self) -> bool {
+L197: fn cancel(&self, seq: (u64, usize), target_id: Option<&str>) {
+L226: fn clear(&self, command_id: &str) {
+L238: struct ConfirmGuard<'a> {
+L246: impl ConfirmGuard<'_> {
+L247: fn disarm(&mut self) {
+L252: impl Drop for ConfirmGuard<'_> {
+L253: fn drop(&mut self) {
+L271: pub enum ControlCommand {
+L292: pub struct PlannerMessage {
+L298: pub struct PlannerReport {
+L304: pub struct PlannerActivity {
+L314: pub struct PlannerStatus {
+L325: pub enum SessionEvent {
+L339: struct Freshness {
+L345: impl Freshness {
+L346: fn is_current(&self, epoch: u64) -> bool {
+L350: fn record_delivery(&self, epoch: u64) {
+L357: fn fresh_epoch(&self) -> Option<u64> {
+L362: fn authorize(&self, ingress: Option<u64>) -> Result<()> {
+L376: pub struct Delivery {
+L384: impl Delivery {
+L385: pub async fn transmit<E>(self, send: impl Future<Output = Result<(), E>>) -> Result<(), E> {
+L404: pub struct StampedPacket {
+L409: pub struct Incoming {
+L414: impl Incoming {
+L415: pub async fn send(&self, packet: Value) -> Result<()> {
+L424: enum Command {
+L442: pub enum Packet {
+L447: pub struct Peer {
+L453: pub struct Session<'a> {
+L471: pub fn pair<'a>(
+L512: pub fn stats(trace: &Trace, event: &Value) {
+L524: pub fn log(trace: &Trace, message: &str) {
+L529: fn marker_text(value: &str) -> String {
+L542: impl Session<'_> {
+L543: fn touch(&self) {
+L551: fn set_working(&self, working: bool) {
+L557: async fn idle_disconnect(&self) -> Result<()> {
+L580: pub fn with_observer(mut self, observer: mpsc::UnboundedSender<SessionEvent>) -> Self {
+L591: fn interactive_confirm_enabled(&self, has_control: bool) -> bool {
+L597: fn is_chrome_ui(&self) -> bool {
+L601: fn notify(&self, event: SessionEvent) {
+=== planner.rs key items ===
+L26: struct State {
+L37: impl State {
+L38: fn review_at(&self, last: Instant) -> Instant {
+L54: fn review_summary(&self) -> String {
+L63: fn active(&self) -> bool {
+L73: fn active_directive(&self) -> Option<&str> {
+L95: impl Sample {
+L101: impl Planner {
+L136: fn revise(&self, update: impl FnOnce(&mut State)) -> bool {
+L148: fn status(&self) -> String {
+L258: async fn next_frame(&self) -> (u64, Vec<u8>) {
+L297: async fn wait_for_review(&self, last: Instant) {
+L310: async fn review(&self, session: &Session<'_>, last_review: &mut Option<Instant>) -> Result<()> {
+L368: fn apply(&self, mut call: Call, reports: u64) -> Result<Outcome> {
+L441: struct Outcome {
+L447: impl Session<'_> {
+L452: fn planner_log(&self, message: &str) {
+L514: async fn hold_if_needed(&self, held: bool) -> Result<()> {
+=== protocol.rs key items ===
+L27: pub struct Screen {
+L33: fn niri_displays(active: &str, mut names: Vec<String>) -> Result<String> {
+L46: impl Screen {
+L47: pub async fn prepare_session(self, opts: &Options, capture: &Capture) -> Result<Value> {
+L74: pub fn session(self, opts: &Options) -> Value {
+L82: fn session_with_bindings(
+L173: fn display_mode_for(compositor: Compositor, xdg_session_type: Option<&str>, x11: bool) -> String {
+L195: fn format_endpoint_error(creds: &Credentials, status: StatusCode, body: &str) -> String {
+L212: pub enum ProbeSeverity {
+L219: impl ProbeSeverity {
+L220: pub fn max(self, other: Self) -> Self {
+L236: pub struct ProbeCheck {
+L242: impl ProbeCheck {
+L243: pub fn new(key: impl Into<String>, value: impl Into<String>, severity: ProbeSeverity) -> Self {
+L253: pub struct ProbeSection {
+L260: pub struct AccountUsageSummary {
+L268: impl AccountUsageSummary {
+L269: pub fn format_concise_usage(&self) -> Option<String> {
+L291: pub struct ProbeCounts {
+L299: pub struct ProbeSummaryRow {
+L307: pub struct ProbeReport {
+L312: impl ProbeReport {
+L313: pub fn format_text(&self) -> String {
+L317: pub fn redact_with(&mut self, creds: &Credentials) {
+L332: pub fn counts(&self) -> ProbeCounts {
+L347: pub fn section(&self, title: &str) -> Option<&ProbeSection> {
+L351: pub fn check(&self, section_title: &str, key: &str) -> Option<&ProbeCheck> {
+L359: pub fn summary_rows(&self) -> Vec<ProbeSummaryRow> {
+L566: impl fmt::Display for ProbeReport {
+L567: fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+L583: fn json_value_display(v: &Value) -> Option<String> {
+L593: fn parse_wham_usage(
+L630: fn parse_tbo_primary(
+L646: async fn probe_endpoint(
+L687: fn missing_tool_severity(compositor: Compositor, tool: &str) -> ProbeSeverity {
+L699: pub async fn probe_report() -> ProbeReport {
+L703: pub async fn probe_report_with_model_dir(wake_model_dir: Option<&Path>) -> ProbeReport {
+L1077: pub async fn probe() -> Result<()> {
+L1081: pub async fn probe_for(accounts: &auth::Accounts) -> Result<()> {
+L1088: pub struct Trace(Option<Arc<Mutex<File>>>);
+L1090: impl Trace {
+L1091: pub fn open(path: Option<&Path>) -> Result<Self> {
+L1105: pub fn record(&self, direction: &str, event: &Value) {
+L1118: pub async fn signal(
+L1174: fn directions(answer: &str) -> Value {
+L1199: fn event_id() -> String {
+L1203: pub fn text_event(text: &str) -> Value {
+L1207: pub fn format_session_context_update(context: &str) -> String {
+L1217: pub fn session_context_update_event(context: &str) -> Value {
+L1221: pub fn result(id: &str, start: Instant, succeeded: bool) -> Value {
+L1230: pub fn acknowledgment(results: Vec<Value>, modifiers: &[String]) -> Value {
+L1242: fn niri_lists_enabled_displays_and_only_advertises_spotlight() -> Result<()> {
+L1261: fn shortcuts_default_on_for_linux_and_separate_from_user_input() {
+L1299: fn planner_is_opt_in_and_keeps_the_goal_and_meta_prompt_out_of_the_offer() {
+L1337: fn label_hint_requires_x11_replies_and_ink() {
+L1358: fn negotiate_drawing_only_with_a_renderer() {
+L1407: fn trace_is_private_and_appends() -> Result<()> {
+L1426: fn log_directions_without_identifiers() {
+L1440: fn failure_details_stay_local() {
+L1462: fn display_mode_detection_covers_compositors_x11_and_headless() {
+

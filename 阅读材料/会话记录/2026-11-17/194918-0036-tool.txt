@@ -1,0 +1,6 @@
+[du-archive] 2026-11-17T194918+08:00 | role=tool | blocks=text
+────────────
+
+[youtube] Extracting URL: https://www.youtube.com/watch?v=KfODG5REyss
+[youtube] KfODG5REyss: Downloading webpage
+[status: running]

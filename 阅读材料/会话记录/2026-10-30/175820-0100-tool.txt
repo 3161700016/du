@@ -1,0 +1,77 @@
+[du-archive] 2026-10-30T175820+08:00 | role=tool | blocks=text
+────────────
+#F7F4FB || <section style="background-color: #F7F4FB; padding: 20px 16px 26px; box-sizing: border-box;">
+#A393BD ||  <p style="margin: 0px 0px 12px; font-size: 12px; letter-spacing: 3px; color: #A393BD;">USTB ENGLISH · 悦读乐谈 · W8</p>
+#480C52 ||  <p style="margin: 0px; font-size: 26px; font-weight: bold; letter-spacing: 2px; color: #480C52;">他在湖边只放了三把椅子</p>
+#9C79D4 ||  <p style="margin: 10px 0px 0px; font-size: 13px; letter-spacing: 2px; color: #9C79D4; font-weight: bold;">SOLITUDE ｜ HENRY DAVID THOREAU · 1854</p>
+#D1B3E3 ||  <section style="width: 38%; height: 1px; background-color: #D1B3E3; margin: 16px auto; box-sizing: border-box;"></section>
+#D1B3E3,#D1B3E3,#FBFAFD ||  <section style="margin: 18px 0px; text-align: center; padding: 16px 14px; border-top: 2px solid #D1B3E3; border-bottom: 2px solid #D1B3E3; background-color: #F
+#480C52 ||  <p style="margin: 0px; font-size: 16px; line-height: 1.9; color: #480C52; font-weight: bold;">"I never found the companion<br>that was so companionable as soli
+#A393BD ||  <p style="margin: 10px 0px 0px; font-size: 13px; letter-spacing: 1px; color: #A393BD;">我从未遇见，比孤独更合拍的同伴。</p>
+#9393BD ||  <p style="margin: 6px 0px 0px; font-size: 12px; color: #9393BD;">—— Henry David Thoreau, <em>Walden</em>（1854）</p>
+#3A3442 ||  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">一提"一个人住"，你脑子里冒出来的画面是什么？空房间、没人说话的晚
+#3A3442,#480C52 ||  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">一百七十多年前有个人专门写了一段话反驳这个画面，而且开头就把话说得
+#3A3442 ||  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">说这话的人叫 Henry David Thoreau，亨利·大卫·
+#3A3442 ||  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">但《瓦尔登湖》里那章叫《Solitude（独处）》的文字，讲的不是
+#6B5A7E ||  <p style="margin: 0px 0px 12px; font-size: 13px; line-height: 1.9; letter-spacing: 0.5px; color: #6B5A7E; text-align: justify;">约 330 词，四分钟。</p>
+#A393BD ||  <p style="margin: -4px 0px 12px; font-size: 12px; line-height: 1.8; color: #A393BD; text-align: center;">瓦尔登湖，马萨诸塞州康科德，约摄于 20 世纪初（底片：Detroit Publishing Co.；图源：
+#9C79D4 ||  <p style="margin: 0px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">— READING —</p>
+#480C52 ||  <p style="margin: 8px 0px 0px; font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #480C52;">Solitude（节选）</p>
+#9393BD ||  <p style="margin: 6px 0px 0px; font-size: 12px; letter-spacing: 2px; color: #9393BD;">约 330 WORDS · 阅读需要 4 分钟</p>
+#FFFFFF ||  <section style="background-color: #FFFFFF; border-radius: 12px; padding: 18px 18px; margin: 12px 0px 0px; box-sizing: border-box;">
+#3A3442 ||  <p style="margin: 0px; font-size: 15px; line-height: 2; letter-spacing: 0.3px; color: #3A3442; text-align: justify;">I find it wholesome to be alone the greate
+#FFFFFF ||  <section style="background-color: #FFFFFF; border-radius: 12px; padding: 18px 18px; margin: 26px 0px 0px; box-sizing: border-box;">
+#3A3442 ||  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.3px; color: #3A3442; text-align: justify;">Society is commonly too cheap. We
+#9C79D4 ||  <p style="margin: 6px 0px; font-size: 15px; text-align: center; letter-spacing: 6px; color: #9C79D4; font-weight: bold;">……</p>
+#3A3442 ||  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.3px; color: #3A3442; text-align: justify;">Certainly less frequency would su
+#9C79D4 ||  <p style="margin: 6px 0px; font-size: 15px; text-align: center; letter-spacing: 6px; color: #9C79D4; font-weight: bold;">……</p>
+#3A3442 ||  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.3px; color: #3A3442; text-align: justify;">The value of a man is not in his 
+#9393BD ||  <p style="margin: 6px 0px 0px; font-size: 12px; line-height: 1.8; color: #9393BD; text-align: center;">出处丨Walden（1854）· "Solitude"</p>
+#480C52 ||  <p style="margin: 0px; font-size: 24px; font-weight: bold; letter-spacing: 4px; color: #480C52;">孤独这把尺子，量的不是英里</p>
+#A393BD ||  <p style="margin: 10px 0px 0px; font-size: 12px; letter-spacing: 1px; color: #A393BD;">自译，原句就在上面第一段里，自己找</p>
+#9C79D4 ||  <p style="margin: 0px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">— WORDS TO KEEP —</p>
+#480C52 ||  <p style="margin: 8px 0px 0px; font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #480C52;">这篇值得收走的 8 个词</p>
+#3A3442,#9C79D4 ||  <p style="margin: 0px 0px 4px; font-size: 15px; line-height: 1.9; color: #3A3442;"><span style="color: #9C79D4; font-weight: bold;">01</span>&nbsp;&nbsp;<stron
+#6B5A7E ||  <p style="margin: 0px 0px 14px; font-size: 13px; line-height: 1.9; color: #6B5A7E; padding-left: 34px;">原文：I find it wholesome to be alone the greater part of 
+#3A3442,#9C79D4 ||  <p style="margin: 0px 0px 4px; font-size: 15px; line-height: 1.9; color: #3A3442;"><span style="color: #9C79D4; font-weight: bold;">02</span>&nbsp;&nbsp;<stron
+#6B5A7E ||  <p style="margin: 0px 0px 14px; font-size: 13px; line-height: 1.9; color: #6B5A7E; padding-left: 34px;">后缀 -some＝"让人……的"，同族：lonesome 寂寞的 / tiresome 烦人的 / troub
+#3A3442,#9C79D4 ||  <p style="margin: 0px 0px 4px; font-size: 15px; line-height: 1.9; color: #3A3442;"><span style="color: #9C79D4; font-weight: bold;">03</span>&nbsp;&nbsp;<stron
+#6B5A7E ||  <p style="margin: 0px 0px 14px; font-size: 13px; line-height: 1.9; color: #6B5A7E; padding-left: 34px;">梭罗说：跟人待着，即使是最好的人，很快也"又累人又散神"。近义组：waste your time and en
+#3A3442,#9C79D4 ||  <p style="margin: 0px 0px 4px; font-size: 15px; line-height: 1.9; color: #3A3442;"><span style="color: #9C79D4; font-weight: bold;">04</span>&nbsp;&nbsp;<stron
+#6B5A7E ||  <p style="margin: 0px 0px 14px; font-size: 13px; line-height: 1.9; color: #6B5A7E; padding-left: 34px;">他玩了一手同源撞词：the <em>companion</em> that was so <em>compan
+#3A3442,#9C79D4 ||  <p style="margin: 0px 0px 4px; font-size: 15px; line-height: 1.9; color: #3A3442;"><span style="color: #9C79D4; font-weight: bold;">05</span>&nbsp;&nbsp;<stron
+#6B5A7E ||  <p style="margin: 0px 0px 14px; font-size: 13px; line-height: 1.9; color: #6B5A7E; padding-left: 34px;">the miles of space that intervene between a man and his
+#3A3442,#9C79D4 ||  <p style="margin: 0px 0px 4px; font-size: 15px; line-height: 1.9; color: #3A3442;"><span style="color: #9C79D4; font-weight: bold;">06</span>&nbsp;&nbsp;<stron
+#6B5A7E ||  <p style="margin: 0px 0px 14px; font-size: 13px; line-height: 1.9; color: #6B5A7E; padding-left: 34px;">cannot sit down alone, at the mercy of his thoughts 一个人
+#3A3442,#9C79D4 ||  <p style="margin: 0px 0px 4px; font-size: 15px; line-height: 1.9; color: #3A3442;"><span style="color: #9C79D4; font-weight: bold;">07</span>&nbsp;&nbsp;<stron
+#6B5A7E ||  <p style="margin: 0px 0px 14px; font-size: 13px; line-height: 1.9; color: #6B5A7E; padding-left: 34px;">法语借词，读作 /ɒnˈwiː/，重音在后。同一句他还给了口语版 "the blues" 郁闷——一个书面一个
+#3A3442,#9C79D4 ||  <p style="margin: 0px 0px 4px; font-size: 15px; line-height: 1.9; color: #3A3442;"><span style="color: #9C79D4; font-weight: bold;">08</span>&nbsp;&nbsp;<stron
+#6B5A7E ||  <p style="margin: 0px 0px 14px; font-size: 13px; line-height: 1.9; color: #6B5A7E; padding-left: 34px;">Society is commonly too cheap. 我们的相聚，通常太不值钱。这里不是"便宜"。（考
+#9C79D4 ||  <p style="margin: 0px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">— IN BRIEF —</p>
+#480C52 ||  <p style="margin: 8px 0px 0px; font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #480C52;">中文要点</p>
+#3A3442 ||  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">· 第一段开门见山就是反着说的：他不"忍受"独处，他把独处当补觉。
+#3A3442,#480C52 ||  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">· 核心论断一句：<strong style="color: #4
+#3A3442,#480C52 ||  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">· 农民与学生这一对类比是全段的机关：农民白天独自锄地不闷，因为手
+#3A3442,#480C52 ||  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">· 后半段脾气最冲。他说我们的相聚太不值钱——一天三次饭桌碰面，端
+#3A3442,#480C52 ||  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">· 最后这句适合抄进作文：<strong style="color
+#A393BD ||  <p style="margin: -4px 0px 12px; font-size: 12px; line-height: 1.8; color: #A393BD; text-align: center;">Henry David Thoreau，Benjamin D. Maxham 摄（约 1850 年代）（图源
+#9C79D4 ||  <p style="margin: 0px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">— FUN FACT —</p>
+#480C52 ||  <p style="margin: 8px 0px 0px; font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #480C52;">三把椅子，和三十个人</p>
+#FBFAFD,#9C79D4 ||  <section style="background-color: #FBFAFD; border-left: 3px solid #9C79D4; padding: 14px 16px; margin: 12px 0px; box-sizing: border-box;">
+#3A3442 ||  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">梭罗给小屋的配置写过一句被引用了一百七十多年的话（在下一章 "Vi
+#480C52 ||  <p style="margin: 0px 0px 6px; font-size: 15px; line-height: 1.9; letter-spacing: 0.3px; color: #480C52; font-weight: bold; text-align: justify;">"I had three 
+#6B5A7E ||  <p style="margin: 0px 0px 12px; font-size: 13px; line-height: 1.9; color: #6B5A7E; text-align: justify;">我屋里有三把椅子：一把给独处，两把给友谊，三把给社交。</p>
+#3A3442 ||  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">注意这三把不是数量，是配置：一个人时坐一把，两个人时两把，一屋子人
+#9393BD ||  <p style="margin: 0px; font-size: 13px; line-height: 1.9; color: #9393BD; text-align: justify;">至于那片湖边的林地，其实是他的朋友爱默生家的，他去住是跟主人打过招呼的——这条小编从别处转来，没去查一手文书，先按"一说"记着
+#9C79D4,#A393BD,#D1B3E3,#9C79D4,#A393BD,#D1B3E3,#9C79D4,#A393BD,#A393BD ||  <section style="display: inline-block; margin: 0px 12px;"><section style="display: inline-block; width: 9px; height: 9px; border-radius: 2px; background-color:
+#9393BD ||  <p style="margin: 10px 0px 0px; font-size: 12px; letter-spacing: 1px; line-height: 1.9; color: #9393BD; text-align: center;">一&nbsp;&nbsp;&nbsp;&nbsp;二&nbsp;&n
+#9C79D4 ||  <p style="margin: 0px; font-size: 12px; letter-spacing: 3px; color: #9C79D4;">— END —</p>
+#480C52 ||  <p style="margin: 8px 0px 0px; font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #480C52;">写在最后</p>
+#FFFFFF ||  <section style="background-color: #FFFFFF; border-radius: 12px; padding: 16px 18px; margin: 12px 0px; box-sizing: border-box;">
+#3A3442 ||  <p style="margin: 0px 0px 12px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #3A3442; text-align: justify;">下一期的题目叫 Psychology——我们读一个把"习惯"说成人
+#9C79D4 ||  <p style="margin: 0px; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: #9C79D4; text-align: justify;">本期想问大家：<strong>如果明天起你一个人住，第一顿饭你打算做什么？</str
+#D1B3E3,#9C79D4,#D1B3E3 ||  <section style="display: inline-block; width: 6px; height: 6px; border-radius: 6px; background-color: #D1B3E3; margin: 0px 4px;"></section><section style="disp
+#D1B3E3 ||  <section style="width: 30%; height: 1px; background-color: #D1B3E3; margin: 0px auto 14px; box-sizing: border-box;"></section>
+#8F89A3 ||  <p style="margin: 0px 0px 4px; font-size: 12px; line-height: 1.9; color: #8F89A3;">悦读乐谈 · W8 · Living on Your Own ｜ 文字丨小编</p>
+#8F89A3 ||  <p style="margin: 0px 0px 4px; font-size: 12px; line-height: 1.9; color: #8F89A3;">语料丨Henry David Thoreau, Walden (1854), "Solitude" 中译丨小编（自译，以原文为准）</p>
+#8F89A3 ||  <p style="margin: 0px; font-size: 12px; line-height: 1.9; color: #8F89A3;">图源丨Wikimedia Commons（公版）</p>

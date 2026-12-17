@@ -1,0 +1,20 @@
+[du-archive] 2026-12-15T122853+08:00 | role=tool | blocks=text
+────────────
+rise idx [101, 268, 434] fall idx [151, 318, 484]
+cycle 0 lo -0.1844 hi 0.2392 amp 0.4236
+ rise 10 at 11.9 us
+ rise 90 at 90.8 us
+ fall 90 at 522.3 us
+ fall 10 at 1070.0 us
+cycle 1 lo -0.1816 hi 0.248 amp 0.4296
+ rise 10 at 1677.9 us
+ rise 90 at 1761.3 us
+ fall 90 at 2180.2 us
+ fall 10 at 2729.9 us
+cycle 2 lo -0.1824 hi 0.2456 amp 0.428
+ rise 10 at 3345.7 us
+ rise 90 at 3427.8 us
+ fall 90 at 3848.2 us
+ fall 10 at 1297036692687169.5 us
+
+

@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T201635+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+下载进行中。现在写 DSH 插件（工具注册契约已从 `tools` 服务拿到）。

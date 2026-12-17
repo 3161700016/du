@@ -1,0 +1,27 @@
+[du-archive] 2026-12-17T194147+08:00 | role=tool | blocks=text
+────────────
+--- cordis.yml ---
+# dsh profile root — an empty entry list. The tree is composed as patches:
+# each bundle in package.json's dsh.profile.bundles, then cordis.patch.yml, then any
+# --patch overlays. Edit cordis.patch.yml, not this file.
+[]
+
+--- model lines in patch (keys masked by omission) ---
+L8: - id: agent-default-model
+L9: name: "@deepseek-ai/dsh-agent-default-model"
+L11: provider: deepseek-account
+L12: model: deepseek-flash
+L43: models:
+L72: providers:
+L77: baseURL: https://www.packyapi.ai/v1
+L78: models:
+L89: baseURL: https://www.packyapi.com/v1
+L90: models:
+L102: baseURL: https://www.packyapi.ai/v1
+L103: models:
+L108: models:
+L156: baseURL: https://www.packyapi.com/v1beta
+L157: models:
+L180: baseURL: https://www.packyapi.com/v1
+L181: models:
+

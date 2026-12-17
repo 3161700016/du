@@ -1,0 +1,58 @@
+[du-archive] 2026-12-07T145858+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\node_modules\.pnpm\@earendil-works+pi-ai@0.82._9916508ebaead6849a95c389aba67c68\node_modules\@earendil-works\pi-ai\dist\api\google-generative-ai.js</path>
+<type>file</type>
+<content>
+230:     const clampedReasoning = clampThinkingLevel(model, options.reasoning);
+231:     const effort = (clampedReasoning === "off" ? "high" : clampedReasoning);
+232:     const googleModel = model;
+233:     if (isGemini3ProModel(googleModel) || isGemini3FlashModel(googleModel) || isGemma4Model(googleModel)) {
+234:         return stream(model, context, {
+235:             ...base,
+236:             thinking: {
+237:                 enabled: true,
+238:                 level: getThinkingLevel(effort, googleModel),
+239:             },
+240:         });
+241:     }
+242:     return stream(model, context, {
+243:         ...base,
+244:         thinking: {
+245:             enabled: true,
+246:             budgetTokens: getGoogleBudget(googleModel, effort, options.thinkingBudgets),
+247:         },
+248:     });
+249: };
+250: function createClient(model, apiKey, optionsHeaders) {
+251:     const httpOptions = {};
+252:     if (model.baseUrl) {
+253:         httpOptions.baseUrl = model.baseUrl;
+254:         httpOptions.apiVersion = ""; // baseUrl already includes version path, don't append
+255:     }
+256:     const headers = providerHeadersToRecord({ ...model.headers, ...optionsHeaders });
+257:     if (headers) {
+258:         httpOptions.headers = headers;
+259:     }
+260:     return new GoogleGenAI({
+261:         apiKey,
+262:         httpOptions: Object.keys(httpOptions).length > 0 ? httpOptions : undefined,
+263:     });
+264: }
+265: function buildParams(model, context, options = {}) {
+266:     const contents = convertMessages(model, context);
+267:     const generationConfig = {};
+268:     if (options.temperature !== undefined) {
+269:         generationConfig.temperature = options.temperature;
+270:     }
+271:     if (options.maxTokens !== undefined) {
+272:         generationConfig.maxOutputTokens = options.maxTokens;
+273:     }
+274:     const functionCallingMode = context.tools?.length
+275:         ? resolveGoogleFunctionCallingMode(context.tools, options.toolChoice, supportsGoogleStrictToolSampling(model.id))
+276:         : undefined;
+277:     const config = {
+278:         ...(Object.keys(generationConfig).length > 0 && generationConfig),
+279:         ...(context.systemPrompt && { systemInstruction: sanitizeSurrogates(context.systemPrompt) }),
+
+(Showing lines 230-279 of 403. Use offset=280 to continue.)
+</content>

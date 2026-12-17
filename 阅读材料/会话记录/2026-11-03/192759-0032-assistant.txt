@@ -1,0 +1,3 @@
+[du-archive] 2026-11-03T192759+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+去吧，你工作。我夜游——从“完整本体”开始。

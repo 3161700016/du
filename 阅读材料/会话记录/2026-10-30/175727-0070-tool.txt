@@ -1,0 +1,34 @@
+[du-archive] 2026-10-30T175727+08:00 | role=tool | blocks=text
+────────────
+===== C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\01-objectives.tex =====
+1: \section{实验目的与实验仪器}
+2: 
+3: % 写作要点：
+4: % - 实验目的 3--5 条，动词开头，写明待测物理量、测量精度或要验证的规律；
+5: % - 仪器写清名称、型号、量程与分辨力/精度。
+===== C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\02-principle.tex =====
+1: \section{实验原理}
+2: \hint{限 800 字以内，\key{实验原理图可用手绘后贴图的方式，公式用 \LaTeX{} 排版}}
+3: 
+4: % 写作要点：物理模型 → 基本关系 → 测量公式 → 不确定度传播。
+5: %
+6: % 行内公式：波长 $\lambda$ 与频率 $\nu$ 满足 $\lambda\nu=c$。
+7: % 编号公式：
+8: % \begin{equation}
+9: %   \frac{1}{\lambda}
+10: %     = R\left(\frac{1}{n_1^2}-\frac{1}{n_2^2}\right),
+11: %   \label{eq:rydberg}
+12: % \end{equation}
+13: % 引用：式~\eqref{eq:rydberg}。
+14: %
+15: % 多行对齐：
+16: % \begin{align}
+17: %   y_1 &= a + bx_1, \label{eq:line1}\\
+18: %   y_2 &= a + bx_2. \label{eq:line2}
+19: % \end{align}
+===== C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\03-procedure.tex =====
+1: \section{实验步骤}
+2: \hint{\key{限 800 字以内}}
+3: 
+4: % 写作要点：按“调节—测量—记录”的顺序分条，写清可复现的关键参数
+5: % （狭缝宽度、积分时间、扫描范围、重复次数等）。

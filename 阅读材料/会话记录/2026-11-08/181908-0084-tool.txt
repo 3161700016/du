@@ -1,0 +1,6 @@
+[du-archive] 2026-11-08T181908+08:00 | role=tool | blocks=text
+────────────
+<section style="background-color: #FBF7EF; padding: 20px 16px 26px; box-sizing: border-box;">
+<section style="background-color: #12324E; border-radius: 14px; padding: 24px 18px 26px; text-align: center; box-sizing: border-box;"><p style="margin: 0px 0px 12px; font-size: 12px; letter-spacing: 3px; color: #D8A24A;">USTB ENGLISH · 你点我播</p><p style="margin: 0px; font-size: 27px; font-weight: bold; letter-spacing: 2px; line-height: 1.55; color: #FFFFFF;">总有一天，是哪一天</p><p style="margin: 10px 0px 0px; font-size: 13px; letter-spacing: 1px; color: #F0D9B0;">Matisyahu《One Day》｜ 你点我播</p><section style="width: 40%; height: 1px; background-color: #2E5A7A; margin: 16px auto; box-sizing: border-box;"></sect
+HEX: #FBF7EF #12324E #D8A24A #FFFFFF #F0D9B0 #2E5A7A #D9C39A #F4EDDF #2E6E8A #9C6016 #8A5A2B #5E6E78 #F1E8D8 #1E3242 #E2D3B8
+

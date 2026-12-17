@@ -1,0 +1,41 @@
+[du-archive] 2026-11-13T122103+08:00 | role=tool | blocks=text
+────────────
+OK C:\Users\31617\Desktop\大学英语公众号 - Copy\成品\2026-11-13-maybe-tomorrow-v0.html 19314 chars
+title: 也许明天，就找到回家的路了 | requester: crysalism 同学 | subtitle: Stereophonics《Maybe Tomorrow》｜ 你点我播
+guide: 9 paras | lyrics: 5 segs | ending: 3 paras
+   [Verse 1] 8 pairs 0 notes
+   [Chorus] 4 pairs 1 notes
+   [Verse 2] 8 pairs 0 notes
+   [Chorus] 4 pairs 0 notes
+   [Outro] 4 pairs 2 notes
+----
+用色种数： 15 ｜白名单外： 无 ✓
+七色是否全部用上： ✓
+  #1B2A41 46
+  #2E4A62 38
+  #5C7A8A 5
+  #A8BFC9 3
+  #E8D9B5 2
+  #F2A65A 4
+  #C1543A 7
+
+对比度：
+✓ 正文 #1B2A41 / 米底 #F6F0E2 = 12.71:1（下限 4.5）
+✓ 正文 #1B2A41 / 白卡 = 14.44:1（下限 4.5）
+✓ 钢青 #2E4A62 / 米底 = 8.13:1（下限 4.5）
+✓ 钢青 #2E4A62 / 副歌沙 #F7EFDD = 8.07:1（下限 4.5）
+✓ 灰蓝 #4E6474 / 米底 = 5.44:1（下限 4.5）
+✓ 铁锈 #C1543A / 白卡（15px 粗） = 4.57:1（下限 4.5）
+✓ 铁锈 #C1543A / 副歌沙（竖条） = 3.99:1（下限 3）
+✓ 沙 #E8D9B5 / 深蓝 #1B2A41 = 10.33:1（下限 4.5）
+✓ 琥珀 #F2A65A / 深蓝 #1B2A41 = 7.14:1（下限 4.5）
+✓ 钢蓝 #5C7A8A / 米底（2px 线） = 4.01:1（下限 3）
+
+歌词段：MD [Verse 1] [Chorus] [Verse 2] [Chorus] [Outro] ｜ HTML [Verse 1] [Chorus] [Verse 2] [Chorus] [Outro] ✓
+歌词行：英文 28 ｜中文 28 ✓ 成对
+HTML 中英文行数（15px 段内 p）： 28 ｜中文行（14px）： 28
+strong 标签： 3 / 3 ｜残留 **： 0
+ASCII 直引号残留： 169
+
+字符数： 19314
+

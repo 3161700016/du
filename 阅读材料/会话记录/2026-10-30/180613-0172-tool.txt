@@ -1,0 +1,18 @@
+[du-archive] 2026-10-30T180613+08:00 | role=tool | blocks=text
+────────────
+=== packages ===
+miktex : Incorrect usage: missing command; try help
+At line:1 char:129
++ ...  [System.Text.UTF8Encoding]::new($false); miktex formats 2>&1 | Selec ...
++                                               ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Incorrect usage...mmand; try help:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+miktex : Incorrect usage: missing command; try help
+At line:1 char:209
++ ... rst 30; Write-Output '=== packages ==='; miktex packages 2>&1 | Selec ...
++                                              ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Incorrect usage...mmand; try help:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+

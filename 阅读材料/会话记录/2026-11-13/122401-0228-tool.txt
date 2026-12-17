@@ -1,0 +1,40 @@
+[du-archive] 2026-11-13T122401+08:00 | role=tool | blocks=text
+────────────
+=== 成品\2026-11-13-maybe-tomorrow-v0.html === NOT FOUND
+=== 成品\2026-11-13-plague-journal-v1.html === NOT FOUND
+[stderr]
+file:///C:/Users/31617/Desktop/%E5%A4%A7%E5%AD%A6%E8%8B%B1%E8%AF%AD%E5%85%AC%E4%BC%97%E5%8F%B7%20-%20Copy/%E6%88%90%E5%93%81/_contrast-check.mjs:42
+  pre.textContent = 'issues=' + issues.length + '\\n' + issues.map((i) => `${i.r}/${i.need} ${i.fs}px${i.bold ? ' bold' : ''} ${i.color} on ${i.bg} :: ${i.txt}`).join('\\n')
+                                                                           ^
+
+SyntaxError: Unexpected identifier '$'
+    at compileSourceTextModule (node:internal/modules/esm/utils:318:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+    at #translate (node:internal/modules/esm/loader:434:20)
+    at afterLoad (node:internal/modules/esm/loader:502:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:507:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:560:36)
+    at afterResolve (node:internal/modules/esm/loader:607:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:613:12)
+    at node:internal/modules/esm/loader:632:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:362:14)
+
+Node.js v24.18.0
+file:///C:/Users/31617/Desktop/%E5%A4%A7%E5%AD%A6%E8%8B%B1%E8%AF%AD%E5%85%AC%E4%BC%97%E5%8F%B7%20-%20Copy/%E6%88%90%E5%93%81/_contrast-check.mjs:42
+  pre.textContent = 'issues=' + issues.length + '\\n' + issues.map((i) => `${i.r}/${i.need} ${i.fs}px${i.bold ? ' bold' : ''} ${i.color} on ${i.bg} :: ${i.txt}`).join('\\n')
+                                                                           ^
+
+SyntaxError: Unexpected identifier '$'
+    at compileSourceTextModule (node:internal/modules/esm/utils:318:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:89:18)
+    at #translate (node:internal/modules/esm/loader:434:20)
+    at afterLoad (node:internal/modules/esm/loader:502:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:507:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:560:36)
+    at afterResolve (node:internal/modules/esm/loader:607:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:613:12)
+    at node:internal/modules/esm/loader:632:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:362:14)
+
+Node.js v24.18.0
+

@@ -1,0 +1,28 @@
+[du-archive] 2026-12-17T212807+08:00 | role=tool | blocks=text
+────────────
+Found 23 matches
+
+E:\New folder\物理效应：低温物理\物理效应报告\液氦-从低温到宏观量子世界-报告.md
+Line 1: # 液氦：从低温到宏观量子世界
+Line 5: ## 一、基本介绍
+Line 11: ## 二、机理
+Line 13: ### 2.1 临界温度：氦为什么最难液化
+Line 31: ### 2.2 λ 相变：比热的尖峰
+Line 52: ### 2.3 序参量与朗道自由能
+Line 75: 0, & T \ge T_\lambda, \\
+Line 76: \sqrt{\dfrac{a_0(T_\lambda-T)}{2b}}, & T < T_\lambda.
+Line 83: ### 2.4 超流与双流体模型
+Line 113: ### 2.5 第二声音
+Line 194: ### 2.6 宏观量子本质：相位、BEC 与化学势
+Line 250: ### 2.7 零点运动：为什么氦在常压下不凝固
+Line 270: ## 三、应用
+Line 282: ## 四、讨论
+Line 292: ## 参考文献
+Line 296: 3. Keesom, W. H., & Clusius, K. Ueber die spezifische Wärme des flüssigen Heliums. *Proceedings of the Royal Academy of Amsterdam*, 1932, 35: 307–320.
+Line 297: 4. Wilhelm, J. O., Misener, A. D., & Clark, A. R. The viscosity of liquid helium. *Proceedings of the Royal Society of London A*, 1935, 151(872): 342–347. DOI: 10.1098/rspa.1935.0153.
+Line 299: 6. Allen, J. F., & Misener, A. D. Flow of liquid helium II. *Nature*, 1938, 141: 75. DOI: 10.1038/141075a0.
+Line 301: 8. Lipa, J. A., Nissen, J. A., Stricker, D. A., Swanson, D. R., & Chui, T. C. P. Specific heat of liquid helium in zero gravity very near the lambda point. *Physical Review B*, 2003, 68: 174518. DOI: 10.1103/PhysRevB.68.174518.
+Line 305: 12. Shirron, P., DiPirro, M., Tuttle, J., Volz, S., & Barthelme, N. Superfluid helium on-orbit transfer (SHOOT) flight demonstration. In *The 1993 Shuttle Small Payloads Symposium*. NASA, 1993. NTRS: https://ntrs.nasa.gov/citations/19940014712.
+Line 306: 13. Claudet, G., Bon Mardion, G., Jager, B., & Gistau, G. Design of the cryogenic system for the Tore Supra tokamak. *Cryogenics*, 1986, 26(8): 443–449. DOI: 10.1016/0011-2275(86)90092-5.
+Line 309: 16. Schwab, K., Bruckner, N., & Packard, R. Detection of absolute rotation using superfluid ⁴He. *Low Temperature Physics*, 1998, 24(2): 102–104. DOI: 10.1063/1.593549.
+Line 311: 18. European XFEL. *Helium droplets for studies of nanostructures*. 2023. https://www.xfel.eu/news_and_events/news/index_eng.html?openDirectAnchor=2164&two_columns=0.

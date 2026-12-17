@@ -1,0 +1,12 @@
+[du-archive] 2026-11-13T122012+08:00 | role=tool | blocks=text
+────────────
+OK C:\Users\31617\Desktop\大学英语公众号 - Copy\成品\2026-11-13-maybe-tomorrow-v0.html 18994 chars
+title: 也许明天，就找到回家的路了 | requester: crysalism 同学 | subtitle: Stereophonics《Maybe Tomorrow》｜ 你点我播
+guide: 7 paras | lyrics: 5 segs | ending: 3 paras
+   [Verse 1] 8 pairs 0 notes
+   [Chorus] 4 pairs 1 notes
+   [Verse 2] 8 pairs 0 notes
+   [Chorus] 4 pairs 0 notes
+   [Outro] 4 pairs 2 notes
+px; color: #F2A65A;">USTB ENGLISH · 你点我播</p><p style="margin: 0px; font-size: 27px; font-weight: bold; letter-spacing: 2px; line-height: 1.55; color: #FFFFFF;">也许明天，<br>就找到回家的路了</p><p style="margin: 10px 0px 0px; font-size: 13px; letter-spacing: 1px; color: #E8D9B5;">St
+

@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T180647+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+`pwsh-12` 已结束。先做最小修复：只更新 `l3kernel`/`l3packages`/`l3backend`（满足 ctex 的 expl3 日期要求），这比全量更新快得多：

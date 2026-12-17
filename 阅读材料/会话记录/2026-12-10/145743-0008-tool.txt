@@ -1,0 +1,92 @@
+[du-archive] 2026-12-10T145743+08:00 | role=tool | blocks=text
+────────────
+.agents
+.android
+.bohrium
+.bun
+.cache
+.cargo
+.cc-switch
+.claude
+.codex
+.config
+.designer
+.dsh
+.eigenflux
+.eigenflux-codex
+.grok
+.idlerc
+.kimi-webbridge
+.kimi-work
+.lark-cli
+.local
+.matplotlib
+.ms-ad
+.qmind
+.qoder
+.qoder-cli
+.rustup
+.scfdebug
+.sheetagent
+.ssh
+.trae-cn
+.workbuddy
+.workbuddy-key-fallback
+.Xilinx
+AI
+ansel
+AppData
+Application Data
+batdiag
+Contacts
+Cookies
+Desktop
+Documents
+env
+Favorites
+fotiaoqiang
+Links
+Local Settings
+My Documents
+NetHood
+OneDrive
+Pictures
+PrintHood
+project_1
+project_2
+project_3
+Py
+PycharmProjects
+Recent
+Saved Games
+Searches
+SendTo
+Templates
+WorkBuddy
+WPS Cloud
+WPS Cloud Files
+WPSDrive
+Yinxiang Biji
+Zotero
+「开始」菜单
+---DSH---
+.agent-presets
+attachments
+cache
+dsh-runtimes
+llm-deepseek
+logs
+mobile-remote
+profiles
+sessions
+storages
+synapse
+.anonymous-user-id
+.credentials.yaml
+.env
+pexels-key.txt
+pgy-mcp.json
+restart-dsh.cmd
+restart-dsh.log
+settings.yaml.imported
+

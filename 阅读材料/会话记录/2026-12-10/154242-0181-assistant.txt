@@ -1,0 +1,5 @@
+[du-archive] 2026-12-10T154242+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+仍然是 packy 服务端号池没账号(503),跟本地安装无关——安装本身已验证 OK(`agy models` 正常、配置读取正常,而且 15:14 那次真实对话已经成功过)。packy 有服务监控页,这种池子枯竭是暂时的。
+
+继续完成迁移收尾:清理 PATH 旧条目、删除 C 盘旧安装:

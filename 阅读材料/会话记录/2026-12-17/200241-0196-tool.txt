@@ -1,0 +1,23 @@
+[du-archive] 2026-12-17T200241+08:00 | role=tool | blocks=text
+────────────
+=== session context update usage ===
+bar.rs:L572: UpdateSessionContext(Option<String>),
+bar.rs:L2863: BarAction::UpdateSessionContext(context) => {
+bar.rs:L2874: .send(ControlCommand::UpdateSessionContext(context))
+bar.rs:L4682: self.dispatch(BarAction::UpdateSessionContext(
+bar.rs:L8965: .send(BarAction::UpdateSessionContext(Some("Wake note".into())))
+protocol.rs:L1207: pub fn format_session_context_update(context: &str) -> String {
+protocol.rs:L1217: pub fn session_context_update_event(context: &str) -> Value {
+protocol.rs:L1218: text_event(&format_session_context_update(context))
+protocol.rs:L1558: fn session_context_update_event_frames_updates_and_clears() {
+protocol.rs:L1559: let update = session_context_update_event("  Read-only mode  ");
+protocol.rs:L1568: let cleared = session_context_update_event("   ");
+session.rs:L275: UpdateSessionContext(String),
+session.rs:L1503: ControlCommand::UpdateSessionContext(context) => {
+session.rs:L2648: .send(ControlCommand::UpdateSessionContext(
+session.rs:L2677: .send(ControlCommand::UpdateSessionContext("   ".into()))
+planner.rs:L528: self.event(protocol::session_context_update_event(notes))
+=== submit_text / text_event ===
+=== planner context To Planner reporting ===
+L1222: && planner.command(
+

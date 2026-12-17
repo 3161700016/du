@@ -1,0 +1,23 @@
+[du-archive] 2026-12-10T150556+08:00 | role=tool | blocks=text
+────────────
+[plain x-goog-api-key] status=403
+    {"error":{"message":"���Ǽ�⵽���Ŀͻ��˴����쳣����ʹ�ùٷ� Antigravity CLI��agy���ͻ�������������κλ����ҷ� API ���ηַ��� API ת�ӽ��롣�����Դ��²�֪�飬�����ȳ����������� agy �ͻ��˰汾���������ϵ���������Ա��(We have detected an anomaly in your clien
+
+[google-genai JS SDK UA] status=403
+    {"error":{"message":"���Ǽ�⵽���Ŀͻ��˴����쳣����ʹ�ùٷ� Antigravity CLI��agy���ͻ�������������κλ����ҷ� API ���ηַ��� API ת�ӽ��롣�����Դ��²�֪�飬�����ȳ����������� agy �ͻ��˰汾���������ϵ���������Ա��(We have detected an anomaly in your clien
+
+[google-genai py SDK UA] status=-1
+    TimeoutError: The read operation timed out
+
+[Cline vscode UA] status=403
+    {"error":{"message":"���Ǽ�⵽���Ŀͻ��˴����쳣����ʹ�ùٷ� Antigravity CLI��agy���ͻ�������������κλ����ҷ� API ���ηַ��� API ת�ӽ��롣�����Դ��²�֪�飬�����ȳ����������� agy �ͻ��˰汾���������ϵ���������Ա��(We have detected an anomaly in your clien
+
+[agy CLI UA] status=403
+    {"error":{"message":"�ǳ���Ǹ�����Ǽ�鵽Ϊ���ṩ��� Antigravity ��Ӧ�ظ���һ���ķ��ա������Դ������ʹ�õ��Ƕ��ηַ��� API��������������ٷ� agy �ͻ��˲�һ�µ�ԭ��Ϊ�˱���Ӱ��������Ǿܾ��˴λظ�����ȷ����ʹ�õ��ǹٷ� Antigravity CLI��agy���ͻ��ˡ�(We sincerely apologiz
+
+[GeminiCLI UA] status=403
+    {"error":{"message":"���Ǽ�⵽���Ŀͻ��˴����쳣����ʹ�ùٷ� Antigravity CLI��agy���ͻ�������������κλ����ҷ� API ���ηַ��� API ת�ӽ��롣�����Դ��²�֪�飬�����ȳ����������� agy �ͻ��˰汾���������ϵ���������Ա��(We have detected an anomaly in your clien
+
+[stream alt=sse] status=403
+    {"error":{"message":"���Ǽ�⵽���Ŀͻ��˴����쳣����ʹ�ùٷ� Antigravity CLI��agy���ͻ�������������κλ����ҷ� API ���ηַ��� API ת�ӽ��롣�����Դ��²�֪�飬�����ȳ����������� agy �ͻ��˰汾���������ϵ���������Ա��(We have detected an anomaly in your client. Please use the of
+

@@ -1,0 +1,7 @@
+[du-archive] 2026-11-13T122317+08:00 | role=tool | blocks=text
+────────────
+   br 8（自闭/空标签，无需配对）
+   ✗ 白名单外标签：html, head, meta, title, body
+   色值：hex 12 种，零 rgb()
+   判定：1 项不通过
+

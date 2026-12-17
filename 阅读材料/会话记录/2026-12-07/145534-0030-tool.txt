@@ -1,0 +1,6 @@
+[du-archive] 2026-12-07T145534+08:00 | role=tool | blocks=text
+────────────
+== A3: packyapi.com/v1/models via proxy, --ssl-no-revoke
+{"data":[{"id":"grok-4.5","object":"model","created":1626777600,"owned_by":"xai","supported_endpoint_types":["openai-response"]},{"id":"grok-4.6","object":"model","created":1626777600,"owned_by":"xai","supported_endpoint_types":["openai-response"]},{"id":"grok-4.7","object":"model","created":1626777600,"owned_by":"custom","supported_endpoint_types":["openai-response"]}],"object":"list","success":true}
+HTTP:200 total:1.065351s
+

@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T194745+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+yt-dlp 2026.10.26 和 ffmpeg 9.0.2 就绪。先探测该视频的可用格式与字幕。

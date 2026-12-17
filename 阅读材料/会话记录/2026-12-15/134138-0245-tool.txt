@@ -1,0 +1,6 @@
+[du-archive] 2026-12-15T134138+08:00 | role=tool | blocks=text
+────────────
+416: # 图 3：硅光电池伏安特性
+432: fig.savefig(FIG / "fig4_solar_iv.png")
+436: # 图 3：硅光电池的电流、功率与照度关系
+493: fig.savefig(FIG / "fig3_solar_power.png")

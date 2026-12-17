@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T194908+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+格式齐备：1080p 有 h264（137）、VP9（248）、AV1（399）三种，另有**上传者提供的人工英文字幕 `en`**。先准备 ffmpeg，然后开始下载。

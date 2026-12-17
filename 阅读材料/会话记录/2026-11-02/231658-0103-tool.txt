@@ -1,0 +1,54 @@
+[du-archive] 2026-11-02T231658+08:00 | role=tool | blocks=text
+────────────
+
+FullName                                                               Length
+--------                                                               ------
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures                        
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\00-封面与基本信息.md            1584  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\01-实验目的与仪器.md            1470  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\02-实验原理.md               3511  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\03-实验步骤.md               2667  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\04-数据处理.md               17673 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\05-分析讨论.md               18340 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\06-实验结论.md               2368  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\07-原始数据.md               1742  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\08-参考文献.md               1216  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\README.md                3925  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\备选文献列表.txt               6828  
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图2-1_钠能级跃迁示意.png 134540
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图4-1_数据处理流程.png  176604
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图4-2_十段谱线与拟合.png 597629
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图4-3_四类典型拟合.png  208355
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图4-4_分段零点偏差.png  37395 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图4-5_三种口径量子缺.png 172903
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图4-6_钠能级图.png    141388
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图5-1_氢能级图.png    52972 
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图5-2_四线同源.png    146342
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图5-3_强度比与自吸收.png 197442
+C:\Users\31617\Desktop\理科物理实验IV\钠原子光谱\实验报告修改稿\figures\图5-4_相对氢的下移.png  102345
+
+
+
+
+
+FullName                                                                  Length
+--------                                                                  ------
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\figures                          
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections                         
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\AGENTS.md                  1447  
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\main.pdf                   178341
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\main.tex                   578   
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\README.md                  5884  
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\ustbphyslab.cls            5036  
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\figures\ustb-logo.jpg      163735
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\01-objectives.tex 224   
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\02-principle.tex  617   
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\03-procedure.tex  226   
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\04-data.tex       677   
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\05-discussion.tex 458   
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\06-conclusion.tex 120   
+C:\Users\31617\Desktop\理科物理实验IV\latex-template\sections\07-raw-data.tex   515   
+
+
+
+

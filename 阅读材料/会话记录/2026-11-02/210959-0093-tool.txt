@@ -1,0 +1,12 @@
+[du-archive] 2026-11-02T210959+08:00 | role=tool | blocks=text
+────────────
+00-封面与基本信息.md          OK
+01-实验目的与仪器.md          OK
+02-实验原理.md             OK
+03-实验步骤.md             OK
+04-数据处理.md             OK
+05-分析讨论.md             OK
+06-实验结论.md             OK
+07-原始数据.md             OK
+08-参考文献.md             OK
+README.md              OK

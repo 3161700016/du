@@ -1,0 +1,3 @@
+[du-archive] 2026-12-07T185508+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+配置里 `packy-gemini` 已经写成 `openai-responses`，但报错仍是 chat completions。我去对一下中转站给 `gemini-4-hydrogen` 标的协议，以及打包版 DSH 实际能选哪些 API。

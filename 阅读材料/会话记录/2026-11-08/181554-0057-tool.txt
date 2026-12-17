@@ -1,0 +1,3 @@
+[du-archive] 2026-11-08T181554+08:00 | role=tool | blocks=text
+────────────
+Error: cannot read "C:\Users\31617\Desktop\大学英语公众号 - Copy\素材\图片\05-one-day\body-1-4x3.jpg" as an image: model "deepseek-flash" does not declare image input; switch to an image-capable model to read images

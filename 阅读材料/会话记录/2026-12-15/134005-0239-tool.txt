@@ -1,0 +1,18 @@
+[du-archive] 2026-12-15T134005+08:00 | role=tool | blocks=text
+────────────
+E 101
+ R=0.5k V=12.4mV I=8.50 pred=9.11 res=-0.61uA Pmeas=0.105 Ppred=0.113
+ R=1.5k V=20.8mV I=8.50 pred=9.08 res=-0.58uA Pmeas=0.177 Ppred=0.189
+ R=5.5k V=54.0mV I=8.40 pred=8.97 res=-0.57uA Pmeas=0.454 Ppred=0.484
+ R=10.5k V=95.4mV I=8.40 pred=8.82 res=-0.42uA Pmeas=0.801 Ppred=0.842
+E 401
+ R=0.5k V=52.8mV I=35.50 pred=36.17 res=-0.67uA Pmeas=1.874 Ppred=1.910
+ R=1.5k V=88.0mV I=35.40 pred=36.05 res=-0.65uA Pmeas=3.115 Ppred=3.172
+ R=5.5k V=227.0mV I=35.00 pred=35.28 res=-0.28uA Pmeas=7.945 Ppred=8.009
+ R=10.5k V=346.0mV I=30.20 pred=29.21 res=0.99uA Pmeas=10.449 Ppred=10.105
+E 697
+ R=0.5k V=95.0mV I=63.70 pred=62.85 res=0.85uA Pmeas=6.052 Ppred=5.971
+ R=1.5k V=158.0mV I=63.50 pred=62.59 res=0.91uA Pmeas=10.033 Ppred=9.890
+ R=5.5k V=357.0mV I=54.90 pred=53.62 res=1.28uA Pmeas=19.599 Ppred=19.144
+ R=10.5k V=402.0mV I=35.10 pred=36.76 res=-1.66uA Pmeas=14.110 Ppred=14.777
+

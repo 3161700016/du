@@ -1,0 +1,33 @@
+[du-archive] 2026-11-09T224214+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\latex-template\AGENTS.md</path>
+<type>file</type>
+<content>
+1: # AGENTS.md
+2: 
+3: 本目录是北京科技大学物理实验报告的 LaTeX 模板。
+4: 
+5: ## 修改范围
+6: 
+7: - 只修改 `main.tex` 中的 `\ustbset{...}` 元信息，以及 `sections/*.tex` 正文。
+8: - 不要修改 `ustbphyslab.cls` 的版式参数（页边距、字号、页眉、标题栏）。
+9: - 图片放入 `figures/`，用 `\includegraphics{文件名}` 引用，不要写目录前缀。
+10: 
+11: ## 写作规范
+12: 
+13: - 用 XeLaTeX 编译：`xelatex -interaction=nonstopmode main.tex` 连跑两遍（本机无 Perl，`latexmk` 不可用；装了 Perl 才可用 `latexmk -xelatex main.tex`）。
+14: - 章节标题已含 `\section{...}`，不要重复或手写“一、二、”。
+15: - 公式用 `equation`/`align` + `\label`；物理量用 `\qty{值 \pm 不确定度}{单位}`。
+16: - 数据表用 `booktabs` 三线表，图用 `figure[H]` + `\caption`/`\label`。
+17: - 原模板字数要求：实验原理、实验步骤各不超过 800 字；分析讨论不少于 1000 字。
+18: - 终稿将 `main.tex` 第一行改为 `\documentclass[nohints]{ustbphyslab}`，移除提示文字。
+19: - 只写预习报告时，注释掉 `main.tex` 中 04–07 的 `\input`，只保留前三节。
+20: - 新建报告时复制整个模板目录到实验目录（如 `塞曼效应\预习实验报告\`），不要覆盖模板本体。
+21: 
+22: ## 完成检查
+23: 
+24: - 编译无错误，`main.pdf` 页眉、标题栏、七个小节完整。
+25: - 无缺字、Overfull box 不明显、图表与公式编号引用正确。
+
+(End of file - total 25 lines)
+</content>

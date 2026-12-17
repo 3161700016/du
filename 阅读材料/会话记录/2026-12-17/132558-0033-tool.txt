@@ -1,0 +1,12 @@
+[du-archive] 2026-12-17T132558+08:00 | role=tool | blocks=text
+────────────
+[stderr]
+Get-ChildItem : Cannot find path 'C:\Users\31617\Desktop\理科物理实验IV\弗兰克赫兹\预习实验报告\sections' because it does not exist.
+At line:1 char:438
++ ... ength,Name; Get-ChildItem -Force -LiteralPath (Join-Path $dst 'sectio ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\31617\...预习实验报告\sections:String) [Get-ChildItem], ItemNotFound 
+   Exception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+[exit code: 1]

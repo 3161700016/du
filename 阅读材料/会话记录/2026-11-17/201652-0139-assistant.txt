@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T201652+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+插件离线自测通过。补上"python 路径"这类环境细节，再写安装脚本。

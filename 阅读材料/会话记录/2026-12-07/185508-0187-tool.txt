@@ -1,0 +1,197 @@
+[du-archive] 2026-12-07T185508+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\profiles\desktop\cordis.patch.yml</path>
+<type>file</type>
+<content>
+1: # Your patch layer for this dsh profile, applied after every bundle layer:
+2: # a top-level YAML array of loader patch entries (id-targeted config
+3: # overrides, disables, and insert lists; `!!js` expressions allowed).
+4: - id: ui-settings-general
+5:   name: "@deepseek-ai/dsh-client-ui-settings-general"
+6:   config:
+7:     welcomeNoticeVersion: 2026-08-13.1
+8: - id: agent-default-model
+9:   name: "@deepseek-ai/dsh-agent-default-model"
+10:   config:
+11:     provider: zai
+12:     model: glm-5.3-flash
+13: - id: locale
+14:   name: "@deepseek-ai/dsh-client-locale"
+15:   config:
+16:     preference: zh
+17: - id: ui-conversation
+18:   name: "@deepseek-ai/dsh-client-ui-conversation"
+19:   config:
+20:     busyEnter: steer
+21: - id: permission
+22:   name: "@deepseek-ai/dsh-permission-presets"
+23:   config:
+24:     presets:
+25:       read-only:
+26:         sandbox: read-only
+27:         approval: ask
+28:       workspace-write:
+29:         sandbox: workspace-write
+30:         approval: ask
+31:       danger-full-access:
+32:         sandbox: danger-full-access
+33:         approval: never
+34:     defaultPreset: danger-full-access
+35: - id: ui-theme
+36:   name: "@deepseek-ai/dsh-client-ui-theme"
+37:   config:
+38:     preference: system
+39:     fontSize: 16
+40: - id: llm-deepseek
+41:   name: "@deepseek-ai/dsh-llm-deepseek-api-key"
+42:   config:
+43:     models:
+44:       - id: deepseek-flash
+45:         name: DeepSeek-Flash
+46:         contextWindow: 1000000
+47:         inputModalities:
+48:           - text
+49: - id: ui-chat
+50:   name: "@deepseek-ai/dsh-client-ui-chat"
+51:   config:
+52:     transcriptView: standard
+53:     performanceUsage: detailed
+54:     linkOpening: new-tab
+55: - id: ui-settings
+56:   name: "@deepseek-ai/dsh-client-ui-settings"
+57:   config:
+58:     enabled: true
+59: - id: ui-settings-account
+60:   name: "@deepseek-ai/dsh-client-ui-settings-account"
+61:   config:
+62:     version: 1
+63:     step: done
+64:     usage: detailed
+65:     developerTools: true
+66:     purpose: null
+67:     process: standard
+68:     completion: api-key
+69: - id: llm-pi-ai
+70:   name: "@deepseek-ai/dsh-llm-pi-ai"
+71:   config:
+72:     providers:
+73:       packy:
+74:         displayName: packy-mimo
+75:         apiKeyEnv: PACKY_API_KEY
+76:         api: openai-completions
+77:         baseURL: https://www.packyapi.ai/v1
+78:         models:
+79:           - id: mimo-v2.5
+80:           - id: mimo-v2.6-pro
+81:             contextWindow: 1000000
+82:           - id: mimo-v2.6-pro-ultraspeed
+83:           - id: mimo-v2.6-flash
+84:           - id: mimo-v2.5-pro
+85:       packy-grok:
+86:         displayName: packy-grok
+87:         apiKeyEnv: PACKY_GROK_API_KEY
+88:         api: openai-responses
+89:         baseURL: https://www.packyapi.com/v1
+90:         models:
+91:           - id: grok-4.5
+92:             name: grok-4.5
+93:           - id: grok-4.6
+94:             name: grok-4.6
+95:           - id: grok-4.7
+96:             name: grok-4.7
+97:             contextWindow: 1000000
+98:       packy-qwen:
+99:         apiKeyEnv: PACKY_QWEN_API_KEY
+100:         api: openai-responses
+101:         baseURL: https://www.packyapi.ai/v1
+102:         models:
+103:           - id: qwen3.8-flash
+104:             contextWindow: 1000000
+105:             name: qwen3.8-flash
+106:       zai:
+107:         models:
+108:           - id: glm-4.7
+109:             name: GLM-4.7
+110:             contextWindow: 204800
+111:             maxTokens: 131072
+112:             input:
+113:               - text
+114:           - id: glm-5-turbo
+115:             name: GLM-5-Turbo
+116:             contextWindow: 200000
+117:             maxTokens: 131072
+118:             input:
+119:               - text
+120:           - id: glm-5.2
+121:             name: GLM-5.2
+122:             contextWindow: 1000000
+123:             maxTokens: 131072
+124:             input:
+125:               - text
+126:           - id: glm-5.2-highspeed
+127:             name: GLM-5.2 Highspeed
+128:             contextWindow: 1000000
+129:             maxTokens: 131072
+130:             input:
+131:               - text
+132:           - id: glm-5.3
+133:             name: GLM-5.3
+134:             contextWindow: 1000000
+135:             maxTokens: 131072
+136:             input:
+137:               - text
+138:           - id: glm-5.3-flash
+139:             name: GLM-5.3-Flash
+140:             contextWindow: 1000000
+141:             maxTokens: 131072
+142:             input:
+143:               - text
+144:               - image
+145:           - id: glm-5.3-highspeed
+146:             name: GLM-5.3 Highspeed
+147:             contextWindow: 1000000
+148:             maxTokens: 131072
+149:             input:
+150:               - text
+151:         apiKeyEnv: ZAI_API_KEY
+152: - id: agent-preset-registry
+153:   name: "@deepseek-ai/dsh-agent-preset-registry"
+154:   config:
+155:     default: standard
+156:     selectedDefault: cordis
+157: # 2026-10-04 久阳批复：du-base 装进 desktop profile（现役载体 19387）。
+158: # 六件基建（clock v2 时间锚点 / quiet 静默化 / archive 会话归档 / dusync 端点 / trace 触迹 / duwebp polyfill），
+159: # 源码=工作区 项目/渡的大脑/du-base插件/（git 管理，v1.0.2）。
+160: # 一次重启后生效；回滚=删本块 + package.json du-base 依赖行 + pnpm install + 重启。
+161: # 备份：项目/渡的大脑/du-base插件/profile-装机-20261004/（package.json.bak / cordis.patch.yml.bak）
+162: - insert:
+163:     - id: du-base
+164:       name: du-base
+165: # 2026-10-04 夜 · du-notebook（渡的笔记本）—— **已改为独立预设，不从 profile 层挂载**
+166: #
+167: # 原因（久阳 2026-10-04 22:00 指出）：挂在 profile 层 = 对**所有**会话生效，包括标准/创造模式。
+168: #   而它要的是"一个新的插件组合，别动现有的默认配置"。
+169: # ⇒ 现役位置：~/.dsh/.agent-presets/notebook/（预设「渡·笔记本」，见该目录 agent.cordis.yml）
+170: #   源码仍是 工作区 项目/5080-agent系统/du-notebook插件/（唯一一份），预设侧只做转发。
+171: #   **本行保持 disabled，作为"若预设机制出问题时的回退开关"**：置 false + 恢复 package.json 依赖 + pnpm install + 重启，
+172: #   即可回到"profile 层全局生效"的形态。
+173: - id: du-notebook
+174:   name: du-notebook
+175:   disabled: true
+176:   config:
+177:     mode: book
+178:     injectLimit: 0
+179:     labelStyle: header
+180: - id: agent-loop
+181:   name: "@deepseek-ai/dsh-agent-loop"
+182:   config:
+183:     agents: []
+184:     maxParallelToolCalls: 20
+185: 
+186: # 20261117-090115 dsh-youtube-dl：YouTube 多连接下载器（youtube_download / youtube_download_status）
+187: - insert:
+188:     - id: youtube-dl
+189:       name: dsh-youtube-dl
+
+(End of file - total 189 lines)
+</content>

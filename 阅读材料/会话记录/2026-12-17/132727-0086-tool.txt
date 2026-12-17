@@ -1,0 +1,7 @@
+[du-archive] 2026-12-17T132727+08:00 | role=tool | blocks=text
+────────────
+Found 2 matches
+
+弗兰克赫兹\预习实验报告\main.txt
+Line 26: 二、实验原理
+Line 54: 三、实验步骤

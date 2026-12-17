@@ -1,0 +1,20 @@
+[du-archive] 2026-12-17T132640+08:00 | role=tool | blocks=text
+────────────
+
+Name           Source                                                                    
+----           ------                                                                    
+pdftoppm.exe   C:\Users\31617\AppData\Local\Programs\MiKTeX\miktex\bin\x64\pdftoppm.exe  
+pdftocairo.exe C:\Users\31617\AppData\Local\Programs\MiKTeX\miktex\bin\x64\pdftocairo.exe
+
+
+[stderr]
+pdftoppm.exe : pdftoppm version 24.04.0
+At line:1 char:236
++ ... ame,Source; & 'C:\Users\31617\AppData\Local\Programs\MiKTeX\miktex\bi ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (pdftoppm version 24.04.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Copyright 2005-2024 The Poppler Developers - http://poppler.freedesktop.org
+Copyright 1996-2011, 2022 Glyph & Cog, LLC
+[exit code: 1]

@@ -1,0 +1,148 @@
+[du-archive] 2026-12-17T195049+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\session.rs</path>
+<type>file</type>
+<content>
+1: //! One exchange for both peers. Receiving and frame delivery keep running while
+2: //! a command is executing. Closing the peer drops the command future immediately.
+3: use std::{
+4:     collections::{HashMap, HashSet},
+5:     io::{self, BufRead},
+6:     sync::atomic::{AtomicBool, Ordering},
+7:     sync::{Arc, Mutex},
+8:     time::{Duration, Instant},
+9: };
+10: 
+11: use anyhow::{Context, Result, anyhow, bail, ensure};
+12: use serde_json::{Value, json};
+13: use tokio::{
+14:     sync::{mpsc, oneshot, watch},
+15:     time::{sleep, timeout},
+16: };
+17: 
+18: use crate::{
+19:     backend::{Backend, Capture},
+20:     config::ReviewChange,
+21:     demo,
+22:     frame::{FrameEncoding, VideoFrame},
+23:     ink::{self, Tone},
+24:     options::{Options, Transport},
+25:     protocol::{self, Screen, Trace},
+26:     readback::Readback,
+27:     renderer::{Renderer, StatusKind},
+28: };
+29: 
+30: mod planner;
+31: use planner::Planner;
+32: 
+33: #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+34: pub enum ConnectionState {
+35:     Disconnected,
+36:     Connecting,
+37:     Connected,
+38:     Demo,
+39: }
+40: 
+41: pub const DEFAULT_CONFIRM_TIMEOUT: Duration = Duration::from_secs(60);
+42: 
+43: #[derive(Clone, Debug, PartialEq, Eq)]
+44: pub struct ConfirmRequest {
+45:     pub command_id: String,
+46:     pub title: String,
+47:     pub detail: Option<String>,
+48: }
+49: 
+50: fn clean_single_line(text: &str) -> String {
+51:     text.split_whitespace().collect::<Vec<_>>().join(" ")
+52: }
+53: 
+54: fn clean_detail_text(text: &str) -> String {
+55:     text.lines()
+56:         .map(clean_single_line)
+57:         .filter(|line| !line.is_empty())
+58:         .collect::<Vec<_>>()
+59:         .join("\n")
+60: }
+61: 
+62: pub(crate) fn confirm_title(cmd: &Value) -> String {
+63:     const TITLE_KEYS: &[&str] = &[
+64:         "title",
+65:         "prompt",
+66:         "text",
+67:         "message",
+68:         "description",
+69:         "action",
+70:     ];
+71:     TITLE_KEYS
+72:         .iter()
+73:         .find_map(|key| cmd[*key].as_str().map(clean_single_line))
+74:         .filter(|value| !value.is_empty())
+75:         .unwrap_or_else(|| "Action confirmation requested".to_owned())
+76: }
+77: 
+78: fn confirm_detail(cmd: &Value, title: &str) -> Option<String> {
+79:     const DETAIL_KEYS: &[&str] = &[
+80:         "description",
+81:         "message",
+82:         "body",
+83:         "detail",
+84:         "reason",
+85:         "text",
+86:         "action",
+87:     ];
+88:     DETAIL_KEYS
+89:         .iter()
+90:         .find_map(|key| cmd[*key].as_str().map(clean_detail_text))
+91:         .filter(|value| !value.is_empty() && !value.eq_ignore_ascii_case(title))
+92: }
+93: 
+94: fn confirm_cancel_target(cmd: &Value) -> Option<String> {
+95:     ["target_command_id", "confirm_id", "command_id"]
+96:         .iter()
+97:         .find_map(|key| cmd[*key].as_str().map(str::trim))
+98:         .filter(|value| !value.is_empty())
+99:         .map(ToOwned::to_owned)
+100: }
+101: 
+102: impl ConfirmRequest {
+103:     pub fn from_command(command_id: &str, cmd: &Value) -> Self {
+104:         let title = confirm_title(cmd);
+105:         let detail = confirm_detail(cmd, &title);
+106:         Self {
+107:             command_id: command_id.to_owned(),
+108:             title,
+109:             detail,
+110:         }
+111:     }
+112: }
+113: 
+114: #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+115: enum ConfirmOutcome {
+116:     Approved,
+117:     Denied,
+118:     Canceled,
+119:     TimedOut,
+120: }
+121: 
+122: impl ConfirmOutcome {
+123:     fn as_str(self) -> &'static str {
+124:         match self {
+125:             Self::Approved => "approved",
+126:             Self::Denied => "denied",
+127:             Self::Canceled => "canceled",
+128:             Self::TimedOut => "timed_out",
+129:         }
+130:     }
+131: }
+132: 
+133: struct PendingConfirm {
+134:     command_id: String,
+135:     seq: (u64, usize),
+136:     responder: oneshot::Sender<ConfirmOutcome>,
+137: }
+138: 
+139: #[derive(Default)]
+140: struct ConfirmHubState {
+
+(Showing lines 1-140 of 3711. Use offset=141 to continue.)
+</content>

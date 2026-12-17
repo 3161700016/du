@@ -1,0 +1,3 @@
+[du-archive] 2026-11-02T232245+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+图已重画。现在搭 LaTeX 工程并逐节转换。

@@ -1,0 +1,7 @@
+[du-archive] 2026-11-09T225238+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\AppData\Local\Temp\lockin-p-4.png</path>
+<type>image</type>
+<content>
+image/png image, 993x1404 px, 223458 bytes
+</content>

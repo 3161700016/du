@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T210102+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+PowerShell 把 python 的 stderr 警告当成了终止错误。修一下安装脚本的 native 调用处理。

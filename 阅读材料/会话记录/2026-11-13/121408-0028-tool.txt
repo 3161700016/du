@@ -1,0 +1,214 @@
+[du-archive] 2026-11-13T121408+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\大学英语公众号 - Copy\成品\_build-one-day.mjs</path>
+<type>file</type>
+<content>
+1: // 生成 成品/2026-11-08-one-day-v0.html
+2: // 单一可信源＝稿件/2026-11-08_你点我播_OneDay_D₀.md（公开段）；本脚本只负责骨架、配色与组件
+3: import fs from 'node:fs'
+4: import path from 'node:path'
+5: 
+6: const ROOT = path.resolve(import.meta.dirname, '..')
+7: const MD = path.join(ROOT, '稿件/2026-11-08_你点我播_OneDay_D₀.md')
+8: const OUT = path.join(ROOT, '成品/2026-11-08-one-day-v0.html')
+9: 
+10: const C = {
+11:   deep: '#3D5A80', main: '#4A90A4', gold: '#FFD166', soft: '#7BC4C4',
+12:   coral: '#F4845F', orange: '#FFB347', cream: '#F7F3E9', cream2: '#FFFBF2',
+13:   brown: '#4A90A4', gray: '#5E7288', slate: '#5E7288', ink: '#3D5A80',
+14:   white: '#FFFFFF', hairline: '#FFB347', border: '#EFE3CC', line: '#E8DCC4',
+15:   sand: '#7BC4C4',
+16: }
+17: 
+18: const IMG = {
+19:   body1: {
+20:     src: 'https://images.pexels.com/photos/9455276/pexels-photo-9455276.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=900',
+21:     alt: 'Sun rising over a misty autumn field',
+22:     cap: '“总有一天”——一个没有写明日期的日子（图源：Pexels · Alex Fu，可商用）',
+23:   },
+24:   body2: {
+25:     src: 'https://images.pexels.com/photos/7023474/pexels-photo-7023474.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=800',
+26:     alt: 'Sunlight filtering through green leaves',
+27:     cap: '在同一轮太阳底下（图源：Pexels · Quang Hiệp Phạm，可商用）',
+28:   },
+29: }
+30: 
+31: // ---------- 解析 MD 公开段 ----------
+32: const raw = fs.readFileSync(MD, 'utf8').split(/\r?\n/)
+33: const secs = {}
+34: let cur = null
+35: for (const line of raw) {
+36:   const t = line.trim()
+37:   if (t.startsWith('═══════════')) break
+38:   const m = t.match(/^【(.+?)】$/)
+39:   if (m) { cur = m[1]; secs[cur] = []; continue }
+40:   if (cur) secs[cur].push(line)
+41: }
+42: 
+43: const firstNonEmpty = (arr) => (arr || []).map((s) => s.trim()).find(Boolean) || ''
+44: 
+45: const paragraphs = (arr) => {
+46:   const out = []
+47:   let buf = []
+48:   for (const line of arr || []) {
+49:     const t = line.trim()
+50:     if (/^─+$/.test(t)) continue
+51:     if (!t) { if (buf.length) { out.push(buf.join('')); buf = [] } continue }
+52:     buf.push(t)
+53:   }
+54:   if (buf.length) out.push(buf.join(''))
+55:   return out
+56: }
+57: 
+58: const introKey = Object.keys(secs).find((k) => k.startsWith('中英歌词'))
+59: const subtitleKey = Object.keys(secs).find((k) => k.startsWith('副标题'))
+60: const quoteLines = (secs['引语块'] || []).map((s) => s.trim()).filter(Boolean)
+61: 
+62: const lyricSegs = []
+63: {
+64:   let seg = null
+65:   for (const line of (secs[introKey] || []).slice(1)) {
+66:     const t = line.trim()
+67:     if (!t || /^─+$/.test(t)) continue
+68:     const lab = t.match(/^\*\*(\[.+?\])\*\*$/)
+69:     if (lab) { seg = { label: lab[1], pairs: [], note: '' }; lyricSegs.push(seg); continue }
+70:     if (t.startsWith('（')) { if (seg) seg.note = t; continue }
+71:     if (!seg) continue
+72:     const last = seg.pairs[seg.pairs.length - 1]
+73:     if (last && !last.cn) last.cn = t
+74:     else seg.pairs.push({ en: t, cn: '' })
+75:   }
+76: }
+77: 
+78: const DATA = {
+79:   title: firstNonEmpty(secs['主标题']),
+80:   subtitle: firstNonEmpty(secs[subtitleKey]),
+81:   quote: {
+82:     en: quoteLines[0] || '',
+83:     cn: quoteLines[1] || '',
+84:     note: quoteLines[2] || '',
+85:   },
+86:   guide: paragraphs(secs['导语']),
+87:   lyrics: lyricSegs,
+88:   ending: paragraphs(secs['结语']).filter((p) => !p.startsWith('（图片：')),
+89: }
+90: 
+91: // ---------- 工具 ----------
+92: const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+93: const curl = (s) => {
+94:   let open = true
+95:   return s.replace(/"/g, () => { const c = open ? '“' : '”'; open = !open; return c })
+96: }
+97: const zh = (s) => esc(curl(s))
+98: const P = (text, style) => `<p style="${style}">${text}</p>`
+99: 
+100: // ---------- 组件 ----------
+101: const header = () => `<section style="background-color: ${C.deep}; border-radius: 14px; padding: 24px 18px 26px; text-align: center; box-sizing: border-box;">`
+102:   + P('USTB ENGLISH · 你点我播', `margin: 0px 0px 12px; font-size: 12px; letter-spacing: 3px; color: ${C.gold};`)
+103:   + P(zh(DATA.title), `margin: 0px; font-size: 27px; font-weight: bold; letter-spacing: 2px; line-height: 1.55; color: ${C.white};`)
+104:   + P(zh(DATA.subtitle), `margin: 10px 0px 0px; font-size: 13px; letter-spacing: 1px; color: ${C.cream};`)
+105:   + `<section style="width: 40%; height: 1px; background-color: ${C.hairline}; margin: 16px auto; box-sizing: border-box;"></section>`
+106:   + P('它只说“总有一天”，没说哪一天。<br>今天，听一首关于“等”的歌。', `margin: 0px; font-size: 13px; line-height: 1.9; letter-spacing: 0.5px; color: ${C.cream};`)
+107:   + `</section>`
+108: 
+109: const musicSlot = () => `<section style="margin: 12px 0px; padding: 12px 16px; border: 1px dashed ${C.sand}; border-radius: 10px; background-color: ${C.cream2}; text-align: center; box-sizing: border-box;">`
+110:   + P('♪ 歌曲组件插入位 ｜ One Day — Matisyahu', `margin: 0px; font-size: 13px; letter-spacing: 1px; color: ${C.slate};`)
+111:   + `</section>`
+112: 
+113: const quoteBlock = () => `<section style="background-color: ${C.cream2}; border-left: 3px solid ${C.coral}; border-radius: 0px 10px 10px 0px; padding: 16px 18px; margin: 22px 0px 6px; box-sizing: border-box;">`
+114:   + P(esc(curl(DATA.quote.en)), `margin: 0px; font-size: 16px; font-weight: bold; line-height: 1.8; letter-spacing: 0.3px; color: ${C.deep};`)
+115:   + P(zh(DATA.quote.cn), `margin: 6px 0px 0px; font-size: 13px; line-height: 1.9; letter-spacing: 0.3px; color: ${C.deep};`)
+116:   + P(zh(DATA.quote.note), `margin: 8px 0px 0px; font-size: 12px; line-height: 1.8; color: ${C.gray};`)
+117:   + `</section>`
+118: 
+119: const partHead = (no, cn, en) => `<section style="margin: 26px 0px 12px; text-align: center;">`
+120:   + `<section style="display: inline-block; border-bottom: 2px solid ${C.main}; padding: 0px 10px 4px;">`
+121:   + P(no, `margin: 0px; font-size: 12px; letter-spacing: 3px; color: ${C.deep};`)
+122:   + `</section>`
+123:   + P(cn, `margin: 10px 0px 0px; font-size: 20px; font-weight: bold; letter-spacing: 1px; color: ${C.deep};`)
+124:   + P(en, `margin: 6px 0px 0px; font-size: 12px; letter-spacing: 2px; color: ${C.slate};`)
+125:   + `</section>`
+126: 
+127: const card = (inner) => `<section style="background-color: ${C.white}; border: 1px solid ${C.border}; border-radius: 12px; padding: 16px 18px; margin: 12px 0px; box-sizing: border-box;">${inner}</section>`
+128: 
+129: const bodyPara = (text, last = false) => P(zh(text), `margin: 0px 0px ${last ? '0px' : '14px'}; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: ${C.ink}; text-align: justify;`)
+130: 
+131: const imageBlock = (img) => `<section style="margin: 16px 0px 6px;">`
+132:   + `<img src="${img.src}" alt="${img.alt}" style="width: 100%; height: auto; display: block; border-radius: 8px;">`
+133:   + P(img.cap, `margin: 8px 0px 0px; font-size: 12px; line-height: 1.8; color: ${C.brown}; text-align: center;`)
+134:   + `</section>`
+135: 
+136: const segHtml = (seg, first) => {
+137:   const label = P(seg.label, `margin: ${first ? '0px' : '20px'} 0px 8px; font-size: 12px; line-height: 1.9; letter-spacing: 2px; color: ${C.gray}; text-align: center;`)
+138:   const rows = seg.pairs.map((pair, i) => {
+139:     const m = i === seg.pairs.length - 1 ? '0px' : '0px 0px 12px'
+140:     return `<section style="margin: ${m};">`
+141:       + P(esc(pair.en), `margin: 0px; font-size: 15px; line-height: 1.8; letter-spacing: 0.3px; color: ${C.deep};`)
+142:       + P(zh(pair.cn), `margin: 0px; font-size: 14px; line-height: 1.8; letter-spacing: 0.3px; color: ${C.brown};`)
+143:       + `</section>`
+144:   }).join('')
+145:   const block = `<section style="border-left: 3px solid ${C.soft}; padding-left: 14px; margin: 0px;">${rows}</section>`
+146:   const note = seg.note ? P(zh(seg.note), `margin: 10px 0px 0px; font-size: 12px; line-height: 1.9; color: ${C.gray}; text-align: center;`) : ''
+147:   return label + block + note
+148: }
+149: 
+150: const lyricCard = (segs, withImageAfter) => {
+151:   const idx = withImageAfter ? segs.findIndex((s) => s.label === withImageAfter) : -1
+152:   const parts = []
+153:   segs.forEach((seg, i) => {
+154:     parts.push(segHtml(seg, i === 0))
+155:     if (i === idx) parts.push(imageBlock(IMG.body2))
+156:   })
+157:   return card(parts.join(''))
+158: }
+159: 
+160: const dots = () => `<section style="text-align: center; margin: 22px 0px 0px;">`
+161:   + `<section style="display: inline-block; width: 6px; height: 6px; border-radius: 6px; background-color: ${C.soft}; margin: 0px 5px;"></section>`
+162:   + `<section style="display: inline-block; width: 6px; height: 6px; border-radius: 6px; background-color: ${C.main}; margin: 0px 5px;"></section>`
+163:   + `<section style="display: inline-block; width: 6px; height: 6px; border-radius: 6px; background-color: ${C.soft}; margin: 0px 5px;"></section>`
+164:   + `</section>`
+165: 
+166: const footer = () => `<section style="width: 30%; height: 1px; background-color: ${C.line}; margin: 14px auto; box-sizing: border-box;"></section>`
+167:   + `<section style="text-align: center;">`
+168:   + P('你点我播 ｜ 文字丨小编', `margin: 0px 0px 4px; font-size: 12px; line-height: 1.9; color: ${C.gray};`)
+169:   + P('歌词丨One Day — Matisyahu，词曲版权归原版权方所有，仅作教学使用；中译为小编自译，非官方译本', `margin: 0px; font-size: 12px; line-height: 1.9; color: ${C.gray};`)
+170:   + `</section>`
+171: 
+172: // ---------- 组装 ----------
+173: const g = DATA.guide
+174: const guideHtml = g.length > 2
+175:   ? card(g.slice(0, 2).map((p) => bodyPara(p)).join('') + imageBlock(IMG.body1) + g.slice(2).map((p, i, arr) => bodyPara(p, i === arr.length - 1)).join(''))
+176:   : card(g.map((p, i) => bodyPara(p, i === g.length - 1)).join(''))
+177: 
+178: const A_LABELS = ['[Verse 1]', '[Pre-Chorus]', '[Chorus]', '[Verse 2]']
+179: const segsA = DATA.lyrics.filter((s) => A_LABELS.includes(s.label))
+180: const segsB = DATA.lyrics.filter((s) => !A_LABELS.includes(s.label))
+181: if (segsA.length + segsB.length !== DATA.lyrics.length) throw new Error('歌词分段分配有遗漏')
+182: 
+183: const endingHtml = card(DATA.ending.map((p, i) => bodyPara(p, i === DATA.ending.length - 1)).join(''))
+184: 
+185: const html = `<section style="background-color: ${C.cream}; padding: 20px 16px 26px; box-sizing: border-box;">
+186: ${header()}
+187: ${musicSlot()}
+188: ${quoteBlock()}
+189: ${partHead('PART 01', '为什么是今天', 'WHY NOW')}
+190: ${guideHtml}
+191: ${partHead('PART 02', '歌词 · 上', 'LYRICS Ⅰ')}
+192: ${lyricCard(segsA)}
+193: ${partHead('PART 03', '歌词 · 下', 'LYRICS Ⅱ')}
+194: ${lyricCard(segsB, '[Bridge]')}
+195: ${partHead('END', '写在最后', 'AFTERWORD')}
+196: ${endingHtml}
+197: ${dots()}
+198: ${footer()}
+199: </section>
+200: `
+201: 
+202: fs.writeFileSync(OUT, html, 'utf8')
+203: console.log('OK', OUT, html.length, 'chars')
+204: console.log('title:', DATA.title, '| subtitle:', DATA.subtitle)
+205: console.log('guide:', DATA.guide.length, 'paras | lyrics:', DATA.lyrics.length, 'segs | ending:', DATA.ending.length, 'paras')
+206: console.log('segsA:', segsA.map((s) => s.label).join(' '), '| segsB:', segsB.map((s) => s.label).join(' '))
+
+(End of file - total 206 lines)
+</content>

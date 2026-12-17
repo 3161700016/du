@@ -1,0 +1,21 @@
+[du-archive] 2026-11-11T194435+08:00 | role=tool | blocks=text
+────────────
+=== drivers 目录里的 Intel 蓝牙驱动 ===
+!! 没有任何 ibt*.sys 文件
+=== DriverStore 中的 ibtusb 包 ===
+
+Name                             
+----                             
+ibtusb.inf_amd64_4d9e3f3539995c76
+
+
+=== oem2.inf 位置 ===
+
+
+FullName      : C:\Windows\INF\oem2.inf
+Length        : 35098
+LastWriteTime : 12/2/2022 2:50:07 AM
+
+
+
+

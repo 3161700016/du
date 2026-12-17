@@ -1,0 +1,29 @@
+[du-archive] 2026-11-08T182055+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+做完了。歌曲选用 Matisyahu《One Day》；稿子是 D₀ 轻量版，成品 HTML 已按 MD 规格产出。
+
+## 目录里读到的规矩
+- 栏目规格（项目摘要【3.5】）：导语 ＋ 中英歌词全量（按 verse、chorus、outro 分段，重复段可删）＋ 结语。
+- 最近的你点我播稿件（Garden Song、The Idiot）留给本期的做法：结语不留教学点，只留“最后，回到今天”和点歌口播；文末带封面生图提示词。
+- 期号从本期起不标（已写进 项目摘要 与 歌单），周次 W 一并略去，避免与发布周错位。
+
+## 本期稿子
+主标题 **《总有一天，是哪一天》**，副标题 `Matisyahu《One Day》｜ 你点我播`；页脚也没有“第 X 期”。
+
+导语 8 段，核心是“等一个没有写明日期的日子”，三条线索咬在一起：
+1. 歌的来历：2009 年《Light》，哈西德派犹太裔雷鬼歌手；词曲署名里还有当时还没走红的 Bruno Mars；
+2. 歌的“后红”：电台没红，NBC 拿去做温哥华冬奥转播宣传曲，之后被一场场现场唱成“和平之歌”；
+3. 一句语言观察：`one day` 比 `someday` 多一点笃定。
+
+歌词 8 段全量（Verse 1、Pre-Chorus、Chorus、Verse 2、Verse 3、Bridge、Final Chorus、Outro），逐句自译；原曲重复的 Pre-Chorus、Chorus 与六次“One day”用标注收束，不硬凑篇幅。配色新注册 `one-day-dawn`：夜幕蓝 #12324E、日出金 #9C6016 和 #D8A24A、纸米 #FBF7EF，对应“夜尽天亮”。
+
+事实出处：ESPN 2010 年专访（冬奥与现场）、(https://www.espn.com/espn/print?id=4951749&type=story)、VladTV 2024 访谈（Bruno Mars 合写、电台先不红）、(https://www.vladtv.com/article/307851/matisyahu-on-bruno-mars-co-writing-his-biggest-hit-one-day-paying-akon)、Band Weblogs 2009 新闻稿（专辑、MV 导演与贴海报创意）、(https://bandweblogs.com/blog/2009/07/13/matisyahu-light-album-one-day-video-tour-dates/)、歌词主源 AZLyrics（Musixmatch 授权）、(https://www.azlyrics.com/lyrics/matisyahu/oneday.html)，第二源 lyrics.ovh 用来交叉核对。
+
+## 需要你决定的事项
+1. 歌词三处口径（请对录音）：`some day`、`There will be no more wars`、`Down with the hate`（ovh 版作 someday、there'll be、Stop with the hate）。
+2. 三张图请目检：封面（孩子放风筝的日落剪影）、body-1（雾中日出田野）、body-2（树叶间的光），都在 `素材/图片/05-one-day/`。
+3. 标题卡 27px 在手机上是否偏大（上期 26px）。
+4. 本期按“小编选播”写，没加署名；若确实是同学点播，你给一句话，我补。
+5. 备选标题：“它只说‘总有一天’，没说哪一天”“一个没有日期的承诺”“这首歌当年没红，后来被全世界唱红了”“在同一轮太阳底下”。
+
+排版自检全过：section 71/71、p 120/120，零 class/position/flex，15 种色值全在 one-day-dawn 内。直接打开成品 HTML 预览即可；要进草稿箱再起 `中转站-server.js` 走复制流程。

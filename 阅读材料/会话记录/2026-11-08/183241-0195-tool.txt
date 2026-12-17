@@ -1,0 +1,22 @@
+[du-archive] 2026-11-08T183241+08:00 | role=tool | blocks=text
+────────────
+LEN 27250
+{
+  '#F7F4FB': 1,
+  '#D1B3E3': 6,
+  '#FBFAFD': 3,
+  '#A393BD': 14,
+  '#480C52': 20,
+  '#9C79D4': 46,
+  '#E7DCF1': 1,
+  '#9393BD': 41,
+  '#3A3442': 45,
+  '#FFFFFF': 9,
+  '#6B5A7E': 17,
+  '#8F89A3': 3
+}
+imgs: 1
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/William_James%2C_philosopher.jpg/500px-William_James%2C_philosopher.jpg" alt="William James, American psychologist and philosopher" style="width: 100%; height: auto; display: block; border-radius: 8px;">
+placeholder? false false
+no placeholder text
+

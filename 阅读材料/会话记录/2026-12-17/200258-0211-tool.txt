@@ -1,0 +1,28 @@
+[du-archive] 2026-12-17T200258+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\session.rs</path>
+<type>file</type>
+<content>
+414: impl Incoming {
+415:     pub async fn send(&self, packet: Value) -> Result<()> {
+416:         let ingress = self.freshness.fresh_epoch();
+417:         self.send
+418:             .send(StampedPacket { packet, ingress })
+419:             .await
+420:             .context("Session closed")
+421:     }
+422: }
+423: 
+424: enum Command {
+425:     LocalClearOverlay,
+426:     AudioClear,
+427:     Status {
+428:         text: String,
+429:         kind: StatusKind,
+430:     },
+431:     RemoteClear {
+432:         ingress: Option<u64>,
+433:     },
+
+(Showing lines 414-433 of 3711. Use offset=434 to continue.)
+</content>

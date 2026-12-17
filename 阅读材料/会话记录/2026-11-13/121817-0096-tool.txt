@@ -1,0 +1,36 @@
+[du-archive] 2026-11-13T121817+08:00 | role=tool | blocks=text
+────────────
+文本一致： ✓（6833 字符）
+样式骨架（去色）一致： ✓（141 处 style）
+
+v1 用色：
+  #1A1A2E 44
+  #0F3460 27
+  #5B5B73 18
+  #E94560 16
+  #FFFFFF 13
+  #D5D5E2 12
+  #F5C518 3
+  #C4C4D4 3
+  #8B8BA7 2
+  #EFEFF6 2
+  #F4F4F9 1
+  #16213E 1
+标签 section: 35/35 ✓
+标签 p: 78/78 ✓
+标签 span: 22/22 ✓
+标签 strong: 25/25 ✓
+标签 em: 2/2 ✓
+----
+=== 成品\2026-11-13-plague-journal-v1.html （21664 字符）
+   section 35/35 ✓
+   p 78/78 ✓
+   span 22/22 ✓
+   strong 25/25 ✓
+   em 2/2 ✓
+   img 3（自闭/空标签，无需配对）
+   br 8（自闭/空标签，无需配对）
+   ✗ 白名单外标签：html, head, meta, title, body
+   色值：hex 12 种，零 rgb()
+   判定：1 项不通过
+

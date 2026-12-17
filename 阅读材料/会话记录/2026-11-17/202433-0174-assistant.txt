@@ -1,0 +1,3 @@
+[du-archive] 2026-11-17T202433+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+安装/卸载往返测试通过（junction 可被 Node 解析，patch 可完整还原）。看一下下载进度和字幕质量。

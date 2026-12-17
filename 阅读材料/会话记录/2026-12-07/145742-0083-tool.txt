@@ -1,0 +1,88 @@
+[du-archive] 2026-12-07T145742+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\provider.ts</path>
+<type>file</type>
+<content>
+1: /**
+2:  * Construction of the pi-ai `Provider` that one configured route registers into
+3:  * the adapter's `Models` collection.
+4:  *
+5:  * Two constructions, one decision: a route the installed catalog ships, whose
+6:  * profile does not override the wire protocol, **reuses that catalog provider**
+7:  * with its models replaced — the catalog provider owns API implementations this
+8:  * package cannot reconstruct (Bedrock loads its Smithy module through a
+9:  * separate entry point), so rebuilding it from parts would silently narrow
+10:  * which providers work. Every other route — one pi-ai has never heard of, or a
+11:  * catalog route pointed at a different protocol — is built by `createProvider`
+12:  * over the protocol table below.
+13:  *
+14:  * Credentials never reach this module's storage: the harness resolves a route's
+15:  * key through `ctx.credentials` before the request enters pi-ai and hands it
+16:  * over as a stream option, which `Models` presents to `resolve()` as the
+17:  * credential key.
+18:  *
+19:  * @module dsh-llm-pi-ai/provider
+20:  */
+21: 
+22: import { createProvider } from '@earendil-works/pi-ai'
+23: import type { Api, ApiKeyAuth, Model, Provider, ProviderStreams } from '@earendil-works/pi-ai'
+24: import { anthropicMessagesApi } from '@earendil-works/pi-ai/api/anthropic-messages.lazy'
+25: import { openAICompletionsApi } from '@earendil-works/pi-ai/api/openai-completions.lazy'
+26: import { openAIResponsesApi } from '@earendil-works/pi-ai/api/openai-responses.lazy'
+27: import { catalogProvider } from './catalog.ts'
+28: 
+29: /**
+30:  * Wire protocols a configured route may name, mapped to pi-ai's lazily loaded
+31:  * implementations. Each entry is the factory that pi-ai's matching provider
+32:  * factory uses, so a hand-declared route reaches exactly the implementation a
+33:  * catalog route would.
+34:  *
+35:  * The table is deliberately narrow: the protocols a hand-declared route
+36:  * actually reaches for today, each completely describable with a key, an
+37:  * endpoint, and headers. Bedrock signs with SigV4 over AWS credentials and a
+38:  * region, Vertex needs a project, a location, and application-default
+39:  * credentials, Azure needs provider environment plus an api-version, and Codex
+40:  * authenticates through OAuth — none of which this configuration shape can
+41:  * express, so offering them would hand back a provider that cannot
+42:  * authenticate. The remainder are absent for want of a consumer rather than a
+43:  * blocker: each is one line here once a deployment needs it. Catalog routes
+44:  * still reach every protocol through their own provider; only an explicit
+45:  * override is refused.
+46:  */
+47: const PROTOCOLS: Readonly<Record<string, () => ProviderStreams>> = {
+48:   'openai-completions': openAICompletionsApi,
+49:   'openai-responses': openAIResponsesApi,
+50:   'anthropic-messages': anthropicMessagesApi,
+51: }
+52: 
+53: /**
+54:  * Every wire protocol a configured route may name, most-reached first. The
+55:  * order is the table's and therefore stable; a configuration surface offering
+56:  * a choice presents the first as its default, which is why the protocol a
+57:  * hand-declared gateway most often speaks — and the one endpoint interrogation
+58:  * can read — leads.
+59:  * @returns the supported protocol identifiers.
+60:  */
+61: export function supportedProtocols(): readonly string[] {
+62:   return Object.keys(PROTOCOLS)
+63: }
+64: 
+65: /**
+66:  * Api-key auth for a route the harness authenticates itself. `Models` calls
+67:  * this after the adapter has already resolved the route's credential, so a
+68:  * missing key here is not this layer's failure: a named-but-unresolvable
+69:  * reference has already failed the request with `MISSING_CREDENTIAL`, and a
+70:  * route naming no credential at all is deliberately unauthenticated. Reporting
+71:  * it as configured hands the decision to the protocol, which is where the
+72:  * requirement actually lives — pi-ai's OpenAI-compatible implementation, for
+73:  * one, still insists on a key or an `Authorization` header of its own.
+74:  * @param name - display name used as the resolution's status label.
+75:  * @returns the api-key auth for a harness-authenticated route.
+76:  */
+77: function harnessApiKeyAuth(name: string): ApiKeyAuth {
+78:   return {
+79:     name,
+80:     resolve: ({ credential }) => Promise.resolve({
+
+(Showing lines 1-80 of 192. Use offset=81 to continue.)
+</content>

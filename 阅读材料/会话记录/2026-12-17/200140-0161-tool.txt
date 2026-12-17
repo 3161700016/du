@@ -1,0 +1,36 @@
+[du-archive] 2026-12-17T200140+08:00 | role=tool | blocks=text
+────────────
+=== computer.* literals ===
+"computer.click"
+"computer.command.results"
+"computer.commands"
+"computer.confirm"
+"computer.confirm.cancel"
+"computer.drag"
+"computer.hangup"
+"computer.hold"
+"computer.hotkey"
+"computer.ink"
+"computer.inspect"
+"computer.label.updated"
+"computer.move"
+"computer.press"
+"computer.release"
+"computer.safety.finished"
+"computer.safety.started"
+"computer.scroll"
+"computer.sleep"
+"computer.stop"
+"computer.text"
+"computer.wait"
+=== input.* literals ===
+"input.accepted"
+"input.text.append"
+=== protocol events ===
+"type":"computer.command.results"
+"type":"input.text.append"
+"type":"input_text"
+"type":"message"
+"type":"skydive"
+"type":"webrtc"
+

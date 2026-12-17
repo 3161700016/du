@@ -1,0 +1,3 @@
+[du-archive] 2026-11-13T121902+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+现在我来写这首歌的稿件（Markdown），它是内容的唯一可信来源：

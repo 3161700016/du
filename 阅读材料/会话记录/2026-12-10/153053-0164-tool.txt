@@ -1,0 +1,67 @@
+[du-archive] 2026-12-10T153053+08:00 | role=tool | blocks=text
+────────────
+=== D:\bin contents ===
+
+Name                     Length  
+----                     ------  
+bearer                           
+iconengines                      
+imageformats                     
+Languages                        
+Material                         
+platforminputcontexts            
+platforms                        
+private                          
+qmltooling                       
+Qt                               
+QtCharts                         
+QtGraphicalEffects               
+QtQml                            
+QtQuick                          
+QtQuick.2                        
+scenegraph                       
+styles                           
+translations                     
+Universal                        
+AMD Ryzen Master.exe     1010368 
+AMDRyzenMasterDriver.cat 10255   
+AMDRyzenMasterDriver.inf 1915    
+AMDRyzenMasterDriver.sys 43336   
+configRM.bak             43174   
+configRM.json            43174   
+d3dcompiler_47.dll       4493344 
+Device.dll               570544  
+IMStability.exe          14466744
+libcurl.dll              445104  
+libEGL.dll               26288   
+libGLESV2.dll            3604144 
+libgmp-10.dll            939856  
+libhwloc-15.dll          1760960 
+LICENSE                  12541   
+NOTICE                   12260   
+NvcConfigRM.bak          789     
+NvcConfigRM.json         789     
+opengl32sw.dll           20931256
+Platform.dll             66736   
+preferences.json         224     
+Qt5Charts.dll            1408176 
+Qt5Core.dll              6112432 
+Qt5Gui.dll               6459568 
+Qt5Network.dll           1310392 
+Qt5Qml.dll               3818160 
+Qt5Quick.dll             3747504 
+Qt5QuickControls2.dll    176832  
+Qt5QuickTemplates2.dll   1020104 
+Qt5RemoteObjects.dll     463552  
+Qt5Svg.dll               339120  
+Qt5Widgets.dll           5534392 
+rankCoreRM.json          317     
+RMTest.dat               4       
+settings.json            260     
+Setup.exe                1010856 
+Stress.exe               38969008
+
+
+=== D:\bin on PATH? ===
+---
+

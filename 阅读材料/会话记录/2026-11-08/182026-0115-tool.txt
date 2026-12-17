@@ -1,0 +1,68 @@
+[du-archive] 2026-11-08T182026+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\大学英语公众号 - Copy\稿件\2026-11-08_你点我播_OneDay_D₀.md</path>
+<type>file</type>
+<content>
+1: 《你点我播》· Matisyahu《One Day》· D₀ 稿（轻量版）
+2: 撰稿：小编 · 栏目：你点我播（贝壳英语）· 2026-11-08
+3: 规格：项目摘要【3.5】——导语（歌曲背景＋"后红"经历）＋中英歌词全量（自译，按段分）＋结语。骨架沿用 The Idiot W8 版，改浅底；配色 one-day-dawn（新注册，见文末设计规格）。结语按 10-30 口径：不留教学点段落，只留"最后，回到今天"＋点歌口播。
+4: 歌词源：AZLyrics（Musixmatch 授权文本）为主源，lyrics.ovh 为第二源，两源差异见内部段；已存 素材/歌词/one-day-lyrics.txt；中译为小编自译（非官方译本，声明见文末）。
+5: ============================================================
+6: 
+7: 【主标题】
+8: 总有一天，是哪一天
+9: 
+10: 【副标题（栏目标识行）】
+11: Matisyahu《One Day》｜ 你点我播
+12: 
+13: 【引语块】
+14: "All my life I've been waiting for / I've been praying for"
+15: 我这一生都在等，都在祈祷
+16: ——等一个没有写明日期的日子
+17: 
+18: 【导语】
+19: 十一月的校园，天黑得比下课还早。期中刚过，考研倒计时进了最后两个月，图书馆的座位又开始要抢。这个季节的我们，嘴边常挂一句话：等这阵忙完就好了。
+20: 
+21: "等"是个很奇怪的动词。它没有进度条，也没有截止日期。我们说"总有一天"，其实并不知道是哪一天。
+22: 
+23: 今天这首歌，唱的就是这个"总有一天"。《One Day》2009 年发行，唱它的人是 Matisyahu——一个哈西德派犹太裔的雷鬼歌手：黑礼帽、长须、黑衣，站在麦克风前唱牙买加的节奏。更意外的是，这首歌的词曲署名里还有 Bruno Mars。那时候他还没发自己的专辑，据说连唱片合约都拿不到。两个"还没到时候"的人，写了一首关于"总有一天"的歌。
+24: 
+25: 歌里最抓人的是副歌：All my life I've been waiting for / I've been praying for / for the people to say / that we don't wanna fight no more。我这一生都在等，都在祈祷，等有人说出那句"我们不想再打了"。接着是一遍比一遍轻的 One day——像把同一个愿望念了很多遍，念到自己都有点信了。
+26: 
+27: 这首歌自己的经历，也像它唱的东西。发行后在电台并没有马上红起来；转机在 2010 年温哥华冬奥会，NBC 把它用作转播宣传曲，Matisyahu 也去温哥华唱了现场。之后它被搬进体育场、募捐现场和教堂，成了很多场合的"和平之歌"。一首发行时没红的歌，靠一场一场的现场，被唱成了另一种红。
+28: 
+29: 它的 MV 里也没有舞台，只有一群孩子在城市里贴海报、发传单，把一张张纸传出去。Matisyahu 说，他想拍的就是这个：好的东西是被人一张一张传开的，从一个人到另一个人，像一连串停不下来的好事。
+30: 
+31: 顺便说一句英语里的小差别：one day 和 someday 都能译成"总有一天"，但 someday 是个模糊的将来，one day 更像"会有那么一天"——语气里带着一点笃定。
+32: 
+33: 所以今天放这首歌，不是要给你一个答案。它从头到尾没告诉你那天是哪一天，它只是陪你把"等"这件事，唱得有尊严一点。
+34: 
+35: ────────────────
+36: 【中英歌词 ｜ One Day — Matisyahu（自译版）】
+37: ────────────────
+38: 
+39: **[Verse 1]**
+40: Sometimes I lay under the moon
+41: 有时我躺在月亮底下
+42: And thank God I'm breathing
+43: 感谢上帝，我还在呼吸
+44: Then I pray, "Don't take me soon"
+45: 然后我祈祷：别太早把我带走
+46: 'Cause I am here for a reason
+47: 因为我留在这儿，是有理由的
+48: 
+49: **[Pre-Chorus]**
+50: Sometimes in my tears I drown
+51: 有时我淹在自己的眼泪里
+52: But I never let it get me down
+53: 但我从不让它把我按下去
+54: So when negativity surrounds
+55: 所以当负面情绪围上来
+56: I know some day it'll all turn around because...
+57: 我知道总有一天一切都会转过来，因为——
+58: 
+59: **[Chorus]**
+60: All my life I've been waiting for
+
+(Showing lines 1-60 of 217. Use offset=61 to continue.)
+</content>

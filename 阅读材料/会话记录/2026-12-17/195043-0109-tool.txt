@@ -1,0 +1,160 @@
+[du-archive] 2026-12-17T195043+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\README.md</path>
+<type>file</type>
+<content>
+361: 
+362: The following optional tests require an interactive desktop, a speaker, and an installed Windows voice. They capture frames in memory, send silence to the speaker, and synthesize speech into a temporary WAV. They do not use the microphone or connect to Skydive.
+363: 
+364: ```powershell
+365: cargo test --release --locked --lib --bin freefall-rtc windows_ -- --ignored --nocapture --test-threads=1
+366: ```
+367: 
+368: </details>
+369: 
+370: ---
+371: 
+372: ## Configuration & power features
+373: 
+374: ### Persistent config (`config.toml`), shortcuts & multi-monitor
+375: 
+376: Freefall reads defaults from `$XDG_CONFIG_HOME/freefall/config.toml` (`%APPDATA%\freefall\config.toml` on Windows), falling back to legacy `session.json` if `config.toml` does not exist. Pass `--config FILE` to target a specific file. Explicit CLI flags always keep precedence for the current run and are never saved over your config defaults.
+377: 
+378: - **Hyprland shortcut discovery:** Reads `hyprctl -j binds` on connect and shares up to 16 KiB of described `Super` shortcuts (omitting command arguments, Lua callbacks, submaps, mouse bindings, and undescribed binds). Disable with `--no-hyprland-bindings`, the **Shortcuts** chip, or `hyprland_bindings = false`.
+379: - **X11 displays** — `freefall --list-displays` lists active connectors. Use `--mode linux --monitors DP-1` or `--monitors all` (`--display` is an alias). The default is the primary display. The expanded bar has a session selector and **Refresh**. **Settings → General** saves a default. An unplugged selection fails closed. After a layout change, refresh and reconnect. Capture, ink and pointer commands use the same root pixels. Gaps are black and reject input. X11 keyboard input still follows OS focus, so focus the intended app before typing.
+380: - **X11 replies** — In the expanded bar, **Replies** opens settings for the caption monitor, top or bottom placement, text size, visibility and auto-hide. Drag the logo to position it, click to fold and hover to reveal. Only the logo accepts pointer input. Safety notices use the same surface. **Test overlay** draws the selected screens without a connection. Run `freefall --mode linux --demo --monitors all --no-wake-word` for an offline check or `cargo test --test x11_private` with Xvfb and xauth installed.
+381: - **Multi-monitor (Hyprland & Windows):** Defaults to the focused Hyprland monitor on Linux or the primary monitor on Windows. Pass `--monitors all`, set `monitors = "all"`, or pick **all** in **Settings** to share every active monitor in its physical layout (including negative coordinates and mixed-DPI Windows displays) with ink layers on each display. Target a specific monitor with `--monitors 2`, `--monitors DISPLAY2`, or `--monitors DP-2`.
+382: - **Typewriter animation:** Replies appear immediately by default. Enable progressive reveal on Wayland layer-shell desktops via **Settings → General → Typewriter animation**, `typewriter = true`, or `--typewriter` (`--no-typewriter` forces instant).
+383: - **Preview context offline:** Inspect exact generated instructions before authenticating or streaming:
+384:   ```sh
+385:   freefall --mode linux --print-context
+386:   ```
+387: 
+388: ```toml
+389: bar_theme = "dark"
+390: reasoning_effort = "low"
+391: fps = 10.0
+392: mic = true
+393: overlay = true
+394: typewriter = false
+395: hyprland_bindings = true
+396: monitors = "focused"
+397: auto_connect = false
+398: context = "Use my terminal binding for a new terminal. Ask before closing windows."
+399: 
+400: [wake_word]
+401: enabled = false
+402: start_phrases = ["hey freefall"]
+403: stop_phrases = ["stop freefall"]
+404: threshold = 0.25
+405: chimes = true
+406: ```
+407: 
+408: ### Hands-free wake word (`--wake-word`)
+409: 
+410: Pure-Rust offline keyword spotter (streaming Zipformer KWS via `tract-onnx`, no C++ runtime):
+411: 
+412: - **Off by default.** Enable live from the **Wake** chip in `--bar`, permanently in **Settings** / `config.toml` (`wake_word = true` or `[wake_word]`), or headlessly with `freefall --mode linux --wake-word`.
+413: - **Standby vs. live:** On standby, mic audio stays 100% local (no capture or network traffic). Say **“hey freefall”** to play a chime and connect a `--mic` session; say **“stop freefall”** at any time for immediate local teardown (same as `Esc Esc`), or ask Skydive to hang up (`computer.hangup`).
+414: - **Offline model cache:** Downloads and SHA-256 verifies the ~17 MB `sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01` model once into `$XDG_DATA_HOME/freefall/models/` (`%LOCALAPPDATA%\freefall\models\` on Windows). Customize via `--wake-phrase`, `--stop-phrase`, `--wake-threshold`, `--no-wake-chimes`, or `--wake-model-dir` / `FREEFALL_WAKE_MODEL_DIR`.
+415: 
+416: ### Named local actions (`@ff`)
+417: 
+418: Expose a fixed allowlist of local commands in `config.toml` (under `[actions.<name>]`, editable in **Settings → Actions**) or legacy `session.json` (see [examples/hyprland.json](examples/hyprland.json)):
+419: 
+420: ```sh
+421: freefall --mode linux --config examples/hyprland.json --print-context
+422: freefall --mode linux --bar --config examples/hyprland.json
+423: ```
+424: 
+425: Each action maps an exact name and short description to a fixed `argv` array (extra arguments are never accepted). When Skydive sends `@ff os`, Freefall runs that exact command (3s timeout) and composites up to 512 bytes of stdout or error only into outbound video — keeping your desktop overlay clean. Disabled under `--no-overlay`.
+426: 
+427: > [!CAUTION]
+428: > Configured `@ff` actions execute automatically as your user and their stdout is sent to Skydive in outbound video. Only allowlist commands you trust to run repeatedly, and keep secrets out of descriptions and output.
+429: 
+430: ### Advanced · parent-directed sessions (`--planner`)
+431: 
+432: Open **Planner** beside **Context** in the expanded bar and turn on **Direct Skydive** before connecting, or use `--planner` for one run. Type a goal in the bar, `--interactive` terminal, `--ui` page or `--prompt`. A parent Codex model decides what to do next and checks the result. Skydive waits for a directive, chooses individual actions and reports back. Each parent turn uses **additional Codex quota**.
+433: 
+434: ```sh
+435: freefall --mode linux --interactive --timeout 1800 --planner \
+436:   --prompt 'Review the open queue and identify the three most urgent items.' \
+437:   --planner-instructions 'Keep the queue read-only. Verify each item before summarizing.'
+438: ```
+439: 
+440: The **Planner** pane in the bar and Chrome shows the goal, latest correction, active directive, follow-up message and four most recent reports. Reports carry their directive number. **Received** means Skydive acknowledged delivery. Look for a report or the parent's final summary to see what happened. Collapse the pane to keep just the summary and pause control.
+441: 
+442: Type corrections or answer the parent in the same box. A correction puts Skydive on hold until the parent sets a new directive. **Pause** suspends work and queues typed updates for the parent. **Resume** asks it to reassess the screen. You can also type `/planner pause`, `/planner resume` or `/planner status`. Disconnect to end streaming.
+443: 
+444: Change **Review every** in the pane while connected. Clicking the interval beside **Pause** also opens the pane in the bar. Choose a preset or enter 5–3600 seconds. Both interfaces save your preference. The default is 15 seconds. Skydive reports can bring a review forward to five seconds after the last review started. Turn off earlier reviews to keep a fixed interval.
+445: 
+446: For a temporary change, type `/planner interval 30` and `/planner reports off` during a session. Use `/planner reports on` to restore earlier reviews. Typed corrections always request an immediate review.
+447: 
+448: <details>
+449: <summary><strong>Planner configuration and data sharing</strong></summary>
+450: 
+451: Save the parent's standing instructions in **Settings → Planner → Persistent meta prompt** or in `config.toml`. Freefall includes them in every parent turn. Task memory lasts for one goal.
+452: 
+453: ```toml
+454: [planner]
+455: enabled = true
+456: model = "gpt-6.3-astra"
+457: interval_seconds = 15
+458: review_on_report = true
+459: use_audio_settings = false
+460: instructions = "Keep track of milestones. Check the screen before declaring success."
+461: ```
+462: 
+463: - To start with a fixed 30-second interval, pass `--planner-interval 30 --planner-review-on-report false`. Command-line overrides apply at the start of each connection. Use `--planner-model`, `--planner-instructions` (alias `--planner-meta-prompt`) or `--no-planner` to override other defaults.
+464: - Microphone, system audio and wake-word defaults are off in this mode. Opt in with the pre-connection controls, explicit native audio flags, or `use_audio_settings = true` to inherit ordinary settings. Audio goes to Skydive only. Type any changes the parent should act on.
+465: - The parent receives a shared frame, your goal, recent updates, context and session notes, plus Skydive reports, recent labels and ink replies, and a summary of command types and outcomes. Screenshots can contain sensitive information. The planner gets no raw keystrokes or audio.
+466: - Reviews stop while paused or waiting for your answer. A review error pauses work for retry. A blocked safety check or denied confirmation ends the goal.
+467: - See the [protocol notes](docs/protocol.md#parent-directed-sessions) for the tools, acknowledgment and feedback details.
+468: 
+469: </details>
+470: 
+471: ---
+472: 
+473: ## Diagnostics, authentication, and tracing
+474: 
+475: - **Diagnostics (`--probe` / `--doctor`):** Verifies helper binaries, display session, `wlr-layer-shell`, XDG Desktop Portal `ScreenCast`/`RemoteDesktop` (`ConnectToEIS`), GNOME overlay extension, local tools, and account endpoints without capturing the screen or starting WebRTC:
+476:   ```sh
+477:   freefall --probe
+478:   ```
+479: - **Authentication (`--login` & in-bar Sign in):** Sign in natively with ChatGPT OAuth (browser PKCE with automatic device-code fallback) directly from `--bar` (**Sign in** / **Settings → Account**) or `freefall --login` without needing the `codex` CLI. Tokens are saved privately (`0600`) and refresh automatically. For the **Default** profile, signaling resolves credentials from `FREEFALL_ACCESS_TOKEN`, Freefall's stored sign-in, `$CODEX_HOME/auth.json` / `~/.codex/auth.json`, or a `codex app-server` fallback. Neither `freefall-rtc` nor the Chrome UI ever receives the OAuth token.
+480: - **Named accounts on Linux and Windows** — While disconnected, open **Settings → Account → + Add account**, enter a profile name, and choose **Create**. Sign in with the browser or a device code. The profile menu saves the account for future connections, wake starts and diagnostics. Each named profile uses only its own Freefall sign-in. Signing out keeps the profile. Removing it requires confirmation and switches back to **Default**.
+481:   - Run `freefall --login --account Work` to create or renew a profile from the terminal. Use `--account Work` or `--account default` with `--bar`, `--probe` or a session to override the selection for one run. The override leaves the saved selection unchanged.
+482:   - Profiles share Freefall’s private `auth.json` in `$XDG_STATE_HOME/freefall` (usually `~/.local/state/freefall`) or `%LOCALAPPDATA%\freefall`. Your existing native sign-in stays under **Default**. Adding the first named profile upgrades this file. Older versions only understand the single-account format, so avoid signing in with an older build while profiles are saved.
+483: - **Session traces (`--trace`):** Appends timestamped events, command results, and audio stats to a mode-`0600` JSONL file (keep private). See [docs/protocol.md](docs/protocol.md) for wire protocol and transport details.
+484: 
+485: ---
+486: 
+487: ## Develop and verify
+488: 
+489: Builds three binaries on Linux (`freefall`, `freefall-rtc`, `freefall-wayland`), two on Windows (`freefall.exe`, `freefall-rtc.exe`), and the standalone Android app under [`android/`](android/). Acceptance drivers live in [`examples/`](examples/).
+490: 
+491: ```sh
+492: direnv allow
+493: direnv exec . just check          # fmt, clippy, unit tests (offline)
+494: direnv exec . just build-native   # release binaries
+495: direnv exec . just android-check  # Android lint, unit tests, debug APK
+496: nix build
+497: ```
+498: 
+499: Additional offline verification targets (without direnv, prefix with `nix develop --command`):
+500: 
+501: - `just test-headless` — real apps, typing, click-through ink, and overlay cleanup in an isolated headless Sway compositor.
+502: - `just test-ui` — Chrome control-page cancellation and reconnection.
+503: - `just test-audio` — Opus WebRTC loopback against a private audio sink.
+504: 
+505: Live metered acceptance drivers (isolated compositor, temporary profiles, virtual audio):
+506: 
+507: ```sh
+508: just test-live --web guide --record
+509: just test-live --conversation --record
+510: just test-live --paint lake --record
+511: just test-live --web haiku --record
+512: ```
+
+(End of file - total 512 lines)
+</content>

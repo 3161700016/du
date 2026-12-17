@@ -1,0 +1,38 @@
+[du-archive] 2026-12-10T155531+08:00 | role=tool | blocks=text
+────────────
+=== version ===
+44.9.1
+=== shortcuts ===
+C:\Users\31617\Desktop\Antigravity.lnk -> D:\Antigravity\Antigravity.exe
+C:\Users\31617\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Antigravity.lnk -> D:\Antigravity\Antigravity.exe
+=== asar references to .gemini config ===
+
+FullName                                                                                                              L
+                                                                                                                      e
+                                                                                                                      n
+                                                                                                                      g
+                                                                                                                      t
+                                                                                                                      h
+--------                                                                                                              -
+D:\Antigravity\resources\app.asar.unpacked\node_modules\chrome-devtools-mcp\build\src\bin\check-latest-version.js     7
+D:\Antigravity\resources\app.asar.unpacked\node_modules\chrome-devtools-mcp\build\src\bin\chrome-devtools-mcp-main.js 3
+D:\Antigravity\resources\app.asar.unpacked\node_modules\chrome-devtools-mcp\build\src\bin\chrome-devtools-mcp.js      2
+
+
+=== launch ===
+
+   Id ProcessName Path                           MemMB
+   -- ----------- ----                           -----
+18488 Antigravity D:\Antigravity\Antigravity.exe    66
+28780 Antigravity D:\Antigravity\Antigravity.exe   117
+29136 Antigravity D:\Antigravity\Antigravity.exe    97
+30300 Antigravity D:\Antigravity\Antigravity.exe   148
+30808 Antigravity D:\Antigravity\Antigravity.exe   264
+30812 Antigravity D:\Antigravity\Antigravity.exe    74
+31208 Antigravity D:\Antigravity\Antigravity.exe    93
+32320 Antigravity D:\Antigravity\Antigravity.exe   138
+32628 Antigravity D:\Antigravity\Antigravity.exe   105
+33644 Antigravity D:\Antigravity\Antigravity.exe    55
+
+
+

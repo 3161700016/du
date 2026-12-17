@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T180607+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+`mpm --update` 其实可用（只是被标记为弃用），我之前的管道用法可能把它提前终止了。先看后台任务状态和 `miktex` 的 packages/formats 命令：

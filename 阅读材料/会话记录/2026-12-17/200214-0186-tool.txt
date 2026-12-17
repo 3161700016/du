@@ -1,0 +1,98 @@
+[du-archive] 2026-12-17T200214+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\backend\capture.rs</path>
+<type>file</type>
+<content>
+1700:     }
+1701: 
+1702:     pub async fn jpeg(&self) -> Result<Vec<u8>> {
+1703:         Ok(self
+1704:             .frame(FrameEncoding::Jpeg)
+1705:             .await?
+1706:             .into_jpeg_bytes()?
+1707:             .to_vec())
+1708:     }
+1709: 
+1710:     pub(crate) async fn frame(&self, encoding: FrameEncoding) -> Result<VideoFrame> {
+1711:         let target = match &self.source {
+1712:             Source::Linux(display) => {
+1713:                 ensure!(!display.is_closed(), "Display unavailable");
+1714:                 CaptureTarget::Linux(display.borrow().clone().context("Display unavailable")?)
+1715:             }
+1716:             _ => CaptureTarget::Fixed,
+1717:         };
+1718:         let banner = self.banner.borrow().1.clone();
+1719:         self.source
+1720:             .frame(&target, banner, None, encoding)
+1721:             .await?
+1722:             .context("Empty frame")
+1723:     }
+1724: 
+1725:     pub(crate) async fn frame_target(
+1726:         &self,
+1727:         target: &CaptureTarget,
+1728:         expected: u64,
+1729:         encoding: FrameEncoding,
+1730:     ) -> Result<Option<VideoFrame>> {
+1731:         let banner = self.banner.borrow().1.clone();
+1732:         self.source
+1733:             .frame(
+1734:                 target,
+1735:                 banner,
+1736:                 Some(StaleCheck {
+1737:                     banner: &self.banner,
+1738:                     expected,
+1739:                 }),
+1740:                 encoding,
+1741:             )
+1742:             .await
+1743:     }
+1744: }
+1745: 
+1746: impl Source {
+1747:     async fn frame(
+1748:         &self,
+1749:         target: &CaptureTarget,
+1750:         banner: Option<ActionBanner>,
+1751:         stale: Option<StaleCheck<'_>>,
+1752:         encoding: FrameEncoding,
+1753:     ) -> Result<Option<VideoFrame>> {
+1754:         let is_stale = || stale.is_some_and(StaleCheck::is_stale);
+1755:         let (data, format, screen, dimensions) = match self {
+1756:             #[cfg(test)]
+1757:             Self::Unavailable(attempts) => {
+1758:                 attempts.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+1759:                 anyhow::bail!("No display")
+1760:             }
+1761:             Self::Sandbox(renderer) => match encoding {
+1762:                 FrameEncoding::NativeRaw => {
+1763:                     let mut rgb = renderer.raw_frame().await?;
+1764:                     if is_stale() {
+1765:                         return Ok(None);
+1766:                     }
+1767:                     if let Some(banner) = banner {
+1768:                         rgb = tokio::task::spawn_blocking(move || {
+1769:                             banner.blend_rgb(&mut rgb);
+1770:                             rgb
+1771:                         })
+1772:                         .await?;
+1773:                         if is_stale() {
+1774:                             return Ok(None);
+1775:                         }
+1776:                     }
+1777:                     return Ok(Some(VideoFrame::from_rgb_image(rgb)?));
+1778:                 }
+1779:                 FrameEncoding::Jpeg => {
+1780:                     let jpeg = renderer.frame().await?;
+1781:                     if is_stale() {
+1782:                         return Ok(None);
+1783:                     }
+1784:                     let Some(banner) = banner else {
+1785:                         return Ok(Some(VideoFrame::jpeg(jpeg)));
+1786:                     };
+1787:                     let composited =
+1788:                         tokio::task::spawn_blocking(move || banner.composite_jpeg(jpeg)).await??;
+1789:                     return Ok((!is_stale()).then(|| VideoFrame::jpeg(composited)));
+
+(Showing lines 1700-1789 of 3344. Use offset=1790 to continue.)
+</content>

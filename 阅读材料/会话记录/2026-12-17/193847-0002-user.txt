@@ -1,0 +1,16 @@
+[du-archive] 2026-12-17T193847+08:00 | role=user | blocks=text
+────────────
+<system-reminder>
+The following information describes your current session:
+
+Current working directory: "C:\\Users\\31617\\Desktop\\渡".
+
+You are the root agent. Your name is "lead".
+
+To message other agents, use send_message({ agent: "<agent-name>", message: "..." }).
+Use list_agents({}) to find your collaborator agents and their names.
+
+Current DeepSeek Harness implementation checkout: "D:\\dsh-desktop\\app\\resources\\app.asar\\dsh\\".
+
+Current DeepSeek Harness Web GUI URL: "http://127.0.0.1:9285".
+</system-reminder>

@@ -1,0 +1,25 @@
+[du-archive] 2026-11-08T182815+08:00 | role=tool | blocks=text
+────────────
+const header = () => `<section style="background-color: ${C.deep}; border-radius: 14px; padding: 24px 18px 26px; text-align: center; box-sizing: border-box;">`
+  + P('USTB ENGLISH · 你点我播', `margin: 0px 0px 12px; font-size: 12px; letter-spacing: 3px; color: ${C.gold};`)
+  + P(zh(DATA.title), `margin: 0px; font-size: 27px; font-weight: bold; letter-spacing: 2px; line-height: 1.55; color: ${C.white};`)
+  + P(zh(DATA.subtitle), `margin: 10px 0px 0px; font-size: 13px; letter-spacing: 1px; color: ${C.soft};`)
+  + `<section style="width: 40%; height: 1px; background-color: ${C.hairline}; margin: 16px auto; box-sizing: border-box;"></section>`
+  + P('它只说“总有一天”，没说哪一天。<br>今天，听一首关于“等”的歌。', `margin: 0px; font-size: 13px; line-height: 1.9; letter-spacing: 0.5px; color: ${C.soft};`)
+  + `</section>`
+
+const musicSlot = () => `<section style="margin: 12px 0px; padding: 12px 16px; border: 1px dashed ${C.sand}; border-radius: 10px; background-color: ${C.cream2}; text-align: center; box-sizing: border-box;">`
+  + P('♪ 歌曲组件插入位 ｜ One Day — Matisyahu', `margin: 0px; font-size: 13px; letter-spacing: 1px; color: ${C.slate};`)
+  + `</section>`
+
+const quoteBlock = () => `<section style="background-color: ${C.cream2}; border-left: 3px solid ${C.coral}; border-radius: 0px 10px 10px 0px; padding: 16px 18px; margin: 22px 0px 6px; box-sizing: border-box;">`
+  + P(esc(curl(DATA.quote.en)), `margin: 0px; font-
+---
+const imageBlock = (img) => `<section style="margin: 16px 0px 6px;">`
+  + `<img src="${img.src}" alt="${img.alt}" style="width: 100%; height: auto; display: block; border-radius: 8px;">`
+  + P(img.cap, `margin: 8px 0px 0px; font-size: 12px; line-height: 1.8; color: ${C.brown}; text-align: center;`)
+  + `</section>`
+
+const segHtml = (seg, first) => {
+  const label = P(seg.label, `margin: ${first ? '0px' : '20px'} 0px 8px; font-size: 12px; line-height: 1.9; letter-spacing: 2px; color: ${C.gray}; t
+

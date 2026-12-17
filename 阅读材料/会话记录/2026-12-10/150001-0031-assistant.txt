@@ -1,0 +1,3 @@
+[du-archive] 2026-12-10T150001+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+curl 不在 PATH 里，改用内置 Python 做精确探测(能拿到完整响应头+响应体)：

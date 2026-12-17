@@ -1,0 +1,69 @@
+[du-archive] 2026-11-08T181336+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\大学英语公众号 - Copy\选题-你点我播-备选歌单.md</path>
+<type>file</type>
+<content>
+1: # 备选歌单 · 你点我播 · 2026 秋季学期
+2: 
+3: 建立：2026-09-18（渡，久阳指令"想一些合适的歌备选着，有同学点歌就随时换"）。
+4: 栏目规格：`项目摘要.txt`【3.5】——导语（歌曲背景/歌手故事选加）＋**中英歌词全量**（直译意译均可，按 verse/chorus/outro 分段，重复段可留可删）＋结语；**同学投稿优先**，无投稿从本单顶上。
+5: 第 1 期（已产待检）：Madonna《Rebel Heart》——D₁ 轻量版＋排版 v0 在 `成品/`，五件待办见总账（粘贴实测/投稿同学一句话/Avicii 署名核对/歌词逐句核对/原文链接）。
+6: 第 2 期（已产待检 · W4）：yung kai《blue》——久阳 09-24 指定，不在 A 组（新歌，2025 年起才爆）。钩子＝加拿大华裔男生看中国剧《当我飞奔向你》写出全球循环的英文歌；教学点＝would you mind if I + 过去式（虚拟）／let + 人 + 原形。产物：`稿件/2026-09-24_你点我播_blue_D₀.md`＋`成品/2026-09-24-blue-v0.html`（配色改用蓝色梯度 blue-ocean，承 03 期）。**本期待办**：① 歌词第二源逐句核对（Genius/Musixmatch/AZLyrics 本环境取不到，只对齐了 lyrics.ovh 与曲端文本）；② "Spotify 6 亿"发布前复核数字；③ 确认是否真是同学点播（是则加署名一句话）；④ 两处歌词口径裁定（ocean's 撇号／分行）见 MD 内部段。
+7: 第 3 期（已产 · W7）：John Denver《Garden Song》——久阳 10-23 指定，**非同学点播**，按小编选播写。钩子＝David Mallett 22 岁与父亲种地时哼出、1979 年 John Denver 收进同名专辑并在《布偶秀》演唱；教学点＝inch by inch 对仗／All it takes is + 名词。产物：`稿件/2026-10-23_你点我播_GardenSong_D₀.md`＋`成品/2026-10-23-garden-song-v0.html`（新配色 garden-earth）。**本期待办**：① 歌词两处口径（Man is made／Temper them）对照录音复核；② 封面与两张正文图目检；③ 标题卡 26px 观感。
+8: 
+9: ## 选歌五标准
+10: 
+11: 1. 学生认知度高（旋律一响能跟着哼者优先）；
+12: 2. 歌词全量可翻：长度适中、重复段多、无大段生僻俚语墙；
+13: 3. 有故事钩子（创作背景/翻红史/误读史，够写导语与结语）；
+14: 4. 校园号基调安全：**无 explicit 版风险**，不选内容灰歌；
+15: 5. 有教学点：至少一处可搬进作文的表达或一组可讲的语言现象。
+16: 
+17: 歌词获取：lyrics.ovh 抓取（W1 先例）→ **逐句人工核对**（总账在册步骤不可省）→ 中英按段排。
+18: 
+19: ---
+20: 
+21: ## A 组 · 随时可发（结构友好、产稿快，无投稿时按序轮换）
+22: 
+23: | # | 歌曲 | 钩子 | 教学点 |
+24: |---|------|------|--------|
+25: | A1 | The Beatles — Let It Be | Paul 梦见亡母写下 "Mother Mary"——圣母与母亲双关 | let 祈使句 / 静态动词 |
+26: | A2 | Simon & Garfunkel — The Sound of Silence | 首发扑街 → 制片人擅自加电吉他 remix → 翻红，乐队本人都不知情 | "hearing without listening" 对仗修辞 |
+27: | A3 | Coldplay — Viva La Vida | 专辑封面=《自由引导人民》（文史哲艺 08 期联动）；歌词塞满罗马军团/法国大革命/圣彼得 | used to + 虚拟语气 / 宗教历史意象 |
+28: | A4 | John Lennon — Imagine | 整首歌是一部虚拟语气教科书 | if 从句 / 祈使+共情修辞 |
+29: | A5 | Louis Armstrong — What a Wonderful World | 美国发行被厂牌老板摁住，20 年后《早安越南》翻红 | 色彩词与感官词堆叠 |
+30: | A6 | Adele — Someone Like You | 极简钢琴+人声冲冠军（一说近数十年首例，待核） | would/could 虚拟 / never mind 口语 |
+31: | A7 | Avicii — The Nights | 接第 1 期 Avicii 署名梗："live a life you will remember" | 比较级 / 父辈口吻祈使 |
+32: | A8 | Taylor Swift — Love Story | 罗密欧朱丽叶改写成 happy ending；2021 重录版=艺人版权自赎课 | 叙事时态切换 / marry 口语用法 |
+33: | A9 | Oasis — Wonderwall | "wonderwall" 词义成谜＋兄弟互撕史 | 口语连读 / maybe 的让步用法 |
+34: | A10 | Ed Sheeran — Perfect | 写给中学暗恋对象后来真结婚（待核） | dancing in the dark 意象 / 分词状语 |
+35: 
+36: ## B 组 · 话题特款（篇幅长/结构怪/自带争议，想冲流量时用）
+37: 
+38: | # | 歌曲 | 钩子 | 注意 |
+39: |---|------|------|------|
+40: | B1 | Queen — Bohemian Rhapsody | 无副歌六段式；1975 宣传片≈MV 元年（待核） | 歌词全量最长，重复段处理要狠 |
+41: | B2 | Eagles — Hotel California | "You can check out any time you like, but you can never leave" 已成英语俗语；加州旅馆是否存在吵了几十年 | 习语讲解含量最高 |
+42: | B3 | Leonard Cohen — Hallelujah | 写作数年数十稿（一说 80 稿）；三次翻红史 | 圣经意象群需注释 |
+43: | B4 | The Police — Every Breath You Take | 被当情歌其实是"监视"之歌，Sting 自己都吐槽婚礼上被唱 | 与文史哲艺 13「图像如何被误解」同母题，可互相导流 |
+44: | B5 | Frank Sinatra — My Way | 原曲是法语《Comme d'habitude》；Bowie 给同曲写过落选词 | 毕业季档 |
+45: 
+46: ## C 组 · 联动与节令
+47: 
+48: | # | 歌曲 | 联动点 |
+49: |---|------|--------|
+50: | C1 | Joni Mitchell — Big Yellow Taxi | "paved paradise" 俗语化；环保主题 → 悦读乐谈 W13 联动款 |
+51: | C2 | Billie Eilish — What Was I Made For? | Barbie，奥斯卡+格莱美年度歌曲 → 悦读乐谈 W4「灵魂之问」联动 |
+52: | C3 | Elton John — Your Song | 朴素情歌天花板 → 表白季 |
+53: | C4 | Mariah Carey — Hero | 本为电影所写被她拦下（待核）→ 期末激励档 |
+54: | C5 | Whitney Houston — I Wanna Dance with Somebody | 节令欢款兜底（A 组偏静时的对冲） |
+55: 
+56: ## 每期开产流程
+57: 
+58: 1. 投稿有无 → 有：按规格做投稿（署名同学一句话）；无：A 组按序轮换，发过的划掉。
+59: 2. 特殊节点（期中/期末/毕业/表白季）看 C 组与 B5。
+60: 3. 歌词抓取 → 逐句核对 → 导语/结语按"网感"写 → 排版（沿用上学期你点我播模板与 Rebel Heart v0 骨架）→ 中转站复制 → 草稿箱。
+61: 4. 翻译纪律：直译意译均可，但**一句对一个**；找不到官方译本时自译并声明（沿用项目红线：不冒认）。
+
+(End of file - total 61 lines)
+</content>

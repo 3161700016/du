@@ -1,0 +1,60 @@
+[du-archive] 2026-12-17T200225+08:00 | role=tool | blocks=text
+────────────
+android.rs:L5: use crate::{cursor::Cursor, process::run, protocol::Screen};
+android.rs:L14: cursor: Cursor,
+android.rs:L16: drag: Option<Cursor>,
+android.rs:L36: cursor: Cursor::center(SCREEN),
+android.rs:L52: async fn swipe(&self, start: Cursor, end: Cursor) -> Result<()> {
+android.rs:L83: self.cursor = self.cursor.target(cmd, SCREEN)?;
+android.rs:L92: let target = self.cursor.target(cmd, SCREEN)?;
+android.rs:L99: self.cursor = target;
+android.rs:L101: let start = self.cursor.target(&cmd["from"], SCREEN)?;
+android.rs:L106: self.cursor = end;
+android.rs:L108: self.cursor = start;
+android.rs:L115: self.swipe(start, self.cursor).await?;
+android.rs:L120: let center = Cursor::center(SCREEN);
+android.rs:L121: let offset = |sign: i32| Cursor {
+capture.rs:L22: cursor::Cursor,
+capture.rs:L1384: pub fn position(&self, cursor: Cursor) -> (i32, i32) {
+capture.rs:L1385: let (x, y) = cursor.scale(self.screen, *self.dimensions.read().unwrap());
+capture.rs:L2197: image::ImageReader::with_format(std::io::Cursor::new(&data), format).into_dimensions()?;
+capture.rs:L2417: assert_eq!(monitor.position(Cursor { x: 550, y: 330 }), (-2340, 540));
+capture.rs:L2445: let center = |v: View| Cursor {
+capture.rs:L2484: assert_eq!(monitor.position(Cursor { x: 203, y: 360 }), (-540, 840));
+capture.rs:L2513: assert_eq!(portrait.position(Cursor { x: 640, y: 360 }), (-540, 960));
+capture.rs:L2569: let mut data = std::io::Cursor::new(Vec::new());
+capture.rs:L3016: let mut png_bytes = std::io::Cursor::new(Vec::new());
+capture.rs:L3137: assert_eq!(mon.position(Cursor { x: 0, y: 0 }), (-1920, 540));
+capture.rs:L3138: assert_eq!(mon.position(Cursor::center(mon.screen)), (-960, 1080));
+input_fixture.rs:L65: 'dispatch movecursor '*|'dispatch togglespecialworkspace'|'dispatch workspace '*)
+linux.rs:L33: pub async fn move_to(&mut self, _: Cursor, _: crate::protocol::Screen) -> Result<()> {
+linux.rs:L56: cursor::Cursor,
+linux.rs:L215: cursor: Cursor,
+=== worker encoder + data channel ===
+L17: use openh264::OpenH264API;
+L18: use openh264::encoder::{BitRate, Encoder, EncoderConfig, FrameRate, IntraFramePeriod, Profile};
+L19: use openh264::formats::{RgbSliceU8, YUVBuffer, YUVSlices, YUVSource};
+L25: use webrtc::data_channel::data_channel_init::RTCDataChannelInit;
+L26: use webrtc::data_channel::data_channel_state::RTCDataChannelState;
+L65: .bitrate(BitRate::from_bps(3_000_000))
+L66: .max_frame_rate(FrameRate::from_hz(15.0))
+L68: .intra_frame_period(IntraFramePeriod::from_num_frames(20))
+L71: OpenH264API::from_source(),
+L281: Some(RTCDataChannelInit {
+L283: ordered: Some(true),
+L288: dc.on_open(Box::new(|| {
+L290: send(json!({"kind":"dc_open"}));
+L357: if dc.ready_state() == RTCDataChannelState::Connecting
+L389: dc.send_text(msg["event"].to_string()).await?;
+L442: let mut sound = audio::Audio::open(&options)?;
+L459: async fn session_created_can_arrive_before_the_local_channel_opens() -> Result<()> {
+L482: .open_stream(0, PayloadProtocolIdentifier::String)
+L486: // Leave the local channel unopened until the peer's first message has been acknowledged.
+L501: .open_stream(0, PayloadProtocolIdentifier::Binary)
+L601: let mut decoder = openh264::decoder::Decoder::new()?;
+L615: let mut decoder = openh264::decoder::Decoder::new()?;
+L629: let mut decoder = openh264::decoder::Decoder::new()?;
+L674: let mut decoder = openh264::decoder::Decoder::new()?;
+L697: // 24 Repeat frames span intra_frame_period(20) and stay decodable (including a fresh decoder on a periodic IDR).
+L703: let mut late_joiner = openh264::decoder::Decoder::new()?;
+

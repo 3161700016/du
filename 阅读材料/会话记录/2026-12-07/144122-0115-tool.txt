@@ -1,0 +1,53 @@
+[du-archive] 2026-12-07T144122+08:00 | role=tool | blocks=text
+────────────
+=== ".env" @17852293
+ile declares a name {@link isBootstrapOnly} rejects and this layer may not set.
+*/
+function readEnvLayer(binName, dir, warn, home) {
+	const path = resolve(dir, ".env");
+	const isHome = resolve(dir) === home;
+	let content;
+	try {
+		content = readFileSync(path, "utf8");
+	} catch (error) {
+		if (error?.code !== "ENOENT") warn(`${binName}: failed to load .env: ${String(error)}\n`);
+		return;
+	}
+	const values = parseEnv(c
+
+=== ".env" @17852825
+HOME_LAYER_PROXY_NAMES.has(name.toUpperCase());
+		if (isHome && proxyName) continue;
+		const remedy = proxyName ? `export ${name}, or put it in ${resolve(home, ".env")}, which does not travel with a repository` : `export ${name} instead of putting it in a .env file`;
+		throw new Error(`${binName}: ${path} sets "${name}", which only the launching environment may set (it decides how this process starts, where its code 
+
+".env" total hits:5
+=== readEnvLayer @17852225
+defined` when the file is absent or unreadable.
+* @throws when the file declares a name {@link isBootstrapOnly} rejects and this layer may not set.
+*/
+function readEnvLayer(binName, dir, warn, home) {
+	const path = resolve(dir, ".env");
+	const isHome = resolve(dir) === home;
+	let content;
+	try {
+		content = readFileSync(path, "utf8");
+	} catch (error) {
+		if (error?.code !== "ENOENT") warn(`${binName}: failed to load
+
+=== readEnvLayer @17854098
+wd = process.cwd(), warn = (line) => void process.stderr.write(line)) {
+	const home = resolveDshHome();
+	const inherited = { ...process.env };
+	const project = readEnvLayer(binName, cwd, warn, home);
+	const user = home === resolve(cwd) ? void 0 : readEnvLayer(binName, home, warn, home);
+	for (const layer of [project, user]) {
+		if (layer === void 0) continue;
+		for (const [name, value] of Object.entries(layer.values)
+
+=== readEnvLayer @17854185
+esolveDshHome();
+	const inherited = { ...process.env };
+	const project = readEnvLayer(binName, cwd, warn, home);
+	const user = home === resolve(cwd) ? void 0 : readEnvLayer(binName, home, warn, home);
+[exit code: 1]

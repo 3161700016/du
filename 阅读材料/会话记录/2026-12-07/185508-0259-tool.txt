@@ -1,0 +1,6 @@
+[du-archive] 2026-12-07T185508+08:00 | role=tool | blocks=text
+────────────
+Found 1 match
+
+C:\Users\31617\.dsh\.credentials.yaml
+Line 10:   PACKY_GEMINI_API_KEY: ***

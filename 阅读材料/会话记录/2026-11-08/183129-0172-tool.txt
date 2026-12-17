@@ -1,0 +1,15 @@
+[du-archive] 2026-11-08T183129+08:00 | role=tool | blocks=text
+────────────
+=== 成品\2026-11-08-great-wave-v1.html （23073 字符）
+   section 50/50 ✓
+   p 75/75 ✓
+   span 3/3 ✓
+   strong 22/22 ✓
+   em 0/0 ✓
+   img 3（自闭/空标签，无需配对）
+   br 0（自闭/空标签，无需配对）
+   色值：hex 11 种，零 rgb()
+   判定：全部通过 ✓
+#E8F1F2 #C9B7A6 #1D6A96 #0B3C5D #5FA8D3 #FBFDFD #EE964B #F4D35E #9FC3DA #FFFFFF #D7E6EA
+undefined: false
+

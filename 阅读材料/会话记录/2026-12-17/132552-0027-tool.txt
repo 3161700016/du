@@ -1,0 +1,30 @@
+[du-archive] 2026-12-17T132552+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\铁磁共振\预习实验报告\sections\02-principle.tex</path>
+<type>file</type>
+<content>
+1: \section{实验原理}
+2: 
+3: \textbf{共振条件。}小球的总磁矩绕恒场作拉莫进动。垂直于恒场的微波磁场含有与进动同向的旋转分量；当频率与进动频率相同时，发生共振吸收。忽略球形样品的磁晶各向异性，有
+4: \begin{equation}
+5:   2\pi f_0=\gamma B_r=\frac{g\mu_B}{\hbar}B_r,
+6:   \qquad g=\frac{h f_0}{\mu_B B_r}.
+7:   \label{eq:resonance}
+8: \end{equation}
+9: 其中 $f_0$ 为微波频率，$\gamma$ 为旋磁比，$\mu_B$ 为玻尔磁子，$B_r=\mu_0 H_r$。若标定值以高斯给出，按 $\qty{1}{G}=\qty{1e-4}{\tesla}$ 换算后再代入。
+10: 
+11: \textbf{透射测量与线宽。}小球置于腔内微波磁场最强处，视为对腔场的微扰。保持微波输入功率不变，改变外加恒场 $H$。磁导率虚部 $\mu''$ 表征吸收损耗，在 $H_r$ 处达到最大，透射功率出现谷值；在平方律检波范围内，检波电流 $I$ 与透射功率成正比。$I_0$ 和 $I_r$ 分别为远离共振的基线电流和共振谷底电流。磁导率实部 $\mu'$ 随磁场变化会使腔的谐振频率偏移（频散），逐点重调谐振腔可消除失谐对透射读数的影响。对应吸收峰半高的检波电流为
+12: \begin{align}
+13:   I_{1/2}^{\text{逐点}} &= \frac{4I_0}{\bigl(1+\sqrt{I_0/I_r}\bigr)^2},
+14:   \label{eq:tuned}\\
+15:   I_{1/2}^{\text{简便}} &= \frac{2I_0 I_r}{I_0+I_r}.
+16:   \label{eq:untuned}
+17: \end{align}
+18: 两法各自测定 $I_0$、$I_r$。在 $I$--$H$ 曲线上取对应于 $I_{1/2}$ 的谷底两侧磁场 $H_1<H_2$，线宽为
+19: \begin{equation}
+20:   \Delta H=H_2-H_1.
+21:   \label{eq:linewidth}
+22: \end{equation}
+
+(End of file - total 22 lines)
+</content>

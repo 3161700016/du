@@ -1,0 +1,15 @@
+[du-archive] 2026-11-11T194321+08:00 | role=tool | blocks=text
+────────────
+语法错误: Unexpected token ')' in expression or statement. @ line 98
+语法错误: Unexpected token ')' in expression or statement. @ line 99
+语法错误: The string is missing the terminator: '. @ line 100
+--- 当前蓝牙设备状态 ---
+
+
+Status       : Error
+Problem      : CM_PROB_FAILED_START
+FriendlyName : 英特尔(R) 无线 Bluetooth(R)
+
+
+
+

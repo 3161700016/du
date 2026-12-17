@@ -1,0 +1,5 @@
+[du-archive] 2026-12-10T150235+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+FAQ 又给出关键信息:Gemini 模型推荐走 **`https://cf.api.fan/v1` 的 OpenAI 兼容端点**,并且令牌要选 **Gemini-officially 或 Gemini-slb 分组**。而你现在的 key 在 `www.packyapi.com` 上查到的 3 个 gemini-4 模型都只标了 `supported_endpoint_types: ["gemini"]`。
+
+我用同一个 key 再测一下 `cf.api.fan` 这两个官方端点,同时查一下 DSH 把什么错误显示成"API密钥无效":

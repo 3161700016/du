@@ -1,0 +1,53 @@
+[du-archive] 2026-11-17T200237+08:00 | role=tool | blocks=text
+────────────
+<path>D:\Programs\Python\Python311\Lib\site-packages\yt_dlp\downloader\external.py</path>
+<type>file</type>
+<content>
+300:         cmd += ['--', info_dict['url']]
+301:         return cmd
+302: 
+303: 
+304: class Aria2cFD(ExternalFD):
+305:     AVAILABLE_OPT = '-v'
+306:     SUPPORTED_PROTOCOLS = ('http', 'https', 'ftp', 'ftps')
+307: 
+308:     @staticmethod
+309:     def _aria2c_filename(fn):
+310:         return fn if os.path.isabs(fn) else f'.{os.path.sep}{fn}'
+311: 
+312:     def _make_cmd(self, tmpfilename, info_dict):
+313:         cmd = [self.exe, '--no-conf', '--auto-save-interval=10',
+314:                '--console-log-level=warn', '--summary-interval=0', '--download-result=hide',
+315:                '--http-accept-gzip=true', '--file-allocation=none', '-x16', '-j16', '-s16',
+316:                '--min-split-size', '1M']
+317: 
+318:         cmd += [f'--load-cookies={self._write_cookies()}']
+319:         if info_dict.get('http_headers') is not None:
+320:             for key, val in info_dict['http_headers'].items():
+321:                 cmd += ['--header', f'{key}: {val}']
+322:         cmd += self._option('--max-overall-download-limit', 'ratelimit')
+323:         cmd += self._option('--interface', 'source_address')
+324:         cmd += self._option('--all-proxy', 'proxy')
+325:         cmd += self._bool_option('--check-certificate', 'nocheckcertificate', 'false', 'true', '=')
+326:         cmd += self._bool_option('--remote-time', 'updatetime', 'true', 'false', '=')
+327:         cmd += self._bool_option('--show-console-readout', 'noprogress', 'false', 'true', '=')
+328:         cmd += self._bool_option('--remove-control-file', 'continuedl', 'false', 'true', '=')
+329:         cmd += self._configuration_args()
+330:         # do not allow changing these flags
+331:         cmd += ['--allow-overwrite=true']
+332:         cmd += ['--always-resume=false']
+333:         cmd += ['--auto-file-renaming=false']
+334:         cmd += ['--force-save=false']
+335: 
+336:         # aria2c strips out spaces from the beginning/end of filenames and paths.
+337:         # We work around this issue by adding a "./" to the beginning of the
+338:         # filename and relative path, and adding a "/" at the end of the path.
+339:         # See: https://github.com/yt-dlp/yt-dlp/issues/276
+340:         # https://github.com/ytdl-org/youtube-dl/issues/20312
+341:         # https://github.com/aria2/aria2/issues/1373
+342:         dn = os.path.dirname(tmpfilename)
+343:         if dn:
+344:             cmd += ['--dir', self._aria2c_filename(dn) + os.path.sep]
+
+(Showing lines 300-344 of 595. Use offset=345 to continue.)
+</content>

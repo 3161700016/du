@@ -1,0 +1,502 @@
+[du-archive] 2026-12-17T210405+08:00 | role=tool | blocks=text
+────────────
+<path>E:\New folder\物理效应：低温物理\物理效应报告\第二部分及其他\02-流体力学部分.md</path>
+<type>file</type>
+<content>
+1: # II-01｜How did we find it was special?
+2: 
+3: ## A. 观众可见内容（英文）
+4: ### 大标题
+5: How did we find it was special?
+6: ### 小标题
+7: 不另设；避免抢走视频的注意力。
+8: ### 文本块
+9: - 视频播放前可显示一个提问：**What changes when helium becomes superfluid?**
+10: - 不加原理、密度比或温度读数；先让观众观察。
+11: ### 媒体与完整图注
+12: **Figure 2-1: Helium leaking through a porous base. The change in flow is the observation we need to explain.**
+13: ### 互动演示
+14: 无另行制作的演示。播放器仅需播放/暂停、进度与重播功能。
+15: 
+16: ## B. 制作说明（不上屏）
+17: ### 媒体
+18: - 视频：`../media/leak.mp4`；网页引用 `media/leak.mp4`。已在本地，约13.47秒。
+19: - 内容/作用：用多孔底部漏液的异常作为本节唯一问题入口，不先讲双流体。
+20: - 核对：逐帧确认是否确实包含冷却前后对比、是否有原视频内嵌标签；没有的镜头不可靠图注声称展示了。
+21: - 声音：默认由讲者解说、视频静音；若有必要保留原声，另行确认。
+22: ### 排版
+23: - 大标题和问题可在播放前短暂出现，播放时让位。
+24: - 视频占右侧主展示区几乎全部空间，保留左侧常驻导航；“full screen”暂按主展示区满幅理解，不调用浏览器视频独占全屏。
+25: - 完整图注放在视频外部下缘窄行，不用厚重覆盖条遮挡漏液位置。
+26: ### 待确认
+27: “full screen”若指整个显示器（包括隐藏目录），需要明确作为这一页的例外。
+28: 
+29: ---
+30: 
+31: # II-02｜What does a capillary measure?
+32: 
+33: ## A. 观众可见内容（英文）
+34: ### 大标题
+35: What does a capillary measure?
+36: ### 小标题
+37: Viscous flow versus a superfluid flow channel
+38: ### 文本块
+39: #### 并列要点
+40: - **Normal liquid:** a pressure gradient drives flow against viscous resistance.
+41: - **Poiseuille flow:** the velocity is zero at the wall and largest at the centre.
+42: - **Superfluid component:** a flow channel not described by the same viscous resistance.
+43: #### 公式（居中，右侧编号）
+44: $$
+45: Q=\frac{\pi r^4\Delta p}{8\eta L}\tag{2-1}
+46: $$
+47: #### 公式释义（一行或短列表）
+48: $Q$: volume flow rate; $r$: capillary radius; $\Delta p$: pressure drop; $\eta$: dynamic viscosity; $L$: tube length.
+49: #### 适用条件（短句）
+50: Steady, fully developed laminar flow of a Newtonian fluid, with no slip at the wall.
+51: #### 提醒卡片
+52: **Do not set $\eta=0$ in Poiseuille’s law.** Superfluid flow needs a different description; it does not imply an infinite measured flow rate.
+53: ### 媒体与完整图注
+54: - **Figure 2-2: Velocity profiles in a capillary. A viscous liquid has a parabolic no-slip profile; the superfluid component is shown as an idealized, nearly uniform flow channel, not a complete prediction for helium II.**
+55: - **Figure 2-3: Capillary-flow experiment with liquid helium. Compare the observed flow with the viscous-flow expectation.**
+56: ### 互动演示（建议，非必须）
+57: - 控件标题：**Pressure drop**、**Viscosity**。
+58: - 标签：**Normal liquid**、**Superfluid component**、**Velocity**、**Tube wall**。
+59: - 若制作，普通流体参数变化只用于展示泊肃叶关系；超流一侧标为理想示意，不显示未经建模的数值流量。
+60: 
+61: ## B. 制作说明（不上屏）
+62: ### 媒体
+63: - Figure 2-2：未制作。首选本地 HTML/Canvas 示意；备选静态双面板速度剖面图。
+64:   - 左半：圆管纵剖或截面中的抛物线速度分布。
+65:   - 右半：超流组分的理想化近均匀流；不能把整个 He-II 都标作零黏度，更不能画成不受临界速度限制的无限流量。
+66: - Figure 2-3：`../media/capilary.png`；网页 `media/capilary.png`。3840×2160，已在本地。
+67:   - 裁剪前确认装置、屏内文字、温度读数含义；当前图注不引用尚未核对的精确读数。
+68: ### 排版
+69: - 视觉动线：普通/超流速度剖面对比 → 定量定律 → 实验画面。
+70: - 原大纲为左侧对比、右上公式、右下实验图。
+71: - 当前默认：左右放两块媒体，公式另占全宽独立行；标题与简短要点在上方，提醒卡片紧跟公式。
+72: - 如果确认本页可例外左右排公式，再恢复原大纲位置。无论如何不能让公式字号小于其说明。
+73: ### 待确认
+74: 本页是“右上公式”的特例，还是继续严格遵守所有公式不左右混排？
+75: 
+76: 答：允许特例。整行规则适用于完整的连续推导，单个公式展示不必遵守，按排版美观来即可。
+77: 
+78: ## 本轮展示调整
+79: 两侧粒子播放速度统一乘1.5；界面和画布为不透明深色，保留高对比度标签。按1920×1080与1366×768横屏校验为一屏内容，窄屏允许纵向阅读。
+80: 
+81: ---
+82: 
+83: # II-03｜A fountain and a self-emptying cup
+84: 
+85: ## A. 观众可见内容（英文）
+86: ### 大标题
+87: A fountain and a self-emptying cup
+88: ### 小标题
+89: Two more consequences of superfluid flow
+90: ### 文本块
+91: #### 文字卡片一：Light-driven fountain
+92: - Heating a chamber connected through a porous plug creates a temperature difference.
+93: - Superfluid inflow builds a pressure difference that can drive a jet.
+94: #### 文字卡片二：Film flow
+95: - Helium wets the surface and forms a continuous film over the rim.
+96: - The film provides a path for liquid transfer; the driving force is a chemical-potential difference, including gravity.
+97: #### 过渡短句
+98: Flow through a plug and flow over a rim both challenge an ordinary viscous-flow picture.
+99: ### 媒体与完整图注
+100: - **Figure 2-4: A light-driven helium fountain. Heating a chamber connected through a porous plug produces a pressure difference and an upward jet.**
+101: - **Figure 2-5: Film-mediated transfer over a container rim. A continuous helium film provides a flow path between regions of different chemical potential.**
+102: ### 互动演示
+103: 不另加动画。两段视频独立播放、暂停、重播；默认一次只播放一段。
+104: 
+105: ## B. 制作说明（不上屏）
+106: ### 媒体
+107: - Figure 2-4 主视频：`../media/light-fountain-closeup.mp4`；网页 `media/light-fountain-closeup.mp4`。
+108: - 备用镜头：`../media/light-fountain-start.mp4`；只有主视频无法辨认开启过程时才替换或拼接，不默认新增一块媒体。
+109: - Figure 2-5：`../media/siphon.mp4`；网页 `media/siphon.mp4`。
+110: - 片名含 siphon，但不能仅凭文件名断言这是普通宏观管道虹吸；核对画面后再决定是否把图注收窄为“a cup draining through a film”。
+111: - 若镜头无法展示加热/多孔塞的装置结构，相关句是对现象的解释，不能用箭头指向不存在的部件。
+112: ### 排版
+113: - 两列相近面积：每列“现象小标题 → 视频 → 完整图注 → 两条解释”。
+114: - 先讲薄膜再讲喷泉；避免同时播放分散注意力。
+115: - 不增加喷泉压强推导、薄膜厚度数据或长历史故事，保持“简要解释”的定位。
+116: ### 待确认
+117: 保留两现象同页对比；若现场时间短，允许喷泉主讲、薄膜只播放与一句解释。
+118: 
+119: ---
+120: 
+121: # II-04｜Zero resistance—but non-zero damping?
+122: 
+123: ## A. 观众可见内容（英文）
+124: ### 大标题
+125: Zero resistance—but non-zero damping?
+126: ### 小标题
+127: Two measurements, apparently different answers
+128: ### 文本块
+129: #### 卡片一：Capillary flow
+130: A low-resistance flow channel appears below the λ point.
+131: #### 卡片二：Torsional oscillator
+132: An object oscillating in helium can still experience damping below the λ point.
+133: #### 核心提问
+134: **If the liquid flow is frictionless, why does it still damp an oscillator?**
+135: 
+136: ### 媒体与完整图注
+137: - **Figure 2-6: A torsional-oscillation viscosity measurement. A suspended object twists in liquid helium, and the decay of its motion probes viscous coupling to the liquid. Schematic, not to scale.**
+138: - 原文献备选 A：**Figure 2-7: Original experimental evidence from a torsional-oscillation measurement in liquid helium. The marked region shows the reported damping or viscosity below the λ transition.**
+139: - 原文献备选 B（若只能取得装置图）：**Figure 2-7: Original apparatus for a torsional-oscillation measurement in liquid helium. The experiment probes damping rather than flow through a narrow passage.**
+140: ### 互动演示
+141: 无
+142: 
+143: ## B. 制作说明（不上屏）
+144: ### 媒体
+145: - Figure 2-6：待制作简图/本地动画。吊丝、浸入液氦的圆柱或原文献实际物体、旋转方向和衰减示意要清楚。
+146: - Figure 2-7：待找原始论文的装置图或数据图；不能用现代示意图冒充“原始文献图”。
+147: - 查找线索是原讲稿的 **Misener** torsional-cylinder experiment，作者、年份、论文标题、图号都需核定。
+148: - 数据图优先；如果只有装置图，使用备选 B，不再声称图中显示了非零数据。
+149: - 补全来源后图注追加：作者，论文短题，期刊/年份，原图号；是否改绘、许可信息亦写入制作记录。
+150: ### 排版
+151: - 左侧大号装置示意，右侧原文献图；图注各自紧跟媒体。
+152: - 上方两张短文字卡片形成测量方式对照；底部只保留一个矛盾问题。
+153: - 不先在本页揭示两组分答案，给下一页留解释空间。
+154: ### 待确认
+155: “迈斯那”是否确指原讲稿的 Misener？若已有论文或截图，请优先指定，以免找错实验。
+156: 
+157: 答：是Misener。论文优先找Veritasium视频的引用
+158: 
+159: ---
+160: 
+161: # II-05｜The two-fluid model
+162: 
+163: ## A. 观众可见内容（英文）
+164: ### 大标题
+165: The two-fluid model
+166: ### 小标题
+167: One liquid, two interpenetrating components
+168: ### 文本块
+169: #### 两张并列文字卡片
+170: **Superfluid component**
+171: - No viscosity in the ideal two-fluid description.
+172: - Carries no entropy.
+173: 
+174: **Normal component**
+175: 
+176: - Thermal excitations.
+177: - Viscous coupling and entropy transport.
+178: #### 模型定义公式
+179: $$\rho=\rho_s+\rho_n\tag{2-2}$$
+180: $$\mathbf j=\rho_s\mathbf v_s+\rho_n\mathbf v_n\tag{2-3}$$
+181: #### 回答上页问题
+182: - A narrow passage can suppress normal-component motion while allowing superfluid flow.
+183: - An immersed oscillator can still couple to the normal component and experience drag.
+184: #### 必要澄清
+185: The components are not two permanently different kinds of helium atoms. They describe collective behaviour in the same liquid.
+186: ### 媒体与完整图注
+187: 首选：**Figure 2-8: The two-fluid description of helium II. The superfluid component and the entropy-carrying normal component occupy the same space and can have different velocities. The colours label components, not different kinds of atoms.**
+188: ### 互动演示
+189: 本页只建立静态模型；温度变化的互动集中在下一页。
+190: 
+191: ## B. 制作说明（不上屏）
+192: ### 媒体
+193: - 根据新大纲“图片待另找”，不把旧 SVG 视为最终定稿。
+194: - 备选 A：来源明确的双流体教材示意，突出同一空间中的独立速度和熵流。
+195: - 备选 B：重新绘制本地简图，避免两个不相溶液层、左右分瓶或两类固定原子误导。
+196: - 旧 `../assets/images/two-fluid.svg` 仅为制作参考，不自动沿用为正式图片。
+197: ### 排版
+198: - 先呈现两组分卡片和示意图；下方全宽依次放两条公式。
+199: - 最后用短要点回答上页的两个测量，而不是在本页重复所有视频。
+200: - 必要澄清要能在投影上读清，不藏进小字号脚注。
+201: ### 待确认
+202: 是否保留旧页的 0 K/λ 点极限文字？默认移到下一页互动里，以减少本页重复。
+203: 
+204: 答：保留，可以
+205: 
+206: ---
+207: 
+208: # II-06｜One liquid, changing fractions
+209: 
+210: ## A. 观众可见内容（英文）
+211: ### 大标题
+212: One liquid, changing fractions
+213: ### 小标题
+214: Change the temperature; compare the two components
+215: ### 文本块
+216: #### 固定说明
+217: - **Superfluid component:** no entropy; no viscosity in the ideal model.
+218: - **Normal component:** carries entropy; contributes viscous damping.
+219: - As the λ transition is approached from below, the superfluid fraction vanishes.
+220: #### 极限状态卡片（随当前状态只显示相关一条）
+221: - At the zero-temperature limit: the normal fraction tends to zero.
+222: - Below the λ point: both components contribute.
+223: - At and above the λ point: the superfluid fraction is zero.
+224: #### 互动标签
+225: **Temperature**；**Superfluid fraction**；**Normal fraction**；**Reset**。
+226: - 若使用定量曲线：显示 **T = … K**、**ρₛ/ρ = …**、**ρₙ/ρ = …**。
+227: - 若使用定性版：只显示温度状态区间，不给未经来源支持的精确百分比。
+228: ### 媒体与完整图注
+229: - 定量版：**Figure 2-9: Temperature dependence of the superfluid and normal fractions in helium. The fractions sum to one; the superfluid fraction vanishes at the λ transition. Marker counts illustrate component weights, not permanently different atomic species.**
+230: - 定性备选：**Figure 2-9: A qualitative illustration of the two-fluid fractions. Warming reduces the superfluid fraction; no quantitative helium density curve is implied. The colours represent collective components, not two kinds of atoms.**
+231: ### 互动演示
+232: - 观众操作一个温度滑块，联动组分占比条、重叠组分示意、状态短句。
+233: - 能演示低温、接近 λ 点和高于 λ 点三个状态；高于 λ 点不保留超流粒子。
+234: - 不增加与本页无关的声音、波长、压强、加热功率等参数。
+235: 
+236: ## B. 制作说明（不上屏）
+237: ### 媒体
+238: - 参考图：`../media/mix-phase.png`；网页引用 `media/mix-phase.png`。1848×894，已在本地。
+239: - 图内文字识别包含：T = 3 K、0.5/1.0/1.5/2.17 温度刻度、100/75/50/25% 刻度、两组分携热/黏性标签。它是重绘参考，不因此认定曲线数值已经有出处。
+240: - 最终媒体为新本地 HTML 互动，不再额外摆放参考截图形成重复图。
+241: ### 互动结构
+242: - 要求：左图是液体状态，两种成分混合掺杂，用不同颜色表示，边缘不规则，随比例上升有新的液体块从另一种中浮现，随液体快扩大，最终完全转变。优先使用代码，不要手画svg。右图为液体比例-温度曲线，始终完整显示。下方平行于x轴是T滑块，与之对齐地在图中画竖虚线，与两曲线分别相交。此互动演示为定性，两种液体面积占比不必须与曲线数值对应，但两个100%/0%的点要对应。
+243: - 输入：Temperature。0-3K，2.17K处有标注。
+244: - 输出：温度标记、两组分占比、一组混合液体叠加示意、状态卡片。
+245: - 首选定量路线：先取得可溯源的 ρₛ(T)/ρ 数据/关系，记录适用压力，插值后计算 ρₙ/ρ = 1 − ρₛ/ρ。
+246: - 备选定性路线：只演示状态与趋势；不得自拟一条“真实液氦曲线”并标精确百分比。
+247: - 箭头/标记只是组分表示；不要演示一种永久原子变成另一种元素，也不把超流分数等同于 BEC 凝聚分数。
+248: ### 排版
+249: - 主区复现参考图的“组分图像 + 分数读数/曲线”信息层级，温度操作位置明确。
+250: - 原理短句放一侧，互动占主体；定性限制若适用必须可见。
+251: - 视觉动线：拖温度 → 看到比例变化 → 读到对应状态解释。
+252: ### 待确认
+253: 你希望忠实保留参考图的布局和真实定量曲线，还是只借用其双流体视觉、先做定性互动？
+254: 
+255: 答：视觉效果优先，定量其次。
+256: 
+257: ---
+258: 
+259: # II-07｜Second sound: the derivation
+260: 
+261: ## A. 观众可见内容（英文）
+262: ### 大标题
+263: Second sound
+264: ### 小标题
+265: From two-fluid dynamics to a temperature wave
+266: ### 文本块：完整推导（原讲稿，以下全部保留）
+267: We need four equations, linearized for small disturbances, with dissipation ignored. Write ρ = ρₛ + ρₙ for the total density, j = ρₛvₛ + ρₙvₙ for the mass current (ₛ for superfluid, ₙ for normal), and S for entropy per unit mass.
+268: 
+269: Mass is conserved:
+270: 
+271: $$
+272: \frac{\partial \rho}{\partial t} + \nabla\cdot\mathbf{j} = 0\tag{2-4}
+273: $$
+274: 
+275: Entropy is conserved, and only the normal fluid carries it:
+276: 
+277: $$
+278: \frac{\partial(\rho S)}{\partial t} + \rho S\,\nabla\cdot\mathbf{v}_n = 0\tag{2-5}
+279: $$
+280: 
+281: Momentum is conserved:
+282: 
+283: $$
+284: \frac{\partial \mathbf{j}}{\partial t} = -\nabla p\tag{2-6}
+285: $$
+286: 
+287: And the superfluid accelerates under the gradient of the chemical potential:
+288: 
+289: $$
+290: \frac{\partial \mathbf{v}_s}{\partial t} = -\nabla\mu = -\frac{\nabla p}{\rho} + S\,\nabla T\tag{2-7}
+291: $$
+292: 
+293: Let’s use the first and third equations first. Differentiate the mass equation in time and use the momentum equation:
+294: 
+295: $$
+296: \frac{\partial^2 \rho}{\partial t^2} = \nabla^2 p\tag{2-8}
+297: $$
+298: 
+299: That’s ordinary sound, first sound. Nothing new there.
+300: 
+301: Now for the normal fluid. From j we can write vₙ = (j − ρₛvₛ)/ρₙ. Differentiate in time and plug in the momentum and superfluid equations, and after some algebra:
+302: 
+303: $$
+304: \frac{\partial \mathbf{v}_n}{\partial t} = -\frac{\nabla p}{\rho} - \frac{\rho_s}{\rho_n}\,S\,\nabla T\tag{2-9}
+305: $$
+306: 
+307: Now differentiate the entropy equation in time, and insert this:
+308: 
+309: $$
+310: \frac{\partial^2(\rho S)}{\partial t^2} = S\,\nabla^2 p + \frac{\rho\,\rho_s S^2}{\rho_n}\,\nabla^2 T\tag{2-10}
+311: $$
+312: 
+313: The left side is S ∂²ρ/∂t² + ρ ∂²S/∂t². The first term equals S∇²p from first sound. So it cancels the pressure term on the right, and the pressure drops out completely:
+314: 
+315: $$
+316: \frac{\partial^2 S}{\partial t^2} = \frac{\rho_s S^2}{\rho_n}\,\nabla^2 T\tag{2-11}
+317: $$
+318: 
+319: Last step. A small change in temperature changes the entropy by S′ = (C/T) T′, where C is the specific heat per unit mass. Substitute and you get a wave equation for temperature:
+320: 
+321: $$
+322: \frac{\partial^2 T}{\partial t^2} = u_2^2\,\nabla^2 T, \qquad u_2^2 = \frac{\rho_s\,T\,S^2}{\rho_n\,C}\tag{2-12}
+323: $$
+324: 
+325: That’s Landau’s result.
+326: 
+327: ### 媒体与完整图注
+328: 本页没有新增媒体，不为公式和文字强行配一幅装饰图。公式有等式编号，不再另标 Figure。
+329: ### 互动演示
+330: 无需另加互动；原推导文字和公式按顺序阅读。若有逐步显隐，按钮仅为 **Next step** / **Show all**，不能改变或省去说明。
+331: 
+332: ## B. 制作说明（不上屏）
+333: ### 原文边界与保留规则
+334: - 内容直接取自 `Part II · Fluid Mechanics-v0.1.md`，从 “We need four equations…” 到 “That’s Landau’s result.”。
+335: - 未删、未改讲解文字；只将公式代码围栏变为展示公式并增加 (2-4)–(2-12) 编号。
+336: - 原文用 Unicode 行内符号；可在网页将等价符号排成行内 LaTeX，但不能改写语义或删掉解释。
+337: - C、S 都为单位质量的量。近似条件沿用原文“small disturbances, dissipation ignored”；弱热膨胀/忽略压强—温度耦合是后续科学核对项，不在“原样保留”的本页私自增添额外上屏段落。
+338: ### 排版
+339: - 单栏书式：一段解释 → 独立居中公式 → 下一段解释。公式编号靠右，不能和图片形成左右栏。
+340: - 四个基本方程、普通声音、正常速度与消压强、温度波结果形成连续推导组。大字号需要时允许主区纵向延长，或用相邻卡片分组，不压缩成一页小字。
+341: - 最终结果可强调，但不省略前面的推导。
+342: ### 待确认
+343: 无阻塞项；默认按完整长页保留，不做删减。
+344: 
+345: ---
+346: 
+347: # II-08｜Second sound — local temperature, entropy and counterflow
+348: 
+349: 状态：2026-11-19批改后已同步HTML与动画。本文保留批改讨论过程；其“当前实现的问题”列表是前一版审计，最新实现以末尾记录为准。详细实现审计与推导见 `../研究讨论/第二声音-实现审计与物理重建讨论.md`。
+350: 
+351: ## A. 观众可见内容（英文，下一版拟呈现）
+352: 
+353: ### 大标题
+354: First sound and second sound
+355: 
+356: ### 小标题
+357: A pressure wave versus an entropy wave
+358: 
+359: ### 文本块
+360: #### 核心说明
+361: - **First sound:** mainly a pressure and total-density wave.
+362: - **Second sound:** mainly a temperature and entropy wave, with counterflow of the normal and superfluid components.
+363: - At a fixed position, temperature and thermal excitation activity oscillate as the wave passes.
+364: - The wave changes the local normal/superfluid response within helium II; it is not an alternating He-I/He-II phase boundary.
+365: 
+366: #### 示意边界（必要，不藏为不可见脚注）
+367: The markers illustrate local thermal excitations or component response. Superfluid helium is not a frozen solid. For small disturbances in a homogeneous, non-dissipative background, the temperature-wave equation gives a linear dispersion relation. The wavelength is set by the wave speed and the driving frequency.
+368: 
+369: #### 局部探针读数（建议，待确定小球语义后定稿）
+370: **Local temperature**；**Thermal excitation activity**；**Normal-component response**；**Superfluid-component response**；**Heat flux**。
+371: 
+372: ### 媒体与完整图注（注：此处html已修改，md待同步）
+373: - **Figure 2-10: Pressure-wave and entropy-wave dynamics. Temperature, thermal activity, counterflow and heat flux are derived from a consistent local-state model. Marker motion is illustrative, not an atomistic simulation.**
+374: - **Figure 2-10a: Simulated sound wave pattern.**
+375: - **Figure 2-10b: A temperature wave within helium II. All markers represent thermal excitation activity: their colour and random velocity scale respond to temperature at their current positions. The fixed probe shows the changing local state. Collisions are not simulated.**
+376: - **Figure 2-10d: Local component mass densities. Values are obtained from the local thermodynamic state, not counted from permanently coloured atoms. In the negligible-total-density-change approximation the two absolute perturbations cancel, while their equilibrium levels and fractional perturbations can differ.**
+377: 
+378: ### 互动演示（下一版原则）
+379: - 保留二维主视窗，2-10b高为2-10a的1.5倍；不恢复独立压强窗。
+380: - 增加固定位置探针或选定位置高亮，直接显示“相同位置随时间变化”，不只盯着不同颜色的点。
+381: - 点色和热活动来自当前局部温度；如跟随活动标记，采样T(Xi(t),t)，不采样永久锚点。
+382: - 反流箭头显示正常/超流组分的平均漂移；随机抖动不取代平均速度。
+383: - 暂停、时间轴、速度倍率、视窗与温度场开关保留。物理输入是否继续允许独立T与密度比，在选定真实物性/定性路线后再决定。
+384: - 若同步锁定两声波f和λ，必须明确是运动模式参考；若展示真实波速，只锁定f，让两个λ各自由速度确定。
+385: 
+386: ## B. 制作说明（不上屏）
+387: 
+388: ### 当前实现的问题（已核实）
+389: 1. thermal函数是三项正弦叠加，不是真实布朗轨迹。
+390: 2. 示例点围绕固定X、Y抖动；x/y噪声来自同一信号时间平移。
+391: 3. 正常标记颜色有微弱局部波相位调制；超流标记几乎恒色，二元身份仅由背景密度比决定。
+392: 4. 没有粒子碰撞、邻居间能量传递、局部能量方程数值演化；当前是预先指定解析温度波。
+393: 5. 密度曲线满足相加恒定，但未由真实Rn(T,p)及其导数计算，不能声称已还原He-II。
+394: 6. 背景温度色标按自身振幅归一，掩盖物理温度振幅变化。
+395: 
+396: ### 下一版物理闭合顺序
+397: - 背景T0、p0与温度波幅A先定；不让T0±A越过λ点后还套用同一个线性模型。
+398: - 状态场优先：θ、q、vn、vs满足线性熵/能量守恒；密度响应从同一物性求出。
+399: - 图形后置：粒子只是局部热激发/液体的示意，不让各自的随机轨道伪造密度和热流。
+400: - 温度首先改变热激发分布/活动度，不预设每个声子或每个氦原子的速度都必须按温度简单增大。可以优先改变局部激发标记的密度、亮度和色彩；抖动强弱只作明示的视觉编码。
+401: - 若使用随温度变化的随机速度，必须说明是教学编码或经定义的示踪模型，不声称是液氦原子的经典Maxwell轨迹。
+402: - “两相交替相变”改成“同一He-II相内的激发/组分响应随温度波变化”。
+403: 
+404: ### 排版
+405: - 先观察固定探针处的局部温度与热活动变化，再看向前传播，再看反流箭头与密度曲线。
+406: - 色彩编码只选一套：明确温度/激发活动/组分权重谁决定颜色，不让三个不同含义混用同一色标。
+407: - 保持大号二维主图，不用大量永久两类点制造“正常原子与超流原子”的错觉。
+408: 
+409: ### 尚需讨论，不擅自定稿
+410: 1. 小球究竟代表中性的液体示意，还是热激发活动标记？后者更适合当前讨论。
+411: 
+412:    答：代表热激发。也就是先通过波函数确定每一点的“温度”，再让小球按“温度”参数做布朗运动。
+413: 
+414: 2. 下一版是否改为温度/热流场驱动的模式，不再尝试用原子碰撞直接解释第二声音？
+415: 
+416:    答：对。不计算碰撞意味着可能穿模，但不影响表示“热”的传播。
+417: 
+418: 3. 普通声音选择同步运动参考，还是保留真实不同波速？
+419: 
+420:    答：依然同步做参考。
+421: 
+422: 4. 采用真实He-II物性数据还是明确标注的定性模型？没有物性来源时不虚构精确组分曲线。
+423: 
+424:    答：半定量动画模型，不采用真实数据，以演示效果明显且正确解释原理为准。
+425:    
+426:    注：声波的粒子密度似乎也与波函数曲线显示不符，可能有相似的问题，一并修改。
+427:    
+428:    2-10b的箭头删除掉。
+429: 
+430: 
+431: ## C. 本轮已实现记录（不上屏）
+432: 
+433: - 批改确认：标记表示热激发；温度/热流场驱动；无碰撞；普通声音同步参考；半定量，不使用真实物性表；删除2-10b箭头。
+434: - 2-10a约2400个分层均匀物质标记，较原330个增加。压强背景与实际位移映射的雅可比密度1/J同源，解决粒子疏密和压强相位不符问题。
+435: - 2-10b为720个无永久类别、无位置锚点的二维热激发标记。当前位置温度决定活动色和随机速度强度，不再用固定出生位置/身份决定。
+436: - 使用固定步长的带弛豫随机速度与检查点回放；不是原子碰撞模拟，标记可以相交。颜色/活动强度为增强对比的教学映射。
+437: - 新增可点击移动的固定探针：局部温度、热活动、正常/超流响应和模型热流。温度、热流与平均反流满足选定的线性关系；随机运动不被冒称为能量方程的来源。
+438: - 密度响应使用已公开在模块README的教学斜率，不是实测He-II数据，图注已明示。
+439: - 保留两画布1.5倍高度、时间轴、暂停、播放倍率和独立视窗开关；回拖同一时刻可精确复现。
+440: - 模块新增 `../demos/sound/simulation.js`，独立承担随机轨迹与检查点。详细参数见 `../demos/sound/README.md`。
+441: 
+442: ## 最新展示调整
+443: 2-10a图注与2-10b图注严格采用用户逐字指定文本，不增加句子。普通声音约1800个二维随机标记（随机分层采样而非整行），密度为正弦场；通过累计质量坐标反演得到位置，使正弦压强峰与密集区一致。
+444: 
+445: ---
+446: 
+447: # II-09｜Where does this behaviour become useful?
+448: 
+449: ## 观众可见内容
+450: ### 大标题
+451: Where does this behaviour become useful?
+452: ### 小标题
+453: Choose a route from a physical property to an application
+454: ### 互动演示
+455: Heat transport / Fluid dynamics / Quantum coherence。选项在固定位置切换，不展开、不滚动。热3图、流体2图、量子3图。
+456: 
+457: ### LHC
+458: - 素材：`../media/LHC.jpg`
+459: - 完整图注：Figure 2-11a-1: The Large Hadron Collider. Superfluid helium cools its superconducting magnet system.
+460: 
+461: ### Tore Supra
+462: - 素材：`../media/Tore Supra.jpg`
+463: - 完整图注：Figure 2-11a-2: Tore Supra at Cadarache, France. Its superconducting toroidal-field magnets used pressurized superfluid helium near 1.8 K.
+464: 
+465: ### Spitzer
+466: - 素材：`../media/applications/spitzer.jpg`
+467: - 完整图注：Figure 2-11a-3: Spitzer Space Telescope (illustration). A superfluid-helium supply cooled its infrared instruments during the cryogenic mission.
+468: 
+469: ### NASA SHOOT
+470: - 素材：`../media/Superfluid Helium On-Orbit Transfer.jpg`
+471: - 完整图注：Figure 2-11b-1: Superfluid Helium On-Orbit Transfer (SHOOT). The STS-57 experiment demonstrated helium transfer in orbit.
+472: 
+473: ### PIPER
+474: - 素材：`../media/PIPER.png`
+475: - 完整图注：Figure 2-11b-2: The Primordial Inflation Polarization Explorer. Superfluid fountain-effect pumps lift helium to cool its optics.
+476: 
+477: ### HeRALD
+478: - 素材：`../media/HeRALD = Helium Roton Apparatus for Light Dark Matter.jpg`
+479: - 完整图注：Figure 2-11c-1: Helium Roton Apparatus for Light Dark Matter. Phonons, rotons and quantum evaporation provide channels for detecting small energy deposits.
+480: 
+481: ### Quantum gyroscope
+482: - 素材：`../media/quantum gyroscope.jpg`
+483: - 完整图注：Figure 2-11c-2: Superfluid-helium rotation sensing. Phase-sensitive superfluid interference can detect absolute rotation.
+484: 
+485: ### European XFEL
+486: - 素材：`../media/XEFL-Helium droplets for studies of nanostructures.jpg`
+487: - 完整图注：Figure 2-11c-3: Helium droplets for studies of nanostructures at European XFEL. Ultracold droplets provide a host medium for embedded atoms and nanoscale structures.
+488: 
+489: ### flow
+490: - 素材：`heat`
+491: - 完整图注：quantum
+492: 
+493: ## 制作说明（不上屏）
+494: 所有图片为用户已重命名的本地素材；Spitzer沿用此前NASA图片。XFEL显示标题为正确拼写，文件名保持用户现有的XEFL，避免失联。Tore Supra为法国Cadarache装置；描述历史超流氦冷却，不混同其后WEST改造项目。热输运、工程输运和量子性质案例各占固定画幅，不增加详细原理推导。
+
+(End of file - total 494 lines)
+</content>

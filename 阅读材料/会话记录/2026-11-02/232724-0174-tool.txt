@@ -1,0 +1,29 @@
+[du-archive] 2026-11-02T232724+08:00 | role=tool | blocks=text
+────────────
+124| 
+125| \begin{figure}[H]
+126|   \centering
+127|   \includegraphics[width=0.60\textwidth]{fig5-1}
+128|   \caption*{图 5-2\quad 氢原子光谱项 $T_{\mathrm{H}}=R_{\mathrm{H}}/n^2$（$n=3$--$8$）作为参照。}
+129|   \label{fig:hlevels}
+130| \end{figure}
+131| 
+---
+140| \begin{figure}[H]
+141|   \centering
+142|   \includegraphics[width=0.90\textwidth]{fig5-2}
+143|   \caption*{图 5-3\quad 四条可分辨双线的间距。589 与 616 nm 的两端有 $^2S_{1/2}$，分裂只能来自 $3p$；若 568/498 nm 的间距属于 $nd$ 自身分裂，应落在下方红圈位置（约 0.5--0.9 \unit{cm^{-1}}）。}
+144|   \label{fig:doublet}
+145| \end{figure}
+146| 
+147| 结论是：\textbf{四条线的间距同源于公共能级 $3p$ 的分裂}。因为 $3p$ 同时是锐线系与漫线系的下能级、又是主线系的上能级，它的分裂会在每一条经过它的谱线里出现一次。至于 $nd$ 自身的分裂，按式~\eqref{eq:Z} 的标度估计只有 0.9（$4d$）与 0.5（$5d$）\unit{cm^{-1}}，折合 0.03 与 0.01 nm，在 0.22--0.29 nm 的仪器线宽下根本无法分辨。
+---
+196| \begin{figure}[H]
+197|   \centering
+198|   \includegraphics[width=\textwidth]{fig5-3}
+199|   \caption*{图 5-4\quad 左：四条线的红/蓝面积比，虚线为薄光源的 2:1 极限。右：$R=1+e^{-\tau}$ 的关系，取 $\tau_{D2}=2\tau_{D1}$。}
+200|   \label{fig:ratio}
+201| \end{figure}
+202| 
+203| 理论上的出发点是统计权重。$3p$ 的 $^2P_{3/2}$ 有 4 个磁子态、$^2P_{1/2}$ 有 2 个，从它们出发到同一个下能级的跃迁强度比为 $2:1$。这是\textbf{光学薄}条件下的上限。而实际光源有一定光学厚度，出射强度 $I\propto S(1-e^{-\tau})$；由于 $D_2$ 线的振子强度约为 $D_1$ 的两倍，$\tau_{D2}\approx 2\tau_{D1}$，于是
+---

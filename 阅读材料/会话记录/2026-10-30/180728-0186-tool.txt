@@ -1,0 +1,22 @@
+[du-archive] 2026-10-30T180728+08:00 | role=tool | blocks=text
+────────────
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+(test.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-09-09>
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/base\size10.clo))
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\l3backend-xete
+x.def))
+
+===TEST Kernel=2026-06-01expl3=2026-09-09LaTeX3=\l3ver ===
+No file test.aux.
+[1] (test.aux) )
+Output written on test.pdf (1 page).
+Transcript written on test.log.
+
+

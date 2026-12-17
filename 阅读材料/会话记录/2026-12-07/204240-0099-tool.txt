@@ -1,0 +1,43 @@
+[du-archive] 2026-12-07T204240+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\srtp\结题\研究报告\初稿\00-摘要.md</path>
+<type>file</type>
+<content>
+1: # 摘要
+2: 
+3: **项目名称**：用于析氢反应的二维钼氧化物复合体系的可控制备与组分调节
+4: 
+5: ## 中文摘要
+6: 
+7: 开发高效、低成本且结构稳定的非贵金属电催化剂，是推动可再生能源驱动电解水制氢规模化应用的关键。针对传统过渡金属氧化物催化剂导电性不足、界面电子结构难以精准调控以及宏观电极测试无法区分微区本征活性的问题，本项目以层状宽禁带半导体 \(\alpha\text{-MoO}_3\) 与高导电半金属相 \(\mathrm{MoO_2}\) 为构筑单元，系统开展了二维钼氧化物复合体系的可控制备、原位退火相变调控、表界面结构表征及片上微器件析氢反应（HER）性能初步研究，取得的主要阶段性成果如下：
+8: 
+9: 1. **确立了二维 \(\alpha\text{-MoO}_3\) 单晶制备与原位退火相变的两步相工程策略**。首先采用物理气相沉积（PVD）热蒸发法，依托升华区（\(> 750\ ^\circ\mathrm{C}\)）与沉积区（\(< 600\ ^\circ\mathrm{C}\)）的温场调控，成功制备出高质量、厘米尺度的层状 \(\alpha\text{-MoO}_3\) 单晶；继而通过机械剥离获得厚度为 \(10\text{–}40\ \mathrm{nm}\) 的二维薄片，并定点转移至预制 \(\mathrm{Gr/Au}\) 电极的 \(\mathrm{SiO_2/Si}\) 基底上。结合光学显微镜（OM）与原子力显微镜（AFM）表征，筛选出 \(15\ \mathrm{nm}\)、\(25\ \mathrm{nm}\) 与 \(30\ \mathrm{nm}\) 三个代表性厚度等级，以兼顾样品完整性与较低的表面粗糙度。退火前拉曼光谱（220、280、336、821 \(\mathrm{cm^{-1}}\)）及 X 射线光电子能谱（XPS，\(\mathrm{Mo^{6+}\ 3d_{3/2}}\) 位于 \(236.09\ \mathrm{eV}\)，\(\mathrm{Mo^{6+}\ 3d_{5/2}}\) 位于 \(233.01\ \mathrm{eV}\)）证实前驱体为单一纯相 \(\alpha\text{-MoO}_3\)。
+10: 
+11: 2. **实现了 \(\mathrm{MoO_3} \to \mathrm{MoO_2/MoO_3} \to \mathrm{MoO_2}\) 的原位可控相变，并获得了界面电荷重排的谱学证据**。在高真空及 Ar 气氛保护下对转移后的 \(\alpha\text{-MoO}_3\) 薄片进行受控热退火，在同一晶体内部诱导局域还原相变，分别获得了 \(\mathrm{MoO_2/MoO_3}\) 异质结与纯相 \(\mathrm{MoO_2}\)。拉曼光谱证实了纯相 \(\mathrm{MoO_2}\) 特征峰（226、302、359、494、572、742 \(\mathrm{cm^{-1}}\)）及异质结中的两相特征峰共存（344、359、494、572、742、821 \(\mathrm{cm^{-1}}\)）；AFM 对比表明退火前后三组厚度样品均保持良好的形貌连续性与厚度稳定性。XPS Mo 3d 分峰结果显示，异质结中同时存在 \(\mathrm{Mo^{6+}}\)、\(\mathrm{Mo^{4+}}\) 及少量低价态 \(\mathrm{Mo^0}\) 信号，相较于纯相样品，异质结中 \(\mathrm{Mo^{6+}}\)（\(235.86 / 232.81\ \mathrm{eV}\)）与 \(\mathrm{Mo^{4+}}\)（\(234.21 / 231.17\ \mathrm{eV}\)）结合能均呈现负移趋势，指示界面处发生电荷重分布与电子富集，与低功函数 \(\mathrm{MoO_2}\) 向高功函数 \(\mathrm{MoO_3}\) 转移电子的能量学方向相呼应。开尔文探针力显微镜（KPFM）测得金属性 \(\mathrm{MoO_2}\) 的功函数约为 \(5.06\ \mathrm{eV}\)。
+12: 
+13: 3. **构建了片上电催化微器件并揭示了异质结与厚度对本征 HER 活性的初步调控规律**。通过旋涂聚甲基丙烯酸甲酯（PMMA）保护层并采用电子束曝光（EBL）在目标微区开窗，构筑了隔离非目标区域干扰的片上三电极微反应体系。初步线性扫描伏安（LSV）测试表明，在 \(15\ \mathrm{nm}\)、\(25\ \mathrm{nm}\) 与 \(30\ \mathrm{nm}\) 三个厚度等级下，\(\mathrm{MoO_2/MoO_3}\) 异质结均表现出最低的析氢过电位（\(\eta_{10}\) 分别为 \(62\)、\(97\) 与 \(105\ \mathrm{mV}\)），显著优于同厚度纯相 \(\mathrm{MoO_2}\)（\(204\)、\(231\)、\(260\ \mathrm{mV}\)）与纯相 \(\mathrm{MoO_3}\)（\(302\)、\(327\)、\(331\ \mathrm{mV}\)）；随样品厚度增加，三类物相的过电位整体呈上升趋势。基于塔菲尔方程估算的交换电流密度 \(j_0\) 显示，异质结在各厚度下均具有最高值（\(15\ \mathrm{nm}\) 时达 \(3.81\ \mathrm{mA\ cm^{-2}}\)），初步验证了金属–半导体异质界面对本征电荷转移动力学的促进作用。
+14: 
+15: 最后，针对当前尚待完善的半导体相功函数测量（如紫外光电子能谱 UPS）、\(\mathrm{Mo^0}\) 配位环境解析（如 X 射线吸收精细结构谱 XAFS）、EBL 开窗中 PMMA 残留工艺优化、电化学阻抗谱（EIS）与稳定性补测以及密度泛函理论（DFT）机理计算提出了系统性的后续研究方案。
+16: 
+17: **关键词**：二维钼氧化物；\(\mathrm{MoO_2/MoO_3}\) 异质结；原位相工程；内建电场；片上微器件；电催化析氢反应
+18: 
+19: ---
+20: 
+21: ## Abstract
+22: 
+23: **Title**: Controllable Fabrication and Composition Modulation of Two-Dimensional Molybdenum Oxide Composite Systems for Hydrogen Evolution Reaction
+24: 
+25: Developing efficient, earth-abundant, and structurally robust non-precious-metal electrocatalysts is crucial for scaling up renewable-powered water electrolysis for green hydrogen production. Conventional transition-metal oxide catalysts often suffer from poor electrical conductivity, limited tunability of interfacial electronic structures, and ensemble-averaged electrochemical signals in macroscopic electrodes that obscure intrinsic local activity. In this project, a two-dimensional (2D) metal–semiconductor composite system combining layered wide-bandgap semiconducting \(\alpha\text{-MoO}_3\) and metallic \(\mathrm{MoO_2}\) was investigated in terms of controllable synthesis, in-situ thermally induced phase engineering, microstructural and spectroscopic characterization, and preliminary on-chip microdevice electrocatalytic hydrogen evolution reaction (HER) evaluation. The main interim findings are summarized as follows:
+26: 
+27: 1. **A two-step phase-engineering strategy integrating physical vapor deposition (PVD) and in-situ annealing was established.** Centimeter-scale layered \(\alpha\text{-MoO}_3\) single crystals were synthesized via thermal evaporation PVD by regulating the sublimation zone (\(> 750\ ^\circ\mathrm{C}\)) and deposition zone (\(< 600\ ^\circ\mathrm{C}\)). Two-dimensional flakes with thicknesses of \(10\text{–}40\ \mathrm{nm}\) were mechanically exfoliated and deterministically transferred onto \(\mathrm{SiO_2/Si}\) substrates pre-patterned with \(\mathrm{Gr/Au}\) electrodes. Based on optical microscopy (OM) and atomic force microscopy (AFM), three representative thickness groups (\(15\), \(25\), and \(30\ \mathrm{nm}\)) were selected to avoid excessive surface roughness observed in thicker flakes. Pre-annealing Raman spectroscopy (220, 280, 336, and 821 \(\mathrm{cm^{-1}}\)) and X-ray photoelectron spectroscopy (XPS, \(\mathrm{Mo^{6+}\ 3d_{3/2}}\) at \(236.09\ \mathrm{eV}\) and \(\mathrm{Mo^{6+}\ 3d_{5/2}}\) at \(233.01\ \mathrm{eV}\)) confirmed single-phase, high-crystallinity \(\alpha\text{-MoO}_3\).
+28: 
+29: 2. **Controllable phase evolution from \(\mathrm{MoO_3}\) through \(\mathrm{MoO_2/MoO_3}\) heterojunctions to pure \(\mathrm{MoO_2}\) was achieved, revealing spectroscopic signatures of interfacial charge redistribution.** Controlled thermal annealing under high vacuum and Ar protection induced localized in-situ reduction within the same crystal, yielding \(\mathrm{MoO_2/MoO_3}\) heterojunctions and pure \(\mathrm{MoO_2}\). Raman spectra confirmed characteristic modes of pure \(\mathrm{MoO_2}\) (226, 302, 359, 494, 572, and 742 \(\mathrm{cm^{-1}}\)) and phase coexistence in the intermediate heterojunction (344, 359, 494, 572, 742, and 821 \(\mathrm{cm^{-1}}\)). AFM comparisons before and after annealing verified preserved structural integrity and thickness consistency. High-resolution Mo 3d XPS revealed the coexistence of \(\mathrm{Mo^{6+}}\), \(\mathrm{Mo^{4+}}\), and minor \(\mathrm{Mo^0}\) species in the heterojunction, accompanied by negative binding-energy shifts of \(\mathrm{Mo^{6+}}\) (\(235.86 / 232.81\ \mathrm{eV}\)) and \(\mathrm{Mo^{4+}}\) (\(234.21 / 231.17\ \mathrm{eV}\)) relative to pure counterparts, consistent with interfacial electron enrichment and directional charge transfer from lower-work-function \(\mathrm{MoO_2}\) to higher-work-function \(\mathrm{MoO_3}\). Kelvin probe force microscopy (KPFM) determined the work function of metallic \(\mathrm{MoO_2}\) to be approximately \(5.06\ \mathrm{eV}\).
+30: 
+31: 3. **On-chip electrocatalytic microdevices were fabricated to probe local intrinsic HER kinetics across compositions and thicknesses.** By spin-coating a poly(methyl methacrylate) (PMMA) passivation layer and selectively opening reaction windows via electron-beam lithography (EBL), a localized three-electrode microcell was constructed. Preliminary linear sweep voltammetry (LSV) results demonstrated that \(\mathrm{MoO_2/MoO_3}\) heterojunctions consistently delivered the lowest overpotentials at \(10\ \mathrm{mA\ cm^{-2}}\) (\(\eta_{10} = 62\), \(97\), and \(105\ \mathrm{mV}\) for \(15\), \(25\), and \(30\ \mathrm{nm}\), respectively), markedly outperforming pure \(\mathrm{MoO_2}\) (\(204\), \(231\), and \(260\ \mathrm{mV}\)) and pure \(\mathrm{MoO_3}\) (\(302\), \(327\), and \(331\ \mathrm{mV}\)). Increasing thickness led to a general rise in overpotential across all phases. Exchange current densities (\(j_0\)) extrapolated from Tafel analysis peaked for the heterojunctions at every thickness (reaching \(3.81\ \mathrm{mA\ cm^{-2}}\) at \(15\ \mathrm{nm}\)), supporting enhanced intrinsic charge-transfer kinetics at the heterointerface.
+32: 
+33: Finally, systematic follow-up plans are outlined to address remaining tasks, including ultraviolet photoelectron spectroscopy (UPS) work-function determination for semiconducting \(\mathrm{MoO_3}\) and heterojunctions, X-ray absorption fine structure (XAFS) analysis of \(\mathrm{Mo^0}\) coordination environments, optimization of EBL window opening to eliminate PMMA residue, supplementary electrochemical impedance spectroscopy (EIS) and durability measurements, and density functional theory (DFT) modeling to close the structure–activity mechanism loop.
+34: 
+35: **Keywords**: Two-dimensional molybdenum oxide; \(\mathrm{MoO_2/MoO_3}\) heterojunction; In-situ phase engineering; Built-in electric field; On-chip microdevice; Hydrogen evolution reaction
+
+(End of file - total 35 lines)
+</content>

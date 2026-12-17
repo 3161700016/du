@@ -1,0 +1,19 @@
+[du-archive] 2026-12-10T152702+08:00 | role=tool | blocks=text
+────────────
+== DIRECT https://api.deepseek.com/models
+HTTP:401 total:0.130599
+== PROXY https://api.deepseek.com/models
+HTTP:000 total:5.375951
+== DIRECT https://platform.deepseek.com/
+HTTP:429 total:0.224971
+== PROXY https://platform.deepseek.com/
+HTTP:000 total:1.419518
+== DIRECT https://chat.deepseek.com/
+HTTP:429 total:0.176048
+== PROXY https://chat.deepseek.com/
+HTTP:000 total:1.430148
+[stderr]
+curl: (35) schannel: failed to receive handshake, SSL/TLS connection failed
+curl: (35) schannel: failed to receive handshake, SSL/TLS connection failed
+curl: (35) schannel: failed to receive handshake, SSL/TLS connection failed
+[exit code: 1]

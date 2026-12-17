@@ -1,0 +1,14 @@
+[du-archive] 2026-11-02T202548+08:00 | role=tool | blocks=text
+────────────
+16: 2. **填写**：基本信息改 \`main.tex\` 顶部的 \`\ustbset{...}\`；正文改 \`sections/*.tex\`。
+17: 3. **编译**：在项目根目录（含 \`main.tex\` 与 \`figures/\` 的那一层）执行
+18: 
+19:    \`\`\`powershell
+20:    xelatex -interaction=nonstopmode main.tex
+21:    xelatex -interaction=nonstopmode main.tex
+22:    \`\`\`
+23: 
+24:    连续两遍是必需的：第一遍生成 \`.aux\`，第二遍才能把图表、公式的交叉引用填对。
+25: 4. **检查**：打开 \`main.pdf\`，核对页眉、标题栏、小节编号与引用。
+26: 
+27: > 已安装 Perl（如 Strawberry Perl）时可用 \`latexmk -xelatex main.tex\`，它会自动判断需要编译几遍。

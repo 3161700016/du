@@ -1,0 +1,198 @@
+[du-archive] 2026-12-17T200159+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\freefall\src\session.rs</path>
+<type>file</type>
+<content>
+709:     async fn receive(
+710:         &self,
+711:         mut input: mpsc::Receiver<StampedPacket>,
+712:         commands: mpsc::Sender<Command>,
+713:     ) -> Result<()> {
+714:         let mut batch_seq: u64 = 0;
+715:         while let Some(StampedPacket { packet, ingress }) = input.recv().await {
+716:             match packet["kind"].as_str().unwrap_or_default() {
+717:                 "voice_activity" => self.touch(),
+718:                 "stats" => stats(self.trace, &packet),
+719:                 "mic_level" => {
+720:                     if let Some(level) = packet["level"].as_f64() {
+721:                         let clamped = if level.is_finite() {
+722:                             (level as f32).clamp(0.0, 1.0)
+723:                         } else {
+724:                             0.0
+725:                         };
+726:                         self.notify(SessionEvent::MicLevel(clamped));
+727:                     }
+728:                 }
+729:                 "log" => {
+730:                     let message = packet["message"].as_str().unwrap_or_default();
+731:                     log(self.trace, message);
+732:                     self.notify(SessionEvent::Log(message.to_owned()));
+733:                 }
+734:                 "fatal" => bail!("{}", packet["message"].as_str().unwrap_or("Media error")),
+735:                 "dc_open" => self.trace.record("channel", &json!({"state":"open"})),
+736:                 "planner_setting"
+737:                     if self.opts.ui && self.planner.is_some() && *self.ready.borrow() =>
+738:                 {
+739:                     let opts = self.opts.clone();
+740:                     let value = packet["change"].clone();
+741:                     let saved = tokio::task::spawn_blocking(move || {
+742:                         let change =
+743:                             serde_json::from_value(value).context("Invalid planner setting")?;
+744:                         opts.save_review_change(change)?;
+745:                         Ok::<_, anyhow::Error>(change)
+746:                     })
+747:                     .await?;
+748:                     match saved {
+749:                         Ok(change) => self.update_planner_review(change).await?,
+750:                         Err(error) => {
+751:                             self.send(
+752:                                 json!({"kind":"planner_setting_error","message":error.to_string()}),
+753:                             )
+754:                             .await?
+755:                         }
+756:                     }
+757:                 }
+758:                 "submit_text"
+759:                     if self.opts.transport() == Transport::Chrome
+760:                         && self.planner.is_some()
+761:                         && *self.ready.borrow() =>
+762:                 {
+763:                     if let Some(text) = packet["text"]
+764:                         .as_str()
+765:                         .map(str::trim)
+766:                         .filter(|s| !s.is_empty())
+767:                     {
+768:                         self.submit_text(text).await?;
+769:                     }
+770:                 }
+771:                 "dc_closed" => {
+772:                     self.trace.record("channel", &json!({"state":"closed"}));
+773:                     self.disconnected("Data channel closed");
+774:                     break;
+775:                 }
+776:                 "sent" => {
+777:                     self.trace.record("out", &packet["event"]);
+778:                     if packet["event"]["type"] == "audio_clear" {
+779:                         commands
+780:                             .try_send(Command::AudioClear)
+781:                             .context("Input queue full")?;
+782:                     }
+783:                 }
+784:                 "clear_overlay" => {
+785:                     self.freshness.capture.clear_banner();
+786:                     commands
+787:                         .try_send(Command::LocalClearOverlay)
+788:                         .context("Input queue full")?;
+789:                 }
+790:                 "confirm_response" => {
+791:                     if let (Some(id), Some(approved)) =
+792:                         (packet["command_id"].as_str(), packet["approved"].as_bool())
+793:                     {
+794:                         self.confirm.resolve(Some(id), approved);
+795:                     }
+796:                 }
+797:                 "dc_recv" => {
+798:                     let raw = packet["raw"].as_str().context("Missing channel payload")?;
+799:                     let event: Value = serde_json::from_str(raw)?;
+800:                     self.trace.record("in", &event);
+801:                     let kind = event["type"].as_str().context("Missing event type")?;
+802:                     if kind == "telemetry.frame" {
+803:                         continue;
+804:                     }
+805:                     if matches!(
+806:                         kind,
+807:                         "computer.label.updated"
+808:                             | "annotations.clear"
+809:                             | "input.accepted"
+810:                             | "computer.safety.started"
+811:                             | "computer.safety.finished"
+812:                             | "computer.confirm.cancel"
+813:                     ) {
+814:                         self.touch();
+815:                     }
+816:                     let elapsed = self.start.elapsed().as_secs_f64();
+817:                     println!(
+818:                         "[{elapsed:5.2}s] [SKYDIVE -> CLIENT] {}: {}",
+819:                         marker_text(kind),
+820:                         marker_text(&raw.chars().take(500).collect::<String>())
+821:                     );
+822:                     let command = match kind {
+823:                         "session.created" => {
+824:                             self.ready.send_replace(true);
+825:                             self.notify(SessionEvent::State(ConnectionState::Connected));
+826:                             self.notify(SessionEvent::Log("Connected to Skydive".into()));
+827:                             continue;
+828:                         }
+829:                         "session.closed" => {
+830:                             let reason = event["reason"].as_str().unwrap_or_default();
+831:                             if reason.is_empty() {
+832:                                 self.disconnected("Session closed");
+833:                             } else {
+834:                                 self.disconnected(format_args!("Session closed ({reason})"));
+835:                                 self.notify(SessionEvent::Log(format!("Session closed: {reason}")));
+836:                             }
+837:                             ensure!(
+838:                                 !reason.ends_with("_error"),
+839:                                 "Skydive closed the session ({reason})"
+840:                             );
+841:                             break;
+842:                         }
+843:                         "input.accepted" => {
+844:                             if let Some(planner) = &self.planner
+845:                                 && let Some(id) = event["client_event_id"].as_str()
+846:                                 && planner.accepted(id)
+847:                             {
+848:                                 self.refresh_planner_activity(planner).await?;
+849:                             }
+850:                             continue;
+851:                         }
+852:                         "computer.commands" => {
+853:                             batch_seq += 1;
+854:                             if let Some(updates) = event["updates"].as_array() {
+855:                                 for (idx, update) in updates.iter().enumerate() {
+856:                                     if update["op"] == "ready"
+857:                                         && update["command"]["type"].as_str()
+858:                                             == Some("computer.confirm.cancel")
+859:                                     {
+860:                                         let target = confirm_cancel_target(&update["command"]);
+861:                                         self.confirm.cancel((batch_seq, idx), target.as_deref());
+862:                                     }
+863:                                 }
+864:                             }
+865:                             Command::RemoteBatch {
+866:                                 seq: batch_seq,
+867:                                 event,
+868:                                 ingress,
+869:                                 directive: self.planner.as_ref().and_then(|p| p.directive_id()),
+870:                             }
+871:                         }
+872:                         "computer.confirm.cancel" => {
+873:                             batch_seq += 1;
+874:                             let target = confirm_cancel_target(&event);
+875:                             self.confirm.cancel((batch_seq, 0), target.as_deref());
+876:                             Command::Status {
+877:                                 text: String::new(),
+878:                                 kind: StatusKind::Message(Tone::Info),
+879:                             }
+880:                         }
+881:                         "annotations.clear" => Command::RemoteClear { ingress },
+882:                         "computer.label.updated" => {
+883:                             let text = ["title", "text", "label"]
+884:                                 .iter()
+885:                                 .find_map(|k| event[*k].as_str())
+886:                                 .unwrap_or_default();
+887:                             if let Some(planner) = &self.planner
+888:                                 && planner.label(text)
+889:                             {
+890:                                 self.refresh_planner_activity(planner).await?;
+891:                             }
+892:                             Command::Status {
+893:                                 text: text.to_owned(),
+894:                                 kind: StatusKind::Message(Tone::Info),
+895:                             }
+896:                         }
+897:                         "computer.safety.started" => {
+898:                             if let Some(planner) = &self.planner {
+
+(Showing lines 709-898 of 3711. Use offset=899 to continue.)
+</content>

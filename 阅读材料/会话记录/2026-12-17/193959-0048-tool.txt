@@ -1,0 +1,15 @@
+[du-archive] 2026-12-17T193959+08:00 | role=tool | blocks=text
+────────────
+browser 3081 -> launched
+中转站 PID=39200
+3082 HTTP 200 bytes=5729
+browser 3082 -> launched
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+127.0.0.1         3082         39200
+127.0.0.1         3081         39172
+
+
+
+

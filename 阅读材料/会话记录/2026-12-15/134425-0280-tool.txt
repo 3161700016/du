@@ -1,0 +1,23 @@
+[du-archive] 2026-12-15T134425+08:00 | role=tool | blocks=text
+────────────
+{
+  "turn": 3,
+  "files": [
+    {
+      "path": "C:\\Users\\31617\\Desktop\\光学实验\\实验六-光电探测器应用技术实验\\实验六-实验报告.md",
+      "description": "更新后的 Markdown 报告：新增负载线、交点功率核对、单二极管模型MPP与实测最大功率比较、图3b/3d解释；表号已顺延至表10"
+    },
+    {
+      "path": "C:\\Users\\31617\\Desktop\\光学实验\\实验六-光电探测器应用技术实验\\figures\\fig4_solar_loadlines.png",
+      "description": "新图4：I–U曲线+负载线+工作点、P–U曲线+MPP、实测最大功率差距"
+    },
+    {
+      "path": "C:\\Users\\31617\\Desktop\\光学实验\\实验六-光电探测器应用技术实验\\figures\\fig3_solar_power.png",
+      "description": "图3：I–E、P–E、I²–E、最大功率–照度"
+    },
+    {
+      "path": "C:\\Users\\31617\\Desktop\\光学实验\\实验六-光电探测器应用技术实验\\figures\\fig2_solar_load.png",
+      "description": "图2：负载特性与P_out"
+    }
+  ]
+}

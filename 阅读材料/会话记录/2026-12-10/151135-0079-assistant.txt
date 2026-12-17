@@ -1,0 +1,3 @@
+[du-archive] 2026-12-10T151135+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+agy 支持 `-p` 非交互单发。做真实调用验证：

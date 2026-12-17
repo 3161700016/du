@@ -1,0 +1,24 @@
+[du-archive] 2026-11-02T232801+08:00 | role=tool | blocks=text
+────────────
+p01  hanzi= 379  imgs=1  last_text_y= 698.8
+p02  hanzi= 350  imgs=1  last_text_y= 771.9
+p03  hanzi= 543  imgs=1  last_text_y= 743.1
+p04  hanzi= 502  imgs=2  last_text_y= 771.9
+p05  hanzi= 501  imgs=1  last_text_y= 536.6
+p06  hanzi=  49  imgs=2  last_text_y= 526.0
+p07  hanzi= 355  imgs=2  last_text_y= 741.6
+p08  hanzi= 456  imgs=2  last_text_y= 769.5
+p09  hanzi= 303  imgs=1  last_text_y= 568.0
+p10  hanzi= 331  imgs=2  last_text_y= 642.2
+p11  hanzi= 226  imgs=2  last_text_y= 772.2
+p12  hanzi= 329  imgs=1  last_text_y= 751.3
+p13  hanzi= 716  imgs=1  last_text_y= 717.9
+p14  hanzi= 491  imgs=1  last_text_y= 696.2
+p15  hanzi= 235  imgs=2  last_text_y= 614.4
+p16  hanzi= 174  imgs=2  last_text_y= 535.9
+p17  hanzi= 573  imgs=2  last_text_y= 772.0
+p18  hanzi= 507  imgs=2  last_text_y= 768.5
+p19  hanzi= 888  imgs=1  last_text_y= 771.4
+p20  hanzi= 856  imgs=1  last_text_y= 755.8
+p21  hanzi= 349  imgs=1  last_text_y= 756.7
+

@@ -1,0 +1,3 @@
+[du-archive] 2026-12-10T150325+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+三个端点行为完全一致:key 有效,但这个令牌分组下的 3 个 gemini-4 模型**只支持 gemini 原生协议**,而原生协议又被强制要求 agy 客户端指纹。我再看一下 packy 的令牌分组文档,确认这个 key 属于哪个分组、该怎么用:

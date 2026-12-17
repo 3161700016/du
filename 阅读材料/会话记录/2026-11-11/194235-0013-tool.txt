@@ -1,0 +1,37 @@
+[du-archive] 2026-11-11T194235+08:00 | role=tool | blocks=text
+────────────
+=== Intel 蓝牙驱动文件与版本 ===
+
+Name          LastWriteTime        
+----          -------------        
+BthA2dp.sys   8/30/2023 11:54:31 AM
+bthenum.sys   8/30/2023 11:54:33 AM
+BthHfAud.sys  12/4/2022 12:51:50 AM
+BthHfEnum.sys 12/4/2022 12:51:50 AM
+BthMini.SYS   8/30/2023 11:54:34 AM
+bthmodem.sys  12/4/2022 12:51:50 AM
+bthpan.sys    4/13/2023 8:14:17 AM 
+bthport.sys   8/30/2023 11:54:34 AM
+BTHUSB.SYS    8/30/2023 11:54:34 AM
+
+
+=== 蓝牙驱动包 ===
+=== 电源计划 USB 选择性挂起 ===
+[stderr]
+pnputil : The term 'pnputil' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:5 char:1
++ pnputil /enum-drivers 2>&1 | Select-String -Pattern 'ibt|BlueTooth|bt ...
++ ~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (pnputil:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+powercfg : The term 'powercfg' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:7 char:1
++ powercfg /query SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 4 ...
++ ~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (powercfg:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+[exit code: 1]

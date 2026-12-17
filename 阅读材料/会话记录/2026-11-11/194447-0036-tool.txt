@@ -1,0 +1,36 @@
+[du-archive] 2026-11-11T194447+08:00 | role=tool | blocks=text
+────────────
+=== 设备实际绑定的驱动 ===
+
+KeyName                         Data                                       
+-------                         ----                                       
+DEVPKEY_Device_Driver           {e0cbf06c-cd8b-4647-bb8a-263b43f0f974}\0000
+DEVPKEY_Device_InstallState     0                                          
+DEVPKEY_Device_DriverDate       7/9/2020 9:00:00 PM                        
+DEVPKEY_Device_DriverVersion    20.100.7.1                                 
+DEVPKEY_Device_DriverDesc       英特尔(R) 无线 Bluetooth(R)                     
+DEVPKEY_Device_DriverInfPath    oem2.inf                                   
+DEVPKEY_Device_DriverInfSection ibtusb                                     
+DEVPKEY_Device_DriverProvider   Intel Corporation                          
+DEVPKEY_Device_DriverRank       16711681                                   
+
+
+=== oem2.inf 是否覆盖 0AA7 ===
+
+LineNumber Line                                                                                  
+---------- ----                                                                                  
+         7 ;    ibtusb.inf                                                                       
+        20 CatalogFile	= ibtusb.cat                                                              
+        27 ibtusb.sys      = 1                                                                   
+        30 ibtusb.Copy			= 13		; driverStore                                                     
+        40 %iBT_USB% = ibtusb, USB\VID_8087&PID_0AA7                                             
+        43 ; ==============  This section covers device configuration for ibtusb ================
+        44 [ibtusb]                                                                              
+        47 CopyFiles=ibtusb.Copy                                                                 
+        49 [ibtusb.HW]                                                                           
+        51 AddReg=ibtusb.HW.AddReg,VsMsft.HW.AddReg,AudOffload.HW.AddReg                         
+        53 [ibtusb.Services]                                                                     
+        55 AddService=ibtusb,,ibtusb_Service_Inst,ibtusb_iBT_EventLog_Inst                       
+
+
+

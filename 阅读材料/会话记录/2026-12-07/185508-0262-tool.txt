@@ -1,0 +1,70 @@
+[du-archive] 2026-12-07T185508+08:00 | role=tool | blocks=text
+────────────
+=== google-generative-ai @68863702
+;
+    (async () => {
+        const output = {
+            role: "assistant",
+            content: [],
+            api: "google-generative-ai",
+            provider: model.provider,
+            model: model.id,
+            usage: {
+                input: 0,
+                output: 0,
+                
+
+google-generative-ai hits=30
+googleGenerativeAi hits=0
+=== openai-completions @52132715
+ndow: 200000
+      acme-gateway:
+        displayName: Acme Gateway
+        apiKeyEnv: ACME_GATEWAY_API_KEY
+        api: openai-completions
+        baseURL: https://gateway.acme.example/v1
+        compat:
+          thinkingFormat: deepseek
+        models:
+          - id: acme-think
+            name: 
+
+=== openai-completions @52158251
+ndow: 200000
+      acme-gateway:
+        displayName: Acme Gateway
+        apiKeyEnv: ACME_GATEWAY_API_KEY
+        api: openai-completions
+        baseURL: https://gateway.acme.example/v1
+        compat:
+          thinkingFormat: deepseek
+        models:
+          - id: acme-think
+            name: 
+
+openai-completions hits=30
+=== anthropic-messages @52214764
+refused.
+*/
+const PROTOCOLS = {
+	"openai-completions": openAICompletionsApi,
+	"openai-responses": openAIResponsesApi,
+	"anthropic-messages": anthropicMessagesApi
+};
+/**
+* Every wire protocol a configured route may name, most-reached first. The
+* order is the table's and therefore stable; a configura
+
+=== anthropic-messages @52271344
+* with no models. pi-ai's remaining protocols are absent for the same reason.
+*/
+const LISTABLE_PROTOCOLS = new Set([
+	"anthropic-messages",
+	"openai-completions",
+	"openai-responses"
+]);
+/** Stable API version required by Anthropic's model-listing endpoint. */
+const ANTHROPIC_VERSION = "2023-06-01"
+
+anthropic-messages hits=30
+

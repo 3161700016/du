@@ -1,0 +1,56 @@
+{"ts":"2026-12-10T14:57:36+08:00","name":"pwsh","key":"sh:List files in working directory","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T14:57:43+08:00","name":"pwsh","key":"sh:List home directory and .dsh config folder","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T14:57:48+08:00","name":"pwsh","key":"sh:Read DSH env and credentials config","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T14:57:56+08:00","name":"pwsh","key":"sh:List DSH profile config files","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T14:57:56+08:00","name":"pwsh","key":"sh:Read DSH settings file head","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T14:58:13+08:00","name":"pwsh","key":"sh:List DSH config files excluding noise","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T14:58:13+08:00","name":"pwsh","key":"sh:Search profile yaml files for gemini","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T14:58:17+08:00","name":"pwsh","key":"sh:Read desktop profile cordis config","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T14:58:35+08:00","name":"pwsh","key":"sh:List recent DSH log files","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T14:58:44+08:00","name":"pwsh","key":"sh:Check if local proxy on port 7877 is running","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T14:58:56+08:00","name":"pwsh","key":"sh:Test relay with Gemini native protocol","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T14:59:13+08:00","name":"pwsh","key":"sh:Test relay key via three protocol styles","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T14:59:44+08:00","name":"pwsh","key":"sh:Probe relay with curl for full responses","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:00:14+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\New folder\\probe_relay.py","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:00:30+08:00","name":"pwsh","key":"sh:Run relay probe script","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:01:20+08:00","name":"grep","key":"grep:密钥无效|秘钥无效|API key invalid|invalid.?api.?key","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:01:31+08:00","name":"pwsh","key":"sh:List installed DSH plugin packages","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:02:35+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\New folder\\probe_cf.py","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:02:56+08:00","name":"pwsh","key":"sh:Probe cf.api.fan endpoints with Gemini key","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:02:56+08:00","name":"grep","key":"grep:密钥无效|秘钥无效|无效.*密钥","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:04:50+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\New folder\\probe_fingerprint.py","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:05:56+08:00","name":"pwsh","key":"sh:Test client fingerprint variants against relay","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:06:39+08:00","name":"pwsh","key":"sh:Probe packy pricing API endpoints","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:06:49+08:00","name":"write","key":"C:\\Users\\31617\\Desktop\\New folder\\analyze_pricing.py","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:06:54+08:00","name":"pwsh","key":"sh:Analyze packy model catalog for gemini groups","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:07:48+08:00","name":"pwsh","key":"sh:Check for Antigravity CLI and cc-switch config","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:10:02+08:00","name":"pwsh","key":"sh:Inspect gemini config folder and agy version","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:10:15+08:00","name":"pwsh","key":"sh:Check gemini config directory contents","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:11:12+08:00","name":"pwsh","key":"sh:Write agy gateway config with packy token","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:11:18+08:00","name":"pwsh","key":"sh:Verify agy reads the new gateway config","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:11:29+08:00","name":"pwsh","key":"sh:Show agy CLI help","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:11:35+08:00","name":"pwsh","key":"sh:Send real test prompt through agy gateway","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:13:53+08:00","name":"pwsh","key":"sh:Check proxy environment and system settings","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:14:44+08:00","name":"pwsh","key":"sh:Run agy test bypassing proxy with logging","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:15:19+08:00","name":"pwsh","key":"sh:Check user env vars and delete probe scripts","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:30:07+08:00","name":"pwsh","key":"sh:Download and read agy install script","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:30:43+08:00","name":"pwsh","key":"sh:Inspect D drive layout and PATH entries","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:30:52+08:00","name":"pwsh","key":"sh:Check D:\\bin contents and PATH membership","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:31:22+08:00","name":"pwsh","key":"sh:Snapshot old agy install locations and PATH","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:31:32+08:00","name":"pwsh","key":"sh:Run official agy installer targeting D drive","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:31:43+08:00","name":"pwsh","key":"sh:Run agy installer with execution policy bypass","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:34:04+08:00","name":"pwsh","key":"sh:Run agy installer via Windows PowerShell bypass","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:34:26+08:00","name":"pwsh","key":"sh:Verify where agy binary actually landed","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:36:42+08:00","name":"pwsh","key":"sh:Verify D-drive agy works end to end","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:39:07+08:00","name":"pwsh","key":"sh:Rerun smoke test with stderr visible","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:42:23+08:00","name":"pwsh","key":"sh:Retry smoke test after brief wait","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:42:42+08:00","name":"pwsh","key":"sh:Remove old C agy entry from user PATH","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:42:49+08:00","name":"pwsh","key":"sh:Delete old C-drive agy install after verification","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:44:56+08:00","name":"pwsh","key":"sh:Final verification with refreshed PATH","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:48:34+08:00","name":"pwsh","key":"sh:Final smoke test retry after wait","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:52:07+08:00","name":"pwsh","key":"sh:Extract installer URLs from download page HTML","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:54:15+08:00","name":"pwsh","key":"sh:Download Antigravity desktop installer to D","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:54:26+08:00","name":"pwsh","key":"sh:Detect installer type of Antigravity setup","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:54:55+08:00","name":"pwsh","key":"sh:Silent install Antigravity to D:\\Antigravity","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:55:31+08:00","name":"pwsh","key":"sh:Verify shortcuts, config reference, launch Antigravity GUI","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}
+{"ts":"2026-12-10T15:55:39+08:00","name":"pwsh","key":"sh:Delete downloaded setup installer","session":"session-3d16540c-391d-4ba7-822f-2207a8e73e75"}

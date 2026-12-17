@@ -1,0 +1,10 @@
+[du-archive] 2026-11-17T194745+08:00 | role=tool | blocks=text
+────────────
+
+TITLE: I finally saw quantum physics with my own eyes... (It's spookier than I expected)
+UPLOADER: Veritasium
+DURATION: 1:05:55
+DATE: 20261104
+
+
+[exit code: 1]

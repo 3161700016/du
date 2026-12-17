@@ -1,0 +1,9 @@
+[du-archive] 2026-12-10T150122+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+非常关键的发现:
+
+- **key 本身是有效的**:`GET /v1/models` 和 `GET /v1beta/models` 都返回 200,模型列表正常(gemini-4-neon / hydrogen / carbon)
+- 但 **POST 生成请求被 403 拒绝**,报错内容是:"检测到您的客户端异常,请使用官方 Antigravity CLI(agy)客户端发送请求,避免任何基于我们 API 二次分发的 API 转接" —— 也就是说 packy 的 Gemini 通道只认 **agy 客户端的指纹**,普通 API 调用一律 403
+- OpenAI 兼容协议则明确报 `protocol_not_supported`:gemini 模型只支持 gemini 原生协议
+
+我再确认两件事:DSH 端是怎么把这个报错显示成"API密钥无效"的,以及 packy 官方对 Gemini 通道的预期用法。

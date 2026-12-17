@@ -1,0 +1,16 @@
+[du-archive] 2026-11-13T122038+08:00 | role=tool | blocks=text
+────────────
+[stderr]
+[eval]:1
+const fs=require('fs');const h=fs.readFileSync(process.env.TEMP+'/song-dom.html','utf8');const m=h.match(/<pre id=" MEASURE\>([\s\S]*?)<\/pre>/);console.log(m?m[1]:'NOT
+                                                                                                                                                                    ^^^^
+Expected ',', got '<eof>'
+
+SyntaxError: Invalid or unexpected token
+    at makeContextifyScript (node:internal/vm:194:14)
+    at compileScript (node:internal/process/execution:388:10)
+    at evalTypeScript (node:internal/process/execution:260:22)
+    at node:internal/main/eval_string:71:3
+
+Node.js v24.18.0
+[exit code: 1]

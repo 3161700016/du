@@ -1,0 +1,41 @@
+[du-archive] 2026-12-17T194039+08:00 | role=tool | blocks=text
+────────────
+## C:\Users\31617\Desktop\大学英语公众号 - Copy
+
+LastWriteTime          FullName                                                                      
+-------------          --------                                                                      
+12/13/2026 10:15:13 PM C:\Users\31617\Desktop\大学英语公众号 - Copy\素材\图片\W14-to-the-sky\R-C.jpg            
+12/13/2026 10:09:32 PM C:\Users\31617\Desktop\大学英语公众号 - Copy\选题-你点我播-备选歌单.md                         
+12/13/2026 10:07:24 PM C:\Users\31617\Desktop\大学英语公众号 - Copy\成品\2026-12-13-to-the-sky-v1.html        
+12/13/2026 10:07:17 PM C:\Users\31617\Desktop\大学英语公众号 - Copy\成品\_build-to-the-sky.mjs                
+12/13/2026 10:06:26 PM C:\Users\31617\Desktop\大学英语公众号 - Copy\素材\图片\W14-to-the-sky\body-2-3x2.jpg     
+12/13/2026 10:06:26 PM C:\Users\31617\Desktop\大学英语公众号 - Copy\素材\图片\W14-to-the-sky\body-1-4x3.jpg     
+12/13/2026 10:06:25 PM C:\Users\31617\Desktop\大学英语公众号 - Copy\素材\图片\W14-to-the-sky\封面-2.35x1.jpg      
+12/13/2026 10:06:14 PM C:\Users\31617\Desktop\大学英语公众号 - Copy\成品\_draw-to-the-sky.py                  
+12/13/2026 10:05:19 PM C:\Users\31617\Desktop\大学英语公众号 - Copy\稿件\2026-12-13_你点我播_ToTheSky_D₁.md       
+12/13/2026 10:04:48 PM C:\Users\31617\Desktop\大学英语公众号 - Copy\配色模板.json                               
+12/13/2026 10:02:20 PM C:\Users\31617\Desktop\大学英语公众号 - Copy\素材\歌词\to-the-sky-lyrics-vagalume-raw.txt
+12/13/2026 10:02:12 PM C:\Users\31617\Desktop\大学英语公众号 - Copy\核对-lyrics-w14.mjs                       
+
+
+
+## C:\Users\31617\Desktop\项目\大学英语公众号
+
+LastWriteTime         FullName                                                          
+-------------         --------                                                          
+11/22/2026 9:34:22 PM C:\Users\31617\Desktop\项目\大学英语公众号\新闻听力\html\D1250-大熊猫启程亚特兰大.html  
+11/22/2026 9:34:22 PM C:\Users\31617\Desktop\项目\大学英语公众号\新闻听力\html\D1248-德芙就争议广告在华致歉.html
+11/22/2026 9:34:22 PM C:\Users\31617\Desktop\项目\大学英语公众号\新闻听力\html\D1246-中国拓展开学季福利.html  
+11/22/2026 9:34:22 PM C:\Users\31617\Desktop\项目\大学英语公众号\新闻听力\html\D1244-泥石流受灾地区救援.html  
+11/22/2026 9:34:22 PM C:\Users\31617\Desktop\项目\大学英语公众号\成品\新闻听力\D1230-马斯克与奥尔特曼.html     
+11/22/2026 9:34:22 PM C:\Users\31617\Desktop\项目\大学英语公众号\成品\新闻听力\D1228-玩悬崖秋千坠亡.html      
+11/22/2026 9:34:21 PM C:\Users\31617\Desktop\项目\大学英语公众号\成品\新闻听力\D1226-乒乓球机器人.html       
+11/22/2026 9:34:21 PM C:\Users\31617\Desktop\项目\大学英语公众号\成品\新闻听力\D1224-申请注册声音和肖像.html    
+11/22/2026 9:34:21 PM C:\Users\31617\Desktop\项目\大学英语公众号\成品\新闻听力\D1222-美国阿耳忒弥斯2号发射成功.html
+11/22/2026 9:34:21 PM C:\Users\31617\Desktop\项目\大学英语公众号\成品\新闻听力\D1220-韩国垃圾袋恐慌.html      
+11/22/2026 9:34:19 PM C:\Users\31617\Desktop\项目\大学英语公众号\秀米模板\原始\新闻听力模板.html             
+11/22/2026 9:34:19 PM C:\Users\31617\Desktop\项目\大学英语公众号\新闻听力\模板\新闻听力模板.html             
+
+
+
+

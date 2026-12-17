@@ -1,0 +1,9 @@
+[du-archive] 2026-11-08T181657+08:00 | role=tool | blocks=text
+────────────
+#9C6016 on white= 5.12 on cream= 4.80 on cream2= 4.40
+#A6661A on white= 4.63 on cream= 4.33 on cream2= 3.97
+#A05F12 on white= 5.07 on cream= 4.75 on cream2= 4.35
+#8F5713 on white= 5.93 on cream= 5.55 on cream2= 5.09
+#D8A24A on white= 2.29 on cream= 2.14 on cream2= 1.96
+#C98A2E on white= 2.93 on cream= 2.75 on cream2= 2.52
+

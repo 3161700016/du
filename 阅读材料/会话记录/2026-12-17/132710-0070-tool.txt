@@ -1,0 +1,11 @@
+[du-archive] 2026-12-17T132710+08:00 | role=tool | blocks=text
+────────────
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/translations/dicts\tran
+slations-basic-dictionary-english.trsl) (main.out) (main.out)
+(sections/01-objectives.tex
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\31617\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd))
+(sections/02-principle.tex) (sections/03-procedure.tex [1]) [2] (main.aux) )
+Output written on main.pdf (2 pages).
+Transcript written on main.log.
+

@@ -1,0 +1,128 @@
+[du-archive] 2026-11-13T121411+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\大学英语公众号 - Copy\成品\_build-great-wave.mjs</path>
+<type>file</type>
+<content>
+1: // 生成 成品/2026-11-08-great-wave-v1.html
+2: // 单一可信源＝稿件/2026-11-08_文史哲艺_神奈川冲浪里_D₁.md（公开段）
+3: import fs from 'node:fs'
+4: import path from 'node:path'
+5: 
+6: const ROOT = path.resolve(import.meta.dirname, '..')
+7: const MD = path.join(ROOT, '稿件/2026-11-08_文史哲艺_神奈川冲浪里_D₁.md')
+8: const OUT = path.join(ROOT, '成品/2026-11-08-great-wave-v1.html')
+9: 
+10: const C = {
+11:   deep: '#0B3C5D', main: '#1D6A96', soft: '#5FA8D3', pale: '#E8F1F2',
+12:   pale2: '#FBFDFD', yellow: '#F4D35E', orange: '#EE964B', sand: '#C9B7A6',
+13:   white: '#FFFFFF', cardLine: '#D7E6EA', darkText: '#E8F1F2',
+14: }
+15: 
+16: // ---------- 读取 MD 公开段 ----------
+17: const raw = fs.readFileSync(MD, 'utf8').split(/\r?\n/)
+18: const blocks = []
+19: let cur = null
+20: for (const line of raw) {
+21:   const t = line.trim()
+22:   if (t === '---' && cur === null) continue
+23:   if (t.startsWith('## ')) break
+24:   const m = t.match(/^【(.+?)】(.*)$/)
+25:   if (m) { cur = { name: m[1], lines: m[2] ? [m[2]] : [] }; blocks.push(cur); continue }
+26:   if (cur) cur.lines.push(line)
+27: }
+28: const byName = (n) => blocks.find((b) => b.name === n)
+29: const firstLine = (b) => (b?.lines || []).map((s) => s.trim()).find(Boolean) || ''
+30: const paras = (lines) => {
+31:   const out = []
+32:   let buf = []
+33:   for (const line of lines) {
+34:     const t = line.trim()
+35:     if (!t) { if (buf.length) { out.push(buf.join('')); buf = [] } continue }
+36:     buf.push(t)
+37:   }
+38:   if (buf.length) out.push(buf.join(''))
+39:   return out
+40: }
+41: 
+42: const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+43: const curl = (s) => { let o = true; return s.replace(/"/g, () => { const c = o ? '“' : '”'; o = !o; return c }) }
+44: const zh = (s) => esc(curl(s))
+45: const P = (t, st) => `<p style="${st}">${t}</p>`
+46: 
+47: const rich = (text, color) => curl(text || '').split('**').map((seg, i) => {
+48:   const t = esc(seg)
+49:   return i % 2 ? `<strong style="color: ${color}; font-weight: bold;">${t}</strong>` : t
+50: }).join('')
+51: const plain = (text) => rich(text, C.main).replace(/\*([^*]+)\*/g, '$1')
+52: 
+53: // ---------- 组件 ----------
+54: const bodyP = (text, last = false) => P(rich(text, C.main), `margin: 0px 0px ${last ? '0px' : '16px'}; font-size: 15px; line-height: 2; letter-spacing: 0.5px; color: ${C.deep}; text-align: justify;`)
+55: 
+56: const sectionHead = (num, cn, en) => `<section style="margin: 30px 0px 14px;">`
+57:   + P(`${num} · ${en}`, `margin: 0px; font-size: 11px; letter-spacing: 3px; color: ${C.main};`)
+58:   + P(cn, `margin: 6px 0px 0px; font-size: 21px; font-weight: bold; letter-spacing: 1px; color: ${C.deep};`)
+59:   + `<section style="width: 44px; height: 3px; background-color: ${C.main}; margin: 10px 0px 0px;"></section>`
+60:   + `</section>`
+61: 
+62: const quoteCard = (en, cn, src) => `<section style="background-color: ${C.pale2}; border-left: 3px solid ${C.orange}; border-radius: 0px 10px 10px 0px; padding: 16px 18px; margin: 6px 0px 20px; box-sizing: border-box;">`
+63:   + P(rich(en, C.main), `margin: 0px; font-size: 15px; font-weight: bold; line-height: 1.9; letter-spacing: 0.3px; color: ${C.deep};`)
+64:   + P(zh(cn), `margin: 6px 0px 0px; font-size: 13px; line-height: 1.9; color: ${C.main};`)
+65:   + P(plain(src), `margin: 8px 0px 0px; font-size: 12px; line-height: 1.8; color: ${C.main};`)
+66:   + `</section>`
+67: 
+68: const imgBlock = (url, cap, width = '100%') => `<section style="margin: 18px 0px 6px; text-align: center;">`
+69:   + `<img src="${url}" alt="" style="width: ${width}; height: auto; display: block; margin: 0px auto; border-radius: 6px;">`
+70:   + P(zh(cap), `margin: 8px 0px 0px; font-size: 12px; line-height: 1.8; color: ${C.main}; text-align: center;`)
+71:   + `</section>`
+72: 
+73: const corpusCard = (label, meta, enParas, src) => `<section style="background-color: ${C.deep}; border-radius: 12px; padding: 18px 18px 16px; margin: 12px 0px 6px; box-sizing: border-box;">`
+74:   + P(label, `margin: 0px 0px 6px; font-size: 11px; letter-spacing: 2px; color: ${C.yellow};`)
+75:   + P(zh(meta), `margin: 0px; font-size: 11px; letter-spacing: 1px; color: #9FC3DA;`)
+76:   + `<section style="width: 32%; height: 1px; background-color: ${C.main}; margin: 10px 0px 14px;"></section>`
+77:   + enParas.map((p, i) => P(rich(p, C.yellow), `margin: 0px 0px ${i === enParas.length - 1 ? '0px' : '14px'}; font-size: 15px; line-height: 1.9; letter-spacing: 0.3px; color: ${C.darkText}; text-align: justify;`)).join('')
+78:   + `</section>`
+79: 
+80: const gloss = (text) => P(zh(text), `margin: 10px 0px 0px; font-size: 13px; line-height: 1.9; color: ${C.main};`)
+81: const sourceLine = (text) => P(plain(text), `margin: 8px 0px 0px; font-size: 12px; line-height: 1.8; color: ${C.main};`)
+82: 
+83: const motif = (text) => `<section style="text-align: center; margin: 26px 0px 6px;">`
+84:   + P(esc(curl(text)).replace(/→/g, `<span style="color: ${C.orange};">→</span>`), `margin: 0px; font-size: 13px; letter-spacing: 1px; color: ${C.main};`)
+85:   + `</section>`
+86: 
+87: const waveDivider = () => `<section style="text-align: center; margin: 24px 0px;">`
+88:   + `<section style="display: inline-block; width: 5px; height: 5px; border-radius: 5px; background-color: ${C.sand}; margin: 0px 5px;"></section>`
+89:   + `<section style="display: inline-block; width: 7px; height: 7px; border-radius: 7px; background-color: ${C.soft}; margin: 0px 5px;"></section>`
+90:   + P('△', `display: inline-block; margin: 0px 5px; font-size: 12px; color: ${C.orange};`)
+91:   + `<section style="display: inline-block; width: 7px; height: 7px; border-radius: 7px; background-color: ${C.soft}; margin: 0px 5px;"></section>`
+92:   + `<section style="display: inline-block; width: 5px; height: 5px; border-radius: 5px; background-color: ${C.sand}; margin: 0px 5px;"></section>`
+93:   + `</section>`
+94: 
+95: const commentCard = (en, cn, src, remark) => `<section style="background-color: ${C.pale2}; border-left: 3px solid ${C.orange}; border-radius: 0px 10px 10px 0px; padding: 16px 18px; margin: 12px 0px; box-sizing: border-box;">`
+96:   + P(rich(en, C.main), `margin: 0px; font-size: 14px; line-height: 1.9; color: ${C.deep}; text-align: justify;`)
+97:   + P(zh(cn), `margin: 8px 0px 0px; font-size: 13px; line-height: 1.9; color: ${C.main};`)
+98:   + P(plain('—— ' + src), `margin: 8px 0px 0px; font-size: 12px; line-height: 1.8; color: ${C.main};`)
+99:   + (remark ? P(zh(remark), `margin: 12px 0px 0px; font-size: 14px; line-height: 1.9; color: ${C.deep};`) : '')
+100:   + `</section>`
+101: 
+102: const classicQuote = (en, cn, src, note) => `<section style="margin: 30px 0px 24px; text-align: center;">`
+103:   + `<section style="width: 40%; height: 1px; background-color: ${C.soft}; margin: 0px auto 18px;"></section>`
+104:   + P(rich(en, C.main), `margin: 0px; font-size: 18px; line-height: 1.95; letter-spacing: 0.3px; color: ${C.deep}; text-align: center;`)
+105:   + P(zh(cn), `margin: 12px 0px 0px; font-size: 13px; line-height: 1.9; color: ${C.main};`)
+106:   + P(plain('—— ' + src), `margin: 10px 0px 0px; font-size: 12px; line-height: 1.8; color: ${C.main};`)
+107:   + P(zh(note), `margin: 14px 0px 0px; font-size: 13px; line-height: 1.9; color: ${C.deep}; text-align: justify;`)
+108:   + `<section style="width: 40%; height: 1px; background-color: ${C.soft}; margin: 18px auto 0px;"></section>`
+109:   + `</section>`
+110: 
+111: const vocabCard = (lines) => lines.map((line) => {
+112:   const m = line.match(/^(\d+)\.\s*(.*)$/)
+113:   if (!m) return ''
+114:   return `<section style="background-color: ${C.white}; border: 1px solid ${C.cardLine}; border-radius: 10px; padding: 14px 16px; margin: 10px 0px; box-sizing: border-box;">`
+115:     + `<p style="margin: 0px; font-size: 14px; line-height: 1.9; color: ${C.deep};"><strong style="color: ${C.main};">${m[1]}</strong>　${rich(m[2], C.main)}</p>`
+116:     + `</section>`
+117: }).join('')
+118: 
+119: const footer = () => `<section style="margin-top: 26px;">`
+120:   + `<section style="width: 28%; height: 1px; background-color: ${C.sand}; margin: 0px auto 14px;"></section>`
+
+(Showing lines 1-120 of 230. Use offset=121 to continue.)
+</content>

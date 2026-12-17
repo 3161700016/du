@@ -1,0 +1,9 @@
+[du-archive] 2026-12-15T131312+08:00 | role=tool | blocks=text
+────────────
+
+Traceback (most recent call last):
+  File "C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_rewrite_solar.py", line 5, in <module>
+    start = s.index("后文的负载特性以 $R_{\\\\rm ext}$ 为横轴；伏安特性直接使用实测的 $V$ 和 $I$。")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found
+

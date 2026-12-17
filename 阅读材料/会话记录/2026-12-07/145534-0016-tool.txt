@@ -1,0 +1,33 @@
+[du-archive] 2026-12-07T145534+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.dsh\.credentials.yaml</path>
+<type>file</type>
+<content>
+1: version: 1
+2: refs:
+3:   DEEPSEEK_API_KEY: ***
+4:   ZAI_CODING_CN_API_KEY: ***
+5:   PACKY_GROK_API_KEY: ***
+6:   OPENROUTER_API_KEY: ***
+7:   PACKY_API_KEY: ***
+8:   PACKY_QWEN_API_KEY: ***
+9:   ZAI_API_KEY: ***
+10: records:
+11:   client-connection/browser-session:
+12:     kind: grant
+13:     payload:
+14:       version: 1
+15:       secret: 8vnrA6qW2277zUOQylztF6QB5LC-Mjpu8VKdWuzy1wY
+16:   deepseek-account-platform/device:
+17:     kind: grant
+18:     payload:
+19:       id: 35486a6b-dcce-4635-b6ea-9d6a7eb3d48a
+20:   deepseek-account-platform/default:
+21:     kind: grant
+22:     payload:
+23:       version: 1
+24:       token: bf6wm3RmpPlA6FQJVMmnPXMZXUK/e+vhMwtO6nT1Y3gOdSiS2KBWuSGhzWazVNMx
+25:       issuer: https://platform.deepseek.com
+
+(End of file - total 25 lines)
+</content>

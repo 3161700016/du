@@ -1,0 +1,142 @@
+[du-archive] 2026-12-10T152702+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\catalog.ts</path>
+<type>file</type>
+<content>
+760:   models: readonly Model<Api>[]
+761:   /**
+762:    * Per-request output caps this profile explicitly configured, by model id.
+763:    *
+764:    * Separate from `Model.maxTokens` because the two answer different
+765:    * questions: pi-ai requires `maxTokens` as the model's output *capability*,
+766:    * while the harness seam's `defaultMaxTokens` is a cap the deployment chose
+767:    * to send on requests that name none. Materializing a catalog capability as
+768:    * a request default would start capping every request at a number nobody
+769:    * picked, so only an explicit configuration lands here.
+770:    */
+771:   configuredMaxTokens: ReadonlyMap<string, number>
+772: }
+773: 
+774: /**
+775:  * Materialize one route's catalog by merging the installed catalog defaults
+776:  * under the configured entries. A route with no configured `models` serves the
+777:  * installed catalog unchanged, which is what keeps an existing
+778:  * `providers: { deepseek: { apiKeyEnv: … } }` profile working untouched.
+779:  * @param request - the route-level catalog facts.
+780:  * @returns the materialized models and the explicitly configured request caps.
+781:  */
+782: export function resolveRouteModels(request: RouteCatalogRequest): RouteCatalog {
+783:   const { provider } = request
+784:   const defaults = catalogModels(provider)
+785:   const providerBaseUrl = catalogProvider(provider)?.baseUrl
+786:   // An absent `models` key and an empty one are the same request: the config
+787:   // schema materializes `[]` for the absent case, and an empty catalog could
+788:   // serve no request anyway, so both mean "serve the installed catalog".
+789:   const configured = request.models ?? []
+790:   const overrides = request.modelOverrides ?? {}
+791:   // Every miss is refused, never skipped: an override that lands nowhere is a
+792:   // typo someone would otherwise hunt for in a silently unchanged model.
+793:   for (const [id, override] of Object.entries(overrides)) {
+794:     if (id.length === 0) invalid(provider, 'has a modelOverrides entry with an empty model id')
+795:     if (defaults.size === 0) {
+796:       invalid(provider, `sets modelOverrides for "${id}", but the installed catalog does not describe this route;`
+797:         + ' a declared route spells every model out in its models list')
+798:     }
+799:     if (configured.length > 0) {
+800:       invalid(provider, `sets modelOverrides for "${id}" beside a models list; models already replaces the served`
+801:         + ' catalog, so declare the fields on its entries')
+802:     }
+803:     if (!defaults.has(id)) {
+804:       invalid(provider, `modelOverrides names "${id}", which the installed catalog does not describe`)
+805:     }
+806:     // The id lives in the dict key; a value carrying its own would quietly
+807:     // rename the model it meant to customize. The static shape already omits
+808:     // it — this guards the schema boundary, which passes unknown keys through.
+809:     if ('id' in override) {
+810:       invalid(provider, `modelOverrides entry "${id}" sets "id", which is the dict key`)
+811:     }
+812:   }
+813:   // An override becomes the catalog entry's configuration, so everything a
+814:   // models entry may declare — capacities, efforts, compat — resolves through
+815:   // the same path with the same diagnostics and request-default semantics.
+816:   const entries: readonly PiAiModelProfile[] = configured.length > 0
+817:     ? configured
+818:     : [...defaults.values()].map(model => ({ id: model.id, ...overrides[model.id] }))
+819:   if (entries.length === 0) {
+820:     invalid(provider, 'resolves no models; the installed catalog does not describe this route, so its models'
+821:       + ' must be listed in configuration')
+822:   }
+823:   const routeApi = sharedCatalogApi(defaults)
+824:   // Vocabulary before protocols: a withheld or undeclared switch is refused
+825:   // wherever it is written, so it cannot look applied on a route whose models
+826:   // never reach the protocol that would have taken it.
+827:   assertOfferedCompatFields(provider, 'route', request.compat)
+828:   for (const entry of entries) {
+829:     assertOfferedCompatFields(provider, `model "${entry.id}"`, entry.compat)
+830:   }
+831:   const seen = new Set<string>()
+832:   const configuredMaxTokens = new Map<string, number>()
+833:   const models = entries.map((entry) => {
+834:     if (entry.id.length === 0) invalid(provider, 'has a model with an empty id')
+835:     if (seen.has(entry.id)) invalid(provider, `lists model "${entry.id}" more than once`)
+836:     seen.add(entry.id)
+837:     const base = defaults.get(entry.id)
+838:     const api = request.api ?? base?.api ?? routeApi
+839:     if (api === undefined) {
+840:       invalid(provider, `model "${entry.id}" needs an api; the installed catalog does not describe it, so set the`
+841:         + ' route\'s api to the wire protocol its endpoint speaks')
+842:     }
+843:     const baseUrl = request.baseURL ?? base?.baseUrl ?? providerBaseUrl
+844:     if (baseUrl === undefined) {
+845:       invalid(provider, `model "${entry.id}" needs a baseURL; the installed catalog does not describe this route`)
+846:     }
+847:     // Capacities fall back to the route's own defaults, so a model listing that
+848:     // discloses nothing but ids still yields a serviceable route. The fallback
+849:     // is a guess by construction, which is why it is a configurable route field
+850:     // rather than a constant buried here.
+851:     const contextWindow = entry.contextWindow ?? base?.contextWindow ?? request.defaultContextWindow
+852:     if (!Number.isInteger(contextWindow) || contextWindow <= 0) {
+853:       invalid(provider, `model "${entry.id}" contextWindow must be a positive integer`)
+854:     }
+855:     const maxTokens = entry.maxTokens ?? base?.maxTokens ?? request.defaultMaxTokens
+856:     if (!Number.isInteger(maxTokens) || maxTokens <= 0) {
+857:       invalid(provider, `model "${entry.id}" maxTokens must be a positive integer`)
+858:     }
+859:     // Only a value the profile named is a deployment choice; the catalog's is
+860:     // the model's capability and stays out of request defaults.
+861:     if (entry.maxTokens !== undefined) configuredMaxTokens.set(entry.id, entry.maxTokens)
+862:     return {
+863:       // The installed entry lays the floor, and the fields below override it.
+864:       // Enumerating instead would silently drop every `Model` field this
+865:       // package does not model — reasoning-level spellings, compatibility
+866:       // quirks, model headers, and whatever a pi-ai upgrade adds next. Spread,
+867:       // never enumerate.
+868:       ...base,
+869:       id: entry.id,
+870:       name: entry.name ?? base?.name ?? entry.id,
+871:       api,
+872:       provider,
+873:       baseUrl,
+874:       input: declaredInput(entry.input) ?? base?.input ?? [...request.defaultInput],
+875:       cost: base?.cost ?? NO_COST,
+876:       contextWindow,
+877:       maxTokens,
+878:       ...resolveModelReasoning(provider, entry, base),
+879:       ...resolveModelCompat(provider, entry, request.compat, base, api),
+880:     }
+881:   })
+882:   // Per field, not per block: a route may default a switch its completions
+883:   // models take beside one only its anthropic models do, and neither should
+884:   // fail for the other's sake. What is refused is a route default no model on
+885:   // the route could ever read, which is a route that will not behave as written.
+886:   for (const [field] of configuredCompatEntries(request.compat)) {
+887:     const takers = compatProtocols(field)
+888:     if (models.some(model => takers.includes(model.api))) continue
+889:     invalid(provider, `sets compat "${field}", but no model on the route speaks a protocol that takes it;`
+890:       + ` it exists on ${takers.join(', ')}`)
+891:   }
+892:   return { models, configuredMaxTokens }
+893: }
+
+(End of file - total 893 lines)
+</content>

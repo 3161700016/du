@@ -1,0 +1,3 @@
+[du-archive] 2026-12-15T143314+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+配置还在(gateway 指向 `cf.api.fan`),而且桌面版用过后往文件里加了 plugins/sidecars 字段 —— 所以我只改 `url` 字段，不动其它。先验证新域名 + key 是否可用：

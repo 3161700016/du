@@ -1,0 +1,254 @@
+[du-archive] 2026-11-08T183225+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\大学英语公众号 - Copy\稿件\2026-09-19_悦读乐谈_W9_Psychology_James_D₀.md</path>
+<type>file</type>
+<content>
+1: 《悦读乐谈》W9 · Psychology · William James《Habit》· D₀ 稿
+2: 撰稿：小编 ｜ 栏目：悦读乐谈（贝壳英语）｜ 2026-09-19
+3: 说明（内部）：09-18 规矩——稿件一律落 MD、文末必带封面生图提示词、期末尾无彩蛋；本文件＝内容＋板式规格的单一可信源，排版按 §设计规格执行，不直接产 HTML。语料＝一手公版（William James, *Habit*, 1914 单行本，Wikisource 抓取，语料/W9-psychology/），原文未改一字，7 处跨段删节以"……"标示。
+4: 
+5: ---
+6: 
+7: 【主标题】你不是意志力差，是还没装上自动挡
+8: 
+9: 【栏目标识行】USTB ENGLISH · 悦读乐谈 · W9 ｜ HABIT · WILLIAM JAMES · 1890/1914
+10: 
+11: 【引语块】
+12: "It thus appears that habit covers a very large part of life."
+13: 习惯，覆盖了生活中非常大的一部分。
+14: ——William James，1890
+15: 
+16: 【备选标题 ×5（供久阳挑）】
+17: 1. 你不是意志力差，是还没装上自动挡（现用，痛点直给）
+18: 2. "21 天养成一个习惯"，其实是句传了 60 年的误话（拆谣式）
+19: 3. 三十岁以后，性格像灰泥一样硬了（引语直出，略狠）
+20: 4. 1890 年，他把"习惯"这件事讲透了（年代反差）
+21: 5. 卷到一半的线团，掉在地上一次就白卷了（比喻式）
+22: 
+23: 【导语】
+24: "21 天养成一个习惯"——这句话你大概听过很多遍。它是假的。
+25: 
+26: 说这话的人不是科学家，是一位叫 Maltz 的整形外科医生。1960 年他写书时顺口提到，病人换了一张脸之后，大约要二十多天才能习惯镜子里的自己——这句观察被抄来抄去，就变成了"任何习惯都要 21 天"。后来英国 UCL 的一组研究者真的去测：平均 66 天，最短 18 天，最长 254 天，全看这件事对你有多难。
+27: 
+28: 那"习惯"这件事，到底是谁先说清楚的？往前翻一百多年，有一本 1890 年出版的书，里面专门有一章就叫《习惯》（Habit）。作者是美国心理学家、哈佛教授 William James——心理学史上最重要的人之一，小说家 Henry James 的哥哥。
+29: 
+30: 这一期从那一章里挑了约 390 词。他说了一句很不客气的话：**到三十岁，多数人的性格已经像灰泥一样凝固，再也不会软回来了。**这话听着有点绝望，但他紧接着给了两条极其实用的操作建议。读完你大概会记住一个说法：习惯不是美德，也不是自律，它是**社会的飞轮**，也是你个人的自动挡。
+31: 
+32: ────────────────
+33: 【图位① · 3:4 竖（肖像，放在导语后）】
+34: 直链：https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/William_James%2C_philosopher.jpg/500px-William_James%2C_philosopher.jpg （200 验活 09-19，image/jpeg 约 58 KB）
+35: 图注：William James（1842–1910），美国心理学家、哲学家，《心理学原理》作者（图源：Wikimedia Commons，公版）
+36: 
+37: ---
+38: 
+39: ## READING · PART ONE｜社会的飞轮
+40: 
+41: 标注行：约 390 WORDS · 阅读需要 4 分钟
+42: 
+43: Habit is thus the enormous fly-wheel of society, its most precious conservative agent. It alone is what keeps us all within the bounds of ordinance, and saves the children of fortune from the envious uprisings of the poor.
+44: 
+45: It keeps the fisherman and the deck-hand at sea through the winter; it holds the miner in his darkness, and nails the countryman to his log cabin and his lonely farm through all the months of snow; it protects us from invasion by the natives of the desert and the frozen zone.
+46: 
+47: ……
+48: 
+49: It is well for the world that in most of us, by the age of thirty, the character has set like plaster, and will never soften again.
+50: 
+51: 【词注 · PART ONE】
+52: conservative agent 维系现状的因素——注意这里 conservative 不是政治立场，是"维持"；within the bounds of ordinance 在规矩的范围之内；nail sb. to sth. 把人钉在某处；set like plaster 像灰泥一样凝固（set 是"凝固、定形"，水泥也用它）
+53: 
+54: ---
+55: 
+56: 【母题行】重复 → 自动
+57: 
+58: ## READING · PART TWO｜把神经系统收编成盟友
+59: 
+60: The great thing, then, in all education, is to make our nervous system our ally instead of our enemy. The more of the details of our daily life we can hand over to the effortless custody of automatism, the more our higher powers of mind will be set free for their own proper work.
+61: 
+62: There is no more miserable human being than one in whom nothing is habitual but indecision, ……
+63: 
+64: Full half the time of such a man goes to the deciding, or regretting, of matters which ought to be so ingrained in him as practically not to exist for his consciousness at all. If there be such daily duties not yet ingrained in any one of my readers, let him begin this very hour to set the matter right.
+65: 
+66: 【词注 · PART TWO】
+67: ally / enemy 盟友、敌人——他故意把神经系统写成"站队问题"；the effortless custody of automatism 交给"自动挡"去轻松看管（custody 是"保管"，法律词借用）；set free 释放；nothing is habitual **but** indecision 里的 but 等于 except；set the matter right 把这件事摆正
+68: 
+69: ---
+70: 
+71: 【Fun Fact 卡 · 一句更正】
+72: "21 天养成习惯"来自一位整形外科医生。Maxwell Maltz 在 1960 年的自助书里写：病人做完鼻子，大约要 21 天才"习惯新脸"——这句关于**照镜子**的观察，被后人搬到了**一切习惯**上。后来英国 UCL 的一组研究者（Phillippa Lally 等人）真去跑了实验：平均 66 天，范围 18 到 254 天。（这组数字小编从别处转来）
+73: 顺带一提，James 在 1890 年就没给天数。他给的是两条操作，见下一段。
+74: 
+75: ---
+76: 
+77: 【母题行】破例一次 → 前功尽弃
+78: 
+79: ## READING · PART THREE｜两条箴言
+80: 
+81: The first is that in the acquisition of a new habit, or the leaving off of an old one, we must take care to launch ourselves with as strong and decided an initiative as possible. Accumulate all the possible circumstances which shall re-enforce the right motives; put yourself assiduously in conditions that encourage the new way; make engagements incompatible with the old; take a public pledge, if the case allows; in short, envelop your resolution with every aid you know.
+82: 
+83: The second maxim is: Never suffer an exception to occur till the new habit is securely rooted in your life. Each lapse is like the letting fall of a ball of string which one is carefully winding up; a single slip undoes more than a great many turns will wind again. Continuity of training is the great means of making the nervous system act infallibly right.
+84: 
+85: 【词注 · PART THREE】
+86: launch ourselves with … an initiative 出手就把声势拉满（launch 是"下水、发射"）；re-enforce 强化（今天写作 re-enforce / reinforce 都常见，考场写 reinforce）；assiduously 勤奋地、刻意地；make engagements incompatible with the old 约一些"与旧习惯冲突"的场子；take a public pledge 公开立个约；envelop 把……包裹起来；a single slip **undoes** … 一次失手抵掉许多圈（undo 抵消）；infallibly 万无一失地
+87: 
+88: ---
+89: 
+90: 【中文大意 · 要点版】
+91: · 习惯不是"个人美德"，是**结构**。James 说它是社会最珍贵的"保守装置"：它让渔民整个冬天待在海上、让矿工待在黑里、让乡下人被钉在雪中的农场上。读到这里你应该有点不舒服——它同时也把每个人钉在原地。
+92: · 他特别点出二十到三十岁：职业习惯在这个阶段凝固，"二十五岁起你就能看出年轻推销员、年轻医生身上那股职业腔"。所以大学的价值不是多知道点东西，是**趁性格还没硬，把手感装进去**。
+93: · 全篇的操作核心只有一句：**把神经系统变成盟友，而不是敌人**。能交给自动化的细节越多，你用来思考的高阶马力就越多——你的意志力不该花在"几点起床、先写哪一科"这种事上。
+94: · 两条箴言（他在文里明确说这是从贝恩教授的章节里归纳出来的）：第一，装新习惯要一次性下重手——把所有有利条件堆上去，公开立约，把退路堵死；第二，在新习惯扎根之前，**一次例外都不要有**。他那个比喻很准：每破一次例，就像卷到一半的线团掉在地上，掉一次要卷很多圈才补得回来。
+95: · 所以他根本不屑于给天数。天数问的是"要熬多久"，他问的是"要不要给破例开口子"。
+96: 
+97: ---
+98: 
+99: 【词汇卡 ×5（本栏门面，八字段固定顺序，缺项隐藏）】
+100: 
+101: **01 fly-wheel**
+102: 音标 ／ˈflaɪ ˌwiːl／
+103: 词性释义 n. 飞轮；（喻）让整个系统稳定运转的推动装置
+104: 英英 a heavy wheel whose stored momentum keeps a machine running evenly; James uses it for whatever keeps society on an even course
+105: 词根 fly + wheel，蒸汽机时代的机械词，19 世纪常用来打社会比喻
+106: 近义 driving force ／ engine（比喻义）
+107: 例句 Habit is thus the enormous fly-wheel of society.
+108: 译文 习惯，是社会的巨型飞轮。
+109: 用法提示 作文里想夸"某事物起了稳定推动作用"，别只会写 important：X is the fly-wheel of Y.
+110: 
+111: **02 automatism**
+112: 音标 ／ˌɔːtəˈtɒmɪzəm／
+113: 词性释义 n. 自动作用；不假思索就完成的行为
+114: 英英 behaviour carried out without conscious control or thought
+115: 词根 auto-（自己）+ -mat-（动，同 move）+ -ism（机制）→ "自己会动"
+116: 近义 routine, autopilot ／ 反义 deliberation
+117: 例句 …we can hand over to the effortless custody of automatism…
+118: 译文 ……能交给"自动挡"轻松看管……
+119: 用法提示 automatic 人人会写，名词 automatism 是加分词；心理学话题作文直接用
+120: 
+121: **03 indecision**
+122: 音标 ／ˌɪndɪˈsɪʒn／
+123: 词性释义 n. 犹豫不决，拿不定主意
+124: 英英 the state of being unable to decide
+125: 词根 in-（不）+ decis-（切断→定夺，同 decide / decisive）+ -ion
+126: 近义 hesitation, vacillation ／ 反义 decisiveness
+127: 例句 Nothing is habitual but indecision.
+128: 译文 什么也没养成习惯，只养成了犹豫。
+129: 用法提示 but 在这里等于 except——这句是阅读理解的常见考点
+130: 
+131: **04 lapse**
+132: 音标 ／læps／
+133: 词性释义 n.（戒习、守时中的）一次破例、中断；v. 失效，（时间）过去
+134: 英英 a temporary failure to keep up a habit or a standard
+135: 词根 laps-（滑落）→ relapse 复发、elapse 逝去、collapse 塌下，同族
+136: 近义 slip, backslide
+137: 例句 Each lapse is like the letting fall of a ball of string.
+138: 译文 每一次破例，都像把卷到一半的线团掉在地上。
+139: 用法提示 a momentary lapse of concentration（一时走神）是六级完形高频搭配
+140: 
+141: **05 ingrained**
+142: 音标 ／ɪnˈɡreɪnd／
+143: 词性释义 adj.（习惯、观念）根深蒂固的，难以改变的
+144: 英英 (of a habit) so firmly established that it is difficult to change
+145: 词根 in- + grain（谷粒、纤维）→ 染料渗进纤维最深处
+146: 近义 deep-seated, entrenched ／ 反义 superficial
+147: 例句 …matters which ought to be so ingrained in him as practically not to exist for his consciousness at all.
+148: 译文 ……这些事本该深植到他根本不必动用意识去操心。
+149: 用法搭配 be deeply ingrained in sb.／sth.（介词用 in，别写成 on）
+150: 
+151: ---
+152: 
+153: 【Thinking Questions · 想一想（结尾问答，可选项）】
+154: Q1 James says by thirty the character has "set like plaster". Do you agree that some habits are almost impossible to change after a certain age?
+155: 小编提示：可以先给立场，再给一个你自己的例子；"set like plaster" 这个比喻直接搬进你的作文里。
+156: Q2 Which detail of your daily life could you hand over to "automatism" this term — so that your mind is free for harder work?
+157: 小编提示：挑一件小到不可能失败的事（比如睡前把书包打包好），这才是第一条箴言说的"下重手"。
+158: 
+159: ---
+160: 
+161: 【结语 · 一问】
+162: 下一期 W10 的题目叫 Sources Information——听起来很像新闻课，其实是：谣言这个东西，比微信老一百三十年。我们到时候见。
+163: 
+164: 本期想问大家：**你身上哪件"每天必做的事"，其实是被破例毁掉的？**评论区告诉小编。顺便，把"66 天"记下来，别再抄 21 天了。
+165: 
+166: ═══════════ 以下为编辑内部资料，不进推送 ═════════════
+167: 
+168: ## 设计规格（板式为内容服务 · 排版按此执行）
+169: 
+170: ### 配色 · 贝壳紫（09-18 久阳定五色 ＋ 渡扩展中性阶）
+171: 
+172: | 角色 | 色 | 应用 |
+173: |------|------|------|
+174: | 深主 deep | #480C52 | 题头大字、小标题中文、Fun Fact 标题 |
+175: | 亮主 main | #9C79D4 | 栏目小标（— READING — 级）、母题行箭头、词表编号、强调词 |
+176: | 浅紫 soft | #D1B3E3 | 分割线、卡片描边、"重复轨道"渐深线组 |
+177: | 雾紫 mist | #A393BD | kicker、词注、图注 |
+178: | 灰紫 slate | #9393BD | 出处行、弱化信息 |
+179: | 底 cream | #F7F4FB | 全篇底色 |
+180: | 浅底 cream2 | #FBFAFD | 卡内底、题头框底 |
+181: | 辅助深 brown | #6B5A7E | 词注正文、卡片内中文说明 |
+182: | 墨 ink | #3A3442 | 正文 |
+183: | 弱灰 gray | #8F89A3 | 落款版权行 |
+184: | 卡白 white | #FFFFFF | 语料卡、词汇卡 |
+185: 
+186: ⚠ 旧橘退役，任何组件不得引入 rgb(255,129,0) 系。
+187: 
+188: ### 组件
+189: - **题头框**：细线描边（soft）＋浅底（cream2），居中三行：kicker（mist 12px）／主标题（deep 26px 粗）／英文副标（main 13px 字距 2px）
+190: - **重复轨道**（本期专属，紧接题头框下）：四条 1px 横线，颜色由浅到深（#E7DCF1→#D1B3E3→#A393BD→#9C79D4），右侧接一行小字 "REPEAT → ROUTINE"——板式承担语义：重复把路径走实。**不写解释文字**（这是板式事实，正文不提）
+191: - **引语块**：上下双浅紫细线夹引文，英文 deep 粗体＋中文 mist
+192: - **语料卡**：白卡（radius 12，padding 16/18），英文段 ink、行高 2、字距 0.3px、**左对齐**（英文不 justify），强调词 strong main；卡内末行 slate 12px 出处行
+193: - **词注**：卡外 13px brown 行，行高 1.9，前置小标"词注 · PART X"用 main 12px 字距 2px；**词注只讲未进词汇卡的词**（本期已去重：fly-wheel/automatism/indecision/ingrained/lapse 五个只在卡里出现）
+194: - **母题行**：居中 mist 13px ＋ main 粗箭头（→）
+195: - **Fun Fact 卡**：cream2 底＋左侧 3px main 竖条，小标"— FUN FACT —"（main 12px 字距 3px），标题 deep 15px 粗（本期标题＝"21 天"来自一位整形外科医生），正文 13px brown；**不用图片**
+196: - **词汇卡**：白卡 ×5，八字段固定顺序（词／音标／词性释义／英英／词根／近反义／例句／译文＋用法提示），缺项隐藏不换长相；编号 main 12px 字距 3px，词头 deep 17px 粗，音标 mist 12px，字段标签 slate 12px，字段值 ink／brown 13px
+197: - **问答块**：cream2 卡内，Q 行 main 粗、A 行 brown，"小编提示"标签用 slate
+198: - **落款**：居中 12px gray 三行（栏目·期次·文字丨小编／语料出处／图源）
+199: 
+200: ### 图片位（本期 content 图 2 张上限，符合 30 分钟预算）
+201: 1. 图位①（3:4）＝James 肖像，**L1 已命中并验链**（Commons PD，500px 直链 200）
+202: 2. 图位②（16:9，放 PART THREE 后）＝**L3 占位**：虚线框＋关键词，等久阳点选或投放
+203:    建议画面：一卷线掉在地上、线散开（呼应 James 的比喻）；或老式飞轮／齿轮特写；或桌面台灯与摊开的旧书
+204:    搜图关键词：ball of string undone ／ spool of thread macro ／ vintage flywheel machine ／ old books desk lamp
+205:    本次会话未取图：Pexels key 文件读取被工具权限拦截（需你批准调用 127.0.0.1 之外的 key 读取，或你把图丢进 `素材/图片/W9-psychology/hero.jpg`）
+206: 3. 装饰位＝纯样式（细线／三点），零素材，久阳零决策
+207: 
+208: ### 出处与诚实分层（内部，不进推送）
+209: - 语料：William James, *Habit*（1890 年收入《The Principles of Psychology》；1914 年 Henry Holt 单行本），一手公版。抓取：Wikisource `Habit (James 1914)`，存 `语料/W9-psychology/`（habit-1914-clean.txt / final-corpus-raw.txt）
+210: - 节选口径：9 个原文片段（并入 8 个自然段）共 **393 词**，**原文未改一字**；跨段处以"……"标示（fly-wheel 段→plaster 段、indecision 段→Full half the time 段之间为不连续）；仅做**排版层归一**：连字 ﬁ→fi、删空格与句号之间的多余空格——未改动任何单词与拼写
+211: - 期数／周次：按老师话题表 W9 = Psychology（`本学期悦读乐谈话题.txt`）；**期数（第几期）未标**，待久阳给口径（09-18 口径：期数落后周数一拍）
+212: - Fun Fact（21 天讹传）：Maltz, *Psycho-Cybernetics*（1960）＋Lally 等（UCL）实验：平均 66 天、范围 18–254 天——**转引**，二手来源为 jamesclear.com 对研究的复述；**未一手核对论文原文**（期刊与年份一说 European Journal of Social Psychology, 2010，待核——故推送正文与卡片均**不写年份**，只写"后来的研究者真去跑了实验"，并标"小编从别处转来"）
+213: - James 身份（美国心理学家、哈佛教授、Henry James 之兄）：通说 ✓；Henry Holt 1914 单行本版权页"1890 by Henry Holt & Co."见抓取件 ✓
+214: - "二十到三十岁是职业习惯的关键期"：詹姆斯原文（语料已含 plaster 句），中文要点里的"推销员／医生"句在同一段前文，**未进语料正文**，属同章口径 ✓
+215: - 图：James 肖像＝Commons PD（Anonymous，public domain），直链 200 验活 09-19；图位②＝L3 占位
+216: 
+217: ### 待久阳裁定（内部）
+218: ① 难度：James 长句密度高（PART THREE 一句 45 词），已配三段词注＋中文要点——按 W3 Douglass 先例可发；若嫌硬，砍 PART THREE 的 launch 那段（80 词），语料降到 313 词。
+219: ② 语料三段式＋两个母题行的分块方式，是否作为悦读乐谈以后的默认骨架（W3 是单块）。
+220: ③ Fun Fact 要不要保留 66 天（二手转引，一手论文未核）。若保留，正文措辞已写成"研究者真去跑了实验"，不点名期刊。
+221: ④ 图位② 由谁取：批准我用 Pexels key（本会话读取被拦），或你放一张到 `素材/图片/W9-psychology/hero.jpg`，或砍掉只留肖像。
+222: ⑤ 标题：备选 2「"21 天养成一个习惯"，其实是句传了 60 年的误话」流量可能更好，但拆谣开头会被读成鸡汤号；现用 1。你挑。
+223: ⑥ 期数口径：本期是悦读乐谈本学期第几期？（决定落款与 kicker 是否写期数）
+224: 
+225: ---
+226: 
+227: ### 交付件与体检（内部）
+228: - MD（本文件）：`稿件/2026-09-19_悦读乐谈_W9_Psychology_James_D₀.md`
+229: - HTML（手动排版，按上方 §设计规格）：`成品/2026-09-19-psychology-james-v0.html`
+230: - 体检（09-19 跑）：section 36/36、p 113/113、span/strong 全配对；白名单外标签 0；禁用属性（class/id/style 标签/position/transform/filter/flex/background-clip/transparent 字/float/script）命中 0；旧橘残留 0；AI 腔自称 0；8 段语料逐段与 `语料/W9-psychology/habit-1914-clean.txt` 比对＝**全部逐字命中**
+231: - ⚠ 体积：HTML 约 2.7 万字符，高于 sync-draftbox 记的"content ≤2 万字符保险口径"（夜巡 v1＝1.6 万）。走中转站复制不受影响；若走草稿箱直连报错，压缩顺序＝①词汇卡 5→3 张 ②去"提示"行 ③图位②占位块删除——**先试再压，不预先砍内容**
+232: - 视觉盲点（须久阳目检）：① 主标题两行断行（"你不是意志力差／是还没装上自动挡"）是否好看，或改单行 24px；② "重复轨道"四条线会不会被读成加载条；③ 词汇卡 8 字段在手机上是否过长（一卡约 1.5 屏）；④ 语料卡内 main 紫 #9C79D4 在白底上的可读性；⑤ 肖像 3:4 竖图 68% 宽是否偏小
+233: 
+234: ---
+235: 
+236: ## 封面生图提示词（规矩：每期必备，文末固定位）
+237: 
+238: **主方案 · 紫调线团版**
+239: > A single ball of cream-white thread on a deep violet table (#480C52), partly unwound, the loose thread curling outward into a long straight line that runs off frame, soft lilac rim light (#D1B3E3), muted purple mid-tones (#9C79D4, #A393BD), one small brass spool wheel lying beside it catching a warm highlight, quiet still-life mood, fine grain texture, top-down flat composition with generous negative space, no text, no watermark, --ar 2.35:1
+240: 
+241: 中文梗概：深紫桌面上一团未卷完的白线，线头散出去变直——"破例一次→前功尽弃"的视觉化；旁边一枚小铜线轮（飞轮的最小化身），一点暖高光；俯拍留白；2.35:1；画面无字。
+242: 
+243: **备选 · 齿轮轨道版**
+244: > Abstract vintage engineering illustration: a large dark violet flywheel (#480C52) with a thin lavender belt (#A393BD) running into the distance, four parallel guide lines from pale lilac to deep purple (#E7DCF1 → #9C79D4), aged paper texture, 1890s textbook engraving mood, minimal, no text, no watermark, --ar 2.35:1
+245: 
+246: 发布时标注"封面为 AI 生成插画"，与公版肖像区分。
+
+(End of file - total 246 lines)
+</content>

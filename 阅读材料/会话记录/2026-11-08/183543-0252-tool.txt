@@ -1,0 +1,20 @@
+[du-archive] 2026-11-08T183543+08:00 | role=tool | blocks=text
+────────────
+成品/2026-11-08-great-wave-v1.html
+   color: #5FA8D3 x 9
+   color: #C9B7A6 x 8
+   color: #F4D35E x 17
+   background-color: #F4D35E x 0
+成品/2026-11-08-one-day-v0.html
+   color: #7BC4C4 x 2
+   color: #FFD166 x 1
+   color: #F4845F x 0
+   color: #FFB347 x 1
+成品/2026-11-08-psychology-james-v1.html
+   color: #F2E9E4 x 1
+   color: #FAF5F0 x 3
+   color: #C9B79C x 2
+   color: #D4A5A5 x 1
+   color: #7A9E9F x 1
+   color: #9B8AA6 x 4
+

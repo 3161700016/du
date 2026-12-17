@@ -1,0 +1,241 @@
+[du-archive] 2026-11-08T182735+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\大学英语公众号 - Copy\稿件\2026-09-19_文史哲艺_神奈川冲浪里_D₀.md</path>
+<type>file</type>
+<content>
+1: 《文史哲艺》第 9 期 · W10 · 神奈川冲浪里 · D₀ 稿
+2: 撰稿：小编 ｜ 栏目：文史哲艺（用英语看懂 16 件名作）｜ 2026-09-19
+3: 说明（内部）：09-18 规矩——稿件一律落 MD、文末必带封面生图提示词、期末尾无彩蛋；本文件＝内容＋板式规格的单一可信源，排版按 §设计规格执行，不直接产 HTML。
+4: 本期方法位：**看文化流动**（英文语料三段实计 96／84／73＝253 词，正文各块标自己那段；另有内嵌短引若干不计入）（选题表 §四 第 9 行：跨文化影响／钩子"浪很大，但静止的是富士山"）。
+5: 
+6: ---
+7: 
+8: 【主标题】它不叫"巨浪"，主角本来也不是浪
+9: 
+10: 【栏目标识行】USTB ENGLISH · 文史哲艺 · W10 ｜ UNDER THE WAVE OFF KANAGAWA · KATSUSHIKA HOKUSAI · ca. 1830–32
+11: 
+12: 【备选标题 ×5（供久阳挑）】
+13: 1. 它不叫"巨浪"，主角本来也不是浪（双反差，现用）
+14: 2. 日本人嫌他不入流，把他抬进神坛的是外国人（名分反差）
+15: 3. 这幅世界名画，当年几文钱一张、被拿去挡灶台的烟（落差叙事）
+16: 4. 你的名字里，谁是主角？——《神奈川沖浪裏》的翻译事故（问题式）
+17: 5. 1905 年，一位法国音乐家把这朵浪印上了乐谱封面（故事式）
+18: 
+19: 【导语】
+20: 你肯定见过这朵浪：三只小船被压在浪爪底下，远处一个小白尖。可它在日本的原名并不叫"巨浪"，写作「神奈川沖浪裏」，意思是"神奈川外海的浪之下"——名字里当主角的，是浪底下那点人和那座山。
+21: 
+22: 把它叫成 "The Great Wave"（巨浪）的是外国人；把它抬进"世界最伟大的艺术家"那一档的，也是外国人。1911 年《大英百科全书》甚至专门记了一句反着说的话：在日本评论界眼里，北斋作为画家**并不入第一流**。
+23: 
+24: 所以这期不夸浪有多神，带你走一条线：一朵江户时代的批量印刷品，是怎么被外国人改名、被外国买家买走、被外国画室借用，最后反过来变成"日本的象征"的。
+25: 
+26: 【图位① · 3:2 主图】
+27: 直链：https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Great_Wave_off_Kanagawa2.jpg/1280px-Great_Wave_off_Kanagawa2.jpg （HEAD 200 验活 09-19）
+28: 图注：《神奈川沖浪裏》（大都会博物馆藏本），葛饰北斋，约 1830–32，木版彩印（图源：Wikimedia Commons，公版）
+29: 
+30: 【MUSE NEWS ① ｜ The Verdict（节选）】
+31: 标注行：约 96 WORDS · 阅读需要 2 分钟
+32: 
+33: He **came of** an artisan family, his father having been a mirror-maker, Nakajima Issai. … His disregard for the artistic principles of his master caused his **expulsion** in 1785; and thereafter—although from time to time Hokusai studied various styles, including especially that of Shiba Gokan, from whom he gained some **fragmentary knowledge of European methods**—he kept his personal independence.
+34: 
+35: As a painter and draughtsman Hokusai is not **held** by Japanese critics **to be** of the first rank, but this verdict has never been accepted by Europeans, who **place him among** the greatest artists of the world.
+36: 
+37: 出处行：出处丨Encyclopædia Britannica, 11th ed.（1911），"Hokusai" 条 · E. F. Strange 署名 · 一手公版 · 原文未改一字，「…」处为删节
+38: 
+39: 【词注】
+40: come of 出身于；expulsion 开除、逐出；fragmentary 零碎的；be held to be 被认为……；place sb among 把……列入（同一分档）
+41: 
+42: 【名字与名分】
+43: 这段里最扎人的是 "not held by Japanese critics to be of the first rank"——日本评论界不把他列进第一流；紧接着的半句又写：这个判断，欧洲人从来没有接受过。两份评价分不出谁对谁错，它们是**两套坐标系**。
+44: 
+45: 顺带交代两件小事。北斋十八岁进胜川春章的门，因为"不尊重老师的艺术原则"在 1785 年被逐出师门（上面那个 expulsion 就是"被开除"）；一辈子没富过，可 1911 年的记载说他"到死都骄傲地自称农民"。
+46: 
+47: 还有一处对不上：临终讨年数那句话，《大英百科》记成 "**If Heaven had lent me but five years more, I should have become a great painter.**"（老天若再借我五年，我就能成为真正的画家）；1905 年一位美国作者记成先讨十年、眼看不行又讨五年。两份公版老书连数字都打架，小编只能照录——**先核对，再惊艳**，这是本栏目第 1 期立的规矩，第 9 期继续用。
+48: 
+49: 【母题行】浪之下 → 巨浪（谁给它改的名）
+50: 
+51: 【MUSE NEWS ② ｜ A Few Sen a Sheet（节选）】
+52: 标注行：约 84 WORDS · 阅读需要 2 分钟
+53: 
+54: The names of Kiyonaga, Harunobu, Okumura Masanobu, Utamaro, Hokusai, and Hiroshige belong in the category of those whose fame is **world-wide**. … Most of the prints were sold at the time of publication for a **few sen**. Many were used to ornament the small screens that served to **protect kitchen fires from the wind**, and in this use were inevitably **soiled and browned by smoke**.
+55: 
+56: Prints of important series, as, for example, Hokusai's famous "Thirty-six Views of Fuji," are met with in **widely divergent colourings**.
+57: 
+58: 出处行：出处丨Frederick W. Gookin, *Japanese Colour-Prints and Their Designers*（1911，纽约"日本协会"个展图录）· 一手公版 · 原文未改一字，「…」处为删节
+59: 
+60: 【词注】
+61: world-wide 世界范围的；a few sen 几文钱（sen＝"钱"，日本旧货币单位）；be soiled and browned by smoke 被油烟熏脏熏黄；divergent 分歧的、相差大的
+62: 
+63: 【它当年不是文物，是快消品】
+64: 写这段英文的人不是在伦敦、也不是在东京，是在**纽约**：这本书是为一个展览写的——1911 年 4 月 19 日至 5 月 19 日，纽约第五大道"日本协会"办日本彩印版画展。也就是说，你读到的这段"日本艺术评论"，本身就是文化流动的产物。
+65: 
+66: 那本展册里，这朵浪的编号是 217，说明文字是第三种写法："**Fuji san seen beneath a wave of the sea at Kanazawa. Hokusai's famous 'wave.'**"（金泽海上浪下望见富士山——北斋那幅有名的"浪"），藏家署名 Howard Mansfield。注意两件：其一，1911 年它已经"有名"了，但"大"（Great）那个字还没加上——今天英语世界最顺口的 "The Great Wave"，在大都会博物馆的著录里也只是括号里的别名（"or The Great Wave"）；其二，地名印成了 Kanazawa（金泽），而大都会博物馆今天写 Kanagawa（神奈川）——小编倾向是排印手滑，查不下去，照录待考。
+67: 
+68: 年份也得核。大都会博物馆的著录写"约 1830–32"，《大英百科》却把整个"三十六景"系于 1823–1829，还顺手补了一条常被忽略的信息：**这套画实际有 46 张**（三十六景是名字，多出的十张是后来补印的——通行说法，各家口径略有出入）。
+69: 
+70: 最有用的是最后那句 "widely divergent colourings"：同一套画，颜色能差很远。因为印次不同、颜料批次不同、装订保存不同——有的被糊进隔扇、有的被收进防火仓（"kura"）、有的进了相册。我们今天在屏幕上看熟的"标准蓝"，其实是**幸存下来的少数好印次**。它当年几文钱一张，命运远没有今天好：1911 年那位作者说得直白，很多人家把它们拿去挡灶台的穿堂风，于是"被油烟熏脏熏黄"。
+71: 
+72: 【图位② · 竖幅细节（原图 391×777，排版限宽显示）】
+73: 直链：https://upload.wikimedia.org/wikipedia/commons/e/e1/The_Great_Wave_off_Kanagawa_-_Title_and_signature.jpg （HEAD 200 验活 09-19）
+74: 图注：这朵浪身上"写名字的地方"——版画的题签与署名局部（通常记作系列名"冨嶽三十六景"＋画题"神奈川沖浪裏"＋落款"北斎改メ一豪"；具体字形小编未与原件核对，按著录转述）（图源：Wikimedia Commons，公版）
+75: 
+76: 【MUSE NEWS ③ ｜ Both Ways（节选）】
+77: 标注行：约 73 WORDS · 阅读需要 2 分钟
+78: 
+79: Ukiyo-ye **prepared Japan for intercourse with** other nations by developing in the common people an interest in other countries, in science and foreign culture, and by promoting the desire to travel, through the means of illustrated books of varied scenes.
+80: 
+81: [Whistler] He submitted himself to the Japanese influence, not **imitating but imbibing** oriental methods, and following them, notwithstanding **Philistine clamour**, for the English art doctrines of the time were diametrically opposed to these innovations.
+82: 
+83: 出处行：出处丨Dora Amsden, *Impressions of Ukiyo-ye — The School of the Japanese Colour-Print Artists*（1905，旧金山／纽约）· 一手公版 · 原文未改一字；方括号内为节引时的指代补注
+84: 
+85: 【词注】
+86: prepare A for B 让 A 准备好面对 B；intercourse 旧义，（国与国、人与人之间的）交往、流通；not imitating but imbibing 不是照抄而是吸收（imbibe 像吸水那样吸收）；Philistine clamour 庸人的鼓噪
+87: 
+88: 【流动是双向的，而且先内后外】
+89: 第一段说的方向可能和你预期的相反：浮世绘先改变了**日本人自己**。1905 年这位作者的判断是，这些画在普通人心里养出了"对外国、对科学、对外国文化的兴趣"，还勾起了"想出门看看"的欲望——靠的是大量出版的风景画帖和图册。一国版画最大的作用，是先让本国人民想离开本国。
+90: 
+91: 第二件反常识：北斋本人也不是"纯粹的和风"。上面第一段英文里已经写了，他从柴本画派（Shiba Gokan）那里得到过"一点关于欧洲画法的零碎知识"（fragmentary knowledge of European methods）。巧的是，1911 年纽约那本展册里正好有这个人的一条——柴本宽（Shiba Kokan），晚年"画 semi-European style（半欧洲式样）的画，还做了手工上色的 copper-plate engravings（铜版雕刻）"。也就是说，欧洲的东西是先经这个人手进江户，再流到北斋的画笔上的。同一本书里还顺手记了他一桩旧案：他年轻时以摹仿老师铃木春信出名，"在一些版画上伪造老师的签名"。你看，**签名既是断代的证据，也是造假的入口**。
+92: 
+93: 签名这件事在浮世绘里比在我们想象中重要。北斋一生换名极多——1905 年那本书卷尾附了一张"名家签名摹本表"，同一个人列了三行：一豪（Iitsu）、北斋、画狂老人卮（Gakio Rojin Manji）。所以懂行的看落款就知道是早年中晚；连广重都被签名字号折腾到让后人以为"有三个人叫广重"（Amsden 的说法，不作定论）。一幅几文钱的画上，名字比画活得久。
+94: 
+95: 然后是"吸取"那一头。惠斯勒（Whistler）把日本画法学进油画，1905 年的说法是"不是模仿，而是吸收"，并且顶着"庸人的鼓噪"——因为当时英国的绘画教条与这套东西**正好相反**。同书写到印象派（Monet、Manet 和巴比松一派）时，说他们"弃掉了旧的暗影，换上紫罗兰色的晕染"；紧接着留下一句挺泄气的话：早期版画那种配色的秘密、那些让巴黎画室快乐起来的颜色，"**are lost**"（已经失传了）。
+96: 
+97: 这条链子来回绕了一圈，谁是源头谁也说不清：欧洲画法进江户 → 江户的刻工印坊把它压成"最日本"的版画 → 版画又卖回巴黎和纽约 → 外国人拿它去改造自己的画。
+98: 
+99: 最硬的一件实物证据在这儿：1905 年，德彪西那部管弦乐《大海》初版总谱（巴黎 Durand 出版）封面，直接用了这朵浪。它后来被印在纸币上、被搬进动画片，都比不过这一次——一位法国作曲家把日本版画当成了自己"海"的脸。
+100: 
+101: 【图位③ · 竖幅（原图 600×786）】
+102: 直链：https://upload.wikimedia.org/wikipedia/commons/a/af/Debussy_-_La_Mer_-_The_great_wave_of_Kanaga_from_Hokusai.jpg （HEAD 200 验活 09-19）
+103: 图注：德彪西《大海》1905 年初版总谱封面（Durand 出版），采用《神奈川沖浪裏》——该藏本已褪色成"绿、蓝、黄褐与米色的几种深浅"（图源：Wikimedia Commons，公版）
+104: 
+105: 【图位④ · 备选（可删，若版面太长或想留"梵高那一手"）】
+106: 直链：https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Brug_in_de_regen_%28naar_Hiroshige%29_-_s0114V1962_-_Van_Gogh_Museum.jpg/1280px-Brug_in_de_regen_%28naar_Hiroshige%29_-_s0114V1962_-_Van_Gogh_Museum.jpg （HEAD 200 验活 09-19）
+107: 图注：梵高《雨后（摹广重）》，1887，梵高博物馆藏（图源：Wikimedia Commons，公版）
+108: （正文若要提：梵高 1887 年用油彩摹过歌川广重的两张版画，**摹的是广重，不是北斋**——流动是整个"浮世绘"学派的，别记混成本期主角。）
+109: 
+110: 【母题行】江户 → 巴黎、纽约 → "日本的象征"
+111: 
+112: 【名家点评 · 一条】
+113: "He feels the pulsation of the universe, and the life of ocean, and in a frenzy of creative power, beneath his hand the curved crests of foaming waves **break into life**, flashing into countless sea-birds born of the froth of ocean. He is the painter of chimera, the prophet of cataclysm; he 'gives the world a shake and invents chaos.'"
+114: 
+115: （他感到宇宙的搏动、海洋的生命；在创造力的狂热里，他笔下翻卷的浪脊活了过来，散成无数由海沫生出的海鸟。他是怪兽的画师、剧变的先知——"他摇晃这世界，并且发明混沌。"）
+116: 
+117: —— Dora Amsden, *Impressions of Ukiyo-ye*（1905），公版
+118: 点评：这段写于 1905 年的旧金山，作者是美国人，写的是英文的日本版画小书——"由外国人替日本人说北斋有多厉害"，这件事本身就是本期要看的那条链。另外注意那个动词：浪 "break into life"（活过来）。
+119: 
+120: 【经典一句】
+121: "At ninety I shall penetrate the mystery of things; at a hundred I shall certainly have reached a marvellous stage, and when I am a hundred and ten, everything I do—be it but a line or dot—**will be alive**."
+122: 
+123: （九十岁时，我将穿透万物的奥秘；一百岁时，必定抵达一个神奇的境界；到一百一十岁，我所做的一切——哪怕只是一条线、一个点——都会活过来。）
+124: —— 北斋 75 岁自述，转引自 Dora Amsden, *Impressions of Ukiyo-ye*（1905），公版 ｜ 经典一句：每期一句公版原文
+125: 注：这是他 75 岁为一部画谱写的自述，末尾署"写于七十五岁——我，一度叫北斋，今日是 Gwakio-rojin，'画狂老人'"。他 89 岁去世（1849），没活到自己许下的岁数——但 75 岁之后又画了十四年。上一段点评里浪 "break into life"，这一段他说线条 "will be alive"：一个美国人在 1905 年把两处"活"都替他记下来了。
+126: 
+127: 【日积月累】
+128: 1. **be held to be …** —— 被认为……、被看作……（Hokusai is not held by Japanese critics to be of the first rank.）写作里替换 be considered，注意它常以被动出现。
+129: 2. **come of** —— 出身于（某类家庭）（He came of an artisan family.）比 be born in 高半档，重点在阶层与家风。
+130: 3. **break into life** —— 突然活起来、有了生气（the curved crests of foaming waves break into life.）写画面、写场面都能搬；同族搭配：break into laughter（大笑起来）、break into song（唱起来）。
+131: 
+132: 【结语 · 一问 + 下期预告】
+133: 第 9 期说的不是"日本画多美"，是一件更常见的事：**一样东西出名，往往先经过别人的手和别人的名字。** 你的专业、你所在城市、你自己，可能都是这样被命名的。所以本期问大家——
+134: 
+135: **一幅画该由谁说了算：画它的人、买它的人，还是给它起名字的人？** 评论区告诉小编。如果你更希望它保留日本原名「神奈川沖浪裏」（浪之下），举个手，下期小编在标题行给它让个位置。
+136: 
+137: 下一期第 10 期：《奥菲利亚》。米莱斯那幅画里，每一朵花都是一句台词；而泡在河里的那个模特，是在浴缸里泡了好几个月才画完的。
+138: 
+139: 【署名行】
+140: 文史哲艺 · 用英语看懂 16 件名作 · 第 9 期 · W10 ｜ 文字丨小编
+141: 语料丨Encyclopædia Britannica 11th ed. "Hokusai"（1911，E. F. Strange）· Dora Amsden, *Impressions of Ukiyo-ye*（1905）· F. W. Gookin, *Japanese Colour-Prints and Their Designers*（1911）（皆公版）
+142: 图源丨Wikimedia Commons（公版）· 大都会博物馆 Open Access 著录
+143: 
+144: ---
+145: 
+146: ## 设计规格（板式为内容服务 · 排版按此执行）
+147: 
+148: ### 配色 · 贝壳紫（沿用 09-18 全站定色，本期不新增主色）
+149: 
+150: | 角色 | 色 | 本期应用 |
+151: |------|------|------|
+152: | 深主 deep | #480C52 | 题头大字、三段语料卡底、经典一句引文 |
+153: | 亮主 main | #9C79D4 | MUSE NEWS 小标、母题行箭头、词表编号、浪点分隔件的中点 |
+154: | 浅紫 soft | #D1B3E3 | 分割线、卡片描边、暗卡内高亮词 |
+155: | 雾紫 mist | #A393BD | kicker、词注、图注 |
+156: | 灰紫 slate | #9393BD | 出处行、编号 217 之类弱化信息 |
+157: | 底 cream | #F7F4FB | 全篇底色 |
+158: | 浅底 cream2 | #FBFAFD | 题头框底、点评卡底 |
+159: | 辅助深 brown | #6B5A7E | 词注强调、译文行 |
+160: | 墨 ink | #3A3442 | 正文 |
+161: | 弱灰 gray | #8F89A3 | 版权行 |
+162: | 卡白 white | #FFFFFF | 常规语料卡（本期反用，见下） |
+163: | 暗卡字 | #E9DFF5 | 深紫底上的正文（沿用夜巡已确立的中性扩展） |
+164: 
+165: ⚠ 旧橘一律不得引入（对照表见夜巡 D₀ 同名节）。
+166: 
+167: ### 本期专属组件（三段语料卡＝浪的三段起伏）
+168: - **语料暗卡 ×3**：全期三段英文语料统一用深紫底（#480C52）＋#E9DFF5 正文＋#D1B3E3 加粗词。理由：本期主角是那一层蓝，白卡会把"蓝"让给插图；三段暗卡在长文里形成三次"浪头"，与正文白底交替，读感上就是浪。夜巡的暗卡是明暗法转译，本期是水的转译——同为暗卡，语义不同。
+169: - **题头框**：四边细线（soft），但**左上一角断线**——版式上留一个缺口，对应"浪之下"的观看位置被改名这件事（设计事实，正文不作解释）。与夜巡"缺左边一条"是同源手法，每期按本期主题重新决定缺哪一边。
+170: - **浪点山分隔件**（本期新，替代夜巡的三点分隔）：一行居中——`小圆点 · 圆点 · △ · 圆点 · 小圆点`，两侧点用 mist，中央 △ 用 main。△ 是富士：全画最小、最静的东西，用它做分隔件的中枢。纯文字符号＋inline-block 圆点，不赌渲染（不使用 background-clip／transform／SVG／▲ 之外的字符图形）。
+171: - **母题行**：居中 mist 文字＋main 箭头（→），同夜巡。
+172: - **词注行**：卡下 13px mist，条目间用「；」，不缩进。
+173: - **出处行**：卡下 12px slate，前置"出处丨"。
+174: - **数字 217 的处理**：正文提到展册编号 217 时用 main 色加粗，视觉上把"编号"和"画"分开——本期讲的是"被编号、被命名"的过程，编号本身要显眼。
+175: - **名家点评卡**：cream2 底＋左侧 3px main 竖条（同 C03 导语块家族），英文在上、中译在下（brown）、点评第三段（ink）。
+176: - **经典一句**：上下双 soft 细线夹引文，引文 deep 大字居中，中译 brown 13px，注 ink 13px。
+177: - **图位尺寸策略**：图① 100% 宽；图② 391×777 原图，居中限宽 40%（竖条题签，铺满会虚胖）；图③ 600×786 居中限宽 72%（乐谱封面有文字，太小看不清注释）；图④（若用）100% 宽。文字绝不压图。
+178: 
+179: ### 图片位一览（全 L1：公版库按名精确取，均已 HEAD 200 验活）
+180: | 位 | 内容 | 比例 | 源 | 授权 |
+181: |----|------|------|-----|------|
+182: | ① | 浪全图（大都会藏本） | 3:2 | Wikimedia Commons: Great_Wave_off_Kanagawa2.jpg | Public domain |
+183: | ② | 题签与署名细节 | 391×777 | Wikimedia Commons: The_Great_Wave_off_Kanagawa_-_Title_and_signature.jpg | Public domain |
+184: | ③ | 德彪西《大海》1905 初版总谱封面 | 600×786 | Wikimedia Commons: Debussy_-_La_Mer_-_The_great_wave_of_Kanaga_from_Hokusai.jpg | Public domain |
+185: | ④ | 梵高摹广重《雨后》1887（备选，可删） | 竖幅 | Wikimedia Commons: Brug_in_de_regen_(naar_Hiroshige)_s0114V1962 | Public domain |
+186: 
+187: 封面＝AI 生成，见文末提示词；发布时标注"封面为 AI 生成插画"，与公版原图区分（图片策略 §8.3 红线①：不得用 AI 图冒充真实作品，故封面不画"这幅浪"，改画"看浪的视角"）。
+188: 
+189: ### 出处与诚实分层（内部，不进推送）
+190: - **英文语料三段**：一手公版，逐句与盘内全文比对通过（`语料/09-神奈川冲浪里/extracts-选用句.md` + `核对器.mjs`，09-19 跑，OK 31 / MISS 0）；原文未改一字，删节以「…」标出。
+191:   - EB1911 "Hokusai"（1911，E. F. Strange 署名）：`语料/09-神奈川冲浪里/eb1911-hokusai.txt`（Wikisource 渲染抓取）
+192:   - Amsden, *Impressions of Ukiyo-ye*（1905/修订版，Paul Elder & Co.，旧金山）：`pg69418.txt`（Gutenberg #69418）
+193:   - Gookin, *Japanese Colour-Prints and Their Designers*（1911，日本协会纽约个展图录）：`pg42811.txt`（Gutenberg #42811）
+194: - **"整套实为 46 张"**：EB1911 一手口径；"多出的十张是后来补印"＝后世通行说法，未复现原件，正文已标"通行说法、各家口径略有出入"。
+195: - **"三十六景"年代**：EB1911 1823–1829 与 Met 著录 ca. 1830–32 并列呈现（两份都给了出处），正文不裁决。
+196: - **Met 官方标题与著录**（09-19 复取 API，objectID 39799，isPublicDomain=true）：title 字段原文为 "Under the Wave off Kanagawa (Kanagawa oki nami ura), **or The Great Wave**, from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei)"；objectDate "ca. 1830–32"；medium "Woodblock print; ink and color on paper"；creditLine "The Howard Mansfield Collection, Purchase, Rogers Fund, 1936"——正文"巨浪是外国人加的别名""约 1830–32""1936 年入馆"三条皆出自此记录，属官方说明转引。
+197: - **日文原名「神奈川沖浪裏」与"浪之下"的释义**：Met 标题里的罗马字 "Kanagawa oki nami ura"（神奈川外海·浪之下）即其读法，汉字字形按通行著录与题签转述（同下图注条），正文不作字体学断言。
+198: - **展册编号 217 那条说明文字**：Gookin 1911 原文照录；"Kanazawa 应为 Kanagawa"＝编辑判断（未坐实排印事故原委），正文以"小编倾向…照录待考"处理。
+199: - **临终遗言两份口径**：EB1911"五年"与 Amsden"十年→五年"均为原文；正文只并列，不取舍。
+200: - **德彪西《大海》1905 Durand 初版封面用浪＋"绿蓝黄褐米"褪色描述**：Wikimedia Commons 文件页说明转引（该文件说明本身引自乐谱版本研究），**未独立复现原件**；正文用陈述句，若久阳要求降档可改"一说"。
+201: - **惠斯勒／莫奈／马奈受日本版画影响**：Amsden 1905 原文（一手公版），属当年美国评论界的判断，正文以"1905 年的说法是"标出时代性。
+202: - **柴本宽（Shiba Kokan）"semi-European style"＋"copper-plate engravings"＋伪造春信签名**：Gookin 1911 展册原条目（一手公版，逐句比对通过）；EB1911 写作 "Shiba Gokan"，两处拼写不一致，正文以"柴本画派（Shiba Gokan）／柴本宽（Shiba Kokan）"并列照录，不裁决哪个是对的转写。
+203: - **北斋签名三行（Iitsu／Hokusai／Gakio Rojin Manji）**：Amsden 1905 卷尾"名家签名摹本表"（一手公版）；正文"一豪、北斋、画狂老人卮"的中日对应为编辑转写，其中"画狂老人卮"按通行译法，表中拼写为 Gakio（他处又作 Gwakio-rojin），老拼写不统一，照录。
+204: - **"三个人叫广重"**：Amsden 1905 原文（说广重签名字号多变致后人误以为三人）——正文归为"评论家的说法"，不作定论。
+205: - **题签字形**：Met API 该件的 inscription 字段为空，Wikimedia 文件页只标"signature and title"——**具体假名／汉字小编未能核对**（本栏目渡看不了图），正文图注已按"著录转述"处理；D₁ 若久阳能给一眼原件高清图即可落实。
+206: - **梵高 1887 摹广重两张**：通行事实（梵高博物馆藏，Commons 图）；正文只放在图注备选位，不进语料，且明确"摹的是广重不是北斋"。
+207: - **北斋"从柴本画派得欧洲画法"**：EB1911 原文（"Shiba Gokan, from whom he gained some fragmentary knowledge of European methods"）；欧洲画法具体为何，正文只按 Gookin 1911 的柴本宽条目落到"半欧洲式样＋铜版雕刻"，不再延伸（不写透视/晕影的具体技法，超出两份原文）。
+208: - **未采用（待核）**：① 这朵浪用的蓝＝欧洲合成颜料"柏林蓝／普鲁士蓝"经长崎输入说——三份公版源均未直接命中，找不到可靠出处就不写（图片策略与合规红线）；② 它出现在 1984 年版一千日元纸币背面——未能当场核到一手源，正文改为"后来被印在纸币上"的泛指，若久阳要具体化需补源；③《功夫熊猫》乌龟师父造型取自此浪——粉丝考据，不作事实使用。
+209: - **图直链**：Commons 四条 HEAD 200（09-19 实测）；微信粘贴会转存 mmbiz，本地图不上传。
+210: 
+211: ---
+212: 
+213: ## 封面生图提示词（规矩：每期必备，文末固定位）
+214: 
+215: **主方案 · 浪之下紫夜版**
+216: > Japanese woodblock print aesthetic, horizontal composition: enormous deep-violet wave curling from the left, its foam tips drawn as claw-like white fingers, three narrow wooden rowing boats pressed low in the trough of the wave, tiny pale mountain peak in the far centre staying perfectly still, palette strictly #480C52 deep purple, #9C79D4 bright purple, #D1B3E3 pale lilac, #A393BD misty purple, off-white #F7F4FB paper ground, visible woodgrain printing texture and slight ink misregistration, Edo-period ukiyo-e line quality, the calm point of the picture is the smallest object, no text, no signature, no watermark, --ar 2.35:1
+217: 
+218: 中文梗概：整幅只画"视角"——浪从左方压下来，浪爪是淡紫白色，三只小船被压在浪谷里，远处最小的那座山一动不动；严格用贝壳紫五色替换原作的蓝白，纸底 #F7F4FB，带木纹压印与轻微套色错位。要点：**画面上静止的东西必须是全画最小的那个**，这是本期的论点。不画原作、不加文字（AI 生图不冒充真实作品，与公版原图分开标注）。2.35:1 公众号头图比例。
+219: 
+220: **备选 · 快消品方案（本期"几文钱"那条线）**
+221: > Quiet Edo-period print shop interior at dusk: stacks of freshly pulled colour woodblock prints on a low wooden table, a few copper coins beside them, one unfinished sheet leaning against a kitchen draft screen darkened by smoke, deep purple shadows #480C52, lilac window light #D1B3E3, muted violet mid-tones #9C79D4 #A393BD, aged paper texture, ukiyo-e workshop mood, no text, no watermark, --ar 2.35:1
+222: 
+223: 中文梗概：傍晚的版画作坊，桌上是新印的画和一串铜钱，一张没订出去的画靠在油烟熏黑的挡风口旁——"它当年是几文钱的快消品"。紫调统一，无字。
+224: 
+225: ---
+226: 
+227: ## 待久阳裁定（内部）
+228: ① 周次映射：本文件按 09-18 口径「期数落后一拍」标为 **W10**（第 2 期＝W3 → 第 9 期＝W10）；若发布进度已校正，说一句我改栏目标识行与署名行两处。
+229: ② 图④（梵高摹广重）要不要进正文：进＝流动链条多一件实物、版面再加约 1/6 屏长；不进＝维持"每期 content 图 1–2 张"预算（本期①②③已 3 张）。
+230: ③ 德彪西那条现在是陈述句，要不要按"一说"降档（未独立复现原件）。
+231: ④ 三段语料暗卡＝浪的三段起伏，这是本期最大胆的一处：若你担心"全篇三段紫底长卡太重"，退路＝①②段暗卡、第③段白卡，读感变成两浪一静。说一句我改模板级参数。
+232: ⑤ 主标题现用"它不叫'巨浪'，主角本来也不是浪"——备选 2「日本人嫌他不入流，把他抬进神坛的是外国人」更直给但更硬，等你挑。
+233: ⑥ 隔夜改：本文件是 D₀，按四遍协议明日出 D₁；若你要先看排版观感，成品 HTML 已同步产 v0。
+
+(End of file - total 233 lines)
+</content>

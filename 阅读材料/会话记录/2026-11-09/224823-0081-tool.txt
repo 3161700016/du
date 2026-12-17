@@ -1,0 +1,36 @@
+[du-archive] 2026-11-09T224823+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\锁相放大器\预习实验报告\main.tex</path>
+<type>file</type>
+<content>
+1: \documentclass{ustbphyslab}
+2: % 非 Windows 系统或没有 Windows 字体时，改用：
+3: % \documentclass[fontset=fandol]{ustbphyslab}
+4: % 交稿时隐藏“要求与提示”：
+5: % \documentclass[nohints]{ustbphyslab}
+6: 
+7: \ustbset{
+8:   college = {},
+9:   class   = {},
+10:   id      = {},
+11:   name    = {},
+12:   partner = {},
+13:   date    = {},
+14: }
+15: 
+16: \begin{document}
+17: 
+18: \maketitle
+19: 
+20: \input{sections/01-objectives}
+21: \input{sections/02-principle}
+22: \input{sections/03-procedure}
+23: \input{sections/04-data}
+24: \input{sections/05-discussion}
+25: \input{sections/06-conclusion}
+26: \input{sections/07-raw-data}
+27: 
+28: \end{document}
+
+(End of file - total 28 lines)
+</content>

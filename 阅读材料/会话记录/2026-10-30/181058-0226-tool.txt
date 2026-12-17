@@ -1,0 +1,18 @@
+[du-archive] 2026-10-30T181058+08:00 | role=tool | blocks=text
+────────────
+
+Path                       Length
+----                       ------
+main.aux                      761
+main.log                    49482
+main.out                      265
+main.pdf                   260951
+main.tex                      666
+ustbphyslab.cls              5036
+figures\ustb-logo.jpg      163735
+sections\01-objectives.tex   1288
+sections\02-principle.tex    3703
+sections\03-procedure.tex    1690
+
+
+

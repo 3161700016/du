@@ -1,0 +1,22 @@
+[du-archive] 2026-12-17T212722+08:00 | role=tool | blocks=text
+────────────
+<svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interpenetrating components with independent velocities"><rect x="14" y="14" width="732" height="282" rx="24" fill="#122c3c"/><g fill="#72d3df"><circle cx="55" cy="70" r="8"/><circle cx="138" cy="117" r="8"/><circle cx="221" cy="164" r="8"/><circle cx="304" cy="211" r="8"/><circle cx="387" cy="108" r="8"/><circle cx="470" cy="155" r="8"/><circle cx="553" cy="202" r="8"/><circle cx="636" cy="99" r="8"/><circle cx="69" cy="146" r="8"/><circle cx="152" cy="193" r="8"/><circle cx="235" cy="90" r="8"/><circle cx="318" cy="137" r="8"/><circle cx="401" cy="184" r="8"/><circle cx="484" cy="81" r="8"/><circle cx="567" cy="128" r="8"/></g><g fill="#e1b079"><circle cx="73" cy="86" r="6"/><circle cx="152" cy="139" r="6"/><circle cx="231" cy="192" r="6"/><circle cx="310" cy="95" r="6"/><circle cx="389" cy="148" r="6"/><circle cx="468" cy="201" r="6"/><circle cx="547" cy="104" r="6"/><circle cx="626" cy="157" r="6"/><circle cx="705" cy="210" r="6"/><circle cx="134" cy="113" r="6"/><circle cx="213" cy="166" r="6"/><circle cx="292" cy="219" r="6"/><circle cx="371" cy="122" r="6"/><circle cx="450" cy="175" r="6"/><circle cx="529" cy="228" r="6"/></g><path d="M85 247 H310 l-12 -8 m12 8 l-12 8" stroke="#72d3df" fill="none" stroke-width="4"/><path d="M675 247 H450 l12 -8 m-12 8 l12 8" stroke="#e1b079" fill="none" stroke-width="4"/><text x="55" y="283" font-family="Arial" font-size="32" fill="#72d3df">Superfluid flow</text><text x="438" y="283" font-family="Arial" font-size="32" fill="#e1b079">Normal flow</text></svg>
+--- find pngs ---
+
+FullName                                                    Length
+--------                                                    ------
+E:\New folder\物理效应：低温物理\网页资产\assets\images\counterflow.svg    1401
+E:\New folder\物理效应：低温物理\网页资产\assets\images\two-fluid.svg      1563
+E:\New folder\物理效应：低温物理\网页资产\demos\shared\two-fluid.js         367
+E:\New folder\物理效应：低温物理\网页资产\media\second_sound.jpg         178007
+E:\New folder\物理效应：低温物理\网页资产\media\two-fluid-components.svg   1607
+E:\New folder\物理效应：低温物理\网页资产\media\quantum\counterflow.svg    1162
+
+
+
+--- browser paths ---
+C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe: True
+C:\Program Files\Microsoft\Edge\Application\msedge.exe: False
+C:\Program Files\Google\Chrome\Application\chrome.exe: True
+C:\Program Files (x86)\Google\Chrome\Application\chrome.exe: False
+

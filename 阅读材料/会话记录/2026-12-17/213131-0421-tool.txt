@@ -1,0 +1,7 @@
+[du-archive] 2026-12-17T213131+08:00 | role=tool | blocks=text,image
+────────────
+<path>C:\Users\31617\Desktop\渡\.tmp_report\build_lowtemp\page-6.png</path>
+<type>image</type>
+<content>
+image/png image, 910x1287 px, 308347 bytes
+</content>

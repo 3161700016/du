@@ -1,0 +1,247 @@
+[du-archive] 2026-12-17T195053+08:00 | role=tool | blocks=text
+────────────
+L385: pub async fn transmit<E>(self, send: impl Future<Output = Result<(), E>>) -> Result<(), E> {
+L415: pub async fn send(&self, packet: Value) -> Result<()> {
+L780: .try_send(Command::AudioClear)
+L787: .try_send(Command::LocalClearOverlay)
+L865: Command::RemoteBatch {
+L876: Command::Status {
+L881: "annotations.clear" => Command::RemoteClear { ingress },
+L892: Command::Status {
+L901: Command::Status {
+L920: Command::Status {
+L925: Command::Status {
+L1055: Command::Status { text, kind } => {
+L1060: Command::RemoteClear { .. } | Command::LocalClearOverlay => {
+L1061: if let Command::RemoteClear { ingress } = command
+L1079: Command::AudioClear => {
+L1083: Command::RemoteBatch {
+L1430: ControlCommand::BarInput => {}
+L1431: ControlCommand::Disconnect => break,
+L1432: ControlCommand::Mic(enabled) => {
+L1435: ControlCommand::SetOverlayVisible(visible) => match &renderer {
+L1462: ControlCommand::ClearOverlay => {
+L1471: ControlCommand::Typewriter(enabled) => {
+L1480: ControlCommand::TestOverlay => {
+L1490: ControlCommand::SubmitText(text) => {
+L1500: ControlCommand::PlannerReview(change) => {
+L1503: ControlCommand::UpdateSessionContext(context) => {
+L1516: ControlCommand::ConfirmResponse {
+L1554: pub async fn run(
+L1562: pub async fn run_with_control(
+L1672: let output = std::process::Command::new(std::env::current_exe()?)
+=== around Session struct ===
+
+pub enum Packet {
+    Frame(VideoFrame, Delivery),
+    Json(Value),
+}
+
+pub struct Peer {
+    pub incoming: Incoming,
+    pub outgoing: mpsc::Receiver<Packet>,
+    pub ready: watch::Receiver<bool>,
+}
+
+pub struct Session<'a> {
+    opts: &'a Options,
+    // None while the serial command executor is busy.
+    last_activity: Mutex<Option<tokio::time::Instant>>,
+    trace: &'a Trace,
+    start: Instant,
+    outgoing: mpsc::Sender<Packet>,
+    ready: watch::Sender<bool>,
+    freshness: Arc<Freshness>,
+    // FIFO renderer replies can wake the command and local clear futures in either order.
+    speech: tokio::sync::Mutex<Option<Readback>>,
+    confirm: ConfirmHub,
+    confirm_timeout: Duration,
+    disconnected: AtomicBool,
+    observer: Option<mpsc::UnboundedSender<SessionEvent>>,
+    planner: Option<Box<Planner>>,
+}
+
+pub fn pair<'a>(
+    opts: &'a Options,
+    trace: &'a Trace,
+    capture: &Capture,
+) -> (Session<'a>, mpsc::Receiver<StampedPacket>, Peer) {
+    let (send, events) = mpsc::channel(128);
+    let (outgoing, receive) = mpsc::channel(8);
+    let (ready, connected) = watch::channel(false);
+    let freshness = Arc::new(Freshness {
+        capture: capture.clone(),
+        delivered: Mutex::new(None),
+        max_age: Duration::from_secs_f64(1.0 / opts.fps())
+            .saturating_mul(2)
+            .max(Duration::from_secs(2)),
+    });
+    let session = Session {
+        opts,
+        last_activity: Mutex::new(Some(tokio::time::Instant::now())),
+        trace,
+        start: Instant::now(),
+        outgoing,
+        ready,
+        freshness: freshness.clone(),
+        speech: tokio::sync::Mutex::new(None),
+        confirm: ConfirmHub::default(),
+        confirm_timeout: DEFAULT_CONFIRM_TIMEOUT,
+        disconnected: AtomicBool::new(false),
+        observer: None,
+        planner: Planner::new(opts).map(Box::new),
+    };
+    (
+        session,
+        events,
+        Peer {
+            incoming: Incoming { send, freshness },
+            outgoing: receive,
+            ready: connected,
+        },
+    )
+}
+
+pub fn stats(trace: &Trace, event: &Value) {
+    trace.record("stats", event);
+    println!(
+        "[AUDIO] tx={} peak={} rx={} peak={} samples={}",
+        event["audio_tx"],
+        event["tx_peak"],
+        event["audio_rx"],
+        event["rx_peak"],
+        event["rx_samples"]
+    );
+}
+
+pub fn log(trace: &Trace, message: &str) {
+    println!("{message}");
+    trace.record("ui", &json!({"message":message}));
+}
+
+fn marker_text(value: &str) -> String {
+    value.replace(
+        |c: char| c.is_control() || matches!(c, '\u{2028}' | '\u{2029}'),
+        " ",
+    )
+}
+
+pub(crate) fn clear_speech(transport: Transport) {
+    if transport == Transport::Rust {
+        println!("[SKYDIVE CLEAR]");
+    }
+}
+
+impl Session<'_> {
+    fn touch(&self) {
+        if self.opts.idle_timeout.is_some()
+            && let Some(last) = self.last_activity.lock().unwrap().as_mut()
+        {
+            *last = tokio::time::Instant::now();
+        }
+    }
+
+    fn set_working(&self, working: bool) {
+        *self.last_activity.lock().unwrap() = (!working).then(tokio::time::Instant::now);
+    }
+
+    // This future belongs to just one session. Returning uses the ordinary
+    // disconnect path, including release of held input and the desktop overlay.
+    async fn idle_disconnect(&self) -> Result<()> {
+        let Some(seconds) = self.opts.idle_timeout else {
+            return std::future::pending().await;
+        };
+        self.ready.subscribe().wait_for(|ready| *ready).await?;
+=== planner State first 80 ===
+//! Direct Skydive through the existing ordered text channel, using frames already shared.
+use std::{sync::Mutex, time::Duration};
+
+use anyhow::{Context, Result, ensure};
+use serde_json::json;
+use tokio::{
+    sync::{Notify, oneshot},
+    time::{Instant, sleep_until, timeout},
+};
+
+use super::{Packet, PlannerStatus, Session, SessionEvent, marker_text};
+use crate::{
+    config::{PLANNER_INTERVAL, PlannerConfig, ReviewChange},
+    options::{Options, Transport},
+    protocol,
+};
+
+mod codex;
+mod task;
+use codex::{Call, Codex, Tool};
+use task::{Dispatch, Task};
+
+const HOLD: &str = "[Planner] Hold. Stop work, release held inputs and wait for a new directive.";
+
+#[derive(Default)]
+struct State {
+    config: PlannerConfig,
+    task: Option<Task>,
+    session_notes: String,
+    paused: bool,
+    checking_safety: bool,
+    confirming: bool,
+    urgent: bool,
+    requested: Option<oneshot::Sender<(u64, Vec<u8>)>>,
+}
+
+impl State {
+    fn review_at(&self, last: Instant) -> Instant {
+        if self.urgent {
+            return last;
+        }
+        let mut seconds = self.config.interval_seconds;
+        if self.config.review_on_report
+            && self
+                .task
+                .as_ref()
+                .is_some_and(|t| t.progress.new_reports != 0)
+        {
+            seconds = seconds.min(*PLANNER_INTERVAL.start());
+        }
+        last + Duration::from_secs(seconds)
+    }
+
+    fn review_summary(&self) -> String {
+        let seconds = self.config.interval_seconds;
+        if self.config.review_on_report && seconds > *PLANNER_INTERVAL.start() {
+            format!("Reviews every {seconds}s, as early as 5s on reports.")
+        } else {
+            format!("Reviews every {seconds}s. Reports wait for the next review.")
+        }
+    }
+
+    fn active(&self) -> bool {
+        !self.paused
+            && !self.checking_safety
+            && !self.confirming
+            && self
+                .task
+                .as_ref()
+                .is_some_and(|task| task.waiting_for_user.is_none())
+    }
+
+    fn active_directive(&self) -> Option<&str> {
+        if !self.active() {
+            return None;
+        }
+        let directive = self.task.as_ref()?.directive.as_ref()?;
+        directive.accepted.then_some(&directive.event_id)
+    }
+}
+
+pub(super) struct Planner {
+    model: Codex,
+    state: Mutex<State>,
+    changed: Notify,
+    reschedule: Notify,
+    pub(super) release: Notify,
+}
+
+pub(super) struct Sample {
+    requested: oneshot::Sender<(u64, Vec<u8>)>,
+

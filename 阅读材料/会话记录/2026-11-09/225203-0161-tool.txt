@@ -1,0 +1,11 @@
+[du-archive] 2026-11-09T225203+08:00 | role=tool | blocks=text
+────────────
+[stderr]
+At line:1 char:226
++ ... �Ŵ���"; Select-String -Path "ʵ��2.29_����Ŵ�����ʹ��.md" -Pattern "��|��" | Selec ...
++                                                                ~~
+Expressions are only allowed as the first element of a pipeline.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : ExpressionsMustBeFirstInPipeline
+ 
+[exit code: 1]

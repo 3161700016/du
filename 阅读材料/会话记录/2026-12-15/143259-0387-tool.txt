@@ -1,0 +1,58 @@
+[du-archive] 2026-12-15T143259+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\.gemini\config\config.json</path>
+<type>file</type>
+<content>
+1: {
+2:   "gateway": {
+3:     "apiKey": "***",
+4:     "customHeaders": {
+5:       "x-goog-api-key": "***"
+6:     },
+7:     "enabled": true,
+8:     "url": "https://cf.api.fan",
+9:     "wireProtocol": "genai"
+10:   },
+11:   "models": {
+12:     "defaultModelId": "gemini-4-carbon",
+13:     "list": [
+14:       {
+15:         "maxOutputTokens": 32768,
+16:         "maxTokens": 1048576,
+17:         "modelId": "gemini-4-carbon",
+18:         "supportsImages": true
+19:       },
+20:       {
+21:         "maxOutputTokens": 65536,
+22:         "maxTokens": 1048576,
+23:         "modelId": "gemini-4-hydrogen",
+24:         "supportsImages": true
+25:       },
+26:       {
+27:         "maxOutputTokens": 65536,
+28:         "maxTokens": 1048576,
+29:         "modelId": "gemini-4-neon",
+30:         "supportsImages": true
+31:       }
+32:     ]
+33:   },
+34:   "plugins": {
+35:     "swarm": {
+36:       "enabled": true
+37:     }
+38:   },
+39:   "sidecars": {
+40:     "swarm/swarm_board": {
+41:       "projectId": "8358e6c6-28ef-4080-9422-5c5fef66bf72",
+42:       "resolvedPermissions": {},
+43:       "schemaVersion": 1
+44:     }
+45:   },
+46:   "userSettings": {
+47:     "remoteControlHostname": "itx-3161700016-misty-spark",
+48:     "themeMode": "THEME_MODE_INHERIT"
+49:   }
+50: }
+
+(End of file - total 50 lines)
+</content>

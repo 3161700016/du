@@ -1,0 +1,32 @@
+[du-archive] 2026-12-07T192049+08:00 | role=tool | blocks=text
+────────────
+slide  1  pics=1 files=1  ok
+slide  2  pics=1 files=2  ok
+slide  3  pics=2 files=2  ok
+slide  4  pics=3 files=3  ok
+slide  5  pics=4 files=6  ok
+slide  6  pics=4 files=4  ok
+slide  7  pics=4 files=4  ok
+slide  8  pics=2 files=2  ok
+slide  9  pics=9 files=9  ok
+slide 10  pics=3 files=3  ok
+slide 11  pics=4 files=4  ok
+slide 12  pics=4 files=4  ok
+slide 13  pics=4 files=4  ok
+slide 14  pics=4 files=4  ok
+slide 15  pics=4 files=4  ok
+slide 16  pics=4 files=4  ok
+slide 17  pics=4 files=4  ok
+slide 18  pics=4 files=4  ok
+slide 19  pics=4 files=4  ok
+slide 20  pics=2 files=1  ok
+slide 21  pics=1 files=1  ok
+slide 22  pics=6 files=6  ok
+slide 23  pics=6 files=6  ok
+slide 24  pics=6 files=6  ok
+slide 25  pics=1 files=1  ok
+slide 26  pics=3 files=6  ok
+slide 27  pics=4 files=4  ok
+slide 28  pics=0 files=0  ok
+ALL SHAPE PICTURES PRESENT: True
+

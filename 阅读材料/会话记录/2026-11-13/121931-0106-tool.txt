@@ -1,0 +1,21 @@
+[du-archive] 2026-11-13T121931+08:00 | role=tool | blocks=text
+────────────
+OK C:\Users\31617\Desktop\大学英语公众号 - Copy\成品\2026-11-13-maybe-tomorrow-v0.html 19002 chars
+title: 也许明天，就找到回家的路了 | requester: crysalism 同学 | subtitle: Stereophonics《Maybe Tomorrow》｜ 你点我播
+guide: 7 paras | lyrics: 5 segs | ending: 3 paras
+   [Verse 1] 8 pairs 0 notes
+   [Chorus] 4 pairs 1 notes
+   [Verse 2] 8 pairs 0 notes
+   [Chorus] 4 pairs 0 notes
+   [Outro] 4 pairs 2 notes
+=== 成品\2026-11-13-maybe-tomorrow-v0.html （19002 字符）
+   section 58/58 ✓
+   p 100/100 ✓
+   span 0/0 ✓
+   strong 0/0 ✓
+   em 0/0 ✓
+   img 2（自闭/空标签，无需配对）
+   br 1（自闭/空标签，无需配对）
+   色值：hex 15 种，零 rgb()
+   判定：全部通过 ✓
+

@@ -1,0 +1,5 @@
+[du-archive] 2026-12-17T210359+08:00 | role=tool | blocks=text
+────────────
+��һ����.docx -> C:\Users\31617\Desktop\��\.tmp_report\��һ����.txt (102 lines)
+��������.docx -> C:\Users\31617\Desktop\��\.tmp_report\��������.txt (16 lines)
+

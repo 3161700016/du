@@ -1,0 +1,7 @@
+[du-archive] 2026-12-17T194223+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\渡\对话进程日志\日志2026-12-17.txt</path>
+<type>file</type>
+<content>
+Created file
+</content>

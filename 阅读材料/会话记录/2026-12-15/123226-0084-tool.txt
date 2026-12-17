@@ -1,0 +1,38 @@
+[du-archive] 2026-12-15T123226+08:00 | role=tool | blocks=text
+────────────
+
+FullName                                                                     LastWriteTime         
+--------                                                                     -------------         
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\12.12\新建文件10.csv                 1/1/2006 12:00:00 AM  
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\实验六-光电探测器应用技术实验.pdf              12/8/2026 9:55:12 PM  
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\实验报告模板-实验六.docx                  12/9/2026 7:16:28 PM  
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\12.12\12.12\光照度-mA.opju          12/12/2026 8:45:56 PM 
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\12.12\新建 文本文档.txt                12/12/2026 9:00:12 PM 
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\光电倍增管响应曲线.xlsx                   12/15/2026 12:18:01 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\光电池输出曲线.xlsx                     12/15/2026 12:20:55 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\光敏电阻.xlsx                        12/15/2026 12:21:50 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_inspect.py                      12/15/2026 12:26:47 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_guide.txt                       12/15/2026 12:26:56 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_csv.py                          12/15/2026 12:27:10 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_csv2.py                         12/15/2026 12:27:55 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_time.py                         12/15/2026 12:28:50 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_time2.py                        12/15/2026 12:29:03 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_time3.py                        12/15/2026 12:29:11 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_time4.py                        12/15/2026 12:29:17 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\analysis\analyze.py              12/15/2026 12:30:55 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\analysis\results.json            12/15/2026 12:31:02 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\figures\fig1_photoresistor.png   12/15/2026 12:31:02 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\figures\fig2_solar_load.png      12/15/2026 12:31:03 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\figures\fig3_solar_iv.png        12/15/2026 12:31:03 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\figures\fig4_solar_linearity.png 12/15/2026 12:31:03 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\figures\fig5_time_full.png       12/15/2026 12:31:04 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\figures\fig6_time_zoom.png       12/15/2026 12:31:04 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\figures\fig7_pmt.png             12/15/2026 12:31:04 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\analysis\summary.txt             12/15/2026 12:31:04 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_pmt.py                          12/15/2026 12:31:16 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_pmt2.py                         12/15/2026 12:31:38 PM
+C:\Users\31617\Desktop\光学实验\实验六-光电探测器应用技术实验\_docxfmt.py                      12/15/2026 12:32:06 PM
+
+
+
+

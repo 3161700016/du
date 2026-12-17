@@ -1,0 +1,6 @@
+[du-archive] 2026-11-02T210310+08:00 | role=tool | blocks=text
+────────────
+{
+  "py": "C:\\Users\\31617\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+  "pkgs": "C:\\Users\\31617\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages"
+}

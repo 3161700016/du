@@ -1,0 +1,54 @@
+[du-archive] 2026-11-09T224232+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\理科物理实验IV\塞曼效应\预习实验报告\sections\02-principle.tex</path>
+<type>file</type>
+<content>
+1: \section{实验原理}
+2: 
+3: \textbf{1. 原子磁矩与朗德 $g$ 因子。}
+4: LS 耦合下原子的总角动量 $\mathbf{P}_{J}$ 与总磁矩 $\boldsymbol{\mu}_{J}=\boldsymbol{\mu}_{L}+\boldsymbol{\mu}_{S}$ 一般不在同一直线上，$\boldsymbol{\mu}_{J}$ 在 $\mathbf{P}_{J}$ 方向上的投影由朗德因子 $g$ 联系：
+5: \begin{equation}
+6:   g=1+\frac{J(J+1)+S(S+1)-L(L+1)}{2J(J+1)},\qquad
+7:   \boldsymbol{\mu}_{J}=-g\,\frac{e}{2m_{e}}\,\mathbf{P}_{J}.
+8:   \label{eq:lande}
+9: \end{equation}
+10: 
+11: \textbf{2. 外磁场中的能级分裂与谱线位移。}
+12: 总角动量在磁场方向（取 $z$ 向）的投影是量子化的：$P_{J,z}=M\hbar$，$M=J,J-1,\cdots,-J$，故原子在磁场中的附加能量为
+13: \begin{equation}
+14:   \Delta E=Mg\mu_{B}B,\qquad \mu_{B}=\frac{e\hbar}{2m_{e}},
+15:   \label{eq:dE}
+16: \end{equation}
+17: 该能级分裂为 $2J+1$ 个等间距子能级，间隔 $g\mu_{B}B$。设上下能级量子数为 $(J_{2},M_{2},g_{2})$、$(J_{1},M_{1},g_{1})$，由玻尔频率条件得分裂谱线相对零场谱线的波数位移
+18: \begin{equation}
+19:   \Delta\tilde{\nu}
+20:   =(M_{2}g_{2}-M_{1}g_{1})\,\frac{eB}{4\pi m_{e}c}
+21:   =(M_{2}g_{2}-M_{1}g_{1})\,L_{0},
+22:   \label{eq:shift}
+23: \end{equation}
+24: 其中 $L_{0}=eB/(4\pi m_{e}c)$ 称为洛伦兹单位。当 $S=0$ 时 $g_{1}=g_{2}=1$，$\Delta(Mg)$ 只取 $0,\pm1$，谱线分裂为等间距三条，即正常塞曼效应；$S\neq0$ 时 $\Delta(Mg)$ 取多个分数值，出现反常塞曼效应。
+25: 
+26: \textbf{3. 选择定则与偏振定则。}
+27: 电偶极辐射跃迁满足 $\Delta M=0,\pm1$。垂直于磁场（横向）观察时：$\Delta M=0$ 的跃迁为 $\pi$ 线（线偏振，电矢量 $\mathbf{E}\parallel\mathbf{B}$），$\Delta M=\pm1$ 的跃迁为 $\sigma^{\pm}$ 线（线偏振，$\mathbf{E}\perp\mathbf{B}$）；平行于磁场（纵向）观察时 $\pi$ 线消失，只能看到圆偏振的 $\sigma^{\pm}$ 线。根源是光子带走角动量，须满足角动量守恒。
+28: 
+29: \textbf{4. 汞 $\qty{546.1}{nm}$ 谱线的塞曼分裂。}
+30: 该谱线对应 $6s7s\ ^{3}S_{1}\to 6s6p\ ^{3}P_{2}$ 跃迁：上能级 $g_{2}=2$（$M_{2}=1,0,-1$），下能级 $g_{1}=\frac{3}{2}$（$M_{1}=2,1,0,-1,-2$）。按 $\Delta M=0,\pm1$ 共有 9 条允许跃迁：$\pi$ 成分 3 条（$\Delta(Mg)=0,\pm\frac{1}{2}$），$\sigma$ 成分 6 条（$\Delta(Mg)=\pm1,\pm\frac{3}{2},\pm2$），相邻分量间隔为 $\frac{1}{2}$ 个洛伦兹单位，属反常塞曼效应。横向观察可分别看到 3 条 $\pi$ 线、6 条 $\sigma$ 线。
+31: 
+32: \textbf{5. 用 F-P 标准具测微小波长差。}
+33: 标准具两内表面镀高反射膜，间隔 $d$、介质折射率 $n$，多光束干涉极大条件 $2nd\cos\theta=k\lambda$（$k$ 为整数），每一波长形成一组同心干涉圆环。自由光谱范围 $\Delta\lambda_{\mathrm{FSR}}=\lambda^{2}/(2nd)\approx\qty{0.051}{nm}$，远大于塞曼分裂量，故级次不重叠。由环直径 $D\approx 2f\theta$（$f$ 为成像透镜焦距）及 $\cos\theta\approx1-\theta^{2}/2$ 可得同一级次两条谱线的波长差
+34: \begin{equation}
+35:   \Delta\lambda=\frac{\lambda^{2}}{2nd}\cdot
+36:   \frac{D_{a}^{2}-D_{b}^{2}}{D_{k-1}^{2}-D_{k}^{2}},
+37:   \label{eq:dlambda}
+38: \end{equation}
+39: 式中 $D_{a},D_{b}$ 为相邻两分量同级干涉环的直径，$D_{k-1},D_{k}$ 为同波长相邻级次环的直径（用作定标），故无需已知 $f$、$d$。取相邻分量 $\Delta(Mg)=\frac{1}{2}$，由 $\Delta\tilde{\nu}=\Delta\lambda/\lambda^{2}$ 及式~\eqref{eq:shift} 得
+40: \begin{equation}
+41:   \frac{e}{m_{e}}=\frac{8\pi c}{B}\,\Delta\tilde{\nu}
+42:   =\frac{8\pi c}{B}\cdot\frac{1}{2nd}\cdot
+43:   \frac{D_{a}^{2}-D_{b}^{2}}{D_{k-1}^{2}-D_{k}^{2}},
+44:   \label{eq:em}
+45: \end{equation}
+46: 磁感应强度 $B$ 由励磁电流的标定曲线（或特斯拉计）给出。
+
+(End of file - total 46 lines)
+</content>

@@ -1,0 +1,98 @@
+[du-archive] 2026-12-15T131210+08:00 | role=tool | blocks=text
+────────────
+120: R_A_std = float(np.std(R_A_list, ddof=1))
+121: pv_fit["mean_R_A_kOhm"] = R_A_mean
+122: pv_fit["std_R_A_kOhm"] = R_A_std
+123: 
+124: # 有效负载、光强线性拟合、幂指数
+125: pv_eff = {}
+126: pv_lin = {}
+127: pv_pow = {}
+128: for rn, d in pv.items():
+129:     Rext = rn + R_A_mean
+130:     E = d["E"]; V = d["V_mV"]; I = d["I_uA"]
+131:     P_uW = V * I / 1000.0                 # mV*µA = nW
+132:     P_L_uW = I**2 * rn / 1000.0           # 负载 R_L 上功率
+133:     lr = stats.linregress(E, I)
+134:     pw = power_fit(E, I)
+135:     res = I - (lr.slope * E + lr.intercept)
+136:     pv_lin[rn] = dict(slope_uA_per_lx=lr.slope, intercept_uA=lr.intercept,
+137:                       r2=lr.rvalue**2, max_abs_resid_uA=float(np.max(np.abs(res))),
+138:                       resid_at_maxE_uA=float(res[-1]),
+139:                       rel_resid_at_maxE_pct=float(res[-1] / I[-1] * 100))
+140:     pv_pow[rn] = pw
+141:     pv_eff[rn] = dict(R_nom_kOhm=rn, R_ext_kOhm=Rext, E=E.tolist(),
+142:                       V_mV=V.tolist(), I_uA=I.tolist(), P_uW=P_uW.tolist(),
+143:                       P_load_uW=P_L_uW.tolist())
+144: 
+145: # 最大功率点（每个照度）
+146: mpp = {}
+147: for k, e in enumerate(E_pv):
+148:     vals = []
+149:     for rn in R_nom:
+150:         d = pv[rn]
+151:         v = d["V_mV"][k]; i = d["I_uA"][k]
+152:         vals.append((v * i / 1000.0, rn, v, i))
+153:     best = max(vals)
+154:     mpp[float(e)] = dict(P_uW=float(best[0]), R_nom_kOhm=best[1], V_mV=float(best[2]),
+155:                          I_uA=float(best[3]))
+156: 
+157: R["solar"] = dict(R_A_mean_kOhm=R_A_mean, R_A_std_kOhm=R_A_std, fits=pv_fit,
+158:                   effective=pv_eff, linear_fits=pv_lin, power_fits=pv_pow,
+159:                   mpp=mpp, E=E_pv.tolist())
+160: 
+161: # =====================================================================
+162: # 3. 光电倍增管
+163: # =====================================================================
+164: wb2 = pd.read_excel(BASE / "光电倍增管响应曲线.xlsx", header=None)
+165: colors = ["紫", "蓝", "绿", "黄", "橙", "红"]
+166: wavelength = {"紫": 400, "蓝": 460, "绿": 520, "黄": 585, "橙": 605, "红": 630}
+167: T_filter = {"紫": 1.05e-5, "蓝": 6.15e-5, "绿": 5.47e-5,
+168:             "黄": 5.55e-5, "橙": 6.14e-5, "红": 8.30e-5}
+169: pmt = {}
+---
+369: # 图 3：硅光电池伏安特性
+370: # =====================================================================
+371: fig, a = plt.subplots(figsize=(6.3, 4.6))
+372: for k, e in enumerate(Es):
+373:     vv, ii = [], []
+374:     for rn in R_nom:
+375:         d = pv[rn]
+376:         idx = int(np.where(np.isclose(d["E"], e))[0][0])
+377:         vv.append(d["V_mV"][idx]); ii.append(d["I_uA"][idx])
+378:     a.plot(vv, ii, "-o", ms=4, lw=1.3, color=colors_curve[e], label=f"{int(e)} lx")
+379: a.set_xlabel("电压 $V$ / mV"); a.set_ylabel("电流 $I$ / μA")
+380: a.set_title("硅光电池的伏安特性曲线")
+381: a.legend(ncol=2, frameon=False, fontsize=8)
+382: a.annotate("照度增大", xy=(350, 45), xytext=(240, 20),
+383:            arrowprops=dict(arrowstyle="->", color="0.3"), color="0.3", fontsize=9)
+384: fig.tight_layout()
+385: fig.savefig(FIG / "fig4_solar_iv.png")
+386: plt.close(fig)
+387: 
+388: # =====================================================================
+389: # 图 4：硅光电池 I-E 线性
+390: # =====================================================================
+391: fig, a = plt.subplots(figsize=(6.4, 4.5))
+392: markers = ["o", "s", "^", "D"]
+393: for k, rn in enumerate(R_nom):
+394:     d = pv[rn]
+395:     a.plot(d["E"], d["I_uA"], markers[k], ms=5, color=colors_curve[Es[-1]] if False else plt.cm.tab10(k),
+396:            label=f"$R_L={rn:g}$ kΩ ($R_{{\\rm ext}}={rn+R_A_mean:.2f}$ kΩ, $R^2={pv_lin[rn]['r2']:.4f}$)")
+397:     xx = np.linspace(d["E"].min(), d["E"].max(), 200)
+398:     a.plot(xx, pv_lin[rn]["slope_uA_per_lx"]*xx + pv_lin[rn]["intercept_uA"],
+399:            "-", lw=1.2, color=plt.cm.tab10(k), alpha=0.7)
+400: a.set_xlabel("照度 $E$ / lx"); a.set_ylabel("电流 $I$ / μA")
+401: a.set_title("不同负载下输出电流随照度的变化")
+402: a.legend(frameon=False, fontsize=8)
+403: fig.tight_layout()
+404: fig.savefig(FIG / "fig3_solar_linearity.png")
+405: plt.close(fig)
+406: 
+407: # =====================================================================
+408: # 图 5：时间响应全波形
+409: # =====================================================================
+410: fig, ax = plt.subplots(2, 1, figsize=(8.2, 4.8), sharex=True,
+411:                        gridspec_kw={"height_ratios": [1, 1.25], "hspace": 0.08})
+412: ax[0].plot(t*1e3, ch1, color="#1f77b4", lw=1.1)
+413: ax[0].set_ylabel("CH1 / V")

@@ -1,0 +1,68 @@
+[du-archive] 2026-11-17T210103+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\物理效应：低温物理\plugins\dsh-youtube-dl\install.ps1</path>
+<type>file</type>
+<content>
+20: 
+21: $ErrorActionPreference = 'Stop'
+22: $src = $PSScriptRoot
+23: 
+24: if (-not $ProfileDir) { $ProfileDir = Join-Path $env:USERPROFILE '.dsh\profiles\desktop' }
+25: if (-not (Test-Path -LiteralPath $ProfileDir)) { throw "找不到 profile 目录：$ProfileDir（用 -ProfileDir 指定）" }
+26: $ProfileDir = (Resolve-Path -LiteralPath $ProfileDir).Path
+27: 
+28: Write-Host "插件源：  $src" -ForegroundColor Cyan
+29: Write-Host "目标 profile：$ProfileDir" -ForegroundColor Cyan
+30: 
+31: # ── 1) 依赖检查 ────────────────────────────────────────────────
+32: if (-not $SkipDeps) {
+33:   $py = (Get-Command python -ErrorAction SilentlyContinue).Source
+34:   if (-not $py) { throw "找不到 python，请先安装 Python 3.9+ 并加入 PATH" }
+35:   Write-Host "python：   $py"
+36:   $ver = & $py -m yt_dlp --version 2>&1 | Select-Object -Last 1
+37:   if ($LASTEXITCODE -ne 0 -or -not $ver) {
+38:     Write-Host "未安装 yt-dlp，正在用清华镜像安装…" -ForegroundColor Yellow
+39:     & $py -m pip install --no-cache-dir --index-url https://pypi.tuna.tsinghua.edu.cn/simple yt-dlp
+40:     if ($LASTEXITCODE -ne 0) { throw "yt-dlp 安装失败" }
+41:   } else {
+42:     Write-Host "yt-dlp：   $ver"
+43:   }
+44:   # ffmpeg：插件会依次找 tools\ffmpeg.exe、PATH、imageio-ffmpeg
+45:   $ff = & $py -c "import imageio_ffmpeg,sys; sys.stdout.write(imageio_ffmpeg.get_ffmpeg_exe())" 2>$null
+46:   if ($ff -and (Test-Path -LiteralPath $ff)) {
+47:     Write-Host "ffmpeg：   $ff"
+48:   } elseif (Get-Command ffmpeg -ErrorAction SilentlyContinue) {
+49:     Write-Host "ffmpeg：   $(Get-Command ffmpeg).Source"
+50:   } else {
+51:     Write-Host "未找到 ffmpeg，正在用清华镜像安装 imageio-ffmpeg…" -ForegroundColor Yellow
+52:     & $py -m pip install --no-cache-dir --index-url https://pypi.tuna.tsinghua.edu.cn/simple imageio-ffmpeg
+53:   }
+54:   # 把 python 绝对路径写进 local.json：宿主进程的 PATH 未必有 python
+55:   $localPath = Join-Path $src 'local.json'
+56:   $cfg = @{ python = $py }
+57:   if (Test-Path -LiteralPath $localPath) {
+58:     try { $old = Get-Content -LiteralPath $localPath -Raw | ConvertFrom-Json; if ($old.defaultOut) { $cfg.defaultOut = $old.defaultOut } } catch { }
+59:   }
+60:   if (-not $cfg.ContainsKey('defaultOut')) { $cfg.defaultOut = Join-Path ([Environment]::GetFolderPath('UserProfile')) 'Downloads\YouTube' }
+61:   # 不带 BOM：Node 的 JSON.parse 见到 BOM 会报错
+62:   [System.IO.File]::WriteAllText($localPath, ($cfg | ConvertTo-Json), (New-Object System.Text.UTF8Encoding($false)))
+63:   Write-Host "已写 local.json（python 绝对路径 + 默认输出目录）"
+64: }
+65: 
+66: # ── 2) junction 挂载 ──────────────────────────────────────────
+67: $nm = Join-Path $ProfileDir 'node_modules'
+68: New-Item -ItemType Directory -Force -Path $nm | Out-Null
+69: $link = Join-Path $nm 'dsh-youtube-dl'
+70: if (Test-Path -LiteralPath $link) {
+71:   Write-Host "已存在同名目录/链接，先移除（只删链接本身）" -ForegroundColor Yellow
+72:   [System.IO.Directory]::Delete($link, $false)
+73: }
+74: New-Item -ItemType Junction -Path $link -Target $src | Out-Null
+75: Write-Host "已挂载：  $link -> $src" -ForegroundColor Green
+76: 
+77: # ── 3) cordis.patch.yml 追加 insert 条目 ──────────────────────
+78: $patch = Join-Path $ProfileDir 'cordis.patch.yml'
+79: $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+
+(Showing lines 20-79 of 103. Use offset=80 to continue.)
+</content>

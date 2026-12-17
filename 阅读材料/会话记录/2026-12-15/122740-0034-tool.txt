@@ -1,0 +1,35 @@
+[du-archive] 2026-12-15T122740+08:00 | role=tool | blocks=text
+────────────
+{
+  "operation": "render",
+  "path": "C:\\Users\\31617\\Desktop\\光学实验\\实验六-光电探测器应用技术实验\\实验六-光电探测器应用技术实验.pdf",
+  "pageCount": 22,
+  "dpi": 150,
+  "missingFonts": [],
+  "images": [
+    {
+      "page": 17,
+      "attachmentId": "sha256:24c10446f395fefce85446c360133d5675bc8128a576e0991b0cd1dc2735e5e0",
+      "mediaType": "image/png",
+      "bytes": 359846,
+      "width": 1240,
+      "height": 1755
+    },
+    {
+      "page": 18,
+      "attachmentId": "sha256:b1fafcda1bbbb8bb56076efd53382a7591e6e20588ebebfdf6513d8a99275343",
+      "mediaType": "image/png",
+      "bytes": 314946,
+      "width": 1240,
+      "height": 1755
+    },
+    {
+      "page": 19,
+      "attachmentId": "sha256:64b5a3c619a2e7d3fabd57605763984279e7d06279063ca64dd72746ee16f9f4",
+      "mediaType": "image/png",
+      "bytes": 298955,
+      "width": 1240,
+      "height": 1755
+    }
+  ]
+}

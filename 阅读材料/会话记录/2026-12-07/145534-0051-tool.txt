@@ -1,0 +1,22 @@
+[du-archive] 2026-12-07T145534+08:00 | role=tool | blocks=text
+────────────
+== find pi-ai under .pnpm
+
+Name                                                        
+----                                                        
+@earendil-works+pi-ai@0.82._9916508ebaead6849a95c389aba67c68
+
+
+
+pi-ai dir: D:\DeepSeekHarness\node_modules\.pnpm\@earendil-works+pi-ai@0.82._9916508ebaead6849a95c389aba67c68
+
+Name        
+----        
+dist        
+node_modules
+package.json
+README.md   
+
+
+
+

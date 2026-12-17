@@ -1,0 +1,18 @@
+[du-archive] 2026-11-02T232658+08:00 | role=tool | blocks=text
+────────────
+9: \tabref{7-1}{tab:files}
+44: \tabref{7-2}{tab:dirs}
+19: \tabref{3-1}{tab:bands}
+12: \tabref{5-1}{tab:cross}
+38: \tabref{5-2}{tab:dn}
+62: \tabref{5-3}{tab:ritz}
+
+Package caption Warning: \label without proper reference on input line 205.
+LaTeX Warning: Reference `tab:three' on page 9 undefined on input line 187.
+Package caption Warning: \label without proper reference on input line 205.
+LaTeX Warning: Reference `tab:three' on page 12 undefined on input line 367.
+LaTeX Warning: There were undefined references.
+Output written on main.pdf (21 pages).
+
+
+

@@ -1,0 +1,13 @@
+[du-archive] 2026-10-30T180852+08:00 | role=tool | blocks=text
+────────────
+exit 0
+
+
+Name       Length
+----       ------
+page-1.png 281114
+page-2.png 451244
+page-3.png  76491
+
+
+

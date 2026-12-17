@@ -1,0 +1,5 @@
+[du-archive] 2026-11-17T193421+08:00 | role=tool | blocks=text
+────────────
+=== pip ===
+pip 26.1.2 from D:\Programs\Python\Python311\Lib\site-packages\pip (python 3.11)
+

@@ -1,0 +1,39 @@
+[du-archive] 2026-11-17T202420+08:00 | role=tool | blocks=text
+────────────
+=== install ===
+=== after install ===
+[stderr]
+At C:\Users\31617\Desktop\物理效应：低温物理\plugins\dsh-youtube-dl\install.ps1:22 char:13
++ Write-Host "鎻掍欢婧愶細  $src" -ForegroundColor Cyan
++             ~~~~~~
+Unexpected token '鎻掍欢婧愶細' in expression or statement.
+At C:\Users\31617\Desktop\物理效应：低温物理\plugins\dsh-youtube-dl\install.ps1:86 char:6
++     - id: youtube-dl
++      ~
+Missing expression after unary operator '-'.
+At C:\Users\31617\Desktop\物理效应：低温物理\plugins\dsh-youtube-dl\install.ps1:86 char:7
++     - id: youtube-dl
++       ~~~
+Unexpected token 'id:' in expression or statement.
+At C:\Users\31617\Desktop\物理效应：低温物理\plugins\dsh-youtube-dl\install.ps1:89 char:61
++ ... k -replace "`r`n", "`n"), (New-Object System.Text.UTF8Encoding($false ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Unexpected token '`r`n", "`n"), (New-Object System.Text.UTF8Encoding($false)))
+  Write-Host "宸茶拷鍔?insert' in expression or statement.
+At C:\Users\31617\Desktop\物理效应：低温物理\plugins\dsh-youtube-dl\install.ps1:95 char:71
++ ... ExecutionPolicy Bypass -File uninstall.ps1" -ForegroundColor DarkGray
++                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The string is missing the terminator: ".
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnexpectedToken
+ 
+Get-Item : Cannot find path 'C:\Users\31617\AppData\Local\Temp\dsh-test-profile\node_modules\dsh-youtube-dl' because 
+it does not exist.
+At line:21 char:1
++ Get-Item (Join-Path $tmp "node_modules\dsh-youtube-dl") | Select-Obje ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\31617\...\dsh-youtube-dl:String) [Get-Item], ItemNotFoundExcep 
+   tion
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetItemCommand
+ 
+[exit code: 1]

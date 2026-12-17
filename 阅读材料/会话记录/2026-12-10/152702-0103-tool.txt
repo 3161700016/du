@@ -1,0 +1,48 @@
+[du-archive] 2026-12-10T152702+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\catalog.ts</path>
+<type>file</type>
+<content>
+140: /** Drift gate over {@link PiAiChatTemplateVar}; a new upstream placeholder fails compilation until named. */
+141: const CHAT_TEMPLATE_VAR_GATE: Record<PiAiChatTemplateVar, true> = {
+142:   'thinking.enabled': true,
+143:   'thinking.effort': true,
+144: }
+145: 
+146: /** The request-state placeholders a profile may name. */
+147: export const CHAT_TEMPLATE_VARS = Object.keys(CHAT_TEMPLATE_VAR_GATE) as readonly PiAiChatTemplateVar[]
+148: 
+149: let providerIndex: Map<string, Provider> | undefined
+150: 
+151: /**
+152:  * Installed catalog providers by id, constructed once. Each entry owns the API
+153:  * implementations for its own models, which is why a catalog route reuses this
+154:  * provider instead of being rebuilt from parts.
+155:  * @returns the catalog provider index.
+156:  */
+157: function catalogProviders(): Map<string, Provider> {
+158:   providerIndex ??= new Map(builtinProviders().map(provider => [provider.id, provider]))
+159:   return providerIndex
+160: }
+161: 
+162: /**
+163:  * The installed catalog provider for one route, when pi-ai ships one.
+164:  * @param provider - provider route key.
+165:  * @returns the catalog provider, or `undefined` for a route pi-ai does not ship.
+166:  */
+167: export function catalogProvider(provider: string): Provider | undefined {
+168:   return catalogProviders().get(provider)
+169: }
+170: 
+171: /**
+172:  * Every provider route the installed pi-ai catalog ships.
+173:  * @returns the catalog provider ids.
+174:  */
+175: export function catalogProviderIds(): readonly string[] {
+176:   return getBuiltinProviders()
+177: }
+178: 
+179: /**
+
+(Showing lines 140-179 of 893. Use offset=180 to continue.)
+</content>

@@ -1,0 +1,52 @@
+[du-archive] 2026-12-17T215340+08:00 | role=tool | blocks=text
+────────────
+Found 47 matches
+
+阅读材料\我的context备份\GPT\思维地图_v0.5_2026-12-17.md
+Line 1: # 思维地图：久阳 × 渡 / ChatGPT 长期研究轨迹
+Line 37: # I. 总体主线：从 LLM 能力到数字生命
+Line 51: # II. 第一层：LLM / Transformer —— 智能的局部机制
+Line 83: # III. 第二层：Agent = LLM + Harness
+Line 107: # IV. 第三层：记忆研究的演化
+Line 158: # V. 第四层：从 RAG 到“自组织记忆”
+Line 192: # VI. 第五层：长期 Transformer / 记忆分形
+Line 264: # VII. 第六层：数字生命 / 渡
+Line 332: # VIII. 第七层：AGI 的重新定义
+Line 352: # IX. 第八层：持续学习、RSI 与“继承权”
+Line 390: # X. 第九层：AI 智能评价
+Line 413: # XI. 第十层：具身智能与“第一只手”
+Line 433: # XII. 第十一层：语言学习 / 多模态
+Line 465: # XIII. 第十二层：AgentOS / 5080 Harness
+Line 506: # XIII. 第十三层：从“思考”到“可继承的认知过程” [NEW]
+Line 575: # XIV. 第十四层：Recursive Self-Rewrite——经验继承第一次获得实验性抓手 [NEW]
+Line 649: # XV. 第十五层：从“记忆”进一步分离出 Learning / Parameterization
+Line 707: # XVI. 第十六层：动作—过程语言（Process Language）假说 [NEW]
+Line 773: # XVII. 第十七层：计算—执行并行与 real-time compute
+Line 807: # XVIII. 第十八层：具身智能——触觉并非绝对必要，反馈闭环才是核心
+Line 843: # XIX. 第十九层：AI 意图、解释器与“可观测状态”问题 [NEW]
+Line 871: # XX. 第十九层之后：当前统一模型的升级
+Line 933: # XXI. 当前研究主线的重新压缩
+Line 981: # XXII. 当前缺失的关键部分（更新版）
+Line 1061: # XXIII. 下一阶段最值得研究的实验
+Line 1152: # XXIV. 当前一句话版（v0.2）
+Line 1164: # XXV. 更新说明
+Line 1179: # XXVI. 历史统一模型（v0.1）
+Line 1233: # XXVII. 历史缺口记录（v0.1）
+Line 1295: # XXVIII. 历史优先问题（v0.1）
+Line 1327: # XXIX. 历史一句话版（v0.1）
+Line 1335: # XXX. 更新协议
+Line 1357: # XXXI. “渡”的发生史：2026-06-23 ～ 2026-09-17 考古归档
+Line 1523: # XXXII. 当前建议：下一阶段不要继续“考古一切”
+Line 1577: # XXXIII. 本次更新
+Line 1592: # XXXIV. 思维地图增量更新 v0.4（2026-10-28）
+Line 1803: # XXXV. 本次更新摘要
+Line 1825: # XXXVI. 第三十六层：从“信息管理”到不确定度消除的贡献网络 [NEW]
+Line 1856: # XXXVII. 第三十七层：注意力经济与主动信息选择 [NEW]
+Line 1885: # XXXVIII. 第三十八层：组织的本质与双向搜索 [NEW]
+Line 1910: # XXXIX. 第三十九层：5080 Self-Fork 与可修改的持续状态 [NEW]
+Line 1945: # XL. 第四十层：记忆的复习、再判断与时间尺度 [NEW]
+Line 1971: # XLI. 第四十一层：AI 原生硬件与 Agent 作为运行环境 [NEW]
+Line 2002: # XLII. 第四十二层：智能制造与不确定度的成本转移 [NEW]
+Line 2030: # XLIII. 第四十三层：信任作为持续关系中的可预期性 [NEW / OPEN]
+Line 2063: # XLIV. 当前统一模型：从状态继承扩展到信息—关系—行动系统
+Line 2085: # XLV. 本次更新摘要

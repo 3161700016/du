@@ -1,0 +1,26 @@
+[du-archive] 2026-12-10T145756+08:00 | role=tool | blocks=text
+────────────
+
+Length
+------
+   409
+ui-onboarding:
+  welcomeNoticeVersion: 2026-08-13.1
+agent-default-model:
+  provider: packy-qwen
+  model: qwen3.8-flash
+agent-loop:
+  maxParallelToolCalls: 20
+llm-pi-ai:
+  providers:
+    packy-qwen:
+      apiKeyEnv: PACKY_QWEN_API_KEY
+      api: openai-responses
+      baseURL: https://www.packyapi.ai/v1
+      models:
+        - id: qwen3.8-flash
+          contextWindow: 1000000
+          name: qwen3.8-flash
+
+
+

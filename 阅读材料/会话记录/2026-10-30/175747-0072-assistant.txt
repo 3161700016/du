@@ -1,0 +1,3 @@
+[du-archive] 2026-10-30T175747+08:00 | role=assistant | blocks=reasoning,text,tool-call,tool-call
+────────────
+我先看一下 `ustbphyslab.cls` 中 `\hint`、`\key`、信息栏的定义，确认空信息栏和隐藏提示的处理方式。

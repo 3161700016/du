@@ -1,0 +1,5 @@
+[du-archive] 2026-12-17T200314+08:00 | role=tool | blocks=text
+────────────
+=== accessibility/AX/DOM/OCR mentions (src, android kt) ===
+=== Android UiAutomation usage ===
+

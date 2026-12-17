@@ -1,0 +1,76 @@
+[du-archive] 2026-11-08T182032+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\大学英语公众号 - Copy\稿件\2026-11-08_你点我播_OneDay_D₀.md</path>
+<type>file</type>
+<content>
+150: · Bruno Mars 当时未成名、未拿到唱片约：Matisyahu 2024-10-09 VladTV 访谈自述（"co-written with Bruno Mars before Mars found fame… Mars struggled to secure a record deal"）⚠ 属访谈转述，正文用"据说"弱化
+151: · 冬奥：NBC 将《One Day》用于 2010 温哥华冬奥会"Countdown to Vancouver"宣传，Matisyahu 在温哥华演出两场——ESPN 2010-02-27 专访 ✓
+152: · 发行后电台不红、后来成为和平颂歌（体育赛事/募捐/犹太会堂）：同篇 VladTV 访谈自述 ⚠ 未做榜单层面核实；正文只写"在电台并没有马上红起来"
+153: · MV：导演 Paul Brown（亦导《King Without A Crown》）；孩子在城市贴海报/发传单；Matisyahu 原话解释"好的东西像链子一样传开"——Band Weblogs 2009-07-13 引原话 ✓
+154: · Akon remix（付费 10 万美元）：VladTV 访谈自述，正文未写 ✕（避免无谓争议）
+155: · 中译：小编自译，无官方译本可引 ✓
+156: · 未写：榜单排名、销量、格莱美提名、Matisyahu 个人经历细节——避免无源数字
+157: · 期号：本期起不标期号（久阳 2026-11-08 口径）；周次一并略去，避免与发布周错位
+158: 
+159: 【已定】
+160: · 选播：Matisyahu《One Day》（久阳 2026-11-08 指定）
+161: · 期号：不标（本次指令）
+162: · 结语：按 10-30 口径，只留"最后，回到今天"＋点歌口播，不留教学点段落
+163: · 配色：one-day-dawn（新注册；夜色蓝 #12324E → 日出金 #9C6016/#D8A24A → 纸米 #FBF7EF），对应"夜尽天亮"的歌曲意象
+164: 
+165: 【待裁定】
+166: ① 标题：主推"总有一天，是哪一天"；备选见下。
+167: ② 歌词三处口径：some day / There will be no more wars / Down with the hate（均从 AZLyrics 主源；ovh 第二源作 someday / there'll be / Stop with the hate）——请对着录音确认，若改我同步改译。
+168: ③ 图片：封面（孩子放风筝的日落剪影）、body-1（雾中日出田野）、body-2（树叶间的光）三张已下载到 素材/图片/05-one-day/，请目检构图与亮度；不满意我换候选。
+169: ④ 点播来源：本期按"小编选播"写，未加署名；若确实是同学点歌，给我一句话，我加在开头或结语。
+170: ⑤ 标题卡 27px 在手机端是否偏大（上期 26px）。
+171: 
+172: 【标题候选】
+173: 1. 总有一天，是哪一天 ← 主推（把歌里那个没有日期的承诺说破）
+174: 2. 它只说"总有一天"，没说哪一天（更贴原句，稍长）
+175: 3. 一个没有日期的承诺（文艺，偏冷）
+176: 4. 这首歌当年没红，后来被全世界唱红了（反差钩子，适合转发文案）
+177: 5. 在同一轮太阳底下（最贴 Bridge，适合期末/毕业档复用）
+178: 
+179: 【教学点备忘】（不进推送）
+180: · one day vs someday：前者像"会有那么一天"，后者是模糊将来——已化进导语，不作语法块
+181: · I've been waiting for / I've been praying for：现在完成进行，强调"一直在等、还没等到"
+182: · don't let it faze you：faze（使慌乱）/ phase（阶段）同音异义，学生高频混淆点
+183: · we don't wanna fight no more：歌词里的双重否定表强调，不是标准书面语；可作为"歌词语体"例子
+184: · under the same sun：可迁移的作文意象（共同处境/共同体）
+185: · wanna / 'cause / gonna：口语省音记号，与 Garden Song 期口径一致
+186: 
+187: 【设计规格 · one-day-dawn（新增，已注册 配色模板.json）】
+188: · deep 夜幕蓝 #12324E（题头卡底／标题墨色）
+189: · main 日出金 #9C6016（PART 编号、竖线、强调；白底 5.1:1 可承担小字）
+190: · gold 亮金 #D8A24A（仅深底文字与装饰点；浅底不承担文字）
+191: · soft 浅金 #F0D9B0（歌词卡竖线、深底说明文字）
+192: · sand 沙金 #D9C39A（歌曲组件位虚线框）
+193: · cream 纸米 #FBF7EF（页面底）
+194: · cream2 浅米 #F4EDDF（引语块底、歌曲组件位底）
+195: · brown 土褐 #8A5A2B（中文歌词行、图注）
+196: · gray 弱化 #5E6E78（段标签、出处行、页脚）
+197: · slate 蓝灰 #2E6E8A（英文小标、组件提示行）
+198: · ink 正文墨 #1E3242（正文）
+199: · white 卡白 #FFFFFF
+200: · 结构色：hairline #2E5A7A（题头细线）／border #F1E8D8（白卡描边）／line #E2D3B8（页脚细线）
+201: · 红线：gold 在 cream 上对比不足，只作线与深底文字；main 在 cream2 上 4.4:1，不用于 13px 以下
+202: · 组件：题头（deep 圆角卡＋27px 标题＋细线＋导语摘要）／歌曲组件插入位（dashed 边框）／引语块（cream2 底＋左竖条 main＋EN 粗体＋CN 说明行）／两段歌词卡（白底 radius 12，段标签居中 gray，逐行左竖条 3px soft，EN 15px deep＋CN 14px brown，行距 1.8）／正文图（width 100%，radius 8，图注 brown 12px）／文末（三颗装饰点＋30% 细线＋两行署名）
+203: · 微信清洗：只用 section 嵌套＋内联样式＋img，无 flex/position/class；直链只用 images.pexels.com
+204: 
+205: 【图片位】
+206: · hero 封面 2.35:1：孩子放风筝的日落剪影（Pexels 39485365 · Sinan KRIYA）→ 素材/图片/05-one-day/封面-2.35x1.jpg
+207: · body-1 4:3：雾中日出田野，暖金（Pexels 9455276 · Alex Fu），放在 PART 01 第 2 段后
+208: · body-2 3:2：阳光穿过树叶（Pexels 7023474 · Quang Hiệp Phạm），放在 PART 03 [Bridge] 后（"under the same sun"）
+209: · 配图红线：不用 Matisyahu 肖像、专辑封面、MV 截图（版权敏感）；儿童图只用剪影/背影，不露正脸
+210: 
+211: 【封面 · 2.35:1】
+212: · 已下载：素材/图片/05-one-day/封面-2.35x1.jpg（1200×511；Pexels 39485365 · Sinan KRIYA，可商用）
+213: · 画面：日落逆光下，孩子们在空地上放风筝、跳起，天空占上半幅，人物为小剪影
+214: · 备选：Pexels 36761115 · SARET SAYON（柬埔寨田野风筝剪影）／39839715 · Sinan KRIYA（单个孩子放风筝）
+215: · 生图 Prompt（备用，2.35:1 横版）：
+216: Ultra-wide 2.35:1 editorial photograph of children's silhouettes flying a kite in an open field at golden sunset, dust and warm haze in the air, long shadows stretching toward the camera, sky filling the upper half in amber and dusty rose, hopeful and quiet mood, no text, no watermark, no visible faces
+217: （负向提示词：text, watermark, close-up faces, cartoon, oversaturated, stock-photo smile, indoor studio）
+
+(End of file - total 217 lines)
+</content>

@@ -1,0 +1,123 @@
+[du-archive] 2026-11-17T201309+08:00 | role=tool | blocks=text
+────────────
+<path>C:\Users\31617\Desktop\物理效应：低温物理\tools\ytdl.py</path>
+<type>file</type>
+<content>
+100:             time.sleep(1.0)
+101:             with self.lock:
+102:                 done = self.done
+103:             el = max(time.time() - self.t0, 1e-6)
+104:             sp = done / el
+105:             eta = (self.total - done) / sp if sp > 0 else 0
+106:             pct = done * 100 / self.total if self.total else 0
+107:             sys.stdout.write(f"\r  {self.label}: {pct:5.1f}%  {human(done)}/{human(self.total)}"
+108:                              f"  {human(sp)}/s  ETA {int(eta // 60):02d}:{int(eta % 60):02d}   ")
+109:             sys.stdout.flush()
+110: 
+111: 
+112: def make_opener(proxy: str | None):
+113:     """无 --proxy 时沿用系统代理（Windows 的 Internet 设置），否则会变成直连。"""
+114:     if proxy:
+115:         return urllib.request.build_opener(
+116:             urllib.request.ProxyHandler({"http": proxy, "https": proxy}))
+117:     return urllib.request.build_opener()
+118: 
+119: 
+120: def head_size(url: str, headers: dict, proxy: str | None, attempts: int = 4) -> tuple[int, bool]:
+121:     """返回 (size, 是否支持 Range)。"""
+122:     opener = make_opener(proxy)
+123:     last = None
+124:     for i in range(attempts):
+125:         try:
+126:             req = urllib.request.Request(url, headers={**headers, "Range": "bytes=0-0"})
+127:             with opener.open(req, timeout=60) as r:
+128:                 if r.status == 206:
+129:                     cr = r.headers.get("Content-Range", "")  # bytes 0-0/12345
+130:                     return int(cr.split("/")[-1]), True
+131:                 return int(r.headers.get("Content-Length") or 0), False
+132:         except Exception as e:  # noqa: BLE001
+133:             last = e
+134:             if i + 1 < attempts:
+135:                 print(f"  (探测大小失败，重试 {i + 1}/{attempts - 1}: {e})")
+136:                 time.sleep(3)
+137:     raise RuntimeError(f"无法访问媒体地址: {last!r}")
+138: 
+139: 
+140: def download_parallel(url: str, dest: Path, headers: dict, concurrency: int,
+141:                       proxy: str | None, label: str) -> None:
+142:     """把 url 多连接分段下载到 dest，支持断点续传（<dest>.chunks.json）。"""
+143:     size, ranged = head_size(url, headers, proxy)
+144:     if size <= 0:
+145:         raise RuntimeError("无法确定文件大小（服务器未返回 Content-Length）")
+146:     if not ranged:
+147:         concurrency = 1
+148: 
+149:     state_path = dest.with_suffix(dest.suffix + ".chunks.json")
+150:     parts = max(1, min(concurrency, max(1, size // (2 * MB)))) if ranged else 1
+151:     step = size // parts
+152: 
+153:     if ranged and state_path.exists() and dest.exists():
+154:         try:
+155:             state = json.loads(state_path.read_text("utf-8"))
+156:             if state.get("size") == size and state.get("parts") == parts:
+157:                 chunks = [tuple(c) for c in state["chunks"]]
+158:                 print(f"  {label}: 续传 {sum(c[2] for c in chunks)/1e6:.0f}MB/{size/1e6:.0f}MB 已完成")
+159:             else:
+160:                 chunks = None
+161:         except Exception:
+162:             chunks = None
+163:         if chunks is None:
+164:             dest.unlink(missing_ok=True)
+165:             state_path.unlink(missing_ok=True)
+166:     if not dest.exists() or not ranged:
+167:         chunks = None
+168:     if chunks is None:
+169:         chunks = []
+170:         for i in range(parts):
+171:             start = i * step
+172:             end = size - 1 if i == parts - 1 else (i + 1) * step - 1
+173:             chunks.append((start, end, 0))
+174:         dest.unlink(missing_ok=True)
+175:         with open(dest, "wb") as f:
+176:             f.truncate(size)
+177: 
+178:     speed = Speed(size, label)
+179:     speed.done = sum(min(c[2], c[1] - c[0] + 1) for c in chunks)
+180:     threading.Thread(target=speed.render, daemon=True).start()
+181:     errors: list[str] = []
+182:     opener = make_opener(proxy)
+183:     stop_flag = threading.Event()
+184: 
+185:     def save_state():
+186:         try:
+187:             state_path.write_text(json.dumps({"size": size, "parts": parts,
+188:                                               "chunks": [list(c) for c in chunks]}), "utf-8")
+189:         except Exception:
+190:             pass
+191: 
+192:     def worker(idx: int):
+193:         start, end, have = chunks[idx]
+194:         total = end - start + 1
+195:         fh = open(dest, "r+b")
+196:         try:
+197:             while have < total and not stop_flag.is_set():
+198:                 pos = start + have
+199:                 req = urllib.request.Request(url, headers={
+200:                     **headers, "Range": f"bytes={pos}-{end}"})
+201:                 try:
+202:                     with opener.open(req, timeout=90) as r:
+203:                         if r.status not in (200, 206):
+204:                             raise RuntimeError(f"HTTP {r.status}")
+205:                         buf = 0
+206:                         while have < total and not stop_flag.is_set():
+207:                             block = r.read(256 * 1024)
+208:                             if not block:
+209:                                 break
+210:                             fh.seek(pos)
+211:                             fh.write(block)
+212:                             fh.flush()
+213:                             pos += len(block)
+214:                             have += len(block)
+
+(Showing lines 100-214 of 449. Use offset=215 to continue.)
+</content>

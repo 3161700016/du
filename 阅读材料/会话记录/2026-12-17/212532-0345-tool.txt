@@ -1,0 +1,7 @@
+[du-archive] 2026-12-17T212532+08:00 | role=tool | blocks=text,image
+────────────
+<path>E:\New folder\物理效应：低温物理\网页资产\media\second_sound.jpg</path>
+<type>image</type>
+<content>
+image/jpeg image, 1019x551 px, 178007 bytes
+</content>

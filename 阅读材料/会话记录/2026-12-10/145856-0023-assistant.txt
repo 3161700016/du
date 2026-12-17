@@ -1,0 +1,3 @@
+[du-archive] 2026-12-10T145856+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+代理 7877 在跑。现在实测中转站 —— 分别模拟 DSH 会发的两种请求(Gemini 原生协议 `x-goog-api-key` 和 OpenAI 兼容协议 `Bearer`):

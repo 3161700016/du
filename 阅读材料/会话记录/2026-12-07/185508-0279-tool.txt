@@ -1,0 +1,48 @@
+[du-archive] 2026-12-07T185508+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\catalog.ts</path>
+<type>file</type>
+<content>
+600:   defaultInput: Model<Api>['input']
+601: }
+602: 
+603: /** Report a route the deployment cannot serve, naming the settings key at fault. */
+604: function invalid(provider: string, detail: string): never {
+605:   throw new Error(`llm-pi-ai: provider "${provider}" ${detail}`)
+606: }
+607: 
+608: /**
+609:  * The one wire protocol a catalog route's shipped models agree on. This is what
+610:  * lets a deployment add a model the installed catalog has not caught up with —
+611:  * a provider's newest release — without restating the protocol its siblings
+612:  * already use. A route whose shipped models disagree (an OpenAI-style catalog
+613:  * spanning Responses and Chat Completions) has no such answer, so a model it
+614:  * does not describe must name its protocol at the route.
+615:  */
+616: function sharedCatalogApi(defaults: ReadonlyMap<string, Model<Api>>): string | undefined {
+617:   const apis = new Set<string>()
+618:   for (const model of defaults.values()) apis.add(model.api)
+619:   return apis.size === 1 ? [...apis][0] : undefined
+620: }
+621: 
+622: /** The reasoning fields one materialized model carries. */
+623: interface ModelReasoning {
+624:   /** Whether the model reasons at all; `false` makes pi-ai ignore the map. */
+625:   reasoning: boolean
+626:   /** The map dispatch reads; absent only when the installed entry's (or none) applies. */
+627:   thinkingLevelMap?: ThinkingLevelMap
+628: }
+629: 
+630: /**
+631:  * Resolve one model's reasoning capability from its declared efforts.
+632:  *
+633:  * A declared dict translates to pi-ai's `thinkingLevelMap` with every level
+634:  * decided explicitly: declared levels carry their wire spelling, undeclared
+635:  * levels are pinned to `null` (unsupported). Pinning matters because pi-ai's
+636:  * own defaulting is asymmetric — an absent key means "supported" for the five
+637:  * base levels but "unsupported" for `xhigh`/`max` — and a profile author
+638:  * should not need to know that. A declared `off` with no value is the one
+639:  * exception: it stays absent from the map, which pi-ai reads as "supported,
+
+(Showing lines 600-639 of 893. Use offset=640 to continue.)
+</content>

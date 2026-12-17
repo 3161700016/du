@@ -1,0 +1,22 @@
+[du-archive] 2026-11-13T122409+08:00 | role=tool | blocks=text
+────────────
+wrote C:\Users\31617\AppData\Local\Temp\song3.html
+=== 成品\2026-11-13-maybe-tomorrow-v0.html ===
+issues=0
+
+wrote C:\Users\31617\AppData\Local\Temp\plague3.html
+=== 成品\2026-11-13-plague-journal-v1.html ===
+issues=12
+3.35/4.5 15px bold rgb(233, 69, 96) on rgb(239, 239, 246) :: 第一段最狠的一句，是"他们听见了从未开口的声音"
+3.35/4.5 15px bold rgb(233, 69, 96) on rgb(239, 239, 246) :: 第二段先讲买家，再讲卖家
+3.35/4.5 15px bold rgb(233, 69, 96) on rgb(239, 239, 246) :: 第三段是官方辟谣
+3.83/4.5 15px bold rgb(233, 69, 96) on rgb(255, 255, 255) :: 01
+3.83/4.5 15px bold rgb(233, 69, 96) on rgb(255, 255, 255) :: 02
+3.83/4.5 15px bold rgb(233, 69, 96) on rgb(255, 255, 255) :: 03
+3.83/4.5 13px bold rgb(233, 69, 96) on rgb(255, 255, 255) :: 本栏点题词：一条消息能不能信，考的就是这一族词。
+3.83/4.5 15px bold rgb(233, 69, 96) on rgb(255, 255, 255) :: 04
+3.83/4.5 15px bold rgb(233, 69, 96) on rgb(255, 255, 255) :: 05
+3.83/4.5 15px bold rgb(233, 69, 96) on rgb(255, 255, 255) :: 06
+3.83/4.5 15px bold rgb(233, 69, 96) on rgb(255, 255, 255) :: 07
+3.83/4.5 15px bold rgb(233, 69, 96) on rgb(255, 255, 255) :: 08
+

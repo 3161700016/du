@@ -1,0 +1,141 @@
+[du-archive] 2026-12-10T152702+08:00 | role=tool | blocks=text
+────────────
+Found 122 matches
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\adapter.ts
+Line 9:  * when the stream is first consumed, which is after the credential await, so a
+Line 16:  * A route naming a credential reference still resolves it through the harness
+Line 17:  * seam and passes it as the request's `apiKey` option, which pi-ai treats as
+Line 20:  * through the collection's own auth: the credential store holds the records a
+Line 77:    * Resolve the credential for one already-resolved profile; called once per
+Line 81:    * credential at all, because a named reference that misses throws `LlmError`
+Line 87:    * `apiKey` override does not cover. Required rather than optional: a
+Line 105:   /** Durable storage for credentials pi-ai itself writes: logins, and the refreshes it runs under its own lock. */
+Line 106:   credentials: CredentialStore
+Line 115:   apiKey: string | undefined,
+Line 119:     ...apiKey === undefined ? {} : { apiKey },
+Line 331:     // snapshot, and the credential freezes with them. A configuration change
+Line 340:     const apiKey = await this.config.resolveApiKey(options.provider, profile)
+Line 368:         ...profileOptions(profile, reasoning, apiKey),
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\catalog.ts
+Line 778:  * `providers: { deepseek: { apiKeyEnv: … } }` profile working untouched.
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\auth.ts
+Line 2:  * The three adapters between pi-ai's auth model and the harness credential
+Line 4:  * seams they consume — `ctx.credentials` records and `ctx.authorization` flows —
+Line 17:   credentialKey, credentialKeyId, credentialKeyScope, credentialRef, isCredentialKeySegment, isCredentialRefName,
+Line 18: } from '@deepseek-ai/dsh-credentials'
+Line 19: import type { CredentialKey, CredentialProvider, CredentialRecord } from '@deepseek-ai/dsh-credentials'
+Line 24:  * The record scope every credential this adapter family stores is written
+Line 34:  * @returns the scoped credential key this adapter family reads and writes.
+Line 37:   return credentialKey(RECORD_SCOPE, providerId)
+Line 41:  * Translate a stored record into the credential pi-ai expects.
+Line 44:  * field. A `grant` payload is pi-ai's own OAuth credential, stored verbatim:
+Line 48:  * @returns the pi-ai credential, or undefined for an absent record.
+Line 63:  * Translate a pi-ai credential into the record to store.
+Line 64:  * @param credential - what a login or refresh produced.
+Line 65:  * @returns the record to commit, in the union the credential seam stores.
+Line 67: function toRecord(credential: Credential): CredentialRecord {
+Line 68:   if (credential.type === 'api_key') {
+Line 71:       ...credential.key === undefined ? {} : { key: credential.key },
+Line 72:       ...credential.env === undefined ? {} : { env: { ...credential.env } },
+Line 75:   return { kind: 'grant', payload: credential }
+Line 79:  * The credential service, or the failure that names what is missing. Reads
+Line 81:  * credential plane genuinely holds no credential; writes refuse, because a
+Line 89:   const credentials = ctx.get('credentials')
+Line 90:   if (credentials === undefined) {
+Line 92:       'llm-pi-ai: this composition mounts no credentials service, so there is nowhere to store the'
+Line 93:       + ' credential a sign-in produces; mount one (dsh-credentials-local) to sign in',
+Line 97:   return credentials
+Line 101:  * A pi-ai `CredentialStore` over the harness credential records.
+Line 114:  * @param ctx - the plugin context carrying the optional `ctx.credentials`.
+Line 117: export function credentialStoreFrom(ctx: Context): CredentialStore {
+Line 120:       const credentials = ctx.get('credentials')
+Line 121:       if (credentials === undefined) return undefined
+Line 123:       return toPiCredential(await credentials.readRecord(recordKeyFor(providerId)))
+Line 126:       const stored = await ctx.get('credentials')?.listRecords() ?? []
+Line 131:         if (credentialKeyScope(entry.key) !== RECORD_SCOPE) continue
+Line 133:           providerId: credentialKeyId(entry.key),
+Line 142:           `llm-pi-ai: provider id "${providerId}" cannot address a stored credential record (a record id is a`
+Line 143:           + ' lowercase hyphenated identifier); authenticate this route through apiKeyEnv instead of a stored'
+Line 144:           + ' credential',
+Line 165:  * A pi-ai `AuthContext` over the harness credential plane and the host
+Line 168:  * `env()` answers from the credential seam first, so a value a deployment
+Line 173:  * paths it is asked about (`~/.aws/credentials`, application-default
+Line 174:  * credentials) are facts about where this process runs, not about the project
+Line 176:  * @param ctx - the plugin context carrying the optional `ctx.credentials`.
+Line 186:         const credentials = ctx.get('credentials')
+Line 187:         const hit = await credentials?.resolve(credentialRef(name))
+Line 201:         // this ambient credential source cannot be used, which is the only
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\config.ts
+Line 19: import { credentialRef } from '@deepseek-ai/dsh-credentials'
+Line 20: import type { CredentialRef } from '@deepseek-ai/dsh-credentials'
+Line 89:   /** Credential reference (environment-variable name) resolved per request through `ctx.credentials`. */
+Line 90:   apiKeyEnv?: string
+Line 180:   extends Omit<PiAiProviderProfile, 'apiKeyEnv' | 'retryPolicy' | 'models' | 'displayName'> {
+Line 185:   /** Validated credential reference, when one is configured. */
+Line 186:   apiKeyEnv?: CredentialRef
+Line 308:   apiKeyEnv: z.string().role('credential-ref'),
+Line 440:     const { apiKeyEnv, retryPolicy, models: _models, displayName: _displayName, ...rest } = source
+Line 445:       ...apiKeyEnv === undefined ? {} : { apiKeyEnv: credentialRef(apiKeyEnv) },
+Line 460:         namesCredential: apiKeyEnv !== undefined,
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\index.ts
+Line 7:  * credential seam, so a changed key, endpoint, model, or knob reaches the next
+Line 17:  *       # Catalog route: everything but the credential comes from pi-ai.
+Line 19:  *         apiKeyEnv: OPENAI_API_KEY
+Line 25:  *         apiKeyEnv: ANTHROPIC_API_KEY
+Line 32:  *         apiKeyEnv: ACME_GATEWAY_API_KEY
+Line 64: import { authContextFrom, credentialStoreFrom } from './auth.ts'
+Line 170:     const ref = profile.apiKeyEnv
+Line 171:     // Only a profile that names no credential at all defers to pi-ai's
+Line 177:     const credentials = ctx.get('credentials')
+Line 178:     const hit = credentials !== undefined
+Line 179:       ? (await credentials.resolve(ref))?.value
+Line 180:       // Without the seam the environment is the whole credential plane.
+Line 184:       `llm-pi-ai: no credential for provider route "${provider}"; its profile resolves ${ref}, which is not`
+Line 185:       + ` set — store ${ref} through the credentials service (the web Models page writes it) or export it,`
+Line 186:       + ' and remove apiKeyEnv only if this provider should authenticate from pi-ai\'s own environment discovery',
+Line 194:   const auth = { credentials: credentialStoreFrom(ctx), authContext: authContextFrom(ctx) }
+Line 236:    * The credential a named route already resolves, for an interrogation whose
+Line 238:    * profile yet, and a profile that names no credential defers to pi-ai's own
+Line 251:   // except the credential: a configuration surface edits a redacted descriptor
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\discovery.ts
+Line 185:  * @param request - the endpoint, protocol, and one-shot credential to use.
+Line 186:  * @param storedApiKey - the credential the named route already stored, asked
+Line 224:   // which reads as a credential problem), and hand-entry remains the way out.
+Line 236:   // protocol check, so a route answered from the registry costs no credential
+Line 237:   // lookup — and no diagnostic about a credential it never needed.
+Line 240:   const supplied = request.apiKey ?? await storedApiKey?.()
+Line 241:   const apiKey = supplied === undefined ? undefined : usableProbeKey(supplied)
+Line 248:         ...apiKey === undefined ? {} : { authorization: `Bearer ${apiKey}` },
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\login.ts
+Line 14: import { isCredentialKeySegment } from '@deepseek-ai/dsh-credentials'
+Line 33:   const apiKey = provider?.auth.apiKey
+Line 34:   if (apiKey?.login !== undefined) methods.push({ id: 'api-key', label: apiKey.name })
+Line 134:         'llm-pi-ai: catalog provider "%s" cannot address a credential record; its sign-in is not offered',
+Line 144:         // into: login is not serving requests, and the credential it produces
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\provider.ts
+Line 15:  * key through `ctx.credentials` before the request enters pi-ai and hands it
+Line 17:  * credential key.
+Line 37:  * endpoint, and headers. Bedrock signs with SigV4 over AWS credentials and a
+Line 39:  * credentials, Azure needs provider environment plus an api-version, and Codex
+Line 67:  * this after the adapter has already resolved the route's credential, so a
+Line 70:  * route naming no credential at all is deliberately unauthenticated. Reporting
+Line 80:     resolve: ({ credential }) => Promise.resolve({
+Line 81:       auth: credential?.key === undefined ? {} : { apiKey: credential.key },
+Line 100:    * Whether the profile names a credential, which it does through `apiKeyEnv`
+Line 110:  * The auth one route resolves its credential through.
+Line 114:  * credential. That holds even when the profile repoints the protocol: which
+Line 119:  * at all. pi-ai resolves a request's `apiKey` override only when the provider
+Line 120:  * declares one (`resolveProviderAuth` checks `provider.auth.apiKey` before
+Line 126:  * credentials through its own seam and holds no OAuth store to fall back on.
+Line 132:   if (catalog === undefined) return { apiKey: harnessApiKeyAuth(spec.displayName) }
+Line 133:   if (catalog.auth.apiKey !== undefined || !spec.namesCredential) return catalog.auth
+Line 134:   return { ...catalog.auth, apiKey: harnessApiKeyAuth(spec.displayName) }
+Line 140:  * compatibility quirks, and ambient credential discovery are preserved exactly.

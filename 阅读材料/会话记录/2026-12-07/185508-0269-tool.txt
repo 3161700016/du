@@ -1,0 +1,188 @@
+[du-archive] 2026-12-07T185508+08:00 | role=tool | blocks=text
+────────────
+<path>D:\DeepSeekHarness\packages\llm\llm-pi-ai\src\config.ts</path>
+<type>file</type>
+<content>
+270:  * (`off:`) survives validation because schemastery passes nullable data
+271:  * through before any member schema runs — `z.const(null)` only controls the
+272:  * error for non-null wrong values and what a configuration UI renders.
+273:  * Only resolution decides which levels may leave the value empty, so the
+274:  * diagnostic can name the route and model. The assertion narrows
+275:  * schemastery's `Dict`, which types every literal key as required; dict
+276:  * validation checks only present keys, so the runtime value is a partial record.
+277:  */
+278: const reasoningEfforts = z.dict(
+279:   z.union([z.string(), z.const(null)]),
+280:   z.union(THINKING_LEVELS),
+281: ) as unknown as z<PiAiReasoningEfforts>
+282: 
+283: /** The fields a `models` entry and a `modelOverrides` value share; only the id's home differs. */
+284: const modelFields = {
+285:   name: z.string(),
+286:   contextWindow: z.number().step(1).min(1),
+287:   maxTokens: z.number().step(1).min(1),
+288:   // No explicit default, unlike the route's `defaultInput`: schemastery
+289:   // materializes `[]` for an absent array, and resolution reads that as "no
+290:   // answer here" so the catalog entry below still applies.
+291:   input: z.array(z.union(MODALITIES)),
+292:   // The union, not a bare dict: schemastery materializes an absent dict as
+293:   // `{}`, and absent must stay distinguishable — it means "inherit the
+294:   // installed catalog's capability", while `false` disables reasoning.
+295:   reasoningEfforts: z.union([z.const(false), reasoningEfforts]),
+296:   compat: compatProfile,
+297: }
+298: 
+299: const modelProfile: z<PiAiModelProfile> = z.object({
+300:   id: z.string().required(),
+301:   ...modelFields,
+302: })
+303: 
+304: /** A {@link modelProfile} whose id lives in the `modelOverrides` dict key. */
+305: const modelOverride: z<PiAiModelOverride> = z.object(modelFields)
+306: 
+307: const profile = z.object({
+308:   apiKeyEnv: z.string().role('credential-ref'),
+309:   displayName: z.string(),
+310:   api: z.union(supportedProtocols()),
+311:   baseURL: z.string(),
+312:   models: z.array(modelProfile),
+313:   modelOverrides: z.dict(modelOverride),
+314:   compat: compatProfile,
+315:   defaultContextWindow: z.number().step(1).min(1).default(DEFAULT_CONTEXT_WINDOW),
+316:   defaultMaxTokens: z.number().step(1).min(1).default(DEFAULT_MAX_TOKENS),
+317:   defaultInput: z.array(z.union(MODALITIES)).default([...DEFAULT_INPUT]),
+318:   headers: z.dict(z.string()),
+319:   reasoning: z.union(THINKING_LEVELS),
+320:   thinkingBudgets,
+321:   cacheRetention: z.union(['none', 'short', 'long']),
+322:   transport: z.union(['sse', 'websocket', 'websocket-cached', 'auto']),
+323:   timeoutMs: z.natural(),
+324:   websocketConnectTimeoutMs: z.natural(),
+325:   streamIdleTimeoutMs: z.number().min(Number.MIN_VALUE).max(MAX_TIMER_DELAY_MS).default(DEFAULT_STREAM_IDLE_TIMEOUT_MS),
+326:   maxRequestImageBytes: z.number().step(1).min(1).default(DEFAULT_MAX_REQUEST_IMAGE_BYTES),
+327:   requestImagePixelBudget: z.number().step(1).min(1).default(DEFAULT_REQUEST_IMAGE_PIXEL_BUDGET),
+328:   requestImageMaxBytes: z.number().step(1).min(1).default(DEFAULT_REQUEST_IMAGE_MAX_BYTES),
+329:   retryPolicy: RetryPolicySchema,
+330: })
+331: 
+332: /** Runtime schema for {@link Config}. */
+333: export const Config: z<Config> = z.object({
+334:   providers: z.dict(profile).default({}),
+335: })
+336: 
+337: /**
+338:  * Reject a section this adapter could not serve. Registered as the settings
+339:  * namespace's validator, so an unserviceable profile is refused where it is
+340:  * *written* — `settings.mutate` answers `settings-rejected` with the offending
+341:  * route and model named — instead of being stored and then quietly disabling
+342:  * every route in the namespace. It stays a validator rather than a schema
+343:  * transform because the schema is also the shape a configuration surface
+344:  * renders and the value an absent section resolves to; wrapping it would break
+345:  * both.
+346:  * @param config - the resolved section to check.
+347:  * @throws Error naming the route and model that cannot be served.
+348:  */
+349: export function assertServiceable(config: Config): void {
+350:   resolveProfiles(config.providers)
+351: }
+352: 
+353: /** Reject removed pre-release profile fields and name their replacements. */
+354: function rejectRemovedFields(provider: string, source: PiAiProviderProfile): void {
+355:   const legacy = source as PiAiProviderProfile & {
+356:     provider?: unknown
+357:     maxRetries?: unknown
+358:     maxRetryDelayMs?: unknown
+359:   }
+360:   if ('provider' in legacy) {
+361:     throw new Error(`llm-pi-ai: provider "${provider}" sets "provider", which moved to the providers dict key`)
+362:   }
+363:   if ('maxRetries' in legacy || 'maxRetryDelayMs' in legacy) {
+364:     throw new Error(
+365:       `llm-pi-ai: provider "${provider}" sets maxRetries or maxRetryDelayMs, which were removed;`
+366:       + ' compose agent recovery with dsh-llm-retry',
+367:     )
+368:   }
+369: }
+370: 
+371: /**
+372:  * Validate profiles and return a detached route-keyed map suitable for
+373:  * per-request reads. This is the one explicit resolve step, so an omitted dict
+374:  * resolves to the empty (dormant) route set here rather than through a hidden
+375:  * fallback, and each route's models and pi-ai provider are materialized once.
+376:  * @param providers - configured provider profiles keyed by route.
+377:  * @returns validated profiles in configuration order.
+378:  */
+379: export function resolveProfiles(
+380:   providers: Readonly<Record<string, PiAiProviderProfile>> | undefined,
+381: ): Map<string, ResolvedPiAiProviderProfile> {
+382:   if (Array.isArray(providers)) {
+383:     throw new Error('llm-pi-ai: providers is now a dict keyed by provider route, not an array of profiles')
+384:   }
+385:   const entries = Object.entries(providers ?? {})
+386:   const resolved = new Map<string, ResolvedPiAiProviderProfile>()
+387:   for (const [provider, source] of entries) {
+388:     rejectRemovedFields(provider, source)
+389:     if (provider.length === 0) throw new Error('llm-pi-ai: provider names must be non-empty')
+390:     if (source.baseURL !== undefined && source.baseURL.length === 0) {
+391:       throw new Error(`llm-pi-ai: provider "${provider}" has an empty baseURL`)
+392:     }
+393:     if (source.displayName !== undefined && source.displayName.length === 0) {
+394:       throw new Error(`llm-pi-ai: provider "${provider}" has an empty displayName`)
+395:     }
+396:     const streamIdleTimeoutMs = source.streamIdleTimeoutMs ?? DEFAULT_STREAM_IDLE_TIMEOUT_MS
+397:     if (!Number.isFinite(streamIdleTimeoutMs)
+398:       || streamIdleTimeoutMs <= 0
+399:       || streamIdleTimeoutMs > MAX_TIMER_DELAY_MS) {
+400:       throw new Error(
+401:         `llm-pi-ai: provider "${provider}" streamIdleTimeoutMs must be a positive finite number no greater than ${MAX_TIMER_DELAY_MS}`,
+402:       )
+403:     }
+404:     const maxRequestImageBytes = source.maxRequestImageBytes ?? DEFAULT_MAX_REQUEST_IMAGE_BYTES
+405:     if (!Number.isInteger(maxRequestImageBytes) || maxRequestImageBytes <= 0) {
+406:       throw new Error(`llm-pi-ai: provider "${provider}" maxRequestImageBytes must be a positive integer`)
+407:     }
+408:     const requestImagePixelBudget = source.requestImagePixelBudget ?? DEFAULT_REQUEST_IMAGE_PIXEL_BUDGET
+409:     if (!Number.isSafeInteger(requestImagePixelBudget) || requestImagePixelBudget <= 0) {
+410:       throw new Error(`llm-pi-ai: provider "${provider}" requestImagePixelBudget must be a positive safe integer`)
+411:     }
+412:     const requestImageMaxBytes = source.requestImageMaxBytes ?? DEFAULT_REQUEST_IMAGE_MAX_BYTES
+413:     if (!Number.isSafeInteger(requestImageMaxBytes) || requestImageMaxBytes <= 0) {
+414:       throw new Error(`llm-pi-ai: provider "${provider}" requestImageMaxBytes must be a positive safe integer`)
+415:     }
+416:     // Detached from the configuration object because pi-ai types `Model.input`
+417:     // mutable. The schema's explicit default covers an absent key, so an empty
+418:     // list here is always one someone typed — and unlike an entry's, nothing
+419:     // below it can answer instead — so it is refused rather than read as "no
+420:     // answer".
+421:     const defaultInput = [...source.defaultInput ?? DEFAULT_INPUT]
+422:     if (defaultInput.length === 0) {
+423:       throw new Error(`llm-pi-ai: provider "${provider}" defaultInput must name at least one modality`)
+424:     }
+425:     // The route key, not the installed provider's own name: the directory has
+426:     // always shown route keys, and a catalog route must not silently rename
+427:     // itself on every configuration surface just because it gained a profile.
+428:     const displayName = source.displayName ?? provider
+429:     const catalog = resolveRouteModels({
+430:       provider,
+431:       ...source.api === undefined ? {} : { api: source.api },
+432:       ...source.baseURL === undefined ? {} : { baseURL: source.baseURL },
+433:       ...source.models === undefined ? {} : { models: source.models },
+434:       ...source.modelOverrides === undefined ? {} : { modelOverrides: source.modelOverrides },
+435:       ...source.compat === undefined ? {} : { compat: source.compat },
+436:       defaultInput,
+437:       defaultContextWindow: source.defaultContextWindow ?? DEFAULT_CONTEXT_WINDOW,
+438:       defaultMaxTokens: source.defaultMaxTokens ?? DEFAULT_MAX_TOKENS,
+439:     })
+440:     const { apiKeyEnv, retryPolicy, models: _models, displayName: _displayName, ...rest } = source
+441:     resolved.set(provider, {
+442:       ...rest,
+443:       provider,
+444:       displayName,
+445:       ...apiKeyEnv === undefined ? {} : { apiKeyEnv: credentialRef(apiKeyEnv) },
+446:       streamIdleTimeoutMs,
+447:       maxRequestImageBytes,
+448:       requestImagePixelBudget,
+449:       requestImageMaxBytes,
+
+(Showing lines 270-449 of 465. Use offset=450 to continue.)
+</content>

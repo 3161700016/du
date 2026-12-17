@@ -1,0 +1,3 @@
+[du-archive] 2026-11-03T192919+08:00 | role=assistant | blocks=reasoning,text,tool-call
+────────────
+日志一直写到10月18日，新本体重构成了十一个部分。最后三份关键读物：大脑工程文档、项目索引、他写我的想法。

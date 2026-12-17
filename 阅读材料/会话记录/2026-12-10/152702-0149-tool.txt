@@ -1,0 +1,95 @@
+[du-archive] 2026-12-10T152702+08:00 | role=tool | blocks=text
+────────────
+openExternal none in account region
+shell.open none in account region
+
+== authorize_url 29079
+().int(),
+		biz_data: z.unknown()
+	})
+});
+/** Successful initialization response. */
+const initialization = z.object({
+	authorize_url: z.url(),
+	authorize_id: z.string().min(1),
+	expires_in: z.number().positive()
+});
+/** Successful code exchange response. */
+const exchange = z.object({
+	token: z.string().regex(/^[\x21-\x7e]+$/),
+	authorized_url: z.url(),
+	user: z.unknown().optional()
+});
+/**
+* Read one bounded platform response with stable, non-secret diagnostics.
+* @param or
+
+== authorize_url 62708
+rue });
+			if (!init.success) this.rejectPayload("auth_init", init.error);
+			const authorizeUrl = browserUrl(init.data.authorize_url, this.origin, "/dsh/authorize", this.rewriteBrowserOrigin);
+			authorizeId = init.data.authorize_id;
+			signal.throwIfAborted();
+			const now = Date.now();
+			expiresAt = Math.min(expiresAt, now + init.data.expires_in * 1e3);
+			const remaining = expiresAt - now;
+			if (remaining <= 0) {
+				deadline.abort();
+				signal.throwIfAborted();
+			}
+	
+
+== authorize_url 99874
+ess)
+                this.rejectPayload('auth_init', init.error);
+            const authorizeUrl = browserUrl(init.data.authorize_url, this.origin, '/dsh/authorize', this.rewriteBrowserOrigin);
+            authorizeId = init.data.authorize_id;
+            signal.throwIfAborted();
+            const now = Date.now();
+            expiresAt = Math.min(expiresAt, now + init.data.expires_in * 1000);
+            const remaining = expiresAt - now;
+            if (remaining <= 0) {
+  
+
+== browserUrl 27175
+ted browser pages to the configured development origin.
+* @returns normalized URL on the configured origin.
+*/
+function browserUrl(value, origin, path, rewriteOrigin = false) {
+	let url;
+	try {
+		url = new URL(value);
+	} catch {
+		console.info("[deepseek-account] browser URL rejected", {
+			path,
+			reason: "invalid-url"
+		});
+		throw new PlatformAuthError("protocol");
+	}
+	const allowedOrigin = url.origin === origin || rewriteOrigin && url.protocol === "https:";
+	if (!allowed
+
+== browserUrl 62687
+rs), { reportInput: true });
+			if (!init.success) this.rejectPayload("auth_init", init.error);
+			const authorizeUrl = browserUrl(init.data.authorize_url, this.origin, "/dsh/authorize", this.rewriteBrowserOrigin);
+			authorizeId = init.data.authorize_id;
+			signal.throwIfAborted();
+			const now = Date.now();
+			expiresAt = Math.min(expiresAt, now + init.data.expires_in * 1e3);
+			const remaining = expiresAt - now;
+			if (remaining <= 0) {
+				deadline.abort();
+				signal.thr
+
+== browserUrl 64143
+t: true });
+			if (!result.success) this.rejectPayload("auth_exchange", result.error);
+			const completionUrl = new URL(browserUrl(result.data.authorized_url, this.origin, "/dsh/authorized", this.rewriteBrowserOrigin));
+			completionUrl.searchParams.set("login_source", attempt.loginSource);
+			attempt.completionUrl = completionUrl.href;
+			if (Date.now() >= expiresAt) deadline.abort();
+			signal.throwIfAborted();
+			if (result.data.user != null) try {
+				attempt.initialProfi
+

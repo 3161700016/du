@@ -1,0 +1,4 @@
+[du-archive] 2026-12-07T184925+08:00 | role=user | blocks=text,text
+────────────
+"C:\Users\31617\Desktop\srtp\结题\刘思雨组会pptx.pptx"提取ppt里的全部图片，存到"C:\Users\31617\Desktop\srtp\结题\ppt图片"，编号页数-序号重命名即可
+[时间锚点] 当前本地时间：2026-12-07 18:49:23 (+08:00 星期一)

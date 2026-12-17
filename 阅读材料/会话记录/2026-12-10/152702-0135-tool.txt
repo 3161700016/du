@@ -1,0 +1,9 @@
+[du-archive] 2026-12-10T152702+08:00 | role=tool | blocks=text
+────────────
+Found 2 matches
+
+D:\DeepSeekHarness\packages\credentials\authorization\README.md
+Line 75: - **Nothing revokes** — signing out is `ctx.credentials.deleteRecord(key)`, which forgets the local record without telling the issuer. A provider that needs a server-side revoke has no place to declare it yet.
+
+D:\DeepSeekHarness\packages\llm\llm-pi-ai\README.md
+Line 203: - **A sign-in lives only in the process that started it** — an authorization attempt is not durable, so reloading the page mid-login abandons it and the human starts over. Signing out is `deleteRecord` on the stored record, which forgets it locally without telling the issuer.

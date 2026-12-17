@@ -1,0 +1,3 @@
+[du-archive] 2026-12-15T135319+08:00 | role=tool | blocks=text
+────────────
+{"path":"C:\\Users\\31617\\Desktop\\光学实验\\实验六-光电探测器应用技术实验\\实验报告LaTeX\\build_sections.py","before":"# -*- coding: utf-8 -*-\n\"\"\"把审阅通过的 Markdown 报告转换为 LaTeX sections/*.tex。\"\"\"\nfrom __future__ import annotations\nimport re\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\nMD = HERE.parent / \"实验六-实验报告.md\"\nSECTIONS = HERE / \"sections\"\nSECTIONS.mkdir(exist_ok=True)\n\n\ndef protect_inline_math(text: str):\n    tokens = []\n\n    def repl(m):\n        tokens.append(m.gro

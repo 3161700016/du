@@ -1,0 +1,16 @@
+[du-archive] 2026-10-30T180630+08:00 | role=tool | blocks=text
+────────────
+id: l3kernel
+title: LaTeX3 programming conventions
+version: 
+isInstalled: true
+=== latex pkg ===
+miktex : 
+At line:1 char:225
++ ... e-Output '=== latex pkg ==='; miktex packages info latex 2>&1 | Selec ...
++                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Sorry, but: The requested package is unknown.
+

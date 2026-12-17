@@ -1,0 +1,31 @@
+[du-archive] 2026-12-17T212532+08:00 | role=tool | blocks=text
+────────────
+
+Mode   LastWriteTime         Length Name           
+----   -------------         ------ ----           
+d----- 10/22/2026 7:50:23 PM        figures        
+d----- 10/22/2026 7:52:06 PM        sections       
+-a---- 11/2/2026 8:26:15 PM  1447   AGENTS.md      
+-a---- 10/22/2026 8:11:21 PM 178341 main.pdf       
+-a---- 10/22/2026 7:51:45 PM 578    main.tex       
+-a---- 11/2/2026 8:26:03 PM  5884   README.md      
+-a---- 10/22/2026 8:10:18 PM 5036   ustbphyslab.cls
+
+
+
+--- xelatex ---
+C:\Users\31617\AppData\Local\Programs\MiKTeX\miktex\bin\x64\xelatex.exe
+MiKTeX-XeTeX 4.18 (MiKTeX 26.5)
+© 1994-2008 SIL International, © 2009-2026 Jonathan Kew, © 2010-2012 Hàn Thế Thành, © 2012-2013 Khaled Hosny
+--- tools ---
+inkscape: 
+magick: 
+rsvg-convert: 
+msedge: 
+chrome: 
+pandoc: 
+latexmk: C:\Users\31617\AppData\Local\Programs\MiKTeX\miktex\bin\x64\latexmk.exe
+--- python cairosvg ---
+cairosvg False
+svglib False
+
