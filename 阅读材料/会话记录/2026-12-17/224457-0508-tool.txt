@@ -1,0 +1,5 @@
+[du-archive] 2026-12-17T224457+08:00 | role=tool | blocks=text
+────────────
+InfoLens LFS objects: 46 missing: 32
+missing count=32
+

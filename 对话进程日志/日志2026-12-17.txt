@@ -112,3 +112,10 @@
 - Git LFS：缺对象 `dallas_3s.gif`（oid e9b9ed2c…，485900 B）从 InfoLens 上游 LFS 补回，SHA256 校验一致，放入 `.git/lfs/objects`；push 阻塞解除。
 - 待 commit + push（回执后续补记）。
 - 示例、讲稿、网页资产未改；freefall 仅在桌面，未入仓库。
+
+## 十四、收束回执
+- 本地 commit `bf17b60f` 已生成（3426 files changed，90915 insertions）：今日全部记忆/协议/目录/日志/12-01 盘点/归档/报告相关变更入 commit。Soul 36,958 字符。
+- Git LFS：46/46 对象已补齐并上传（InfoLens 上游 LFS：14 images + 32 audio/icons 等；`.git/lfs/objects` 已存，SHA256 逐一校验）。LFS 阻塞解除。
+- Push 被 GitHub Push Protection 拦住：归档含真实 API key——DeepSeek key 在 2026-12-07/12-10 的 tool 输出，OpenRouter key 在 2026-10-04 及 2026-12-07/12-10 的归档；涉及本地 commit `265d5f39` 与 `bf17b60f`。未点击 allow，未 rewrite/force。远端仍在 `ae329d7d`。
+- 候久阳决定：推荐先轮换/作废这两个 key，再清洗本地提交链（至少 265d5f39 之后的提交）后推；或在 GitHub 页面明确 allow（不建议，密钥会公开）。未擅自改写历史。
+- 总账已记：报告 [x]；新增 push-secret 阻塞待决项。收束日志/总账/目录均已入本地 commit。

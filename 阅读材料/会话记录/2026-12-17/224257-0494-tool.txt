@@ -1,0 +1,60 @@
+[du-archive] 2026-12-17T224257+08:00 | role=tool | blocks=text
+────────────
+--- 9550edb0 tree ---
+--- 5b52312c tree ---
+100644 blob 7abff2533acac1bc768203ee3d24309fcde381d3	项目/笔默/高亮阅读引导/InfoLens-原理速览.md
+100644 blob 953908e7300307564e995f6189d5fc88a6d926bc	项目/笔默/高亮阅读引导/InfoLens/.cursorindexingignore
+100644 blob 393377305357b5113a8d9dc1521bfd17e8d3d01d	项目/笔默/高亮阅读引导/InfoLens/.dockerignore
+100644 blob 16e4e89e8a90331255bcbb8891c53686a6a63edc	项目/笔默/高亮阅读引导/InfoLens/.gitattributes
+100644 blob e7f1ec6abd905961c56c1357f06dfb7fdd2018dc	项目/笔默/高亮阅读引导/InfoLens/.github/workflows/client-tests.yml
+100644 blob 2d3adb7a4916ffd7cd29f014e3b3758fccc82eb4	项目/笔默/高亮阅读引导/InfoLens/.github/workflows/deploy-edge.yml
+100644 blob 4b09f4034d6a4e9da483e6e3b876b83766cf4eb1	项目/笔默/高亮阅读引导/InfoLens/.github/workflows/github-pages.yml
+100644 blob 6cb8d2dcd6fb6ff1056bbec7ed264f8ededfbc9b	项目/笔默/高亮阅读引导/InfoLens/.github/workflows/sync-hf-spaces.yml
+100644 blob 5eb848e94ce7621447d9a2d73bf1bdfcb44e2701	项目/笔默/高亮阅读引导/InfoLens/.gitignore
+100644 blob 76d0e4a366800f5b108748643e390639413afd6e	项目/笔默/高亮阅读引导/InfoLens/Dockerfile
+100644 blob 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64	项目/笔默/高亮阅读引导/InfoLens/LICENSE
+100644 blob ec07fd41ce4d0e4898d391fd92897ac5a57c0c5b	项目/笔默/高亮阅读引导/InfoLens/NOTICE
+100644 blob 222cf12353a9118558f45788abfa1e70f21e7d6d	项目/笔默/高亮阅读引导/InfoLens/README.md
+100644 blob bf5300ea08067f0b3a20456ebe607cf64e50597b	项目/笔默/高亮阅读引导/InfoLens/backend/__init__.py
+100644 blob 3f9d422728c85d5ae8fde1f2ff36ad140622fee3	项目/笔默/高亮阅读引导/InfoLens/backend/api/__init__.py
+100644 blob da3c75c180844905a7768eba29533ba9d472cdf6	项目/笔默/高亮阅读引导/InfoLens/backend/api/analyze.py
+100644 blob b9924f488c5ba08a12a4177a8602d0d0204f0d54	项目/笔默/高亮阅读引导/InfoLens/backend/api/analyze_semantic.py
+100644 blob 028148cbf9825cda193e59badbdce02c80ca91f1	项目/笔默/高亮阅读引导/InfoLens/backend/api/client_activity.py
+100644 blob efc60f0cd4b19157b42fd626fd81f9aed52c2fc8	项目/笔默/高亮阅读引导/InfoLens/backend/api/demo.py
+100644 blob 26e0203b5cea3c8583313f7ea22b27e9aabc4456	项目/笔默/高亮阅读引导/InfoLens/backend/api/extension_usage.py
+--- show at 5b52312c path image ---
+version https://git-lfs.github.com/spec/v1
+oid sha256:e1c59e7f14601ab0a05b932ea3498d6a67833b6ff874ba7a8e70b344da42ae8a
+size 480912
+--- log names ---
+9550edb0 日志2026-10-18 收束 + 版心立项与公众号三稿
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/README.md
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/attribute-dark.png
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/attribute.png
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/chat-dark.png
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/chat.png
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/dag-cot.gif
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/dag-cot.mov
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/dag-dark.gif
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/dag-dark.mov
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/dag-spiral.mov
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/dag.mov
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/dallas_3s.gif
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/highlight-dark.png
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/highlight.png
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/social/github-dark.svg
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/social/github.svg
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/social/home-dark.svg
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/social/home.svg
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/social/huggingface.svg
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/social/xiaohongshu.svg
+D	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/小型宣传图块.png
+a66042d9 日志2026-10-04 收束 + 十七日欠账清理（09-18/09-19/09-22 三日日志与产出补账）·du-base 装进 desktop profile·09-30 DSH 源码侦察考古·1.3GB 模型权重入 .gitignore
+A	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/README.md
+A	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/attribute-dark.png
+A	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/attribute.png
+A	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/chat-dark.png
+A	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/chat.png
+A	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/dag-cot.gif
+A	项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/dag-cot.mov
+[exit code: 1]

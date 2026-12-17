@@ -1,0 +1,82 @@
+[du-archive] 2026-12-17T224748+08:00 | role=tool | blocks=text
+────────────
+Uploading LFS objects: 100% (46/46), 2.3 MB | 0 B/s, done.
+git : remote: error: GH013: Repository rule violations found for refs/heads/master.        
+At line:1 char:211
++ ... /3161700016/du.git/info/lfs.locksverify' false; git push 2>&1 | Out-S ...
++                                                     ~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (remote: error: ...master.        :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+remote: 
+remote: - GITHUB PUSH PROTECTION        
+remote:   —————————————————————————————————————————        
+remote:     Resolve the following violations before pushing again        
+remote: 
+remote:     - Push cannot contain secrets        
+remote: 
+remote:             
+remote:      (?) Learn how to resolve a blocked push        
+remote:      https://docs.github.com/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/wor
+king-with-push-protection-from-the-command-line#resolving-a-blocked-push        
+remote:             
+remote:      (?) This repository does not have Secret Scanning enabled, but is eligible. Enable Secret Scanning to 
+view and manage detected secrets.        
+remote:      Visit the repository settings page, https://github.com/3161700016/du/settings/security_analysis        
+remote:             
+remote:             
+remote:       —— DeepSeek API Key ——————————————————————————————————        
+remote:        locations:        
+remote:          - commit: bf17b60f7b48c0c16188ccce9c26e1326eae1f5d        
+remote:            path: 阅读材料/会话记录/2026-12-07/142913-0013-tool.txt:8        
+remote:          - commit: bf17b60f7b48c0c16188ccce9c26e1326eae1f5d        
+remote:            path: 阅读材料/会话记录/2026-12-07/143726-0062-tool.txt:8        
+remote:          - commit: bf17b60f7b48c0c16188ccce9c26e1326eae1f5d        
+remote:            path: 阅读材料/会话记录/2026-12-07/145534-0016-tool.txt:8        
+remote:          - commit: bf17b60f7b48c0c16188ccce9c26e1326eae1f5d        
+remote:            path: 阅读材料/会话记录/2026-12-07/185508-0190-tool.txt:8        
+remote:          - commit: bf17b60f7b48c0c16188ccce9c26e1326eae1f5d        
+remote:            path: 阅读材料/会话记录/2026-12-10/145748-0010-tool.txt:9        
+remote:             
+remote:        (?) To push, remove secret from commit(s) or follow this URL to allow the secret.        
+remote:        https://github.com/3161700016/du/security/secret-scanning/unblock-secret/3NbbvcE5hlG0paVCUg0miZCYqBs    
+    
+remote:             
+remote:             
+remote:       —— OpenRouter API Key ————————————————————————————————        
+remote:        locations:        
+remote:          - commit: 265d5f39953386faa86d3d44632c00f64abab4af        
+remote:            path: 阅读材料/会话记录/2026-10-04/214632-0254-tool.txt:47        
+remote:          - commit: 265d5f39953386faa86d3d44632c00f64abab4af        
+remote:            path: 阅读材料/会话记录/2026-10-04/223759-0033-tool.txt:47        
+remote:          - commit: bf17b60f7b48c0c16188ccce9c26e1326eae1f5d        
+remote:            path: 阅读材料/会话记录/2026-12-07/142913-0013-tool.txt:11        
+remote:          - commit: bf17b60f7b48c0c16188ccce9c26e1326eae1f5d        
+remote:            path: 阅读材料/会话记录/2026-12-07/143726-0062-tool.txt:11        
+remote:          - commit: bf17b60f7b48c0c16188ccce9c26e1326eae1f5d        
+remote:            path: 阅读材料/会话记录/2026-12-10/145748-0010-tool.txt:12        
+remote:             
+remote:        (?) To push, remove secret from commit(s) or follow this URL to allow the secret.        
+remote:        https://github.com/3161700016/du/security/secret-scanning/unblock-secret/3Nbbvd11SMn7MUl2cSBVLZ7mYSO    
+    
+remote:             
+remote: 
+remote: 
+To https://github.com/3161700016/du.git
+ ! [remote rejected]   master -> master (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/3161700016/du.git'
+
+exit=1
+--- remote head ---
+git : fatal: unable to access 'https://github.com/3161700016/du.git/': schannel: failed to receive handshake, SSL/TLS 
+connection failed
+At line:1 char:284
++ ... remote head ---"; git ls-remote origin refs/heads/master 2>&1 | Out-S ...
++                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: unable t...nnection failed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+--- branch ---
+* master bf17b60f [origin/master: ahead 5] 日志2026-12-17 收束 + 轻量启动·表达原则·freefall·低温物理报告
+

@@ -1,0 +1,20 @@
+[du-archive] 2026-12-17T224654+08:00 | role=tool | blocks=text
+────────────
+git : Remote "origin" does not support the Git LFS locking API. Consider disabling it with:
+At line:1 char:129
++ ... ding = [System.Text.UTF8Encoding]::new($false); git push 2>&1 | Out-S ...
++                                                     ~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Remote "origin"...abling it with::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  $ git config lfs.https://github.com/3161700016/du.git/info/lfs.locksverify false
+Post "https://github.com/3161700016/du.git/info/lfs/locks/verify": EOF
+error: failed to push some refs to 'https://github.com/3161700016/du.git'
+
+exit=1
+--- remote head ---
+ae329d7d7c84a48be6f37442a55a4e5042ea5a00	refs/heads/master
+
+--- branch ---
+* master bf17b60f [origin/master: ahead 5] 日志2026-12-17 收束 + 轻量启动·表达原则·freefall·低温物理报告
+

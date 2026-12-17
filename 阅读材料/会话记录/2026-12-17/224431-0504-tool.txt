@@ -1,0 +1,87 @@
+[du-archive] 2026-12-17T224431+08:00 | role=tool | blocks=text
+────────────
+LFS objects under InfoLens: 46
+MISSING 99551 e0ce6732474d3f56c6e606e8820d022e7b00bd3f65430087a6116abf05291d35 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/client/src/assets/audio/lightning-strike-crack.mp3
+MISSING 72538 570c496701eca9c59d09e0bdcb79029b2357129873e799a77083612146132db0 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/client/src/assets/audio/thunder-rumble-bg.mp3
+MISSING 403 043c12a53a39252e7aee00d8c4f8c29ca24392ba7150205cc2e0edd9b5722333 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon128.png
+MISSING 167 11812714ca5ba49a0ae15abbab1a1bd9064eb480264f8092d1103ea9da76cee0 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon16-busy-1.png
+MISSING 172 dac04b4d085f8793ee9fa37396bf5269d4b4fb1cd6c58e19080d620d6d3c7811 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon16-busy-2.png
+MISSING 172 a9fa87a663fb85df7fa67fa2b78a94d230a1b4868fbf074ebf4bfea274ac1c25 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon16-busy-3.png
+MISSING 171 0a02402d4788721a7cfffde637ec46bce2297217a26c83f84090b8fef04bbc49 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon16-busy-4.png
+MISSING 168 183febaa503031a92ef73348ce9f08941af665a5baa4a1f41b6cc942c42fe278 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon16-busy-5.png
+MISSING 162 d65b1752b1ffe6f3f211ce56b31eca8ead1ce306bd4c88d592dcd82a9f59a01f ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon16-busy-6.png
+MISSING 160 af89a026967ce90a35bf303d98b70c3541bd7bf94b659f58f69eb6d465025323 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon16-busy-7.png
+MISSING 162 9a3ceb82324e723c1921427e91376e4008d48dff290ebe3decbb936c4c73f7a8 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon16-busy.png
+MISSING 311 ae9edc91a6622d1dbc4a18c9ded8c0c53bdb3458e2f0fce13a4be05691618592 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon16-dot.png
+MISSING 531 639b5452f2087aed025a3997b24227a6d46d44d1311921a8e8d0b36fef7323b8 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon16-on.png
+MISSING 157 1a0e676d0f92152ff512692cbc31163d8428c9153d770b5b30656f1c8f908297 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon16.png
+MISSING 194 7a19f1112b994994c2ac8028f2ecc2c044f89d536dd04cb373e813d409632e95 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon32-busy-1.png
+MISSING 191 eedfb1d95f2b1c53d9768d13966a144729ed155a1fff9d7ebb59c8f9d04138ce ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon32-busy-2.png
+MISSING 196 ca5d13222b86c253cc594e17abec11817926a37628f70115c6f71fc097601450 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon32-busy-3.png
+MISSING 190 cde05f826e4bbd1affbcdf05a155679ffa6f1145f45b142d9d7dcd252760e27f ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon32-busy-4.png
+MISSING 196 a58d45fbdebb1ea94d856e1a9dedb95996a4f4aba3942ce0149100a2a3d21c3c ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon32-busy-5.png
+MISSING 188 16386c31baf4a02a917ea441d2a4580821be9708ae002133305b4479775d1d0e ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon32-busy-6.png
+MISSING 189 98c23e75fd83074f63c48fafb48cce4bb041ab4275ab55341bcf3cdad6dabb72 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon32-busy-7.png
+MISSING 187 1dbfd4061e719c0a6d7de94f759113dc363de3f87a5e41bff815152da0c29718 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon32-busy.png
+MISSING 518 51088b5c6203bbcfa59f18941011197e4e39b7e62f67ff7da28f6b6974074bad ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon32-dot.png
+MISSING 1110 4e839b0d71fb23e09f471a0207a418df73bcadd96b9cdf300e39a0e84d4f5bcf ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon32-on.png
+MISSING 182 ae0e6190625464d3104be498a0bcdb65ce064952b1e3beaee55b0faddead2f4a ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon32.png
+MISSING 222 b24b126f163b10ab3584d5d6f0c52eea2c3e8f9b97b60dc49bd7d420c6076778 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/info-highlight/icons/icon48.png
+MISSING 9319 2b36f329d6dbaa02000aee49ec9cc4205a0897a887c546669edfdb75fc15620d ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/semantic-highlight/icons/icon128.png
+MISSING 791 0b62403968276856bce3b3cbbf5ecb4def5fca69da2d2d7533ae1bf43b7e0efb ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/semantic-highlight/icons/icon16-dot.png
+MISSING 720 a219793396a20512547b7a3739b51bde513c338f4c931fb4df4bd8b334b5e19f ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/semantic-highlight/icons/icon16.png
+MISSING 2027 a27aa67b800906e503a380048b55b11f083cdea977d404fadf7da7af92c3b797 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/semantic-highlight/icons/icon32-dot.png
+MISSING 1847 bfcd8ea332bcb0ab6676e8d3992054dcf19e2c5d3d80552caac6ad9a5327ed32 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/semantic-highlight/icons/icon32.png
+MISSING 3090 e5ab5d731f6af458fe04961ab603c9fcac63395bf3e1d10fa9e47be0c97b7d29 ��Ŀ/��Ĭ/�����Ķ�����/InfoLens/extension/semantic-highlight/icons/icon48.png
+missing: 32
+[stderr]
+Traceback (most recent call last):
+  File "C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\urllib\request.py", line 1344, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+  File "C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\http\client.py", line 1386, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+  File "C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\http\client.py", line 1432, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+  File "C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\http\client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\http\client.py", line 1141, in _send_output
+    self.send(msg)
+  File "C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\http\client.py", line 1085, in send
+    self.connect()
+  File "C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\http\client.py", line 1527, in connect
+    self.sock = self._context.wrap_socket(self.sock,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\ssl.py", line 1041, in _create
+    self.do_handshake()
+  File "C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\ssl.py", line 1319, in do_handshake
+    self._sslobj.do_handshake()
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get issuer certificate (_ssl.c:1010)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\31617\Desktop\��\_lfs_fetch_all.py", line 50, in <module>
+    with urllib.request.urlopen(req, timeout=60) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\urllib\request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\urllib\request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\urllib\request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\urllib\request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\urllib\request.py", line 1392, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\31617\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\urllib\request.py", line 1347, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get issuer certificate (_ssl.c:1010)>
+[exit code: 1]

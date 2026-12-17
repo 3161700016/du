@@ -1,0 +1,25 @@
+[du-archive] 2026-12-17T224632+08:00 | role=tool | blocks=text
+────────────
+Uploading LFS objects: 100% (46/46), 2.3 MB | 244 KB/s, done.
+git : error: RPC failed; HTTP 408 curl 22 The requested URL returned error: 408
+At line:1 char:242
++ ... ing.json' -Force -ErrorAction SilentlyContinue; git push 2>&1 | Out-S ...
++                                                     ~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: RPC fail...rned error: 408:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+send-pack: unexpected disconnect while reading sideband packet
+fatal: the remote end hung up unexpectedly
+Everything up-to-date
+
+exit=1
+--- branch status ---
+* master bf17b60f [origin/master: ahead 5] 日志2026-12-17 收束 + 轻量启动·表达原则·freefall·低温物理报告
+--- status count ---
+27
+ M "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/\350\247\246\350\277\271/2026-12-17.jsonl"
+?? "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/2026-12-17/224212-0485-assistant.txt"
+?? "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/2026-12-17/224212-0486-tool.txt"
+?? "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/2026-12-17/224226-0487-assistant.txt"
+?? "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/2026-12-17/224226-0488-tool.txt"
+[exit code: 1]

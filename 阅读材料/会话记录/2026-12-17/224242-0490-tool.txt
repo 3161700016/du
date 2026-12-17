@@ -1,0 +1,16 @@
+[du-archive] 2026-12-17T224242+08:00 | role=tool | blocks=text
+────────────
+--- git log InfoLens images ---
+9550edb0 日志2026-10-18 收束 + 版心立项与公众号三稿
+a66042d9 日志2026-10-04 收束 + 十七日欠账清理（09-18/09-19/09-22 三日日志与产出补账）·du-base 装进 desktop profile·09-30 DSH 源码侦察考古·1.3GB 模型权重入 .gitignore
+--- find dag-dark pointer file ---
+
+FullName                                                                        Length
+--------                                                                        ------
+C:\Users\31617\Desktop\项目\高亮阅读引导\InfoLens\client\src\assets\images\dag-dark.gif    131
+
+
+
+--- current repo pointer? ---
+
+

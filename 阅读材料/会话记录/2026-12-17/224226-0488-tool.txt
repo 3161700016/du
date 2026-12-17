@@ -1,0 +1,19 @@
+[du-archive] 2026-12-17T224226+08:00 | role=tool | blocks=text
+────────────
+Git LFS upload failed:
+Uploading LFS objects:   0% (0/46), 0 B | 0 B/s, done.
+  (missing) 项目/笔默/高亮阅读引导/InfoLens/client/src/assets/images/dag-dark.gif (e1c59e7f14601ab0a05b932ea3498d6a67833b6ff874ba7a8e70b344da42ae8a)
+hint: Your push was rejected due to missing or corrupt local objects.
+hint: You can disable this check with: `git config lfs.allowincompletepush true`
+git : error: failed to push some refs to 'https://github.com/3161700016/du.git'
+At line:1 char:129
++ ... ding = [System.Text.UTF8Encoding]::new($false); git push 2>&1 | Out-S ...
++                                                     ~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: failed t...1700016/du.git':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+exit=1
+--- branch status ---
+* master bf17b60f [origin/master: ahead 5] 日志2026-12-17 收束 + 轻量启动·表达原则·freefall·低温物理报告
+

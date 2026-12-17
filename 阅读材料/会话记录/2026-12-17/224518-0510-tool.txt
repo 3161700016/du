@@ -1,0 +1,4 @@
+[du-archive] 2026-12-17T224518+08:00 | role=tool | blocks=text
+────────────
+downloaded=32 failed=0
+

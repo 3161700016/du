@@ -1,0 +1,390 @@
+[du-archive] 2026-12-17T224212+08:00 | role=tool | blocks=text
+────────────
+--- staged summary ---
+ ...00\232\347\224\250\350\247\204\350\214\203.lnk" |  Bin 0 -> 695 bytes
+ "\351\241\271\347\233\256/reverese-anything.lnk"   |  Bin 0 -> 672 bytes
+ "\351\241\271\347\233\256/srtp.lnk"                |  Bin 0 -> 581 bytes
+ "\351\241\271\347\233\256/\344\271\246.lnk"        |  Bin 0 -> 547 bytes
+ ...345\205\254\344\274\227\345\217\267 - Copy.lnk" |  Bin 0 -> 666 bytes
+ ...41\214\351\235\242\351\241\271\347\233\256.lnk" |  Bin 0 -> 577 bytes
+ ...241\271\347\233\256\347\264\242\345\274\225.md" |   61 +
+ .../du-base-health.txt"                            |    2 +-
+ ...\251\347\220\206\345\256\236\351\252\214IV.lnk" |  Bin 0 -> 617 bytes
+ ...24\265\345\212\250\345\212\233\345\255\246.lnk" |  Bin 0 -> 593 bytes
+ ...46\350\257\276\344\273\2662026\347\247\213.lnk" |  Bin 0 -> 647 bytes
+ 3426 files changed, 90915 insertions(+), 29 deletions(-)
+--- commit ---
+ create mode 100644 "\351\241\271\347\233\256/\345\244\247\345\255\246\350\213\261\350\257\255\345\205\254\344\274\227\345\217\267 - Copy.lnk"
+ create mode 100644 "\351\241\271\347\233\256/\346\241\214\351\235\242\351\241\271\347\233\256.lnk"
+ create mode 100644 "\351\241\271\347\233\256/\346\241\214\351\235\242\351\241\271\347\233\256\347\264\242\345\274\225.md"
+ create mode 100644 "\351\241\271\347\233\256/\347\220\206\347\247\221\347\211\251\347\220\206\345\256\236\351\252\214IV.lnk"
+ create mode 100644 "\351\241\271\347\233\256/\347\224\265\345\212\250\345\212\233\345\255\246.lnk"
+ create mode 100644 "\351\241\271\347\233\256/\351\207\217\345\255\220\345\212\233\345\255\246\350\257\276\344\273\2662026\347\247\213.lnk"
+exit=0
+--- head ---
+bf17b60f 日志2026-12-17 收束 + 轻量启动·表达原则·freefall·低温物理报告
+--- status ---
+ M "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/\350\247\246\350\277\271/2026-12-17.jsonl"
+total:
+1
+[stderr]
+记录/2026-12-17/194154-0077-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/194154-0078-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/194159-0079-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/194159-0080-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/194202-0081-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/194202-0082-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/194205-0083-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/194205-0084-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/194216-0085-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/194216-0086-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/194223-0087-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/194223-0088-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/194226-0089-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/194226-0090-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/194227-0091-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/194227-0092-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/194227-0093-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195017-0094-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195017-0095-user.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195017-0096-user.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195035-0097-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195035-0098-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195038-0099-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195038-0100-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195038-0101-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195040-0102-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195040-0103-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195041-0104-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195041-0105-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195042-0106-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195042-0107-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195043-0108-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195043-0109-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195043-0110-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195046-0111-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195046-0112-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195047-0113-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195047-0114-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195047-0115-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195047-0116-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195049-0117-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195049-0118-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195049-0119-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195049-0120-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195049-0121-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195051-0122-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195051-0123-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195053-0124-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195053-0125-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195055-0126-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195055-0127-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195055-0128-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195055-0129-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195057-0130-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195057-0131-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195057-0132-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195057-0133-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195057-0134-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195059-0135-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195059-0136-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195059-0137-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195106-0138-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195106-0139-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195106-0140-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195112-0141-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195112-0142-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195112-0143-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195115-0144-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195115-0145-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195115-0146-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195119-0147-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195119-0148-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195119-0149-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195119-0150-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195144-0151-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/195144-0152-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200119-0153-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200119-0154-user.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200119-0155-user.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200127-0156-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200127-0157-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200129-0158-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200129-0159-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200140-0160-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200140-0161-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200142-0162-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200142-0163-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200144-0164-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200144-0165-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200145-0166-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200145-0167-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200147-0168-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200147-0169-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200148-0170-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200148-0171-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200151-0172-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200151-0173-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200151-0174-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200159-0175-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200159-0176-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200159-0177-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200203-0178-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200203-0179-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200203-0180-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200206-0181-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200206-0182-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200210-0183-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200210-0184-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200214-0185-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200214-0186-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200214-0187-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200220-0188-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200220-0189-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200225-0190-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200225-0191-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200231-0192-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200231-0193-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200231-0194-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200241-0195-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200241-0196-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200244-0197-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200244-0198-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200247-0199-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200247-0200-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200250-0201-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200250-0202-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200253-0203-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200253-0204-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200254-0205-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200254-0206-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200256-0207-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200256-0208-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200256-0209-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200258-0210-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200258-0211-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200302-0212-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200302-0213-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200305-0214-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200305-0215-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200306-0216-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200306-0217-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200314-0218-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/200314-0219-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/201207-0220-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/201207-0221-user.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/201207-0222-user.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/201223-0223-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/201223-0224-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/201232-0225-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/201232-0226-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/201234-0227-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/201234-0228-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/201236-0229-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/201236-0230-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/201242-0231-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/201242-0232-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/201322-0233-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/201322-0234-user.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/205121-0235-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/205121-0236-user.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/205121-0237-user.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/205131-0238-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/205131-0239-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/205134-0240-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/205134-0241-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/205136-0242-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/205136-0243-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/205138-0244-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/205138-0245-tool.txt', LF will be replaced by CRLF the next time Git touches it
+wa
+
+[...]
+
+ning: in the working copy of '阅读材料/会话记录/2026-12-17/210723-0316-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210723-0317-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210725-0318-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210725-0319-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210727-0320-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210727-0321-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210745-0322-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210745-0323-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210745-0324-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210745-0325-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210745-0326-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210750-0327-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210750-0328-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210813-0329-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210813-0330-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210813-0331-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210813-0332-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210831-0333-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210831-0334-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210833-0335-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210833-0336-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210840-0337-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/210840-0338-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212056-0339-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212056-0340-user.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212056-0341-user.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212428-0342-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212428-0343-user.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212532-0344-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212532-0345-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212532-0346-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212532-0347-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212537-0348-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212537-0349-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212540-0350-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212540-0351-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212540-0352-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212540-0353-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212540-0354-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212708-0355-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212708-0356-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212710-0357-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212710-0358-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212711-0359-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212711-0360-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212715-0361-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212715-0362-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212717-0363-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212717-0364-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212719-0365-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212719-0366-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212722-0367-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212722-0368-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212729-0369-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212729-0370-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212807-0371-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212807-0372-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212807-0373-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212908-0374-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212908-0375-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212911-0376-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212911-0377-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212914-0378-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212914-0379-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212916-0380-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212916-0381-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212920-0382-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212920-0383-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212938-0384-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212938-0385-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212948-0386-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/212948-0387-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213009-0388-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213009-0389-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213011-0390-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213011-0391-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213013-0392-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213013-0393-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213018-0394-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213018-0395-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213021-0396-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213021-0397-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213038-0398-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213038-0399-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213043-0400-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213043-0401-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213053-0402-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213053-0403-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213100-0404-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213100-0405-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213100-0406-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213100-0407-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213100-0408-user.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213109-0409-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213109-0410-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213115-0411-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213115-0412-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213118-0413-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213118-0414-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213118-0415-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213122-0416-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213122-0417-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213122-0418-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213122-0419-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213131-0420-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213131-0421-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213131-0422-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213143-0423-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213143-0424-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213149-0425-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213149-0426-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213149-0427-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213149-0428-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213151-0429-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213151-0430-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213151-0431-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213203-0432-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/213203-0433-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/215303-0434-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/215303-0435-user.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/215303-0436-user.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/215307-0437-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/215307-0438-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/215328-0439-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/215328-0440-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/215337-0441-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/215337-0442-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/215340-0443-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/215340-0444-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/215346-0445-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/215346-0446-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/215349-0447-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/215349-0448-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/221945-0449-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/221945-0450-user.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/221945-0451-user.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/223637-0452-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/223637-0453-user.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/223637-0454-user.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/223848-0455-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/223848-0456-user.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/223944-0457-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/223944-0458-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224014-0459-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224014-0460-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224020-0461-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224020-0462-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224029-0463-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224029-0464-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224041-0465-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224041-0466-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224100-0467-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224100-0468-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224103-0469-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224103-0470-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224103-0471-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224103-0472-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224120-0473-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224120-0474-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224131-0475-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224131-0476-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224134-0477-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224134-0478-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224134-0479-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224134-0480-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224137-0481-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224137-0482-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224142-0483-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/224142-0484-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/触迹/2026-10-30.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/触迹/2026-11-02.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/触迹/2026-11-03.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/触迹/2026-11-08.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/触迹/2026-11-09.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/触迹/2026-11-10.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/触迹/2026-11-11.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/触迹/2026-11-13.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/触迹/2026-11-17.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/触迹/2026-12-07.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/触迹/2026-12-10.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/触迹/2026-12-15.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/触迹/2026-12-17.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/我的context备份/GPT/思维地图_v0.5_2026-12-17.md', LF will be replaced by CRLF the next time Git touches it
+
+[output truncated; full output: C:\Users\31617\AppData\Local\Temp\dsh-subprocess-dMg1oO\dsh-subprocess-33580-1-29e8a188541d-stderr.log]
+
+(Omitted 10646 bytes. Full formatted result stored at: C:\Users\31617\AppData\Local\Temp\dsh-spill-KMgO9U\session-1c05f036d5f5\3cc19b793c71-pwsh.txt. Use read with offset/limit, or grep this path to search within it.)
