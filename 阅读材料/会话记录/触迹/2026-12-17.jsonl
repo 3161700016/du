@@ -259,3 +259,8 @@
 {"ts":"2026-12-17T22:57:51+08:00","name":"pwsh","key":"sh:Scan archives for remaining key patterns","session":"session-6a59d6d7-b112-4f71-9ba9-7bd0fba67859"}
 {"ts":"2026-12-17T22:58:01+08:00","name":"pwsh","key":"sh:Commit archive redactions","session":"session-6a59d6d7-b112-4f71-9ba9-7bd0fba67859"}
 {"ts":"2026-12-17T22:58:05+08:00","name":"pwsh","key":"sh:Rewrite local commits to redact secrets","session":"session-6a59d6d7-b112-4f71-9ba9-7bd0fba67859"}
+{"ts":"2026-12-17T22:59:58+08:00","name":"pwsh","key":"sh:Ensure clean tree and rewrite history","session":"session-6a59d6d7-b112-4f71-9ba9-7bd0fba67859"}
+{"ts":"2026-12-17T23:00:07+08:00","name":"pwsh","key":"sh:Verify history rewrite and scan for remaining secrets","session":"session-6a59d6d7-b112-4f71-9ba9-7bd0fba67859"}
+{"ts":"2026-12-17T23:01:28+08:00","name":"pwsh","key":"sh:Push redacted history to GitHub","session":"session-6a59d6d7-b112-4f71-9ba9-7bd0fba67859"}
+{"ts":"2026-12-17T23:01:47+08:00","name":"pwsh","key":"sh:Purge old secret history and rescan archives","session":"session-6a59d6d7-b112-4f71-9ba9-7bd0fba67859"}
+{"ts":"2026-12-17T23:01:58+08:00","name":"pwsh","key":"sh:Read log tail before final receipt","session":"session-6a59d6d7-b112-4f71-9ba9-7bd0fba67859"}

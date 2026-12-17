@@ -1,0 +1,24 @@
+[du-archive] 2026-12-17T230007+08:00 | role=tool | blocks=text
+────────────
+--- scan archives ---
+hits: 0 files: 0
+--- log ---
+4fd5f8ce pre-rewrite snapshot
+250e8a3a redact API keys from session archives before push
+917157fd 收束回执 2026-12-17：LFS 补齐；push 被 secret scanning 拦住
+bc66e35c 日志2026-12-17 收束 + 轻量启动·表达原则·freefall·低温物理报告
+4a246d92 日志2026-10-18 收束 + 版心立项与公众号三稿
+1ce3d148 日志2026-10-05 收束 + self-loop
+84a09d7b 日志2026-10-04 收束（跨零点） + 5080 立项建档·方案 v0.8 定稿·P0 跑起来（du-notebook + 独立预设「渡·笔记本」）·死循环事故定位与修复·du-soul-selfloop 新建
+65a62ac8 日志2026-10-04 收束 + 十七日欠账清理（09-18/09-19/09-22 三日日志与产出补账）·du-base 装进 desktop profile·09-30 DSH 源码侦察考古·1.3GB 模型权重入 .gitignore
+ae329d7d 收束后补记：du-base v1.0.2 已随 20:33 重启生效（回执OK六件全绿）·总账口径同步
+--- status ---
+?? "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/2026-12-17/225958-0544-assistant.txt"
+?? "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/2026-12-17/225958-0545-tool.txt"
+total:
+2
+--- ahead ---
+8
+--- refs/original ---
+refs/original/refs/heads/master
+

@@ -1,0 +1,19 @@
+[du-archive] 2026-12-17T230128+08:00 | role=tool | blocks=text
+────────────
+Uploading LFS objects: 100% (46/46), 2.3 MB | 0 B/s, done.
+git : To https://github.com/3161700016/du.git
+At line:1 char:129
++ ... ding = [System.Text.UTF8Encoding]::new($false); git push 2>&1 | Out-S ...
++                                                     ~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (To https://github.com/3161700016/du.git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   ae329d7d..4fd5f8ce  master -> master
+
+exit=0
+--- branch ---
+* master 4fd5f8ce [origin/master] pre-rewrite snapshot
+--- remote head ---
+4fd5f8ce3287e3e990343231e0b6cf529f792630	refs/heads/master
+
+

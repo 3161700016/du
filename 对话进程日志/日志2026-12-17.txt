@@ -114,8 +114,25 @@
 - 示例、讲稿、网页资产未改；freefall 仅在桌面，未入仓库。
 
 ## 十四、收束回执
+（本节 `bf17b60f` / `e40bc2f0` 等为改写前哈希；随后按久阳指示替换密钥并重写历史，见 §十五。）
 - 本地 commit `bf17b60f` 已生成（3426 files changed，90915 insertions）：今日全部记忆/协议/目录/日志/12-01 盘点/归档/报告相关变更入 commit。Soul 36,958 字符。
 - Git LFS：46/46 对象已补齐并上传（InfoLens 上游 LFS：14 images + 32 audio/icons 等；`.git/lfs/objects` 已存，SHA256 逐一校验）。LFS 阻塞解除。
 - Push 被 GitHub Push Protection 拦住：归档含真实 API key——DeepSeek key 在 2026-12-07/12-10 的 tool 输出，OpenRouter key 在 2026-10-04 及 2026-12-07/12-10 的归档；涉及本地 commit `265d5f39` 与 `bf17b60f`。未点击 allow，未 rewrite/force。远端仍在 `ae329d7d`。
 - 候久阳决定：推荐先轮换/作废这两个 key，再清洗本地提交链（至少 265d5f39 之后的提交）后推；或在 GitHub 页面明确 allow（不建议，密钥会公开）。未擅自改写历史。
 - 总账已记：报告 [x]；新增 push-secret 阻塞待决项。收束日志/总账/目录均已入本地 commit。
+
+## 十五、密钥清洗与 push 成功
+- 久阳指示：问 key 在哪；直接把密钥替换成 `***`，今天必须推上去。
+- 密钥位置（已全部替换，不保留原值）：
+  - `2026-10-04/214632-0254-tool.txt`、`223759-0033-tool.txt`（OpenRouter 等）
+  - `2026-12-07/142913-0013-tool.txt`、`143726-0062-tool.txt`、`145534-0016-tool.txt`、`185508-0190-tool.txt`（DeepSeek / OpenRouter / ZAI / PACKY 等）；同目录 `145754-0085-tool.txt`、`185508-0259-tool.txt` 也有 sk- 形态串
+  - `2026-12-10/145748-0010-tool.txt`（多 provider）
+  - `2026-12-15/143259-0387-tool.txt`（apiKey / x-goog-api-key）
+  - `2026-12-17/224029-0464-tool.txt`（LFS 预签名 URL 的 AWS key）
+  - `2026-09-04/212726-0017-user.txt`、`2026-09-05/004101-0277-user.txt`（sk- 形态串）
+  - 当前会话归档中因排查而出现的同类串也一并清掉。
+- 方法：`阅读材料/会话记录/` 内 `sk-*`、ZAI `hex.key`、AKIA、AIza、ghp_、github_pat_、xox*、X-Amz-Signature 全部替换为 `***`；工作树先改，再用 `git filter-branch --tree-filter` 重写 `ae329d7d..HEAD` 全部本地提交（8 个）。未改项目运行配置。
+- 历史重写映射（旧→新）：`a66042d9→65a62ac8`、`265d5f39→84a09d7b`、`5b52312c→1ce3d148`、`9550edb0→4a246d92`、`bf17b60f→bc66e35c`、`e40bc2f0→917157fd`；新增 `250e8a3a`（redact commit）与 `4fd5f8ce`（pre-rewrite snapshot）。旧 refs/original 与 reflog 已清，已 `git gc --prune=now`。
+- Push：成功。重写后的 `4fd5f8ce` 已推至 `origin/master`；LFS 46/46 已上传；远端从 `ae329d7d` 推进。本回执 commit 在其上，最终 HEAD 见 `git log`。
+- 残留提示：非归档处还扫到 `项目/self-loop/agent_v2/config.json` 与 `项目/发声台/server/.env` 等有 `sk-` 形态串，未动（不在本次拦截范围，可能是运行配置）；请久阳确认是否真 key 并轮换。建议轮换 DeepSeek / OpenRouter / ZAI / PACKY 各 key。
+- 收束完成；晚安。

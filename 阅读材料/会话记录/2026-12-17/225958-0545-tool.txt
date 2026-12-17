@@ -1,0 +1,50 @@
+[du-archive] 2026-12-17T225958+08:00 | role=tool | blocks=text
+────────────
+--- status before ---
+ M "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/\350\247\246\350\277\271/2026-12-17.jsonl"
+?? "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/2026-12-17/225801-0540-assistant.txt"
+?? "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/2026-12-17/225801-0541-tool.txt"
+?? "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/2026-12-17/225805-0542-assistant.txt"
+?? "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/2026-12-17/225805-0543-tool.txt"
+ create mode 100644 "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/2026-12-17/225805-0542-assistant.txt"
+ create mode 100644 "\351\230\205\350\257\273\346\235\220\346\226\231/\344\274\232\350\257\235\350\256\260\345\275\225/2026-12-17/225805-0543-tool.txt"
+commit exit=0
+
+git : redacted files: 2
+At line:1 char:492
++ ... ARNING='1'; git filter-branch --tree-filter '"C:/Users/31617/.dsh/dsh ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (redacted files: 2:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Rewrite a66042d98912a0ebeef2a96ccb993888a3dfc5e5 (1/8) (0 seconds passed, remaining 0 predicted)    
+redacted files: 4
+Rewrite 265d5f39953386faa86d3d44632c00f64abab4af (2/8) (39 seconds passed, remaining 117 predicted)    
+redacted files: 4
+Rewrite 5b52312c2886acfe7fc45762a14f8f97c9775e3b (3/8) (52 seconds passed, remaining 86 predicted)    
+redacted files: 4
+Rewrite 9550edb0827d1a65d513fbe0fe7802a8639427e7 (4/8) (55 seconds passed, remaining 55 predicted)    
+redacted files: 13
+Rewrite bf17b60f7b48c0c16188ccce9c26e1326eae1f5d (5/8) (66 seconds passed, remaining 39 predicted)    
+redacted files: 13
+Rewrite e40bc2f0ce549d84406b9a949345a11ee8169307 (6/8) (86 seconds passed, remaining 28 predicted)    
+redacted files: 0
+Rewrite dd0a87e698286aaecd14173b63cc9fd2e00dda59 (7/8) (90 seconds passed, remaining 12 predicted)    
+redacted files: 0
+Rewrite 4452ba8a6a06a650e9b6d1809be19ec3226e26cf (8/8) (94 seconds passed, remaining 0 predicted)    
+Ref 'refs/heads/master' was rewritten
+
+filter exit=0
+--- log ---
+4fd5f8ce pre-rewrite snapshot
+250e8a3a redact API keys from session archives before push
+917157fd 收束回执 2026-12-17：LFS 补齐；push 被 secret scanning 拦住
+bc66e35c 日志2026-12-17 收束 + 轻量启动·表达原则·freefall·低温物理报告
+[stderr]
+redacted files: 0
+warning: in the working copy of '阅读材料/会话记录/触迹/2026-12-17.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/225801-0540-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/225801-0541-tool.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/225805-0542-assistant.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '阅读材料/会话记录/2026-12-17/225805-0543-tool.txt', LF will be replaced by CRLF the next time Git touches it
+
